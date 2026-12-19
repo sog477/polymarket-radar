@@ -1,0 +1,8 @@
+# Normalize line endings for text files regardless of the OS that checks them out.
+* text=auto eol=lf
+*.bat text eol=crlf
+*.cmd text eol=crlf
+*.ps1 text eol=crlf
+# Treat archived JSON snapshots and reports as binary for diffs (they are large single-line JSON).
+data/cases/**/*.json -diff
+reports/polymarket-radar/*.json -diff

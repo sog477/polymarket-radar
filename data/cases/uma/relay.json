@@ -1,0 +1,24 @@
+{
+ "results": [
+  {
+   "request_id": "0x1796591878c58d51dd5e31d5e5b7807a17ada7a2310617a238715e74d9b8bf87",
+   "status": "success",
+   "origin_chain_id": 728126428,
+   "destination_chain_id": 137,
+   "in_tx_hashes": [
+    "bf794758751c9eb4d8ab9d11813b81d1e068bd2464a292f2e7fa670a95816b62"
+   ],
+   "tx_hashes": [
+    "0x3ba70568856643414da6099618b2857a4a89e3e4550ea42738000da0f3def4b8"
+   ],
+   "quote_created_at_ms": 1796591878296,
+   "updated_at_ms": 1796591917380,
+   "recipient": null,
+   "currency_in": null,
+   "currency_out": null
+  }
+ ],
+ "meta": {
+  "source": "Relay GET /intents/status/v3?requestId="
+ }
+}

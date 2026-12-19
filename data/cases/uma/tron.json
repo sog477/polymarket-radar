@@ -1,0 +1,140 @@
+{
+ "source_address": "TREnDyXHo4ZbhvEoWrVsKf51yv2awNXbxX",
+ "window": [
+  1796580000,
+  1796616000
+ ],
+ "transfers": [
+  {
+   "txid": "bf794758751c9eb4d8ab9d11813b81d1e068bd2464a292f2e7fa670a95816b62",
+   "timestamp": 1796591883,
+   "from": "TREnDyXHo4ZbhvEoWrVsKf51yv2awNXbxX",
+   "to": "TXtEs6t2oUWQsNos7m68gbHdE9Q5n6x2oN",
+   "amount": "74816.3668",
+   "symbol": "USDT",
+   "token_address": "TR7NHqjeKQxGTCi8q8ZY4pL8otSzgjLj6t",
+   "decimals": 6
+  },
+  {
+   "txid": "c8801e2cce9ca2586f1a30b2aee95149b3600815b54a4c28ded786d5f0c08366",
+   "timestamp": 1796591871,
+   "from": "TU4vEruvZwLLkSfV9bNw12EJTPvNr7Pvaa",
+   "to": "TREnDyXHo4ZbhvEoWrVsKf51yv2awNXbxX",
+   "amount": "74816.3668",
+   "symbol": "USDT",
+   "token_address": "TR7NHqjeKQxGTCi8q8ZY4pL8otSzgjLj6t",
+   "decimals": 6
+  },
+  {
+   "txid": "d492ddebdb987d4b8264ed37338823a6ceb050764b305e1a1f89e7698692e435",
+   "timestamp": 1796589975,
+   "from": "TREnDyXHo4ZbhvEoWrVsKf51yv2awNXbxX",
+   "to": "TXtEs6t2oUWQsNos7m68gbHdE9Q5n6x2oN",
+   "amount": "1000",
+   "symbol": "USDT",
+   "token_address": "TR7NHqjeKQxGTCi8q8ZY4pL8otSzgjLj6t",
+   "decimals": 6
+  },
+  {
+   "txid": "d335cc7cf34a1129679ca0f875cadb4c4f3f12adeefdab6c509b351acf7a5487",
+   "timestamp": 1796589960,
+   "from": "TQ61QXXYmq5sWuPtL23mjnXdywDd3g9M68",
+   "to": "TREnDyXHo4ZbhvEoWrVsKf51yv2awNXbxX",
+   "amount": "1000",
+   "symbol": "USDT",
+   "token_address": "TR7NHqjeKQxGTCi8q8ZY4pL8otSzgjLj6t",
+   "decimals": 6
+  }
+ ],
+ "relay_tx_context": [],
+ "relay_deposit_candidates": [
+  {
+   "address": "TXtEs6t2oUWQsNos7m68gbHdE9Q5n6x2oN",
+   "transfers": [
+    {
+     "txid": "4d3fc1418b03733b48e846a0b2c0519c5a33bcbc1a7c63d2690d5067cd261b4a",
+     "timestamp": 1796591964,
+     "from": "TXtEs6t2oUWQsNos7m68gbHdE9Q5n6x2oN",
+     "to": "TYVWGh8XkmU49Hi9PkGAZXiiJPB3J5zJZy",
+     "amount": "74816.3668",
+     "symbol": "USDT",
+     "token_address": "TR7NHqjeKQxGTCi8q8ZY4pL8otSzgjLj6t",
+     "decimals": 6
+    },
+    {
+     "txid": "025244503f664e3c63ec66829be8402ac252c725c391c5c15da6a18f456796b7",
+     "timestamp": 1796591955,
+     "from": "THpe6qTnug3vAaAzHDwUWmYSUTxJqU5QQg",
+     "to": "TXtEs6t2oUWQsNos7m68gbHdE9Q5n6x2oN",
+     "amount": "800",
+     "symbol": "USDT",
+     "token_address": "TR7NHqjeKQxGTCi8q8ZY4pL8otSzgjLj6t",
+     "decimals": 6
+    },
+    {
+     "txid": "f11d8530a49549d2af60ebd76b820129697fbdf1d4777458095073a67427cdbb",
+     "timestamp": 1796591928,
+     "from": "TDAFFmYDuYEVzU63JELabnYJ4RmKohHUbn",
+     "to": "TXtEs6t2oUWQsNos7m68gbHdE9Q5n6x2oN",
+     "amount": "74.977853",
+     "symbol": "USDT",
+     "token_address": "TR7NHqjeKQxGTCi8q8ZY4pL8otSzgjLj6t",
+     "decimals": 6
+    },
+    {
+     "txid": "bf794758751c9eb4d8ab9d11813b81d1e068bd2464a292f2e7fa670a95816b62",
+     "timestamp": 1796591883,
+     "from": "TREnDyXHo4ZbhvEoWrVsKf51yv2awNXbxX",
+     "to": "TXtEs6t2oUWQsNos7m68gbHdE9Q5n6x2oN",
+     "amount": "74816.3668",
+     "symbol": "USDT",
+     "token_address": "TR7NHqjeKQxGTCi8q8ZY4pL8otSzgjLj6t",
+     "decimals": 6
+    },
+    {
+     "txid": "45eadc42907ccb5706e8f1c846461df95fc34b1efafe196be6acfba3fcd7dc59",
+     "timestamp": 1796591763,
+     "from": "TXtEs6t2oUWQsNos7m68gbHdE9Q5n6x2oN",
+     "to": "TYVWGh8XkmU49Hi9PkGAZXiiJPB3J5zJZy",
+     "amount": "1309.116782",
+     "symbol": "USDT",
+     "token_address": "TR7NHqjeKQxGTCi8q8ZY4pL8otSzgjLj6t",
+     "decimals": 6
+    },
+    {
+     "txid": "d492ddebdb987d4b8264ed37338823a6ceb050764b305e1a1f89e7698692e435",
+     "timestamp": 1796589975,
+     "from": "TREnDyXHo4ZbhvEoWrVsKf51yv2awNXbxX",
+     "to": "TXtEs6t2oUWQsNos7m68gbHdE9Q5n6x2oN",
+     "amount": "1000",
+     "symbol": "USDT",
+     "token_address": "TR7NHqjeKQxGTCi8q8ZY4pL8otSzgjLj6t",
+     "decimals": 6
+    }
+   ]
+  }
+ ],
+ "tronscan": [
+  {
+   "txid": "bf794758751c9eb4d8ab9d11813b81d1e068bd2464a292f2e7fa670a95816b62",
+   "timestamp": 1796591883,
+   "owner": "TREnDyXHo4ZbhvEoWrVsKf51yv2awNXbxX",
+   "contract_type": 31,
+   "confirmed": true,
+   "reverted": false,
+   "transfers": [
+    {
+     "from": "TREnDyXHo4ZbhvEoWrVsKf51yv2awNXbxX",
+     "to": "TXtEs6t2oUWQsNos7m68gbHdE9Q5n6x2oN",
+     "amount": "74816.3668",
+     "symbol": "USDT",
+     "token_address": "TR7NHqjeKQxGTCi8q8ZY4pL8otSzgjLj6t"
+    }
+   ]
+  }
+ ],
+ "meta": {
+  "source": "TronGrid /v1/accounts/{addr}/transactions/trc20 + Tronscan transaction-info",
+  "fetched_at": "2026-12-18T17:09:46.742084Z"
+ }
+}

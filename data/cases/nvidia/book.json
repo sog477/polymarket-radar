@@ -1,0 +1,6 @@
+{
+ "error": "CLOB request failed: https://clob.polymarket.com/book?token_id=4872670756822880674944283038882529075210700927252109488954070437890542145542\nHTTP 404: {\"error\":\"No orderbook exists for the requested to",
+ "meta": {
+  "source": "Polymarket CLOB GET /book?token_id=4872670756822880674944283038882529075210700927252109488954070437890542145542"
+ }
+}

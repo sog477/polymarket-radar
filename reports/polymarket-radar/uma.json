@@ -1,0 +1,3007 @@
+{
+  "case_id": "uma",
+  "title": "UMA 争议市场：新钱包逆向重注（2026-12-06）",
+  "generated_at": "2026-12-18T17:49:43.063214Z",
+  "market": {
+    "condition_id": "0x575d41dd1659790a3d92bcd3c078d5d6a9f0f5d16c9a828e600cc85d1d08ea37",
+    "question": "Russia military action against an EU country by December 31, 2026?",
+    "slug": "russia-military-action-against-eu-country-by-december-31-2026",
+    "event_slug": "russia-military-action-against-eu-country-byptptpt",
+    "outcomes": [
+      "Yes",
+      "No"
+    ],
+    "token_ids": [
+      "89545122959011212920997741675079804936499221450180070282016623810377956112511",
+      "51698214404532449352833914053067171075562539196210705780429668172498799481236"
+    ],
+    "volume": 2891026.622517,
+    "liquidity": 186697.511577067,
+    "end_date": "2027-01-01T04:59:00Z",
+    "closed": false,
+    "uma_status": "disputed",
+    "resolved_by": "0x65070BE91477460D8A7AeEb94ef92fe056C2f2A7",
+    "question_id": "0x91596abae9f90985f4df2b8b7207cf4dcbefdeaa3f8ee797fd9a8cd0c48f54fc",
+    "created_at": "2026-09-19T00:37:15.124886Z",
+    "description": "This market will resolve to \"Yes\" if Russia takes a qualifying military action against an EU member state between market creation and the specified date, 11:59 PM ET. Otherwise, this market will resolve to \"No\".\n\nA qualifying military action refers to an air strike or a surface-to-surface missile strike, initiated by Russia, that directly impacts an EU member state. An air strike includes bombs, air-to-surface missiles, and air-launched drones. A surface-to-surface missile strike includes one-way attack drones and surface-to-surface missiles such as cruise or ballistic missiles.\n\nThe qualifying military action must be carried out by the armed forces of Russia. Actions carried out by private military contractors, mercenaries, proxy forces, or the armed forces of any other state, including Belarus, will not qualify.\n\nAn \"EU member state\" refers to any of the 27 member states of the European Union as of market creation: Austria, Belgium, Bulgaria, Croatia, Cyprus, Czechia, Denmark, Estonia, Finland, France, Germany, Greece, Hungary, Ireland, Italy, Latvia, Lithuania, Luxembourg, Malta, Netherlands, Poland, Portugal, Romania, Slovakia, Slovenia, Spain, and Sweden.\n\nThe following actions do not constitute a qualifying military action:\nMunitions destroyed or intercepted before impact;\nSurface-to-air missile strikes;\nSmall-arms fire;\nGround incursions;\nCyber operations;\nNaval gunfire and artillery fire;\nHowitzers, artillery pieces, mortars, and rocket artillery (e.g. MLRS systems);\nMinor surface-to-surface strikes, including short range loitering munitions, FPV drones, and ATGM strikes;\nSabotage, arson, or other covert acts not carried out with the munitions described above;\nAny threat, authorization, or announcement of force that has not been executed.\n\nAny munition that is intercepted or destroyed before impact does not constitute a qualifying military action. Debris, fragments, or any wreckage from intercepted munitions that land on an EU member state do not constitute a military action regardless of any damage incurred.\n\nMunitions that enter the territory of an EU member state in the course of a Russian attack on a non-EU country, including Ukraine, will not qualify unless a consensus of information available from the resolution sources indicates that the munition was directed at a target within the EU member state. A strike on an EU member state that is claimed by the Russian government or military will qualify.\n\nThe territory of an EU member state refers to its terrestrial territory, including its internal waters. Maritime territory and airspace are not encompassed. Territories of member states to which the EU treaties do not apply, including Greenland, the Faroe Islands, and the overseas countries and territories associated with the EU, will not qualify. Where territorial borders are disputed, all territory claimed by and under the de facto control of the EU member state as of market creation will qualify.\n\nThe occurrence, attribution, and timing of a qualifying military action will be primarily determined based on a consensus of information available from the resolution sources. Where multiple sources conflict regarding the occurrence, attribution, or timing of a relevant military action, this market will remain open until the earlier of: i) the confirmation of the occurrence, attribution, and timing of the action based on a consensus of information available from the resolution sources or ii) 3 full calendar days (ET) from the date of the first credibly reported evidence of the action. If this period would extend past the end date, this market will remain open to allow for 3 full calendar days to pass. At the end of the third calendar day, if conflicting reports remain, the incident will be adjudicated based on the totality of information available from the resolution sources at that time. No single statement, denial, or presentation of evidence will govern where it is contradicted by the totality of information.\n\nThe resolution sources for this market will be official information from the governments and militaries of Russia and the relevant EU member state, official information from NATO and the European Union, and a consensus of credible reporting.",
+    "outcome_prices": [
+      0.0525,
+      0.9475
+    ]
+  },
+  "alert": {
+    "alert_id": "4820a00f1e25019f8bf7",
+    "wallet": "0x702f9be4acfd627eebb28b9bae80198a514d32e5",
+    "wallet_name": "Schwabdenis",
+    "condition_id": "0x575d41dd1659790a3d92bcd3c078d5d6a9f0f5d16c9a828e600cc85d1d08ea37",
+    "token_id": "51698214404532449352833914053067171075562539196210705780429668172498799481236",
+    "market": "Russia military action against an EU country by December 31, 2026?",
+    "slug": "russia-military-action-against-eu-country-by-december-31-2026",
+    "outcome": "No",
+    "score": 100,
+    "trade_count": 3,
+    "shares": 108135.0,
+    "notional": 75686.161000045,
+    "vwap": 0.6999228834331622,
+    "concentration": 1.0,
+    "observed_age_hours": 0.5297222222222222,
+    "history_complete": true,
+    "first_seen_at": 1796591069,
+    "window_start_at": 1796591069,
+    "first_alert_at": 1796592976,
+    "as_of": 1796592976,
+    "transaction_hashes": [
+      "0x996196963c8d209a80bdf008ff7b6dd88fc21c6a90b78c9ea354eaa578e6b7ad",
+      "0x14aeeb445471696895e13ecac793a4d442ba6718c4bc581ba8686367d141248d",
+      "0xd017a61964f34e5f2545b6e1e37f990e85003fe7e8f6cdde20afe6873ce9b1e6"
+    ],
+    "reasons": [
+      "同方向买入 3 笔，金额 75686.16 USDC",
+      "成交均价 0.6999（重注区间 0.30–0.97）",
+      "市场处于 UMA 争议裁决状态（Gamma uma_resolution_status=disputed）",
+      "该钱包已观察成交额中 100.0% 集中在此市场",
+      "首笔已观察成交距信号 0.5 小时",
+      "窗口结束时间相对公开锚点：晚于锚点 2776 秒（仅记录，不参与打分）"
+    ],
+    "caveats": [
+      "规则异常信号，不代表内幕交易或地址身份判断",
+      "争议市场的重注可能只是对裁决规则的公开信息判断",
+      "价格/订单簿吸收与资金来源须另行核验"
+    ],
+    "kind": "disputed_whale",
+    "first_seen_at_utc": "2026-12-06T21:04:29Z",
+    "window_start_at_utc": "2026-12-06T21:04:29Z",
+    "first_alert_at_utc": "2026-12-06T21:36:16Z",
+    "as_of_utc": "2026-12-06T21:36:16Z",
+    "market_url": "https://polymarket.com/market/russia-military-action-against-eu-country-by-december-31-2026",
+    "wallet_url": "https://polygonscan.com/address/0x702f9be4acfd627eebb28b9bae80198a514d32e5"
+  },
+  "profile": {
+    "wallet": "0x702f9be4acfd627eebb28b9bae80198a514d32e5",
+    "name": "Schwabdenis",
+    "proxy_kind": "minimal_proxy",
+    "signer": "0x1863fb1d1242d49002ec493fa777a6a85f7020d2",
+    "signer_tx_count": 0,
+    "signer_balance_wei": 0,
+    "signer_has_code": false,
+    "proxy_created_at": null,
+    "first_trade_at": 1796591069,
+    "first_funding_at": 1796589988,
+    "observed_age_hours": 0.5297222222222222,
+    "funding_age_hours": 0.83,
+    "total_turnover": 75686.161000045,
+    "target_turnover": 75686.161000045,
+    "target_concentration": 1.0,
+    "market_count": 1,
+    "trade_count": 3,
+    "pusd_balance": 1.736499,
+    "position_value": 48644.3199,
+    "target_position_size": 0.9233,
+    "target_position_value": 0.8707,
+    "realized_pnl": 22074.0013,
+    "wallet_url": "https://polygonscan.com/address/0x702f9be4acfd627eebb28b9bae80198a514d32e5",
+    "signer_url": "https://polygonscan.com/address/0x1863fb1d1242d49002ec493fa777a6a85f7020d2"
+  },
+  "funding": {
+    "wallet": "0x702f9be4acfd627eebb28b9bae80198a514d32e5",
+    "proxy_kind": "minimal_proxy",
+    "signer": "0x1863fb1d1242d49002ec493fa777a6a85f7020d2",
+    "signer_tx_count": 0,
+    "signer_balance_wei": 0,
+    "signer_has_code": false,
+    "pusd_balance": 1.736499,
+    "hops": [
+      {
+        "timestamp": 1796589975,
+        "chain": "Tron",
+        "kind": "transfer",
+        "from_address": "TREnDyXHo4ZbhvEoWrVsKf51yv2awNXbxX",
+        "to_address": "TXtEs6t2oUWQsNos7m68gbHdE9Q5n6x2oN",
+        "asset": "USDT (TRC-20)",
+        "amount": 1000.0,
+        "tx_hash": "d492ddebdb987d4b8264ed37338823a6ceb050764b305e1a1f89e7698692e435",
+        "block_number": null,
+        "note": "Tron 转出（TronGrid）",
+        "url": "https://tronscan.org/#/transaction/d492ddebdb987d4b8264ed37338823a6ceb050764b305e1a1f89e7698692e435",
+        "timestamp_utc": "2026-12-06T20:46:15Z"
+      },
+      {
+        "timestamp": 1796589983,
+        "chain": "Polygon",
+        "kind": "transfer",
+        "from_address": "0xf70da97812cb96acdf810712aa562db8dfa3dbef",
+        "to_address": "0x370975557c2432603de0066c49a00a53fd201483",
+        "asset": "USDC.e",
+        "amount": 998.315214,
+        "tx_hash": "0x30496c89f32ccb7ccfc9a5829653638e461a0838cfb68b1ccb0ce2ca21c7d4aa",
+        "block_number": 98589658,
+        "note": "铸造前稳定币转入 Polymarket 存款地址",
+        "url": "https://polygonscan.com/tx/0x30496c89f32ccb7ccfc9a5829653638e461a0838cfb68b1ccb0ce2ca21c7d4aa",
+        "timestamp_utc": "2026-12-06T20:46:23Z"
+      },
+      {
+        "timestamp": 1796589988,
+        "chain": "Polygon",
+        "kind": "deposit",
+        "from_address": "0x370975557c2432603de0066c49a00a53fd201483",
+        "to_address": "0xc011a7e12a19f7b1f670d46f03b03f3342e82dfb",
+        "asset": "USDC.e",
+        "amount": 998.315214,
+        "tx_hash": "0xc98d85f6463c5616a20bdc8e401d36588aac158b969d256b421e9fe735e3de8b",
+        "block_number": 98589661,
+        "note": "存款地址向 pUSD 合约存入 USDC.e（铸造交易内）",
+        "url": "https://polygonscan.com/tx/0xc98d85f6463c5616a20bdc8e401d36588aac158b969d256b421e9fe735e3de8b",
+        "timestamp_utc": "2026-12-06T20:46:28Z"
+      },
+      {
+        "timestamp": 1796589988,
+        "chain": "Polygon",
+        "kind": "mint",
+        "from_address": "0x0000000000000000000000000000000000000000",
+        "to_address": "0x702f9be4acfd627eebb28b9bae80198a514d32e5",
+        "asset": "pUSD",
+        "amount": 998.315214,
+        "tx_hash": "0xc98d85f6463c5616a20bdc8e401d36588aac158b969d256b421e9fe735e3de8b",
+        "block_number": 98589661,
+        "note": "pUSD 铸造到 Polymarket 代理钱包",
+        "url": "https://polygonscan.com/tx/0xc98d85f6463c5616a20bdc8e401d36588aac158b969d256b421e9fe735e3de8b",
+        "timestamp_utc": "2026-12-06T20:46:28Z"
+      },
+      {
+        "timestamp": 1796591883,
+        "chain": "Tron",
+        "kind": "transfer",
+        "from_address": "TREnDyXHo4ZbhvEoWrVsKf51yv2awNXbxX",
+        "to_address": "TXtEs6t2oUWQsNos7m68gbHdE9Q5n6x2oN",
+        "asset": "USDT (TRC-20)",
+        "amount": 74816.3668,
+        "tx_hash": "bf794758751c9eb4d8ab9d11813b81d1e068bd2464a292f2e7fa670a95816b62",
+        "block_number": null,
+        "note": "Tron 转出（TronGrid）",
+        "url": "https://tronscan.org/#/transaction/bf794758751c9eb4d8ab9d11813b81d1e068bd2464a292f2e7fa670a95816b62",
+        "timestamp_utc": "2026-12-06T21:18:03Z"
+      },
+      {
+        "timestamp": 1796591887,
+        "chain": "Polygon",
+        "kind": "transfer",
+        "from_address": "0xf70da97812cb96acdf810712aa562db8dfa3dbef",
+        "to_address": "0x370975557c2432603de0066c49a00a53fd201483",
+        "asset": "USDC.e",
+        "amount": 74689.483153,
+        "tx_hash": "0x3ba70568856643414da6099618b2857a4a89e3e4550ea42738000da0f3def4b8",
+        "block_number": 98590927,
+        "note": "铸造前稳定币转入 Polymarket 存款地址",
+        "url": "https://polygonscan.com/tx/0x3ba70568856643414da6099618b2857a4a89e3e4550ea42738000da0f3def4b8",
+        "timestamp_utc": "2026-12-06T21:18:07Z"
+      },
+      {
+        "timestamp": 1796591893,
+        "chain": "Polygon",
+        "kind": "deposit",
+        "from_address": "0x370975557c2432603de0066c49a00a53fd201483",
+        "to_address": "0xc011a7e12a19f7b1f670d46f03b03f3342e82dfb",
+        "asset": "USDC.e",
+        "amount": 74689.483153,
+        "tx_hash": "0x546cf3b6780b568790b7031be2b770a773e216af96744497e1fa914a933a3c3b",
+        "block_number": 98590931,
+        "note": "存款地址向 pUSD 合约存入 USDC.e（铸造交易内）",
+        "url": "https://polygonscan.com/tx/0x546cf3b6780b568790b7031be2b770a773e216af96744497e1fa914a933a3c3b",
+        "timestamp_utc": "2026-12-06T21:18:13Z"
+      },
+      {
+        "timestamp": 1796591893,
+        "chain": "Polygon",
+        "kind": "mint",
+        "from_address": "0x0000000000000000000000000000000000000000",
+        "to_address": "0x702f9be4acfd627eebb28b9bae80198a514d32e5",
+        "asset": "pUSD",
+        "amount": 74689.483153,
+        "tx_hash": "0x546cf3b6780b568790b7031be2b770a773e216af96744497e1fa914a933a3c3b",
+        "block_number": 98590931,
+        "note": "pUSD 铸造到 Polymarket 代理钱包",
+        "url": "https://polygonscan.com/tx/0x546cf3b6780b568790b7031be2b770a773e216af96744497e1fa914a933a3c3b",
+        "timestamp_utc": "2026-12-06T21:18:13Z"
+      },
+      {
+        "timestamp": 1796591917,
+        "chain": "Relay",
+        "kind": "bridge",
+        "from_address": "TREnDyXHo4ZbhvEoWrVsKf51yv2awNXbxX",
+        "to_address": "0x3ba70568856643414da6099618b2857a4a89e3e4550ea42738000da0f3def4b8",
+        "asset": "USDC (Relay)",
+        "amount": 0.0,
+        "tx_hash": "0x3ba70568856643414da6099618b2857a4a89e3e4550ea42738000da0f3def4b8",
+        "block_number": null,
+        "note": "Relay 意图 0x1796591878c58d51… 链 728126428→137；源链入金 bf794758751c9eb4d8ab9d11813b81d1e068bd2464a292f2e7fa670a95816b62",
+        "url": "https://polygonscan.com/tx/0x3ba70568856643414da6099618b2857a4a89e3e4550ea42738000da0f3def4b8",
+        "timestamp_utc": "2026-12-06T21:18:37Z"
+      }
+    ],
+    "deposit_addresses": [
+      "0x370975557c2432603de0066c49a00a53fd201483"
+    ],
+    "relay_used": true,
+    "mint_count": 2,
+    "other_inflow_count": 0,
+    "origin_summary": "Tron USDT → Relay 跨链 → Polygon USDC.e → pUSD 铸造 → 代理钱包",
+    "caveats": [
+      "公共 RPC 无历史归档状态：无法查询代理合约部署区块/部署时间；只能用首笔链上入金时间近似账户链上年龄"
+    ]
+  },
+  "order_flow": {
+    "signal_window": {
+      "fills": 3,
+      "wallets": 1,
+      "shares": 108135.0,
+      "notional": 75686.161000045,
+      "vwap": 0.6999228834331622
+    },
+    "pre_signal_hour": {
+      "window": [
+        1796587469,
+        1796591069
+      ],
+      "window_utc": [
+        "2026-12-06T20:04:29Z",
+        "2026-12-06T21:04:29Z"
+      ],
+      "buys": {
+        "fills": 423,
+        "wallets": 128,
+        "shares": 145999.433705,
+        "notional": 96744.91245566936,
+        "vwap": 0.6626389568821742
+      },
+      "sells": {
+        "fills": 197,
+        "wallets": 70,
+        "shares": 69755.080017,
+        "notional": 46158.05115976906,
+        "vwap": 0.6617159803776281
+      },
+      "top_buy_wallets": [
+        {
+          "wallet": "0xbe482cd6e5183be8767f03b48ebc3ff35769683f",
+          "name": "0xBE482CD6e5183BE8767f03b48EBc3FF35769683f-1768081000582",
+          "notional": 25999.999997725987,
+          "shares": 37357.344579,
+          "price": 0.6959809454,
+          "timestamp": 1796588582,
+          "tx_hash": "0x5add81b48a15b2a6f8b40e363af77c8d0a62ad16ed7fca4317201c6cbf265950"
+        },
+        {
+          "wallet": "0xf29af2303706af411d9677b78fed677f521d39af",
+          "name": "yx0",
+          "notional": 9999.999998527866,
+          "shares": 15202.948819,
+          "price": 0.6577671291,
+          "timestamp": 1796587562,
+          "tx_hash": "0x994ffa902ffbc347cb1d812e67657472abb58e0da6edba05dbd715c14271a37f"
+        },
+        {
+          "wallet": "0xd3fe63ff12600d28397073a85d83064969537926",
+          "name": "doublepepperoni",
+          "notional": 6997.999999578083,
+          "shares": 10095.923262,
+          "price": 0.6931510688,
+          "timestamp": 1796587844,
+          "tx_hash": "0x87c46e6ba56200b72a59b4c4bdb6b6aa5699269ca96c78db1173aba32a970902"
+        },
+        {
+          "wallet": "0x82da50b00bb35eb71a30d18bf290ff7a7873da33",
+          "name": "NewChapp",
+          "notional": 4989.99999973869,
+          "shares": 7616.126982,
+          "price": 0.6551886558,
+          "timestamp": 1796589607,
+          "tx_hash": "0xd225b36a9f317161193e4e54f8a0276abe34a5365ba4c8da315f576aa51d52fc"
+        },
+        {
+          "wallet": "0x433f62d1f91768a0877171eee70e172f0bf7a0dc",
+          "name": "penguinx",
+          "notional": 2907.30745,
+          "shares": 4837.45,
+          "price": 0.601,
+          "timestamp": 1796589953,
+          "tx_hash": "0x0cf31c2f8bb7ec9ce0b53cf5ea9cec8d455b92f88078f14d15b65bcf22c4e2a6"
+        }
+      ]
+    },
+    "during_signal_window": {
+      "window": [
+        1796591069,
+        1796592977
+      ],
+      "window_utc": [
+        "2026-12-06T21:04:29Z",
+        "2026-12-06T21:36:17Z"
+      ],
+      "buys": {
+        "fills": 139,
+        "wallets": 44,
+        "shares": 23330.019371,
+        "notional": 16702.822224794214,
+        "vwap": 0.7159369205477979
+      },
+      "sells": {
+        "fills": 53,
+        "wallets": 20,
+        "shares": 18208.083424,
+        "notional": 12871.189849850214,
+        "vwap": 0.7068942705350719
+      },
+      "top_buy_wallets": [
+        {
+          "wallet": "0xc8efad5f32770ff86f3141c71000c093ceef1a6c",
+          "name": "Desoxyn",
+          "notional": 2999.9999998211792,
+          "shares": 4041.018466,
+          "price": 0.7423871049,
+          "timestamp": 1796591261,
+          "tx_hash": "0x20f8285ac1ed5efefa428e4edeeeed783d26263a586bb7d9559b380c7be542b2"
+        },
+        {
+          "wallet": "0xc7d02944a76b9f83b199e9090ecc92c82d241f8a",
+          "name": "0xc7D02944A76B9F83B199e9090ECC92C82d241F8a-1776944395495",
+          "notional": 1366.95,
+          "shares": 1950.0,
+          "price": 0.701,
+          "timestamp": 1796592976,
+          "tx_hash": "0xd017a61964f34e5f2545b6e1e37f990e85003fe7e8f6cdde20afe6873ce9b1e6"
+        },
+        {
+          "wallet": "0xd4de0495741c0dae8f6de205e363ac214a2a8efc",
+          "name": "sameshi",
+          "notional": 819.1412,
+          "shares": 1153.72,
+          "price": 0.71,
+          "timestamp": 1796592026,
+          "tx_hash": "0x14aeeb445471696895e13ecac793a4d442ba6718c4bc581ba8686367d141248d"
+        },
+        {
+          "wallet": "0xf1f2b3c6c5bea42a6664fe3a8395addc1ab28c8d",
+          "name": "HFT-P",
+          "notional": 714.99285,
+          "shares": 999.99,
+          "price": 0.715,
+          "timestamp": 1796592976,
+          "tx_hash": "0xd017a61964f34e5f2545b6e1e37f990e85003fe7e8f6cdde20afe6873ce9b1e6"
+        },
+        {
+          "wallet": "0xf1f2b3c6c5bea42a6664fe3a8395addc1ab28c8d",
+          "name": "HFT-P",
+          "notional": 708.9479829969853,
+          "shares": 999.926633,
+          "price": 0.7090000002,
+          "timestamp": 1796591393,
+          "tx_hash": "0xf76da4b30b40757f42ecd39ae49ab5a4258184c5c5d0a64f53df4a6cf52efecb"
+        }
+      ]
+    },
+    "post_signal_hour": {
+      "window": [
+        1796592976,
+        1796596576
+      ],
+      "window_utc": [
+        "2026-12-06T21:36:16Z",
+        "2026-12-06T22:36:16Z"
+      ],
+      "buys": {
+        "fills": 516,
+        "wallets": 122,
+        "shares": 129795.12698,
+        "notional": 103617.76623388565,
+        "vwap": 0.7983178463229363
+      },
+      "sells": {
+        "fills": 279,
+        "wallets": 105,
+        "shares": 61371.469405,
+        "notional": 52884.915789864644,
+        "vwap": 0.8617182593571086
+      },
+      "top_buy_wallets": [
+        {
+          "wallet": "0x2ecb3055976168e95676dc12c10e2000e2d9ecb8",
+          "name": "DrSlips",
+          "notional": 9170.0,
+          "shares": 10000.0,
+          "price": 0.917,
+          "timestamp": 1796594686,
+          "tx_hash": "0x6de89fe3c637a8fb3d934efd99b456d0d9e5eba02af2fe88afe7177032d22d05"
+        },
+        {
+          "wallet": "0x9140cb3294681cc3d7b944124b87babd2c6c2449",
+          "name": "cumuluscloud",
+          "notional": 5942.30868,
+          "shares": 8574.76,
+          "price": 0.693,
+          "timestamp": 1796593984,
+          "tx_hash": "0x4f984fbda8c84695cd982397f4d7fd21b84f01fef7a151e7dee50c50fcf2d0fa"
+        },
+        {
+          "wallet": "0x60a92c8620846d81f5ea17b0564e0d4b7c545a71",
+          "name": "paddaa",
+          "notional": 5489.44144,
+          "shares": 5992.84,
+          "price": 0.916,
+          "timestamp": 1796594686,
+          "tx_hash": "0x6de89fe3c637a8fb3d934efd99b456d0d9e5eba02af2fe88afe7177032d22d05"
+        },
+        {
+          "wallet": "0x9140cb3294681cc3d7b944124b87babd2c6c2449",
+          "name": "cumuluscloud",
+          "notional": 4641.458489719576,
+          "shares": 6454.07,
+          "price": 0.7191521768,
+          "timestamp": 1796593499,
+          "tx_hash": "0x97d7066104675dc3aa52d0c632c0a0d74706e8c69ead73bd39394f049354946c"
+        },
+        {
+          "wallet": "0x2ecb3055976168e95676dc12c10e2000e2d9ecb8",
+          "name": "DrSlips",
+          "notional": 4590.0,
+          "shares": 5000.0,
+          "price": 0.918,
+          "timestamp": 1796594686,
+          "tx_hash": "0x6de89fe3c637a8fb3d934efd99b456d0d9e5eba02af2fe88afe7177032d22d05"
+        }
+      ]
+    },
+    "same_minute": {
+      "window": [
+        1796592960,
+        1796593020
+      ],
+      "window_utc": [
+        "2026-12-06T21:36:00Z",
+        "2026-12-06T21:37:00Z"
+      ],
+      "buys": {
+        "fills": 27,
+        "wallets": 21,
+        "shares": 5639.380448,
+        "notional": 3982.4239769933406,
+        "vwap": 0.7061811157652439
+      },
+      "sells": {
+        "fills": 7,
+        "wallets": 6,
+        "shares": 352.03,
+        "notional": 252.44067,
+        "vwap": 0.7170998778513195
+      },
+      "top_buy_wallets": [
+        {
+          "wallet": "0xc7d02944a76b9f83b199e9090ecc92c82d241f8a",
+          "name": "0xc7D02944A76B9F83B199e9090ECC92C82d241F8a-1776944395495",
+          "notional": 1366.95,
+          "shares": 1950.0,
+          "price": 0.701,
+          "timestamp": 1796592976,
+          "tx_hash": "0xd017a61964f34e5f2545b6e1e37f990e85003fe7e8f6cdde20afe6873ce9b1e6"
+        },
+        {
+          "wallet": "0xf1f2b3c6c5bea42a6664fe3a8395addc1ab28c8d",
+          "name": "HFT-P",
+          "notional": 714.99285,
+          "shares": 999.99,
+          "price": 0.715,
+          "timestamp": 1796592976,
+          "tx_hash": "0xd017a61964f34e5f2545b6e1e37f990e85003fe7e8f6cdde20afe6873ce9b1e6"
+        },
+        {
+          "wallet": "0x0f1e7c7cfc6840daddfc798926f3313a12b5355a",
+          "name": "Zivert.",
+          "notional": 493.5,
+          "shares": 700.0,
+          "price": 0.705,
+          "timestamp": 1796592976,
+          "tx_hash": "0xd017a61964f34e5f2545b6e1e37f990e85003fe7e8f6cdde20afe6873ce9b1e6"
+        },
+        {
+          "wallet": "0x1c144e30f405a25f991cbd8baa15d40599090869",
+          "name": "bernardbulletin",
+          "notional": 352.0,
+          "shares": 500.0,
+          "price": 0.704,
+          "timestamp": 1796592976,
+          "tx_hash": "0xd017a61964f34e5f2545b6e1e37f990e85003fe7e8f6cdde20afe6873ce9b1e6"
+        },
+        {
+          "wallet": "0x3078db4a9737866b4d6529f655025b3a20f80389",
+          "name": "thepolwinner",
+          "notional": 249.99996,
+          "shares": 350.14,
+          "price": 0.714,
+          "timestamp": 1796592976,
+          "tx_hash": "0xd017a61964f34e5f2545b6e1e37f990e85003fe7e8f6cdde20afe6873ce9b1e6"
+        }
+      ]
+    },
+    "hourly_buckets": [
+      {
+        "start": 1796583869,
+        "end": 1796587469,
+        "start_utc": "2026-12-06T19:04:29Z",
+        "buy": {
+          "fills": 277,
+          "wallets": 120,
+          "shares": 80767.515841,
+          "notional": 51441.775347289826,
+          "vwap": 0.6369116941588099
+        },
+        "sell": {
+          "fills": 73,
+          "wallets": 24,
+          "shares": 13107.124536,
+          "notional": 8271.499429961581,
+          "vwap": 0.6310689585074971
+        },
+        "wallet_buy": {
+          "fills": 0,
+          "wallets": 0,
+          "shares": 0.0,
+          "notional": 0.0,
+          "vwap": null
+        },
+        "wallet_sell": {
+          "fills": 0,
+          "wallets": 0,
+          "shares": 0.0,
+          "notional": 0.0,
+          "vwap": null
+        }
+      },
+      {
+        "start": 1796587469,
+        "end": 1796591069,
+        "start_utc": "2026-12-06T20:04:29Z",
+        "buy": {
+          "fills": 423,
+          "wallets": 128,
+          "shares": 145999.433705,
+          "notional": 96744.91245566936,
+          "vwap": 0.6626389568821742
+        },
+        "sell": {
+          "fills": 197,
+          "wallets": 70,
+          "shares": 69755.080017,
+          "notional": 46158.05115976906,
+          "vwap": 0.6617159803776281
+        },
+        "wallet_buy": {
+          "fills": 0,
+          "wallets": 0,
+          "shares": 0.0,
+          "notional": 0.0,
+          "vwap": null
+        },
+        "wallet_sell": {
+          "fills": 0,
+          "wallets": 0,
+          "shares": 0.0,
+          "notional": 0.0,
+          "vwap": null
+        }
+      },
+      {
+        "start": 1796591069,
+        "end": 1796594669,
+        "start_utc": "2026-12-06T21:04:29Z",
+        "buy": {
+          "fills": 493,
+          "wallets": 107,
+          "shares": 222804.891235,
+          "notional": 161857.14376469108,
+          "vwap": 0.7264523811282705
+        },
+        "sell": {
+          "fills": 208,
+          "wallets": 62,
+          "shares": 58925.844111,
+          "notional": 46709.67580974185,
+          "vwap": 0.7926857309290933
+        },
+        "wallet_buy": {
+          "fills": 3,
+          "wallets": 1,
+          "shares": 108135.0,
+          "notional": 75686.161000045,
+          "vwap": 0.6999228834331622
+        },
+        "wallet_sell": {
+          "fills": 0,
+          "wallets": 0,
+          "shares": 0.0,
+          "notional": 0.0,
+          "vwap": null
+        }
+      },
+      {
+        "start": 1796594669,
+        "end": 1796598269,
+        "start_utc": "2026-12-06T22:04:29Z",
+        "buy": {
+          "fills": 226,
+          "wallets": 66,
+          "shares": 58177.258182,
+          "notional": 53213.55002201306,
+          "vwap": 0.9146795790124962
+        },
+        "sell": {
+          "fills": 165,
+          "wallets": 87,
+          "shares": 46384.336393,
+          "notional": 42510.84369991154,
+          "vwap": 0.9164913633716872
+        },
+        "wallet_buy": {
+          "fills": 0,
+          "wallets": 0,
+          "shares": 0.0,
+          "notional": 0.0,
+          "vwap": null
+        },
+        "wallet_sell": {
+          "fills": 0,
+          "wallets": 0,
+          "shares": 0.0,
+          "notional": 0.0,
+          "vwap": null
+        }
+      },
+      {
+        "start": 1796598269,
+        "end": 1796601869,
+        "start_utc": "2026-12-06T23:04:29Z",
+        "buy": {
+          "fills": 44,
+          "wallets": 23,
+          "shares": 12492.250921,
+          "notional": 11350.291481641692,
+          "vwap": 0.9085865752633397
+        },
+        "sell": {
+          "fills": 36,
+          "wallets": 20,
+          "shares": 11075.828258,
+          "notional": 10059.871030015485,
+          "vwap": 0.9082725730014191
+        },
+        "wallet_buy": {
+          "fills": 0,
+          "wallets": 0,
+          "shares": 0.0,
+          "notional": 0.0,
+          "vwap": null
+        },
+        "wallet_sell": {
+          "fills": 0,
+          "wallets": 0,
+          "shares": 0.0,
+          "notional": 0.0,
+          "vwap": null
+        }
+      },
+      {
+        "start": 1796601869,
+        "end": 1796603776,
+        "start_utc": "2026-12-07T00:04:29Z",
+        "buy": {
+          "fills": 30,
+          "wallets": 10,
+          "shares": 1795.60008,
+          "notional": 1641.7317680014346,
+          "vwap": 0.9143081392608507
+        },
+        "sell": {
+          "fills": 26,
+          "wallets": 17,
+          "shares": 7557.725356,
+          "notional": 6949.568399984081,
+          "vwap": 0.919531747004658
+        },
+        "wallet_buy": {
+          "fills": 0,
+          "wallets": 0,
+          "shares": 0.0,
+          "notional": 0.0,
+          "vwap": null
+        },
+        "wallet_sell": {
+          "fills": 0,
+          "wallets": 0,
+          "shares": 0.0,
+          "notional": 0.0,
+          "vwap": null
+        }
+      }
+    ],
+    "top_buy_wallets_before_signal": [
+      {
+        "wallet": "0xbe482cd6e5183be8767f03b48ebc3ff35769683f",
+        "name": "0xBE482CD6e5183BE8767f03b48EBc3FF35769683f-1768081000582",
+        "notional": 25999.999997725987,
+        "shares": 37357.344579,
+        "price": 0.6959809454,
+        "timestamp": 1796588582,
+        "tx_hash": "0x5add81b48a15b2a6f8b40e363af77c8d0a62ad16ed7fca4317201c6cbf265950"
+      },
+      {
+        "wallet": "0xf29af2303706af411d9677b78fed677f521d39af",
+        "name": "yx0",
+        "notional": 9999.999998527866,
+        "shares": 15202.948819,
+        "price": 0.6577671291,
+        "timestamp": 1796587562,
+        "tx_hash": "0x994ffa902ffbc347cb1d812e67657472abb58e0da6edba05dbd715c14271a37f"
+      },
+      {
+        "wallet": "0xd3fe63ff12600d28397073a85d83064969537926",
+        "name": "doublepepperoni",
+        "notional": 6997.999999578083,
+        "shares": 10095.923262,
+        "price": 0.6931510688,
+        "timestamp": 1796587844,
+        "tx_hash": "0x87c46e6ba56200b72a59b4c4bdb6b6aa5699269ca96c78db1173aba32a970902"
+      },
+      {
+        "wallet": "0x0545d394789deca9dd11bd310fe58ceb7f486bc0",
+        "name": "0x0545d394789DECA9dd11Bd310FE58ceb7F486Bc0-1724763686033",
+        "notional": 6992.99999970385,
+        "shares": 10397.920606,
+        "price": 0.6725383146,
+        "timestamp": 1796584718,
+        "tx_hash": "0x07ebe354e12b12a820f5ce2958c96322f0ad05c79fe105652460d706e99e6267"
+      },
+      {
+        "wallet": "0x51c2d7b46c4f0ca757ab19e55ceadbd5e3352b13",
+        "name": "Zerion-243",
+        "notional": 4999.9999997359255,
+        "shares": 7659.674063,
+        "price": 0.65276929,
+        "timestamp": 1796584666,
+        "tx_hash": "0x6e11a9c4b450a5fab5d0b7ae8ac0f1f940fe330b815169571650a804b026d05f"
+      }
+    ],
+    "prior_large_buyers_24h": [
+      {
+        "wallet": "0xbe482cd6e5183be8767f03b48ebc3ff35769683f",
+        "name": "0xBE482CD6e5183BE8767f03b48EBc3FF35769683f-1768081000582",
+        "notional": 25999.999997725987,
+        "shares": 37357.344579,
+        "fills": 1,
+        "first_at": 1796588582,
+        "last_at": 1796588582,
+        "max_price": 0.6959809454,
+        "min_price": 0.6959809454,
+        "vwap": 0.6959809454
+      },
+      {
+        "wallet": "0xf29af2303706af411d9677b78fed677f521d39af",
+        "name": "yx0",
+        "notional": 9999.999998527866,
+        "shares": 15202.948819,
+        "fills": 1,
+        "first_at": 1796587562,
+        "last_at": 1796587562,
+        "max_price": 0.6577671291,
+        "min_price": 0.6577671291,
+        "vwap": 0.6577671291
+      },
+      {
+        "wallet": "0xd14e4d01a63d4d89dcb7db4869ef18912e318e2e",
+        "name": "mfrmirzoev",
+        "notional": 9987.999998655101,
+        "shares": 15409.520024,
+        "fills": 2,
+        "first_at": 1796583025,
+        "last_at": 1796583581,
+        "max_price": 0.6481932909,
+        "min_price": 0.648148245,
+        "vwap": 0.6481707401073494
+      },
+      {
+        "wallet": "0xa2c8bfa1c6ae0ddd5b71bdbb9a54239b9bac2389",
+        "name": "Asgard-gar",
+        "notional": 8100.07994022432,
+        "shares": 12846.1,
+        "fills": 4,
+        "first_at": 1796582630,
+        "last_at": 1796583868,
+        "max_price": 0.6573556308,
+        "min_price": 0.59,
+        "vwap": 0.6305477880620827
+      },
+      {
+        "wallet": "0xd3fe63ff12600d28397073a85d83064969537926",
+        "name": "doublepepperoni",
+        "notional": 6997.999999578083,
+        "shares": 10095.923262,
+        "fills": 1,
+        "first_at": 1796587844,
+        "last_at": 1796587844,
+        "max_price": 0.6931510688,
+        "min_price": 0.6931510688,
+        "vwap": 0.6931510688
+      }
+    ]
+  },
+  "liquidity": {
+    "outcome": "No",
+    "simulated": {
+      "book_summary": {
+        "token_id": "51698214404532449352833914053067171075562539196210705780429668172498799481236",
+        "timestamp_ms": 1797613732787,
+        "last_trade_price": 0.056,
+        "best_bid": 0.942,
+        "best_ask": 0.944,
+        "bid_levels": 92,
+        "ask_levels": 55,
+        "bid_usdc": 177759.952437067,
+        "ask_usdc": 1400335.06168,
+        "spread": 0.002
+      },
+      "sweep": {
+        "side": "BUY",
+        "spend_usdc": 75686.161000045,
+        "limit_price": null,
+        "filled_shares": 78450.21472169587,
+        "cost_usdc": 75686.161000045,
+        "vwap": 0.9647667793968898,
+        "unfilled_usdc": 0.0,
+        "levels_used": 26,
+        "eligible_levels": 55,
+        "total_ask_usdc": 1400335.06168,
+        "total_ask_shares": 1408676.73,
+        "consumed_pct_of_asks": 0.054048608130430824,
+        "best_ask": 0.944,
+        "best_bid": 0.942
+      }
+    },
+    "article_claimed_pct": 0.74,
+    "subsequent_flow": {
+      "window": [
+        1796592976,
+        1796596576
+      ],
+      "window_utc": [
+        "2026-12-06T21:36:16Z",
+        "2026-12-06T22:36:16Z"
+      ],
+      "buys": {
+        "fills": 498,
+        "wallets": 120,
+        "shares": 124355.383399,
+        "notional": 99773.68464688565,
+        "vwap": 0.8023270237264853
+      },
+      "sells": {
+        "fills": 279,
+        "wallets": 105,
+        "shares": 61371.469405,
+        "notional": 52884.915789864644,
+        "vwap": 0.8617182593571086
+      },
+      "note": "信号结束后 60 分钟内其他钱包在相同结果的买入与卖出（已剔除目标钱包）；反映事后跟随/对手盘规模，不是盘口吸收比例的替代品"
+    },
+    "target_share_of_observed_buys_pct": 46.511601219401285,
+    "caveats": [
+      "公开接口没有历史订单簿快照：无法用当时盘口重算“吸收了 x% 卖单流动性”；当时的吸收比例只能引用外部来源，或用当前盘口模拟与事后成交占比做旁证",
+      "simulated 为当前 CLOB 盘口的假设性扫单模拟（按给定金额吃卖盘），不代表信号发生时的盘口"
+    ],
+    "article_claim_source": "https://deucalionn.vercel.app/polymarket-clarification-uma-russie-ue/",
+    "article_claim_note": "文章称 22:36 的 71,864.62 USDC 买单吸收了约 74% 的卖单流动性（近四分之三）；公开接口无当时订单簿，仅能以当前盘口模拟与事后同向成交占比对照。"
+  },
+  "timeline": [
+    {
+      "timestamp": 1795176000,
+      "kind": "background",
+      "title": "导弹落入波兰，触发 UMA 争议裁决（日期级）",
+      "detail": "文章背景：2026-11-20 俄罗斯导弹落入波兰，随后出现 YES 决议提案并进入 UMA 争议。",
+      "source": "文章",
+      "url": "https://deucalionn.vercel.app/polymarket-clarification-uma-russie-ue/",
+      "timestamp_utc": "2026-11-20T12:00:00Z"
+    },
+    {
+      "timestamp": 1796406832,
+      "kind": "oracle_request",
+      "title": "UMA 价格请求提出：YES_OR_NO_QUERY-1796406832-0x490d0b284c601db5637…",
+      "detail": "争议裁决投票开始（subgraph request time）",
+      "source": "UMA Voting v2 subgraph",
+      "url": "https://vote.uma.xyz/?vote=YES_OR_NO_QUERY-1796406832-0x490d0b284c601db56379dd985e1befe4b296d39cd8a441983d9a83f148c66765",
+      "timestamp_utc": "2026-12-04T17:53:52Z"
+    },
+    {
+      "timestamp": 1796574900,
+      "kind": "price_move",
+      "title": "价格 0.6010 → 0.5360",
+      "detail": "5 分钟粒度价格历史（token 516982144045…）",
+      "source": "Polymarket Data API v2 /prices-history",
+      "url": "",
+      "timestamp_utc": "2026-12-06T16:35:00Z"
+    },
+    {
+      "timestamp": 1796586300,
+      "kind": "price_move",
+      "title": "价格 0.6445 → 0.5485",
+      "detail": "5 分钟粒度价格历史（token 516982144045…）",
+      "source": "Polymarket Data API v2 /prices-history",
+      "url": "",
+      "timestamp_utc": "2026-12-06T19:45:00Z"
+    },
+    {
+      "timestamp": 1796588280,
+      "kind": "background",
+      "title": "Polymarket 账户 Schwabdenis 创建（文章称 21:18 Paris）",
+      "detail": "文章时间线称账户创建于 21:18（Paris）= 20:18 UTC；公共 RPC 无归档状态，未能独立核验部署时刻。",
+      "source": "文章",
+      "url": "https://deucalionn.vercel.app/polymarket-clarification-uma-russie-ue/",
+      "timestamp_utc": "2026-12-06T20:18:00Z"
+    },
+    {
+      "timestamp": 1796588580,
+      "kind": "market_activity",
+      "title": "老账户 0xbe48…683f 买入 26,000 USDC 的 NO @ 0.696（文章称 21:23 Paris）",
+      "detail": "文章称该账户自 2026-05 起活跃、累计成交额超过 430,000 USDC；本系统在条件成交流水中可另行核验。",
+      "source": "文章",
+      "url": "https://deucalionn.vercel.app/polymarket-clarification-uma-russie-ue/",
+      "timestamp_utc": "2026-12-06T20:23:00Z"
+    },
+    {
+      "timestamp": 1796589988,
+      "kind": "onchain",
+      "title": "pUSD 铸造入金 998.32（来源：Relay 跨链求解器）",
+      "detail": "存款地址 0x370975557c2432603de0066c49a00a53fd201483；区块 98589661；tx 0xc98d85f6463c5616a20bdc8e401d36588aac158b969d256b421e9fe735e3de8b；上游 USDC.e 998.315214 来自 0xf70da97812cb96acdf810712aa562db8dfa3dbef",
+      "source": "Polygon RPC eth_getLogs (pUSD Transfer) + receipt",
+      "url": "https://polygonscan.com/tx/0xc98d85f6463c5616a20bdc8e401d36588aac158b969d256b421e9fe735e3de8b",
+      "timestamp_utc": "2026-12-06T20:46:28Z"
+    },
+    {
+      "timestamp": 1796590200,
+      "kind": "price_move",
+      "title": "价格 0.6170 → 0.5420",
+      "detail": "5 分钟粒度价格历史（token 516982144045…）",
+      "source": "Polymarket Data API v2 /prices-history",
+      "url": "",
+      "timestamp_utc": "2026-12-06T20:50:00Z"
+    },
+    {
+      "timestamp": 1796590200,
+      "kind": "notice",
+      "title": "Polymarket 市场页通知：23:00（Paris）可能有规则澄清并清空订单簿",
+      "detail": "文章转述，未给出原文截图；Polymarket 公共 API 无法取回该通知。21:50 Paris = 20:50 UTC。",
+      "source": "文章",
+      "url": "https://deucalionn.vercel.app/polymarket-clarification-uma-russie-ue/",
+      "timestamp_utc": "2026-12-06T20:50:00Z"
+    },
+    {
+      "timestamp": 1796590500,
+      "kind": "price_move",
+      "title": "价格 0.5420 → 0.7120",
+      "detail": "5 分钟粒度价格历史（token 516982144045…）",
+      "source": "Polymarket Data API v2 /prices-history",
+      "url": "",
+      "timestamp_utc": "2026-12-06T20:55:00Z"
+    },
+    {
+      "timestamp": 1796591069,
+      "kind": "wallet_fill",
+      "title": "钱包买入 1,430.0000 份 @ 0.6942（992.66 USDC）",
+      "detail": "tx 0x996196963c8d209a80bdf008ff7b6dd88fc21c6a90b78c9ea354eaa578e6b7ad",
+      "source": "Polymarket Data API v2 /trades",
+      "url": "https://polygonscan.com/tx/0x996196963c8d209a80bdf008ff7b6dd88fc21c6a90b78c9ea354eaa578e6b7ad",
+      "timestamp_utc": "2026-12-06T21:04:29Z"
+    },
+    {
+      "timestamp": 1796591893,
+      "kind": "onchain",
+      "title": "pUSD 铸造入金 74,689.48（来源：Relay 跨链求解器）",
+      "detail": "存款地址 0x370975557c2432603de0066c49a00a53fd201483；区块 98590931；tx 0x546cf3b6780b568790b7031be2b770a773e216af96744497e1fa914a933a3c3b；上游 USDC.e 74689.483153 来自 0xf70da97812cb96acdf810712aa562db8dfa3dbef",
+      "source": "Polygon RPC eth_getLogs (pUSD Transfer) + receipt",
+      "url": "https://polygonscan.com/tx/0x546cf3b6780b568790b7031be2b770a773e216af96744497e1fa914a933a3c3b",
+      "timestamp_utc": "2026-12-06T21:18:13Z"
+    },
+    {
+      "timestamp": 1796592026,
+      "kind": "wallet_fill",
+      "title": "钱包买入 4,041.2500 份 @ 0.7000（2,828.88 USDC）",
+      "detail": "tx 0x14aeeb445471696895e13ecac793a4d442ba6718c4bc581ba8686367d141248d",
+      "source": "Polymarket Data API v2 /trades",
+      "url": "https://polygonscan.com/tx/0x14aeeb445471696895e13ecac793a4d442ba6718c4bc581ba8686367d141248d",
+      "timestamp_utc": "2026-12-06T21:20:26Z"
+    },
+    {
+      "timestamp": 1796592976,
+      "kind": "wallet_fill",
+      "title": "钱包买入 102,663.7500 份 @ 0.7000（71,864.62 USDC）",
+      "detail": "tx 0xd017a61964f34e5f2545b6e1e37f990e85003fe7e8f6cdde20afe6873ce9b1e6",
+      "source": "Polymarket Data API v2 /trades",
+      "url": "https://polygonscan.com/tx/0xd017a61964f34e5f2545b6e1e37f990e85003fe7e8f6cdde20afe6873ce9b1e6",
+      "timestamp_utc": "2026-12-06T21:36:16Z"
+    },
+    {
+      "timestamp": 1796594400,
+      "kind": "price_move",
+      "title": "价格 0.7130 → 0.8415",
+      "detail": "5 分钟粒度价格历史（token 516982144045…）",
+      "source": "Polymarket Data API v2 /prices-history",
+      "url": "",
+      "timestamp_utc": "2026-12-06T22:00:00Z"
+    },
+    {
+      "timestamp": 1796594400,
+      "kind": "clarification",
+      "title": "Polymarket 官方澄清：波兰方面的声明未构成“蓄意瞄准欧盟目标”的共识，排除 YES 情形",
+      "detail": "23:00 Paris = 22:00 UTC；文章称澄清后 NO 从 71.4c 跳至 93.5c。",
+      "source": "文章",
+      "url": "https://deucalionn.vercel.app/polymarket-clarification-uma-russie-ue/",
+      "timestamp_utc": "2026-12-06T22:00:00Z"
+    },
+    {
+      "timestamp": 1796594700,
+      "kind": "price_move",
+      "title": "价格 0.8415 → 0.9225",
+      "detail": "5 分钟粒度价格历史（token 516982144045…）",
+      "source": "Polymarket Data API v2 /prices-history",
+      "url": "",
+      "timestamp_utc": "2026-12-06T22:05:00Z"
+    },
+    {
+      "timestamp": 1796601623,
+      "kind": "resolution",
+      "title": "UMA 最终裁决公布：YES 胜出（84.27% YES，325 人）",
+      "detail": "revealed 18,214,720.14 / committed 18,296,005.45；last reveal 1796600423",
+      "source": "UMA Voting v2 subgraph (Goldsky) 最终计票",
+      "url": "https://vote.uma.xyz/?vote=YES_OR_NO_QUERY-1796406832-0x490d0b284c601db56379dd985e1befe4b296d39cd8a441983d9a83f148c66765",
+      "timestamp_utc": "2026-12-07T00:00:23Z"
+    },
+    {
+      "timestamp": 1796617490,
+      "kind": "wallet_fill",
+      "title": "钱包卖出 27,896.0900 份 @ 0.9133（25,477.82 USDC）",
+      "detail": "tx 0x448cfbe0213c22e8a0fb6d2c9cb33cfb870a4a4764672381b3c2c8424e39b78a",
+      "source": "Polymarket Data API v2 /trades",
+      "url": "https://polygonscan.com/tx/0x448cfbe0213c22e8a0fb6d2c9cb33cfb870a4a4764672381b3c2c8424e39b78a",
+      "timestamp_utc": "2026-12-07T04:24:50Z"
+    },
+    {
+      "timestamp": 1796637600,
+      "kind": "price_move",
+      "title": "价格 0.8500 → 0.7960",
+      "detail": "5 分钟粒度价格历史（token 516982144045…）",
+      "source": "Polymarket Data API v2 /prices-history",
+      "url": "",
+      "timestamp_utc": "2026-12-07T10:00:00Z"
+    },
+    {
+      "timestamp": 1796665931,
+      "kind": "wallet_fill",
+      "title": "钱包卖出 37.9400 份 @ 0.9000（34.15 USDC）",
+      "detail": "tx 0x7e53dd21a7d45f2516f4fa0431bbf45767aebf2449f0de6f6bf6371d826618df",
+      "source": "Polymarket Data API v2 /trades",
+      "url": "https://polygonscan.com/tx/0x7e53dd21a7d45f2516f4fa0431bbf45767aebf2449f0de6f6bf6371d826618df",
+      "timestamp_utc": "2026-12-07T17:52:11Z"
+    },
+    {
+      "timestamp": 1796665931,
+      "kind": "wallet_fill",
+      "title": "钱包卖出 960.0000 份 @ 0.9000（864.00 USDC）",
+      "detail": "tx 0xa7f79f6f66b683d537078dc92e49d56348f7493205350f977413e2e559f5ae38",
+      "source": "Polymarket Data API v2 /trades",
+      "url": "https://polygonscan.com/tx/0xa7f79f6f66b683d537078dc92e49d56348f7493205350f977413e2e559f5ae38",
+      "timestamp_utc": "2026-12-07T17:52:11Z"
+    },
+    {
+      "timestamp": 1796665931,
+      "kind": "wallet_fill",
+      "title": "钱包卖出 3,444.6500 份 @ 0.9022（3,107.61 USDC）",
+      "detail": "tx 0xe06c96f679b3bf203f3802091fcd6bebf504660d54046007929c9cfea54febaf",
+      "source": "Polymarket Data API v2 /trades",
+      "url": "https://polygonscan.com/tx/0xe06c96f679b3bf203f3802091fcd6bebf504660d54046007929c9cfea54febaf",
+      "timestamp_utc": "2026-12-07T17:52:11Z"
+    },
+    {
+      "timestamp": 1796665937,
+      "kind": "wallet_fill",
+      "title": "钱包卖出 2.0444 份 @ 0.9000（1.84 USDC）",
+      "detail": "tx 0x2be9cc73f59389f3200d2494525291dcf3213ca407a3eede1e4f9402b902f4e7",
+      "source": "Polymarket Data API v2 /trades",
+      "url": "https://polygonscan.com/tx/0x2be9cc73f59389f3200d2494525291dcf3213ca407a3eede1e4f9402b902f4e7",
+      "timestamp_utc": "2026-12-07T17:52:17Z"
+    },
+    {
+      "timestamp": 1796665955,
+      "kind": "wallet_fill",
+      "title": "钱包卖出 10.0000 份 @ 0.9000（9.00 USDC）",
+      "detail": "tx 0x62f661c8fcb7955bbfe3133fb560cf86e6fdbf641d83790d9ed1374dbcbff6bd",
+      "source": "Polymarket Data API v2 /trades",
+      "url": "https://polygonscan.com/tx/0x62f661c8fcb7955bbfe3133fb560cf86e6fdbf641d83790d9ed1374dbcbff6bd",
+      "timestamp_utc": "2026-12-07T17:52:35Z"
+    },
+    {
+      "timestamp": 1796665956,
+      "kind": "wallet_fill",
+      "title": "钱包卖出 10.0000 份 @ 0.9000（9.00 USDC）",
+      "detail": "tx 0xbb75e57655692b53cd6d3255150cf215dd9c9face0d42a4bbc8e83d76322e93a",
+      "source": "Polymarket Data API v2 /trades",
+      "url": "https://polygonscan.com/tx/0xbb75e57655692b53cd6d3255150cf215dd9c9face0d42a4bbc8e83d76322e93a",
+      "timestamp_utc": "2026-12-07T17:52:36Z"
+    },
+    {
+      "timestamp": 1796666066,
+      "kind": "wallet_fill",
+      "title": "钱包卖出 1,000.0000 份 @ 0.9000（900.00 USDC）",
+      "detail": "tx 0x6d5f8eed1d8207e6de0165cdde4e068237219298f70cf95c23f297a17e2b63c9",
+      "source": "Polymarket Data API v2 /trades",
+      "url": "https://polygonscan.com/tx/0x6d5f8eed1d8207e6de0165cdde4e068237219298f70cf95c23f297a17e2b63c9",
+      "timestamp_utc": "2026-12-07T17:54:26Z"
+    },
+    {
+      "timestamp": 1796666564,
+      "kind": "wallet_fill",
+      "title": "钱包卖出 2.2222 份 @ 0.9000（2.00 USDC）",
+      "detail": "tx 0x95a6b88f669268b31bc7be63edd83049abe14b8c53107ac8bee50e8572ff9fbd",
+      "source": "Polymarket Data API v2 /trades",
+      "url": "https://polygonscan.com/tx/0x95a6b88f669268b31bc7be63edd83049abe14b8c53107ac8bee50e8572ff9fbd",
+      "timestamp_utc": "2026-12-07T18:02:44Z"
+    },
+    {
+      "timestamp": 1796667395,
+      "kind": "wallet_fill",
+      "title": "钱包卖出 220.0000 份 @ 0.9000（198.00 USDC）",
+      "detail": "tx 0xcd4ecbbb4fe8ea4248bbdfa012da76f1ecb55f83c57015138598a99b6323ffe4",
+      "source": "Polymarket Data API v2 /trades",
+      "url": "https://polygonscan.com/tx/0xcd4ecbbb4fe8ea4248bbdfa012da76f1ecb55f83c57015138598a99b6323ffe4",
+      "timestamp_utc": "2026-12-07T18:16:35Z"
+    },
+    {
+      "timestamp": 1796667885,
+      "kind": "wallet_fill",
+      "title": "钱包卖出 9,999.9800 份 @ 0.9000（8,999.98 USDC）",
+      "detail": "tx 0x749ada0a75663966295757d8df97583b23999836ae15dac876715eb2a6d14dd6",
+      "source": "Polymarket Data API v2 /trades",
+      "url": "https://polygonscan.com/tx/0x749ada0a75663966295757d8df97583b23999836ae15dac876715eb2a6d14dd6",
+      "timestamp_utc": "2026-12-07T18:24:45Z"
+    },
+    {
+      "timestamp": 1796667924,
+      "kind": "wallet_fill",
+      "title": "钱包卖出 4,551.1500 份 @ 0.9000（4,096.04 USDC）",
+      "detail": "tx 0x86b7b3866e32353a344077449f313cbcdb2b4a70a1ca67952907f26274aae5b0",
+      "source": "Polymarket Data API v2 /trades",
+      "url": "https://polygonscan.com/tx/0x86b7b3866e32353a344077449f313cbcdb2b4a70a1ca67952907f26274aae5b0",
+      "timestamp_utc": "2026-12-07T18:25:24Z"
+    },
+    {
+      "timestamp": 1796681982,
+      "kind": "wallet_fill",
+      "title": "钱包卖出 15,750.4100 份 @ 0.9010（14,191.12 USDC）",
+      "detail": "tx 0x19d4f7c1b4b1a707df6af1f2aa840d7bdddc28aa76cd67f4c4c15ee75fe60deb",
+      "source": "Polymarket Data API v2 /trades",
+      "url": "https://polygonscan.com/tx/0x19d4f7c1b4b1a707df6af1f2aa840d7bdddc28aa76cd67f4c4c15ee75fe60deb",
+      "timestamp_utc": "2026-12-07T22:19:42Z"
+    },
+    {
+      "timestamp": 1796691305,
+      "kind": "wallet_fill",
+      "title": "钱包卖出 3,213.4500 份 @ 0.9010（2,895.32 USDC）",
+      "detail": "tx 0x799ff3d7dbbdfa0ccde2d3e3470f2331e5b40346538de93eaa5a2e6e23f30cf5",
+      "source": "Polymarket Data API v2 /trades",
+      "url": "https://polygonscan.com/tx/0x799ff3d7dbbdfa0ccde2d3e3470f2331e5b40346538de93eaa5a2e6e23f30cf5",
+      "timestamp_utc": "2026-12-08T00:55:05Z"
+    },
+    {
+      "timestamp": 1796691680,
+      "kind": "wallet_fill",
+      "title": "钱包卖出 41,036.1400 份 @ 0.9010（36,973.56 USDC）",
+      "detail": "tx 0xf97bd349beec4ee0e6d3b34455ace07c7b07d77587ceb36b5c98ce18b661ce3d",
+      "source": "Polymarket Data API v2 /trades",
+      "url": "https://polygonscan.com/tx/0xf97bd349beec4ee0e6d3b34455ace07c7b07d77587ceb36b5c98ce18b661ce3d",
+      "timestamp_utc": "2026-12-08T01:01:20Z"
+    }
+  ],
+  "suspicion": [
+    {
+      "side": "suspicion",
+      "code": "fresh_wallet",
+      "title": "钱包极新",
+      "detail": "以首笔链上 pUSD 入金计，距信号仅 50 分钟；首笔已观察成交距信号 32 分钟"
+    },
+    {
+      "side": "suspicion",
+      "code": "contradicts_oracle_vote",
+      "title": "与外部裁决倾向相反的重注",
+      "detail": "文章称 UMA 投票实时快照为 80.94% YES（11.94M UMA）对 19.06% Early（2.81M）；subgraph 最终计票 84.27% YES（15,350,330.4 / 18,214,720.14，325 人）；同时本钱包在 No 方向投入 75,686.16 USDC（VWAP 0.6999）"
+    },
+    {
+      "side": "suspicion",
+      "code": "burst_size",
+      "title": "短时集中大额买入",
+      "detail": "3 笔成交合计 108,135.00 份 / 75,686.16 USDC，集中在 31 分 47 秒（2026-12-06T21:04:29Z → 2026-12-06T21:36:16Z）"
+    },
+    {
+      "side": "suspicion",
+      "code": "single_market_concentration",
+      "title": "成交高度集中于单一市场",
+      "detail": "截至信号，该钱包已观察成交额中 100.0% 在本市场"
+    },
+    {
+      "side": "suspicion",
+      "code": "monotheme",
+      "title": "主题高度集中",
+      "detail": "按标题关键词统计，100.0% 的已观察成交额属于同一主题（关键词 ['russia']）"
+    },
+    {
+      "side": "suspicion",
+      "code": "probe_then_fund",
+      "title": "小额试探后大额加码",
+      "detail": "先入金 998.32 USDC，随后入金 74,689.48 USDC（2026-12-06T20:46:28Z → 2026-12-06T21:18:13Z）"
+    },
+    {
+      "side": "suspicion",
+      "code": "timing_tight",
+      "title": "买入紧贴公开消息",
+      "detail": "最后一笔买入 23 分 44 秒后出现公开事件「Polymarket 官方澄清：波兰方面的声明未构成“蓄意瞄准欧盟目标”的共识，排除 YES 情形」（2026-12-06T22:00:00Z）"
+    },
+    {
+      "side": "suspicion",
+      "code": "pre_notice_funding",
+      "title": "公开通知前已入金",
+      "detail": "首笔链上入金（2026-12-06T20:46:28Z）早于「Polymarket 市场页通知：23:00（Paris）可能有规则澄清并清空订单簿」（2026-12-06T20:50:00Z）212 秒（约 3.5 分钟）"
+    },
+    {
+      "side": "suspicion",
+      "code": "signer_zero_tx",
+      "title": "签名 EOA 零交易、资金来源不可由 EOA 直接解释",
+      "detail": "代理钱包 0x702f9be4acfd627eebb28b9bae80198a514d32e5 的签名地址 0x1863fb1d1242d49002ec493fa777a6a85f7020d2 交易数为 0（余额 0 wei，无代码），gas 由 Polymarket relayer 代付；资金来源只能沿代理钱包的 pUSD 铸造路径追查"
+    },
+    {
+      "side": "suspicion",
+      "code": "cross_chain_tron_relay",
+      "title": "跨链资金路径：Tron → Relay → Polygon",
+      "detail": "入金来自 Tron 地址 TREnDyXHo4ZbhvEoWrVsKf51yv2awNXbxX（1,000.00 USDT (TRC-20)），Tron 转出到 Polygon 交付仅 13 秒；Relay 意图 0x1796591878c58d51… 链 728126428→137；源链入金 bf794758751c9eb4d8ab9d11813b81d1e068bd2464a292f2e7fa670a95816b62"
+    },
+    {
+      "side": "suspicion",
+      "code": "tron_passthrough",
+      "title": "Tron 源地址呈过账特征（每笔转出均有等额前置转入）",
+      "detail": "源地址 TREnDyXHo4ZbhvEoWrVsKf51yv2awNXbxX 在观察窗口内 2/2 笔转出在 10 分钟内收到完全相同金额的转入：1,000.00 USDT（转入后 15 秒转出）、74,816.37 USDT（转入后 12 秒转出）；资金来源与用途在 Tron 侧仅一步之隔"
+    },
+    {
+      "side": "suspicion",
+      "code": "case_context_notice",
+      "title": "文章主张：账户在公开通知前已被创建并完成首笔试探性入金",
+      "detail": "文章称 21:18 创建账户、21:46 经 Relay 首存 998.32 USDC，早于 21:50 通知 4 分钟；本系统链上复核首存时间 20:46:28 UTC（早于 20:50 UTC 通知约 3.5 分钟），但账户创建时刻无法独立核验。"
+    },
+    {
+      "side": "suspicion",
+      "code": "case_context_single_market",
+      "title": "文章主张：全新账户在约 1 小时内投入 75,686 美元于单一争议市场",
+      "detail": "文章把“新账户 + 大额 + 单一市场 + 澄清前 24 分钟”列为可疑组合；本系统重算的金额、集中度与时间线与之基本一致。"
+    }
+  ],
+  "tempering": [
+    {
+      "side": "tempering",
+      "code": "prior_same_side_buyers",
+      "title": "信号前已有其他大额同向买家",
+      "detail": "(无名) 0xbe482cd6e5183be8767f03b48ebc3ff35769683f 在信号前 12 小时内买入本方向 26,000.00 USDC（1 笔，VWAP 0.6960，2026-12-06T20:23:02Z）；其次：yx0、0xf29af23037… 10,000 USDC @ 0.6578；mfrmirzoev、0xd14e4d01a6… 9,988 USDC @ 0.6482"
+    },
+    {
+      "side": "tempering",
+      "code": "market_already_priced",
+      "title": "信号前市场已有大量同方向成交",
+      "detail": "信号前 1 小时，除目标钱包外市场已有 423 笔 / 128 个钱包买入 No，合计 96,744.91 USDC，VWAP 0.6626"
+    },
+    {
+      "side": "tempering",
+      "code": "not_low_odds",
+      "title": "买入价并非极端低概率",
+      "detail": "信号前 1 小时（2026-12-06T20:36:16Z）该方向价格已为 0.6315，说明市场此前已部分定价该方向"
+    },
+    {
+      "side": "tempering",
+      "code": "post_notice_actions",
+      "title": "主要建仓发生在公开通知之后",
+      "detail": "「Polymarket 市场页通知：23:00（Paris）可能有规则澄清并清空订单簿」发布于 2026-12-06T20:50:00Z；最后一笔买入在 2026-12-06T21:36:16Z，距通知发布 46 分 16 秒后；信号窗口 75,686.16 USDC 中有 75,686.16 USDC（100.0%，108,135.00 份）在通知后买入；其间任何交易者都可按公开信息操作"
+    },
+    {
+      "side": "tempering",
+      "code": "same_minute_buyers",
+      "title": "信号同分钟还有其他大额买家",
+      "detail": "目标钱包最后一次成交所在分钟，其它钱包在相同方向买入 27 笔 / 3,982.42 USDC（21 个钱包）；同一分钟反向结果也有 25 笔买入 / 37,985.15 USDC （14 个钱包）"
+    },
+    {
+      "side": "tempering",
+      "code": "post_signal_sellers",
+      "title": "信号后同方向出现大量卖出",
+      "detail": "信号后 1 小时，其他钱包卖出 279 笔 / 61,371.47 份 / 52,884.92 USDC（105 个钱包），说明同一价位存在大量对手盘"
+    },
+    {
+      "side": "tempering",
+      "code": "case_context_prior_buyer",
+      "title": "文章自身给出的反证：老账户 0xbe48…683f 在 21:23 已买入 26,000 USDC 的 NO @ 0.696",
+      "detail": "说明“NO 被低估”的观点在目标钱包入场前已被有历史记录的交易者用真金白银表达；本系统在条件流水中独立检索信号前的大额同向买家（见 prior_large_buyers_12h）。"
+    },
+    {
+      "side": "tempering",
+      "code": "case_context_public_rule",
+      "title": "文章自身给出的反证：熟悉 UMA 争议机制的交易者可据公开通知推断 NO",
+      "detail": "通知本身说明可能按严格规则澄清；在 UMA 投票已偏向 YES 时，澄清 YES 不成立会利好 NO。主要买单（71,864.62 USDC）发生在通知后 46 分钟，任何交易者都能按公开信息下单。"
+    },
+    {
+      "side": "tempering",
+      "code": "case_context_no_link",
+      "title": "文章明确称未发现与 Polymarket 团队或 UMA 投票人的链上关联",
+      "detail": "资金路径只显示 Tron USDT → Relay 跨链 → Polygon 存款 → pUSD 铸造，属于公开工具的组合，不构成身份关联。"
+    },
+    {
+      "side": "tempering",
+      "code": "funding_not_identity",
+      "title": "链上资金路径不能证明身份关联",
+      "detail": "追踪结果：Tron USDT → Relay 跨链 → Polygon USDC.e → pUSD 铸造 → 代理钱包。Relay 是公开跨链桥、Tron 是常见 USDT 网络；本系统没有发现（也无法从公开数据证明）该路径与 Polymarket 员工或 UMA 投票人的链上关联"
+    },
+    {
+      "side": "tempering",
+      "code": "not_proof",
+      "title": "规则信号不是内幕证据",
+      "detail": "以上全部为公开数据上的异常与时间相关性；内幕交易需要身份、信息传递与主观故意的证据，本系统不作此判断"
+    }
+  ],
+  "pnl": {
+    "wallet": "0x702f9be4acfd627eebb28b9bae80198a514d32e5",
+    "condition_id": "0x575d41dd1659790a3d92bcd3c078d5d6a9f0f5d16c9a828e600cc85d1d08ea37",
+    "token_id": "51698214404532449352833914053067171075562539196210705780429668172498799481236",
+    "buy_fills": 3,
+    "buy_shares": 108135.0,
+    "buy_cost_usdc": 75686.161000045,
+    "avg_cost": 0.6999228834331622,
+    "sell_fills": 15,
+    "sell_shares": 108134.076668,
+    "sell_proceeds_usdc": 97759.4344793247,
+    "sell_vwap": 0.9040576059984479,
+    "first_sell_at": 1796617490,
+    "last_sell_at": 1796691680,
+    "redeemed_shares": 0.0,
+    "redeemed_value_usdc": 0.0,
+    "redeemed_at": null,
+    "remaining_shares": 0.923332,
+    "remaining_cost_usdc": 0.6462611958061085,
+    "realized_pnl_usdc": 22073.919740475507,
+    "mark_price": 0.943,
+    "mark_value_usdc": 0.870702076,
+    "unrealized_pnl_usdc": 0.22444088019389144,
+    "api_position": {
+      "current_size": 0.9233,
+      "current_price": 0.943,
+      "current_value": 0.8707,
+      "total_cost_usdc": 0.6462,
+      "realized_pnl": 22074.0013,
+      "unrealized_pnl": 0.2244,
+      "avg_price": 0.6999
+    },
+    "latent_marks": [
+      {
+        "label": "澄清前（2026-12-06 21:55 UTC）",
+        "timestamp": 1796594100,
+        "price": 0.713,
+        "price_timestamp": 1796594100,
+        "shares": 108135.0,
+        "avg_cost": 0.6999228834331622,
+        "value_usdc": 77100.255,
+        "cost_usdc": 75686.161000045,
+        "pnl_usdc": 1414.093999955,
+        "pnl_pct": 1.8683653408635157,
+        "basis": "price_history"
+      },
+      {
+        "label": "澄清后 22:05 UTC（5 分钟桶）",
+        "timestamp": 1796594700,
+        "price": 0.9225,
+        "price_timestamp": 1796594700,
+        "shares": 108135.0,
+        "avg_cost": 0.6999228834331622,
+        "value_usdc": 99754.5375,
+        "cost_usdc": 75686.161000045,
+        "pnl_usdc": 24068.376499955,
+        "pnl_pct": 31.800234259392138,
+        "basis": "price_history"
+      },
+      {
+        "label": "卖出前（2026-12-07 04:20 UTC）",
+        "timestamp": 1796617200,
+        "price": 0.919,
+        "price_timestamp": 1796617200,
+        "shares": 108135.0,
+        "avg_cost": 0.6999228834331622,
+        "value_usdc": 99376.065,
+        "cost_usdc": 75686.161000045,
+        "pnl_usdc": 23689.903999955,
+        "pnl_pct": 31.30017917006111,
+        "basis": "price_history"
+      }
+    ],
+    "notes": [
+      "已实现盈亏 = 卖出所得 + 赎回所得 − 已卖出/已赎回份额的移动平均成本",
+      "未实现盈亏 = 剩余份额 × 当前标记价 − 剩余份额成本（无持仓接口数据时为 None）",
+      "latent_marks 用价格历史在给定时间点的最近价对全部买入份额做盯市，不含卖出/赎回"
+    ]
+  },
+  "limitations": [
+    "公开接口不提供历史订单簿快照：吸收比例只能引用外部主张或做当前盘口模拟，不能重算当时盘口",
+    "公共 Polygon RPC 无历史归档状态：无法查询代理合约部署区块与部署时间；“钱包年龄”以首笔链上入金/首笔已观察成交为准",
+    "Polymarket 市场页的澄清通知、UMA 投票实时快照等不是公开 API 可追溯数据，作为带来源的外部时间线事件记录，并与本系统重算值分栏展示",
+    "钱包历史来自 Data API v2 /trades（taker_only=false，含 maker/taker），若 API 漏记或分页未拉全则以 history_complete 标记",
+    "本报告是公开数据上的异常与时间相关性梳理，不构成内幕交易、欺诈或身份判断，也不构成投资建议"
+  ],
+  "sources": [
+    {
+      "name": "Polymarket Data API v2 /trades",
+      "url": "https://data-api.polymarket.com/v2/trades"
+    },
+    {
+      "name": "Polymarket Data API v2 /prices-history",
+      "url": "https://data-api.polymarket.com/v2/prices-history"
+    },
+    {
+      "name": "Polymarket Data API v2 /activity & /positions",
+      "url": "https://data-api.polymarket.com/v2/activity"
+    },
+    {
+      "name": "Polymarket Gamma API",
+      "url": "https://gamma-api.polymarket.com/markets"
+    },
+    {
+      "name": "Polymarket CLOB /book",
+      "url": "https://clob.polymarket.com/book"
+    },
+    {
+      "name": "Polygon RPC (publicnode / drpc / 1rpc)",
+      "url": "https://polygonscan.com/address/0x702f9be4acfd627eebb28b9bae80198a514d32e5"
+    },
+    {
+      "name": "Relay status API",
+      "url": "https://api.relay.link/intents/status/v3"
+    },
+    {
+      "name": "TronGrid / Tronscan",
+      "url": "https://tronscan.org"
+    },
+    {
+      "name": "UMA Voting v2 subgraph (Goldsky)",
+      "url": "https://vote.uma.xyz"
+    },
+    {
+      "name": "文章：Polymarket clarification UMA — Russie / UE",
+      "url": "https://deucalionn.vercel.app/polymarket-clarification-uma-russie-ue/"
+    },
+    {
+      "name": "Polymarket 事件页",
+      "url": "https://polymarket.com/event/russia-military-action-against-eu-country-byptptpt"
+    },
+    {
+      "name": "UMA 投票页",
+      "url": "https://vote.uma.xyz/?vote=YES_OR_NO_QUERY-1796406832-0x490d0b284c601db56379dd985e1befe4b296d39cd8a441983d9a83f148c66765"
+    },
+    {
+      "name": "Relay 交易页",
+      "url": "https://relay.link/transaction/0x1796591878c58d51dd5e31d5e5b7807a17ada7a2310617a238715e74d9b8bf87"
+    },
+    {
+      "name": "Tronscan 源地址",
+      "url": "https://tronscan.org/#/address/TREnDyXHo4ZbhvEoWrVsKf51yv2awNXbxX"
+    },
+    {
+      "name": "Tronscan 转账",
+      "url": "https://tronscan.org/#/transaction/bf794758751c9eb4d8ab9d11813b81d1e068bd2464a292f2e7fa670a95816b62"
+    },
+    {
+      "name": "Polygonscan 代理钱包",
+      "url": "https://polygonscan.com/address/0x702f9be4aCFd627EeBB28B9BAE80198A514D32e5"
+    },
+    {
+      "name": "Polygonscan 主买单",
+      "url": "https://polygonscan.com/tx/0xd017a61964f34e5f2545b6e1e37f990e85003fe7e8f6cdde20afe6873ce9b1e6"
+    }
+  ],
+  "meta": {
+    "wallet": "0x702f9be4acfd627eebb28b9bae80198a514d32e5",
+    "token_id": "51698214404532449352833914053067171075562539196210705780429668172498799481236",
+    "outcome": "No",
+    "history_complete": true,
+    "context_complete": true,
+    "context_trades": 6006,
+    "alert_at": 1796592976,
+    "alert_at_utc": "2026-12-06T21:36:16Z",
+    "event_gaps": [
+      {
+        "timestamp": 1796406832,
+        "timestamp_utc": "2026-12-04T17:53:52Z",
+        "kind": "oracle_request",
+        "title": "UMA 价格请求提出：YES_OR_NO_QUERY-1796406832-0x490d0b284c601db5637…",
+        "seconds_after_last_buy": -186144,
+        "text_after_last_buy": "2 天 3 小时前",
+        "seconds_after_first_buy": -184237,
+        "seconds_after_first_funding": -183156
+      },
+      {
+        "timestamp": 1796588580,
+        "timestamp_utc": "2026-12-06T20:23:00Z",
+        "kind": "market_activity",
+        "title": "老账户 0xbe48…683f 买入 26,000 USDC 的 NO @ 0.696（文章称 21:23 Paris）",
+        "seconds_after_last_buy": -4396,
+        "text_after_last_buy": "1 小时 13 分前",
+        "seconds_after_first_buy": -2489,
+        "seconds_after_first_funding": -1408
+      },
+      {
+        "timestamp": 1796590200,
+        "timestamp_utc": "2026-12-06T20:50:00Z",
+        "kind": "notice",
+        "title": "Polymarket 市场页通知：23:00（Paris）可能有规则澄清并清空订单簿",
+        "seconds_after_last_buy": -2776,
+        "text_after_last_buy": "46 分 16 秒前",
+        "seconds_after_first_buy": -869,
+        "seconds_after_first_funding": 212
+      },
+      {
+        "timestamp": 1796594400,
+        "timestamp_utc": "2026-12-06T22:00:00Z",
+        "kind": "clarification",
+        "title": "Polymarket 官方澄清：波兰方面的声明未构成“蓄意瞄准欧盟目标”的共识，排除 YES 情形",
+        "seconds_after_last_buy": 1424,
+        "text_after_last_buy": "23 分 44 秒后",
+        "seconds_after_first_buy": 3331,
+        "seconds_after_first_funding": 4412
+      }
+    ],
+    "leading_event": {
+      "timestamp": 1796594400,
+      "timestamp_utc": "2026-12-06T22:00:00Z",
+      "kind": "clarification",
+      "title": "Polymarket 官方澄清：波兰方面的声明未构成“蓄意瞄准欧盟目标”的共识，排除 YES 情形",
+      "seconds_after_last_buy": 1424,
+      "text_after_last_buy": "23 分 44 秒后",
+      "seconds_after_first_buy": 3331,
+      "seconds_after_first_funding": 4412
+    },
+    "pre_notice_funding": [
+      {
+        "event": "Polymarket 市场页通知：23:00（Paris）可能有规则澄清并清空订单簿",
+        "event_at": 1796590200,
+        "first_funding_at": 1796589988,
+        "seconds_before": 212,
+        "text": "3 分 32 秒前"
+      }
+    ],
+    "price_marks": [
+      {
+        "label": "信号前 1 小时",
+        "at": 1796589376,
+        "at_utc": "2026-12-06T20:36:16Z",
+        "price": 0.6315,
+        "price_timestamp": 1796589300
+      },
+      {
+        "label": "信号开始",
+        "at": 1796591069,
+        "at_utc": "2026-12-06T21:04:29Z",
+        "price": 0.7195,
+        "price_timestamp": 1796590800
+      },
+      {
+        "label": "信号结束",
+        "at": 1796592976,
+        "at_utc": "2026-12-06T21:36:16Z",
+        "price": 0.7265,
+        "price_timestamp": 1796592900
+      },
+      {
+        "label": "信号后 1 小时",
+        "at": 1796596576,
+        "at_utc": "2026-12-06T22:36:16Z",
+        "price": 0.92,
+        "price_timestamp": 1796596500
+      }
+    ],
+    "price_moves": [
+      {
+        "from_timestamp": 1796590200,
+        "to_timestamp": 1796590500,
+        "from_utc": "2026-12-06T20:50:00Z",
+        "to_utc": "2026-12-06T20:55:00Z",
+        "from_price": 0.542,
+        "to_price": 0.712,
+        "abs_change": 0.17,
+        "pct_change": 31.365313653136532
+      },
+      {
+        "from_timestamp": 1796594100,
+        "to_timestamp": 1796594400,
+        "from_utc": "2026-12-06T21:55:00Z",
+        "to_utc": "2026-12-06T22:00:00Z",
+        "from_price": 0.713,
+        "to_price": 0.8415,
+        "abs_change": 0.1285,
+        "pct_change": 18.022440392706873
+      },
+      {
+        "from_timestamp": 1796586000,
+        "to_timestamp": 1796586300,
+        "from_utc": "2026-12-06T19:40:00Z",
+        "to_utc": "2026-12-06T19:45:00Z",
+        "from_price": 0.6445,
+        "to_price": 0.5485,
+        "abs_change": -0.096,
+        "pct_change": -14.895267649340575
+      },
+      {
+        "from_timestamp": 1796594400,
+        "to_timestamp": 1796594700,
+        "from_utc": "2026-12-06T22:00:00Z",
+        "to_utc": "2026-12-06T22:05:00Z",
+        "from_price": 0.8415,
+        "to_price": 0.9225,
+        "abs_change": 0.081,
+        "pct_change": 9.62566844919786
+      },
+      {
+        "from_timestamp": 1796589900,
+        "to_timestamp": 1796590200,
+        "from_utc": "2026-12-06T20:45:00Z",
+        "to_utc": "2026-12-06T20:50:00Z",
+        "from_price": 0.617,
+        "to_price": 0.542,
+        "abs_change": -0.075,
+        "pct_change": -12.155591572123177
+      },
+      {
+        "from_timestamp": 1796586300,
+        "to_timestamp": 1796586600,
+        "from_utc": "2026-12-06T19:45:00Z",
+        "to_utc": "2026-12-06T19:50:00Z",
+        "from_price": 0.5485,
+        "to_price": 0.598,
+        "abs_change": 0.0495,
+        "pct_change": 9.02461257976299
+      },
+      {
+        "from_timestamp": 1796583600,
+        "to_timestamp": 1796583900,
+        "from_utc": "2026-12-06T19:00:00Z",
+        "to_utc": "2026-12-06T19:05:00Z",
+        "from_price": 0.6415,
+        "to_price": 0.5965,
+        "abs_change": -0.045,
+        "pct_change": -7.014809041309431
+      },
+      {
+        "from_timestamp": 1796592900,
+        "to_timestamp": 1796593200,
+        "from_utc": "2026-12-06T21:35:00Z",
+        "to_utc": "2026-12-06T21:40:00Z",
+        "from_price": 0.7265,
+        "to_price": 0.692,
+        "abs_change": -0.0345,
+        "pct_change": -4.748795595320027
+      }
+    ],
+    "price_series": [
+      {
+        "timestamp": 1796576700,
+        "timestamp_utc": "2026-12-06T17:05:00Z",
+        "price": 0.544
+      },
+      {
+        "timestamp": 1796577000,
+        "timestamp_utc": "2026-12-06T17:10:00Z",
+        "price": 0.5455
+      },
+      {
+        "timestamp": 1796577300,
+        "timestamp_utc": "2026-12-06T17:15:00Z",
+        "price": 0.5565
+      },
+      {
+        "timestamp": 1796577600,
+        "timestamp_utc": "2026-12-06T17:20:00Z",
+        "price": 0.5555
+      },
+      {
+        "timestamp": 1796577900,
+        "timestamp_utc": "2026-12-06T17:25:00Z",
+        "price": 0.5565
+      },
+      {
+        "timestamp": 1796578200,
+        "timestamp_utc": "2026-12-06T17:30:00Z",
+        "price": 0.5595
+      },
+      {
+        "timestamp": 1796578500,
+        "timestamp_utc": "2026-12-06T17:35:00Z",
+        "price": 0.5595
+      },
+      {
+        "timestamp": 1796578800,
+        "timestamp_utc": "2026-12-06T17:40:00Z",
+        "price": 0.5675
+      },
+      {
+        "timestamp": 1796579100,
+        "timestamp_utc": "2026-12-06T17:45:00Z",
+        "price": 0.559
+      },
+      {
+        "timestamp": 1796579400,
+        "timestamp_utc": "2026-12-06T17:50:00Z",
+        "price": 0.5685
+      },
+      {
+        "timestamp": 1796579700,
+        "timestamp_utc": "2026-12-06T17:55:00Z",
+        "price": 0.5685
+      },
+      {
+        "timestamp": 1796580000,
+        "timestamp_utc": "2026-12-06T18:00:00Z",
+        "price": 0.5705
+      },
+      {
+        "timestamp": 1796580300,
+        "timestamp_utc": "2026-12-06T18:05:00Z",
+        "price": 0.5715
+      },
+      {
+        "timestamp": 1796580600,
+        "timestamp_utc": "2026-12-06T18:10:00Z",
+        "price": 0.5845
+      },
+      {
+        "timestamp": 1796580900,
+        "timestamp_utc": "2026-12-06T18:15:00Z",
+        "price": 0.584
+      },
+      {
+        "timestamp": 1796581200,
+        "timestamp_utc": "2026-12-06T18:20:00Z",
+        "price": 0.59
+      },
+      {
+        "timestamp": 1796581500,
+        "timestamp_utc": "2026-12-06T18:25:00Z",
+        "price": 0.6105
+      },
+      {
+        "timestamp": 1796581800,
+        "timestamp_utc": "2026-12-06T18:30:00Z",
+        "price": 0.6135
+      },
+      {
+        "timestamp": 1796582100,
+        "timestamp_utc": "2026-12-06T18:35:00Z",
+        "price": 0.6125
+      },
+      {
+        "timestamp": 1796582400,
+        "timestamp_utc": "2026-12-06T18:40:00Z",
+        "price": 0.6525
+      },
+      {
+        "timestamp": 1796582700,
+        "timestamp_utc": "2026-12-06T18:45:00Z",
+        "price": 0.615
+      },
+      {
+        "timestamp": 1796583000,
+        "timestamp_utc": "2026-12-06T18:50:00Z",
+        "price": 0.64
+      },
+      {
+        "timestamp": 1796583300,
+        "timestamp_utc": "2026-12-06T18:55:00Z",
+        "price": 0.6525
+      },
+      {
+        "timestamp": 1796583600,
+        "timestamp_utc": "2026-12-06T19:00:00Z",
+        "price": 0.6415
+      },
+      {
+        "timestamp": 1796583900,
+        "timestamp_utc": "2026-12-06T19:05:00Z",
+        "price": 0.5965
+      },
+      {
+        "timestamp": 1796584200,
+        "timestamp_utc": "2026-12-06T19:10:00Z",
+        "price": 0.6165
+      },
+      {
+        "timestamp": 1796584500,
+        "timestamp_utc": "2026-12-06T19:15:00Z",
+        "price": 0.629
+      },
+      {
+        "timestamp": 1796584800,
+        "timestamp_utc": "2026-12-06T19:20:00Z",
+        "price": 0.641
+      },
+      {
+        "timestamp": 1796585100,
+        "timestamp_utc": "2026-12-06T19:25:00Z",
+        "price": 0.6625
+      },
+      {
+        "timestamp": 1796585400,
+        "timestamp_utc": "2026-12-06T19:30:00Z",
+        "price": 0.6645
+      },
+      {
+        "timestamp": 1796585700,
+        "timestamp_utc": "2026-12-06T19:35:00Z",
+        "price": 0.6665
+      },
+      {
+        "timestamp": 1796586000,
+        "timestamp_utc": "2026-12-06T19:40:00Z",
+        "price": 0.6445
+      },
+      {
+        "timestamp": 1796586300,
+        "timestamp_utc": "2026-12-06T19:45:00Z",
+        "price": 0.5485
+      },
+      {
+        "timestamp": 1796586600,
+        "timestamp_utc": "2026-12-06T19:50:00Z",
+        "price": 0.598
+      },
+      {
+        "timestamp": 1796586900,
+        "timestamp_utc": "2026-12-06T19:55:00Z",
+        "price": 0.629
+      },
+      {
+        "timestamp": 1796587200,
+        "timestamp_utc": "2026-12-06T20:00:00Z",
+        "price": 0.636
+      },
+      {
+        "timestamp": 1796587500,
+        "timestamp_utc": "2026-12-06T20:05:00Z",
+        "price": 0.625
+      },
+      {
+        "timestamp": 1796587800,
+        "timestamp_utc": "2026-12-06T20:10:00Z",
+        "price": 0.633
+      },
+      {
+        "timestamp": 1796588100,
+        "timestamp_utc": "2026-12-06T20:15:00Z",
+        "price": 0.6645
+      },
+      {
+        "timestamp": 1796588400,
+        "timestamp_utc": "2026-12-06T20:20:00Z",
+        "price": 0.6625
+      },
+      {
+        "timestamp": 1796588700,
+        "timestamp_utc": "2026-12-06T20:25:00Z",
+        "price": 0.663
+      },
+      {
+        "timestamp": 1796589000,
+        "timestamp_utc": "2026-12-06T20:30:00Z",
+        "price": 0.644
+      },
+      {
+        "timestamp": 1796589300,
+        "timestamp_utc": "2026-12-06T20:35:00Z",
+        "price": 0.6315
+      },
+      {
+        "timestamp": 1796589600,
+        "timestamp_utc": "2026-12-06T20:40:00Z",
+        "price": 0.636
+      },
+      {
+        "timestamp": 1796589900,
+        "timestamp_utc": "2026-12-06T20:45:00Z",
+        "price": 0.617
+      },
+      {
+        "timestamp": 1796590200,
+        "timestamp_utc": "2026-12-06T20:50:00Z",
+        "price": 0.542
+      },
+      {
+        "timestamp": 1796590500,
+        "timestamp_utc": "2026-12-06T20:55:00Z",
+        "price": 0.712
+      },
+      {
+        "timestamp": 1796590800,
+        "timestamp_utc": "2026-12-06T21:00:00Z",
+        "price": 0.7195
+      },
+      {
+        "timestamp": 1796591100,
+        "timestamp_utc": "2026-12-06T21:05:00Z",
+        "price": 0.6865
+      },
+      {
+        "timestamp": 1796591400,
+        "timestamp_utc": "2026-12-06T21:10:00Z",
+        "price": 0.711
+      },
+      {
+        "timestamp": 1796591700,
+        "timestamp_utc": "2026-12-06T21:15:00Z",
+        "price": 0.7095
+      },
+      {
+        "timestamp": 1796592000,
+        "timestamp_utc": "2026-12-06T21:20:00Z",
+        "price": 0.721
+      },
+      {
+        "timestamp": 1796592300,
+        "timestamp_utc": "2026-12-06T21:25:00Z",
+        "price": 0.7275
+      },
+      {
+        "timestamp": 1796592600,
+        "timestamp_utc": "2026-12-06T21:30:00Z",
+        "price": 0.7215
+      },
+      {
+        "timestamp": 1796592900,
+        "timestamp_utc": "2026-12-06T21:35:00Z",
+        "price": 0.7265
+      },
+      {
+        "timestamp": 1796593200,
+        "timestamp_utc": "2026-12-06T21:40:00Z",
+        "price": 0.692
+      },
+      {
+        "timestamp": 1796593500,
+        "timestamp_utc": "2026-12-06T21:45:00Z",
+        "price": 0.723
+      },
+      {
+        "timestamp": 1796593800,
+        "timestamp_utc": "2026-12-06T21:50:00Z",
+        "price": 0.6985
+      },
+      {
+        "timestamp": 1796594100,
+        "timestamp_utc": "2026-12-06T21:55:00Z",
+        "price": 0.713
+      },
+      {
+        "timestamp": 1796594400,
+        "timestamp_utc": "2026-12-06T22:00:00Z",
+        "price": 0.8415
+      },
+      {
+        "timestamp": 1796594700,
+        "timestamp_utc": "2026-12-06T22:05:00Z",
+        "price": 0.9225
+      },
+      {
+        "timestamp": 1796595000,
+        "timestamp_utc": "2026-12-06T22:10:00Z",
+        "price": 0.917
+      },
+      {
+        "timestamp": 1796595300,
+        "timestamp_utc": "2026-12-06T22:15:00Z",
+        "price": 0.9255
+      },
+      {
+        "timestamp": 1796595600,
+        "timestamp_utc": "2026-12-06T22:20:00Z",
+        "price": 0.921
+      },
+      {
+        "timestamp": 1796595900,
+        "timestamp_utc": "2026-12-06T22:25:00Z",
+        "price": 0.921
+      },
+      {
+        "timestamp": 1796596200,
+        "timestamp_utc": "2026-12-06T22:30:00Z",
+        "price": 0.922
+      },
+      {
+        "timestamp": 1796596500,
+        "timestamp_utc": "2026-12-06T22:35:00Z",
+        "price": 0.92
+      },
+      {
+        "timestamp": 1796596800,
+        "timestamp_utc": "2026-12-06T22:40:00Z",
+        "price": 0.922
+      },
+      {
+        "timestamp": 1796597100,
+        "timestamp_utc": "2026-12-06T22:45:00Z",
+        "price": 0.9245
+      },
+      {
+        "timestamp": 1796597400,
+        "timestamp_utc": "2026-12-06T22:50:00Z",
+        "price": 0.92
+      },
+      {
+        "timestamp": 1796597700,
+        "timestamp_utc": "2026-12-06T22:55:00Z",
+        "price": 0.9135
+      },
+      {
+        "timestamp": 1796598000,
+        "timestamp_utc": "2026-12-06T23:00:00Z",
+        "price": 0.907
+      },
+      {
+        "timestamp": 1796598300,
+        "timestamp_utc": "2026-12-06T23:05:00Z",
+        "price": 0.883
+      },
+      {
+        "timestamp": 1796598600,
+        "timestamp_utc": "2026-12-06T23:10:00Z",
+        "price": 0.8825
+      },
+      {
+        "timestamp": 1796598900,
+        "timestamp_utc": "2026-12-06T23:15:00Z",
+        "price": 0.9035
+      },
+      {
+        "timestamp": 1796599200,
+        "timestamp_utc": "2026-12-06T23:20:00Z",
+        "price": 0.9125
+      },
+      {
+        "timestamp": 1796599500,
+        "timestamp_utc": "2026-12-06T23:25:00Z",
+        "price": 0.9115
+      },
+      {
+        "timestamp": 1796599800,
+        "timestamp_utc": "2026-12-06T23:30:00Z",
+        "price": 0.91
+      },
+      {
+        "timestamp": 1796600100,
+        "timestamp_utc": "2026-12-06T23:35:00Z",
+        "price": 0.909
+      },
+      {
+        "timestamp": 1796600400,
+        "timestamp_utc": "2026-12-06T23:40:00Z",
+        "price": 0.909
+      },
+      {
+        "timestamp": 1796600700,
+        "timestamp_utc": "2026-12-06T23:45:00Z",
+        "price": 0.9115
+      },
+      {
+        "timestamp": 1796601000,
+        "timestamp_utc": "2026-12-06T23:50:00Z",
+        "price": 0.913
+      },
+      {
+        "timestamp": 1796601300,
+        "timestamp_utc": "2026-12-06T23:55:00Z",
+        "price": 0.914
+      },
+      {
+        "timestamp": 1796601600,
+        "timestamp_utc": "2026-12-07T00:00:00Z",
+        "price": 0.915
+      },
+      {
+        "timestamp": 1796601900,
+        "timestamp_utc": "2026-12-07T00:05:00Z",
+        "price": 0.914
+      },
+      {
+        "timestamp": 1796602200,
+        "timestamp_utc": "2026-12-07T00:10:00Z",
+        "price": 0.9135
+      },
+      {
+        "timestamp": 1796602500,
+        "timestamp_utc": "2026-12-07T00:15:00Z",
+        "price": 0.9165
+      },
+      {
+        "timestamp": 1796602800,
+        "timestamp_utc": "2026-12-07T00:20:00Z",
+        "price": 0.9165
+      },
+      {
+        "timestamp": 1796603100,
+        "timestamp_utc": "2026-12-07T00:25:00Z",
+        "price": 0.9245
+      },
+      {
+        "timestamp": 1796603400,
+        "timestamp_utc": "2026-12-07T00:30:00Z",
+        "price": 0.9225
+      },
+      {
+        "timestamp": 1796603700,
+        "timestamp_utc": "2026-12-07T00:35:00Z",
+        "price": 0.916
+      },
+      {
+        "timestamp": 1796604000,
+        "timestamp_utc": "2026-12-07T00:40:00Z",
+        "price": 0.9175
+      },
+      {
+        "timestamp": 1796604300,
+        "timestamp_utc": "2026-12-07T00:45:00Z",
+        "price": 0.9195
+      },
+      {
+        "timestamp": 1796604600,
+        "timestamp_utc": "2026-12-07T00:50:00Z",
+        "price": 0.9195
+      },
+      {
+        "timestamp": 1796604900,
+        "timestamp_utc": "2026-12-07T00:55:00Z",
+        "price": 0.9195
+      },
+      {
+        "timestamp": 1796605200,
+        "timestamp_utc": "2026-12-07T01:00:00Z",
+        "price": 0.921
+      },
+      {
+        "timestamp": 1796605500,
+        "timestamp_utc": "2026-12-07T01:05:00Z",
+        "price": 0.923
+      },
+      {
+        "timestamp": 1796605800,
+        "timestamp_utc": "2026-12-07T01:10:00Z",
+        "price": 0.923
+      },
+      {
+        "timestamp": 1796606100,
+        "timestamp_utc": "2026-12-07T01:15:00Z",
+        "price": 0.9145
+      },
+      {
+        "timestamp": 1796606400,
+        "timestamp_utc": "2026-12-07T01:20:00Z",
+        "price": 0.9145
+      },
+      {
+        "timestamp": 1796606700,
+        "timestamp_utc": "2026-12-07T01:25:00Z",
+        "price": 0.912
+      },
+      {
+        "timestamp": 1796607000,
+        "timestamp_utc": "2026-12-07T01:30:00Z",
+        "price": 0.918
+      },
+      {
+        "timestamp": 1796607300,
+        "timestamp_utc": "2026-12-07T01:35:00Z",
+        "price": 0.9175
+      },
+      {
+        "timestamp": 1796607600,
+        "timestamp_utc": "2026-12-07T01:40:00Z",
+        "price": 0.9165
+      },
+      {
+        "timestamp": 1796607900,
+        "timestamp_utc": "2026-12-07T01:45:00Z",
+        "price": 0.9165
+      },
+      {
+        "timestamp": 1796608200,
+        "timestamp_utc": "2026-12-07T01:50:00Z",
+        "price": 0.9135
+      },
+      {
+        "timestamp": 1796608500,
+        "timestamp_utc": "2026-12-07T01:55:00Z",
+        "price": 0.9155
+      },
+      {
+        "timestamp": 1796608800,
+        "timestamp_utc": "2026-12-07T02:00:00Z",
+        "price": 0.9165
+      },
+      {
+        "timestamp": 1796609100,
+        "timestamp_utc": "2026-12-07T02:05:00Z",
+        "price": 0.9165
+      },
+      {
+        "timestamp": 1796609400,
+        "timestamp_utc": "2026-12-07T02:10:00Z",
+        "price": 0.9165
+      },
+      {
+        "timestamp": 1796609700,
+        "timestamp_utc": "2026-12-07T02:15:00Z",
+        "price": 0.92
+      },
+      {
+        "timestamp": 1796610000,
+        "timestamp_utc": "2026-12-07T02:20:00Z",
+        "price": 0.9195
+      },
+      {
+        "timestamp": 1796610300,
+        "timestamp_utc": "2026-12-07T02:25:00Z",
+        "price": 0.9195
+      },
+      {
+        "timestamp": 1796610600,
+        "timestamp_utc": "2026-12-07T02:30:00Z",
+        "price": 0.921
+      },
+      {
+        "timestamp": 1796610900,
+        "timestamp_utc": "2026-12-07T02:35:00Z",
+        "price": 0.92
+      },
+      {
+        "timestamp": 1796611200,
+        "timestamp_utc": "2026-12-07T02:40:00Z",
+        "price": 0.9195
+      },
+      {
+        "timestamp": 1796611500,
+        "timestamp_utc": "2026-12-07T02:45:00Z",
+        "price": 0.9195
+      },
+      {
+        "timestamp": 1796611800,
+        "timestamp_utc": "2026-12-07T02:50:00Z",
+        "price": 0.9185
+      },
+      {
+        "timestamp": 1796612100,
+        "timestamp_utc": "2026-12-07T02:55:00Z",
+        "price": 0.9175
+      },
+      {
+        "timestamp": 1796612400,
+        "timestamp_utc": "2026-12-07T03:00:00Z",
+        "price": 0.923
+      },
+      {
+        "timestamp": 1796612700,
+        "timestamp_utc": "2026-12-07T03:05:00Z",
+        "price": 0.923
+      },
+      {
+        "timestamp": 1796613000,
+        "timestamp_utc": "2026-12-07T03:10:00Z",
+        "price": 0.9215
+      },
+      {
+        "timestamp": 1796613300,
+        "timestamp_utc": "2026-12-07T03:15:00Z",
+        "price": 0.925
+      },
+      {
+        "timestamp": 1796613600,
+        "timestamp_utc": "2026-12-07T03:20:00Z",
+        "price": 0.9215
+      },
+      {
+        "timestamp": 1796613900,
+        "timestamp_utc": "2026-12-07T03:25:00Z",
+        "price": 0.9235
+      },
+      {
+        "timestamp": 1796614200,
+        "timestamp_utc": "2026-12-07T03:30:00Z",
+        "price": 0.922
+      },
+      {
+        "timestamp": 1796614500,
+        "timestamp_utc": "2026-12-07T03:35:00Z",
+        "price": 0.922
+      },
+      {
+        "timestamp": 1796614800,
+        "timestamp_utc": "2026-12-07T03:40:00Z",
+        "price": 0.923
+      },
+      {
+        "timestamp": 1796615100,
+        "timestamp_utc": "2026-12-07T03:45:00Z",
+        "price": 0.9265
+      },
+      {
+        "timestamp": 1796615400,
+        "timestamp_utc": "2026-12-07T03:50:00Z",
+        "price": 0.9265
+      },
+      {
+        "timestamp": 1796615700,
+        "timestamp_utc": "2026-12-07T03:55:00Z",
+        "price": 0.9255
+      },
+      {
+        "timestamp": 1796616000,
+        "timestamp_utc": "2026-12-07T04:00:00Z",
+        "price": 0.918
+      },
+      {
+        "timestamp": 1796616300,
+        "timestamp_utc": "2026-12-07T04:05:00Z",
+        "price": 0.9175
+      },
+      {
+        "timestamp": 1796616600,
+        "timestamp_utc": "2026-12-07T04:10:00Z",
+        "price": 0.9195
+      },
+      {
+        "timestamp": 1796616900,
+        "timestamp_utc": "2026-12-07T04:15:00Z",
+        "price": 0.919
+      },
+      {
+        "timestamp": 1796617200,
+        "timestamp_utc": "2026-12-07T04:20:00Z",
+        "price": 0.919
+      },
+      {
+        "timestamp": 1796617500,
+        "timestamp_utc": "2026-12-07T04:25:00Z",
+        "price": 0.908
+      },
+      {
+        "timestamp": 1796617800,
+        "timestamp_utc": "2026-12-07T04:30:00Z",
+        "price": 0.8975
+      },
+      {
+        "timestamp": 1796618100,
+        "timestamp_utc": "2026-12-07T04:35:00Z",
+        "price": 0.921
+      },
+      {
+        "timestamp": 1796618400,
+        "timestamp_utc": "2026-12-07T04:40:00Z",
+        "price": 0.917
+      },
+      {
+        "timestamp": 1796618700,
+        "timestamp_utc": "2026-12-07T04:45:00Z",
+        "price": 0.9125
+      },
+      {
+        "timestamp": 1796619000,
+        "timestamp_utc": "2026-12-07T04:50:00Z",
+        "price": 0.912
+      },
+      {
+        "timestamp": 1796619300,
+        "timestamp_utc": "2026-12-07T04:55:00Z",
+        "price": 0.912
+      },
+      {
+        "timestamp": 1796619600,
+        "timestamp_utc": "2026-12-07T05:00:00Z",
+        "price": 0.912
+      },
+      {
+        "timestamp": 1796619900,
+        "timestamp_utc": "2026-12-07T05:05:00Z",
+        "price": 0.912
+      },
+      {
+        "timestamp": 1796620200,
+        "timestamp_utc": "2026-12-07T05:10:00Z",
+        "price": 0.9095
+      },
+      {
+        "timestamp": 1796620500,
+        "timestamp_utc": "2026-12-07T05:15:00Z",
+        "price": 0.897
+      },
+      {
+        "timestamp": 1796620800,
+        "timestamp_utc": "2026-12-07T05:20:00Z",
+        "price": 0.8955
+      },
+      {
+        "timestamp": 1796621100,
+        "timestamp_utc": "2026-12-07T05:25:00Z",
+        "price": 0.8935
+      },
+      {
+        "timestamp": 1796621400,
+        "timestamp_utc": "2026-12-07T05:30:00Z",
+        "price": 0.8955
+      },
+      {
+        "timestamp": 1796621700,
+        "timestamp_utc": "2026-12-07T05:35:00Z",
+        "price": 0.9005
+      },
+      {
+        "timestamp": 1796622000,
+        "timestamp_utc": "2026-12-07T05:40:00Z",
+        "price": 0.895
+      },
+      {
+        "timestamp": 1796622300,
+        "timestamp_utc": "2026-12-07T05:45:00Z",
+        "price": 0.8945
+      },
+      {
+        "timestamp": 1796622600,
+        "timestamp_utc": "2026-12-07T05:50:00Z",
+        "price": 0.893
+      },
+      {
+        "timestamp": 1796622900,
+        "timestamp_utc": "2026-12-07T05:55:00Z",
+        "price": 0.894
+      },
+      {
+        "timestamp": 1796623200,
+        "timestamp_utc": "2026-12-07T06:00:00Z",
+        "price": 0.8935
+      },
+      {
+        "timestamp": 1796623500,
+        "timestamp_utc": "2026-12-07T06:05:00Z",
+        "price": 0.893
+      },
+      {
+        "timestamp": 1796623800,
+        "timestamp_utc": "2026-12-07T06:10:00Z",
+        "price": 0.893
+      },
+      {
+        "timestamp": 1796624100,
+        "timestamp_utc": "2026-12-07T06:15:00Z",
+        "price": 0.8935
+      },
+      {
+        "timestamp": 1796624400,
+        "timestamp_utc": "2026-12-07T06:20:00Z",
+        "price": 0.894
+      },
+      {
+        "timestamp": 1796624700,
+        "timestamp_utc": "2026-12-07T06:25:00Z",
+        "price": 0.891
+      },
+      {
+        "timestamp": 1796625000,
+        "timestamp_utc": "2026-12-07T06:30:00Z",
+        "price": 0.891
+      },
+      {
+        "timestamp": 1796625300,
+        "timestamp_utc": "2026-12-07T06:35:00Z",
+        "price": 0.89
+      },
+      {
+        "timestamp": 1796625600,
+        "timestamp_utc": "2026-12-07T06:40:00Z",
+        "price": 0.89
+      },
+      {
+        "timestamp": 1796625900,
+        "timestamp_utc": "2026-12-07T06:45:00Z",
+        "price": 0.89
+      },
+      {
+        "timestamp": 1796626200,
+        "timestamp_utc": "2026-12-07T06:50:00Z",
+        "price": 0.9025
+      },
+      {
+        "timestamp": 1796626500,
+        "timestamp_utc": "2026-12-07T06:55:00Z",
+        "price": 0.8965
+      },
+      {
+        "timestamp": 1796626800,
+        "timestamp_utc": "2026-12-07T07:00:00Z",
+        "price": 0.895
+      },
+      {
+        "timestamp": 1796627100,
+        "timestamp_utc": "2026-12-07T07:05:00Z",
+        "price": 0.892
+      },
+      {
+        "timestamp": 1796627400,
+        "timestamp_utc": "2026-12-07T07:10:00Z",
+        "price": 0.8845
+      },
+      {
+        "timestamp": 1796627700,
+        "timestamp_utc": "2026-12-07T07:15:00Z",
+        "price": 0.907
+      },
+      {
+        "timestamp": 1796628000,
+        "timestamp_utc": "2026-12-07T07:20:00Z",
+        "price": 0.895
+      },
+      {
+        "timestamp": 1796628300,
+        "timestamp_utc": "2026-12-07T07:25:00Z",
+        "price": 0.895
+      },
+      {
+        "timestamp": 1796628600,
+        "timestamp_utc": "2026-12-07T07:30:00Z",
+        "price": 0.8875
+      },
+      {
+        "timestamp": 1796628900,
+        "timestamp_utc": "2026-12-07T07:35:00Z",
+        "price": 0.887
+      },
+      {
+        "timestamp": 1796629200,
+        "timestamp_utc": "2026-12-07T07:40:00Z",
+        "price": 0.884
+      },
+      {
+        "timestamp": 1796629500,
+        "timestamp_utc": "2026-12-07T07:45:00Z",
+        "price": 0.884
+      },
+      {
+        "timestamp": 1796629800,
+        "timestamp_utc": "2026-12-07T07:50:00Z",
+        "price": 0.895
+      },
+      {
+        "timestamp": 1796630100,
+        "timestamp_utc": "2026-12-07T07:55:00Z",
+        "price": 0.893
+      },
+      {
+        "timestamp": 1796630400,
+        "timestamp_utc": "2026-12-07T08:00:00Z",
+        "price": 0.885
+      },
+      {
+        "timestamp": 1796630700,
+        "timestamp_utc": "2026-12-07T08:05:00Z",
+        "price": 0.8855
+      },
+      {
+        "timestamp": 1796631000,
+        "timestamp_utc": "2026-12-07T08:10:00Z",
+        "price": 0.8855
+      },
+      {
+        "timestamp": 1796631300,
+        "timestamp_utc": "2026-12-07T08:15:00Z",
+        "price": 0.884
+      },
+      {
+        "timestamp": 1796631600,
+        "timestamp_utc": "2026-12-07T08:20:00Z",
+        "price": 0.889
+      },
+      {
+        "timestamp": 1796631900,
+        "timestamp_utc": "2026-12-07T08:25:00Z",
+        "price": 0.874
+      },
+      {
+        "timestamp": 1796632200,
+        "timestamp_utc": "2026-12-07T08:30:00Z",
+        "price": 0.879
+      },
+      {
+        "timestamp": 1796632500,
+        "timestamp_utc": "2026-12-07T08:35:00Z",
+        "price": 0.8685
+      },
+      {
+        "timestamp": 1796632800,
+        "timestamp_utc": "2026-12-07T08:40:00Z",
+        "price": 0.8605
+      },
+      {
+        "timestamp": 1796633100,
+        "timestamp_utc": "2026-12-07T08:45:00Z",
+        "price": 0.8635
+      },
+      {
+        "timestamp": 1796633400,
+        "timestamp_utc": "2026-12-07T08:50:00Z",
+        "price": 0.869
+      },
+      {
+        "timestamp": 1796633700,
+        "timestamp_utc": "2026-12-07T08:55:00Z",
+        "price": 0.892
+      },
+      {
+        "timestamp": 1796634000,
+        "timestamp_utc": "2026-12-07T09:00:00Z",
+        "price": 0.895
+      },
+      {
+        "timestamp": 1796634300,
+        "timestamp_utc": "2026-12-07T09:05:00Z",
+        "price": 0.894
+      },
+      {
+        "timestamp": 1796634600,
+        "timestamp_utc": "2026-12-07T09:10:00Z",
+        "price": 0.869
+      },
+      {
+        "timestamp": 1796634900,
+        "timestamp_utc": "2026-12-07T09:15:00Z",
+        "price": 0.8695
+      },
+      {
+        "timestamp": 1796635200,
+        "timestamp_utc": "2026-12-07T09:20:00Z",
+        "price": 0.87
+      },
+      {
+        "timestamp": 1796635500,
+        "timestamp_utc": "2026-12-07T09:25:00Z",
+        "price": 0.8675
+      },
+      {
+        "timestamp": 1796635800,
+        "timestamp_utc": "2026-12-07T09:30:00Z",
+        "price": 0.8685
+      },
+      {
+        "timestamp": 1796636100,
+        "timestamp_utc": "2026-12-07T09:35:00Z",
+        "price": 0.8695
+      }
+    ],
+    "signal_window": [
+      1796591069,
+      1796592976
+    ],
+    "post_event_prices": [
+      {
+        "timestamp": 1796588580,
+        "timestamp_utc": "2026-12-06T20:23:00Z",
+        "kind": "market_activity",
+        "price": 0.6625
+      },
+      {
+        "timestamp": 1796590200,
+        "timestamp_utc": "2026-12-06T20:50:00Z",
+        "kind": "notice",
+        "price": 0.542
+      },
+      {
+        "timestamp": 1796594400,
+        "timestamp_utc": "2026-12-06T22:00:00Z",
+        "kind": "clarification",
+        "price": 0.8415
+      }
+    ],
+    "prior_buyers": [
+      {
+        "wallet": "0xbe482cd6e5183be8767f03b48ebc3ff35769683f",
+        "name": "0xBE482CD6e5183BE8767f03b48EBc3FF35769683f-1768081000582",
+        "notional": 25999.999997725987,
+        "shares": 37357.344579,
+        "fills": 1,
+        "first_at": 1796588582,
+        "last_at": 1796588582,
+        "max_price": 0.6959809454,
+        "min_price": 0.6959809454,
+        "vwap": 0.6959809454
+      },
+      {
+        "wallet": "0xf29af2303706af411d9677b78fed677f521d39af",
+        "name": "yx0",
+        "notional": 9999.999998527866,
+        "shares": 15202.948819,
+        "fills": 1,
+        "first_at": 1796587562,
+        "last_at": 1796587562,
+        "max_price": 0.6577671291,
+        "min_price": 0.6577671291,
+        "vwap": 0.6577671291
+      },
+      {
+        "wallet": "0xd14e4d01a63d4d89dcb7db4869ef18912e318e2e",
+        "name": "mfrmirzoev",
+        "notional": 9987.999998655101,
+        "shares": 15409.520024,
+        "fills": 2,
+        "first_at": 1796583025,
+        "last_at": 1796583581,
+        "max_price": 0.6481932909,
+        "min_price": 0.648148245,
+        "vwap": 0.6481707401073494
+      },
+      {
+        "wallet": "0xa2c8bfa1c6ae0ddd5b71bdbb9a54239b9bac2389",
+        "name": "Asgard-gar",
+        "notional": 8100.07994022432,
+        "shares": 12846.1,
+        "fills": 4,
+        "first_at": 1796582630,
+        "last_at": 1796583868,
+        "max_price": 0.6573556308,
+        "min_price": 0.59,
+        "vwap": 0.6305477880620827
+      },
+      {
+        "wallet": "0xd3fe63ff12600d28397073a85d83064969537926",
+        "name": "doublepepperoni",
+        "notional": 6997.999999578083,
+        "shares": 10095.923262,
+        "fills": 1,
+        "first_at": 1796587844,
+        "last_at": 1796587844,
+        "max_price": 0.6931510688,
+        "min_price": 0.6931510688,
+        "vwap": 0.6931510688
+      }
+    ],
+    "prior_buys_count": 0,
+    "prior_buys_notional": 0.0,
+    "theme_share": 1.0,
+    "same_minute_flow": {
+      "window": [
+        1796592960,
+        1796593020
+      ],
+      "window_utc": [
+        "2026-12-06T21:36:00Z",
+        "2026-12-06T21:37:00Z"
+      ],
+      "buys": {
+        "fills": 27,
+        "wallets": 21,
+        "shares": 5639.380448,
+        "notional": 3982.4239769933406,
+        "vwap": 0.7061811157652439
+      },
+      "sells": {
+        "fills": 7,
+        "wallets": 6,
+        "shares": 352.03,
+        "notional": 252.44067,
+        "vwap": 0.7170998778513195
+      },
+      "top_buy_wallets": [
+        {
+          "wallet": "0xc7d02944a76b9f83b199e9090ecc92c82d241f8a",
+          "name": "0xc7D02944A76B9F83B199e9090ECC92C82d241F8a-1776944395495",
+          "notional": 1366.95,
+          "shares": 1950.0,
+          "price": 0.701,
+          "timestamp": 1796592976,
+          "tx_hash": "0xd017a61964f34e5f2545b6e1e37f990e85003fe7e8f6cdde20afe6873ce9b1e6"
+        },
+        {
+          "wallet": "0xf1f2b3c6c5bea42a6664fe3a8395addc1ab28c8d",
+          "name": "HFT-P",
+          "notional": 714.99285,
+          "shares": 999.99,
+          "price": 0.715,
+          "timestamp": 1796592976,
+          "tx_hash": "0xd017a61964f34e5f2545b6e1e37f990e85003fe7e8f6cdde20afe6873ce9b1e6"
+        },
+        {
+          "wallet": "0x0f1e7c7cfc6840daddfc798926f3313a12b5355a",
+          "name": "Zivert.",
+          "notional": 493.5,
+          "shares": 700.0,
+          "price": 0.705,
+          "timestamp": 1796592976,
+          "tx_hash": "0xd017a61964f34e5f2545b6e1e37f990e85003fe7e8f6cdde20afe6873ce9b1e6"
+        },
+        {
+          "wallet": "0x1c144e30f405a25f991cbd8baa15d40599090869",
+          "name": "bernardbulletin",
+          "notional": 352.0,
+          "shares": 500.0,
+          "price": 0.704,
+          "timestamp": 1796592976,
+          "tx_hash": "0xd017a61964f34e5f2545b6e1e37f990e85003fe7e8f6cdde20afe6873ce9b1e6"
+        },
+        {
+          "wallet": "0x3078db4a9737866b4d6529f655025b3a20f80389",
+          "name": "thepolwinner",
+          "notional": 249.99996,
+          "shares": 350.14,
+          "price": 0.714,
+          "timestamp": 1796592976,
+          "tx_hash": "0xd017a61964f34e5f2545b6e1e37f990e85003fe7e8f6cdde20afe6873ce9b1e6"
+        }
+      ]
+    },
+    "article_claims": [
+      {
+        "item": "总投入",
+        "article": "75,686.16 USDC（992.66 + 2,828.88 + 71,864.62）",
+        "observed": "75,686.16 USDC / 108,135 份 NO，VWAP 0.6999",
+        "status": "match"
+      },
+      {
+        "item": "首笔入金",
+        "article": "21:46 Paris（20:46 UTC）998.32 USDC.e via Relay，早于 21:50 通知 4 分钟",
+        "observed": "链上：2026-12-06 20:46:28 UTC pUSD 铸造 998.315214（区块 98589661，Relay 求解器交付 USDC.e）",
+        "status": "match"
+      },
+      {
+        "item": "大额入金",
+        "article": "Tron 22:18:00 转 74,816.3 USDT → Relay 7 秒交付 74,689.48 USDC.e",
+        "observed": "Tron tx bf794758… 时间戳 1796591883（21:18:03 UTC）；Polygon 交付 21:18:07 UTC；Relay 状态 success（originChainId 728126428 → 137）",
+        "status": "match"
+      },
+      {
+        "item": "主买单",
+        "article": "22:36 买入 71,864.62 USDC @ 0.70，吸收约 74% 卖单流动性",
+        "observed": "21:36:16 UTC 成交 102,663.75 份 @ 0.7000 = 71,864.625 USDC（tx 0xd017a619…）",
+        "status": "match"
+      },
+      {
+        "item": "账户年龄",
+        "article": "21:18 创建、21:46 首存（约 1 小时新号）",
+        "observed": "首笔链上入金 20:46:28 UTC → 首笔买入 21:04:29 仅 18 分钟；首笔已观察成交距主买单 31.8 分钟",
+        "status": "match"
+      },
+      {
+        "item": "UMA 投票",
+        "article": "80.94% YES / 19.06% Early（11.94M / 2.81M）实时快照",
+        "observed": "subgraph 最终计票 84.27% YES（15,350,330.4，299 人）/ 15.73% Early（2,864,389.7，26 人），18,214,720.14 revealed；实时快照不在公开 API 中",
+        "status": "differs"
+      },
+      {
+        "item": "澄清时点",
+        "article": "23:00 Paris（22:00 UTC）澄清，23:01 NO 71.4c→93.5c，latent ≈ +25,000（+33%）",
+        "observed": "5 分钟价格桶：22:00 0.8415、22:05 0.9225；按 108,135 份 @0.9225 = 99,754.54，浮盈 +24,068.38（+31.8%）",
+        "status": "close"
+      },
+      {
+        "item": "持仓状态（文章写作时）",
+        "article": "尚未卖出，浮盈未兑现",
+        "observed": "文章之后：2026-12-07 04:24:50 UTC 起 15 笔卖出，全部 108,134.08 份，所得约 97,759 USDC，已实现 +22,074（API realized_pnl）",
+        "status": "outdated"
+      },
+      {
+        "item": "后续动向",
+        "article": "文章称将观察后续行为",
+        "observed": "2026-12-18 买入 “Will Russia announce a new forced mobilization…” NO 57,294.99 份，成本 49,905.31 USDC，当前价 0.85",
+        "status": "new"
+      }
+    ],
+    "article_facts": {
+      "article_local_times": "Paris = UTC+1（文章称 21:50 通知 = 20:50 UTC；22:18 转账 = 21:18 UTC）",
+      "article_claimed_creation": "2026-12-06 21:18 Paris = 20:18 UTC",
+      "article_latent_gain": "约 +25,000 USDC（+33%）"
+    },
+    "background": [],
+    "platform_status": "市场仍开放且处于 disputed 状态（Gamma uma_resolution_status=disputed），现价 NO≈0.9475；UMA 裁决已于 2026-12-07 00:00:23 UTC 公布（YES 胜出），但 Gamma 尚未 closed。",
+    "case_notes": [
+      "文章称该告警来自此前识别 Jensen Huang 案例的同一算法，但未公开阈值、模型或查询逻辑。",
+      "文章称 no on-chain link to a Polymarket team member or UMA voter（未发现与 Polymarket 团队或 UMA 投票人的链上关联）。"
+    ],
+    "market_breakdown": [
+      {
+        "condition_id": "0x575d41dd1659790a3d92bcd3c078d5d6a9f0f5d16c9a828e600cc85d1d08ea37",
+        "title": "Russia military action against an EU country by December 31, 2026?",
+        "slug": "russia-military-action-against-eu-country-by-december-31-2026",
+        "notional": 173445.5954793697,
+        "shares": 216269.076668,
+        "fills": 18,
+        "share": 0.7921650345457857
+      },
+      {
+        "condition_id": "0x661991ef5df3c91ae71ffca59d2e4b2fc8a4676402d4a21dfd5d4c179d6519c8",
+        "title": "Will Russia announce a new forced mobilization by December 31, 2026?",
+        "slug": "will-russia-announce-a-new-forced-mobilization-by-december-31-2026",
+        "notional": 45505.744097011055,
+        "shares": 52294.993189,
+        "fills": 36,
+        "share": 0.20783496545421437
+      }
+    ],
+    "activity_counts": {
+      "TRADE": 55
+    },
+    "profile_markets_before_signal": [
+      {
+        "condition_id": "0x575d41dd1659790a3d92bcd3c078d5d6a9f0f5d16c9a828e600cc85d1d08ea37",
+        "title": "Russia military action against an EU country by December 31, 2026?",
+        "slug": "russia-military-action-against-eu-country-by-december-31-2026",
+        "notional": 75686.161000045,
+        "shares": 108135.0,
+        "fills": 3,
+        "share": 1.0
+      }
+    ],
+    "window_fills": [
+      {
+        "timestamp": 1796591069,
+        "timestamp_utc": "2026-12-06T21:04:29Z",
+        "side": "BUY",
+        "shares": 1430.0,
+        "price": 0.6941685315,
+        "notional": 992.661000045,
+        "tx_hash": "0x996196963c8d209a80bdf008ff7b6dd88fc21c6a90b78c9ea354eaa578e6b7ad",
+        "outcome": "No"
+      },
+      {
+        "timestamp": 1796592026,
+        "timestamp_utc": "2026-12-06T21:20:26Z",
+        "side": "BUY",
+        "shares": 4041.25,
+        "price": 0.7,
+        "notional": 2828.875,
+        "tx_hash": "0x14aeeb445471696895e13ecac793a4d442ba6718c4bc581ba8686367d141248d",
+        "outcome": "No"
+      },
+      {
+        "timestamp": 1796592976,
+        "timestamp_utc": "2026-12-06T21:36:16Z",
+        "side": "BUY",
+        "shares": 102663.75,
+        "price": 0.7,
+        "notional": 71864.625,
+        "tx_hash": "0xd017a61964f34e5f2545b6e1e37f990e85003fe7e8f6cdde20afe6873ce9b1e6",
+        "outcome": "No"
+      }
+    ],
+    "book_available": true,
+    "article_url": "https://deucalionn.vercel.app/polymarket-clarification-uma-russie-ue/"
+  }
+}

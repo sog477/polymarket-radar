@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FinHot 金融事件情绪雷达 · 演示报告</title>
+<style>
+:root {
+  --paper: #F4F6F2;
+  --panel: #FBFCF8;
+  --ink: #121A20;
+  --ink-2: #536269;
+  --ink-3: #7C8A8F;
+  --rule: #D6DDD6;
+  --rule-strong: #9AA79A;
+  --up: #B93A2B;
+  --up-soft: #F3DDD8;
+  --down: #2E6B57;
+  --down-soft: #DDEAE2;
+  --amber: #A9660A;
+  --amber-soft: #F4EAD6;
+  --teal: #1F4E5F;
+  --serif: "Songti SC", "STSong", "SimSun", "Noto Serif CJK SC", serif;
+  --sans: "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", "Segoe UI", sans-serif;
+  --num: "Bahnschrift", "DIN Alternate", "Arial Narrow", sans-serif;
+}
+* { box-sizing: border-box; }
+html { color-scheme: light; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 14px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; text-decoration-color: var(--rule-strong); text-underline-offset: 3px; }
+a:hover { text-decoration-color: var(--ink); }
+.page { max-width: 1240px; margin: 0 auto; padding: 36px 32px 56px; }
+.masthead {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  gap: 48px;
+  align-items: end;
+  padding-bottom: 22px;
+  border-bottom: 2px solid var(--ink);
+}
+.brand { display: flex; align-items: baseline; gap: 14px; margin-bottom: 26px; }
+.brand-mark { width: 10px; height: 10px; background: var(--up); display: inline-block; }
+.brand-name { font-family: var(--num); font-size: 26px; font-weight: 700; letter-spacing: 0.02em; }
+.brand-cn { font-family: var(--serif); font-size: 14px; color: var(--ink-2); letter-spacing: 0.08em; }
+.masthead h1 {
+  font-family: var(--serif);
+  font-size: clamp(32px, 4.2vw, 52px);
+  line-height: 1.12;
+  font-weight: 600;
+  margin: 0 0 14px;
+  letter-spacing: -0.01em;
+}
+.dek { font-size: 14px; color: var(--ink-2); max-width: 56ch; margin: 0; }
+.masthead-meta { border-left: 1px solid var(--rule); padding-left: 22px; }
+.meta-row {
+  display: flex; justify-content: space-between; gap: 16px;
+  padding: 7px 0; border-bottom: 1px solid var(--rule); font-size: 12px;
+}
+.meta-row:last-child { border-bottom: none; }
+.meta-row span { color: var(--ink-3); }
+.meta-row strong { font-weight: 600; text-align: right; }
+.mode-stamp {
+  display: inline-block; margin-top: 12px; padding: 4px 8px;
+  border: 1px solid var(--amber); color: var(--amber);
+  font-size: 11px; letter-spacing: 0.04em;
+}
+.signal-strip {
+  display: grid; grid-template-columns: repeat(5, 1fr);
+  border-bottom: 1px solid var(--rule);
+}
+.signal { padding: 18px 18px 16px; border-left: 1px solid var(--rule); }
+.signal:first-child { border-left: none; padding-left: 0; }
+.signal-label { display: block; font-size: 11px; color: var(--ink-3); }
+.signal-value {
+  display: block; font-family: var(--num); font-size: 30px; line-height: 1.1;
+  font-weight: 600; margin: 4px 0 2px; font-variant-numeric: tabular-nums;
+}
+.signal-note { font-size: 11px; color: var(--ink-3); }
+.layout {
+  display: grid; grid-template-columns: minmax(0, 1fr) 300px;
+  gap: 56px; margin-top: 34px; align-items: start;
+}
+.section-head {
+  display: flex; align-items: baseline; justify-content: space-between;
+  gap: 20px; margin-bottom: 4px;
+}
+.section-head h2 { font-family: var(--serif); font-size: 24px; margin: 0; font-weight: 600; }
+.section-head p { margin: 0; font-size: 11px; color: var(--ink-3); }
+.event {
+  display: grid; grid-template-columns: 64px minmax(0, 1fr);
+  gap: 22px; padding: 26px 0 30px; border-top: 1px solid var(--rule);
+}
+.event:last-child { border-bottom: 1px solid var(--rule); }
+.event-rank {
+  font-family: var(--num); font-size: 38px; line-height: 1;
+  color: var(--ink-3); font-variant-numeric: tabular-nums;
+}
+.event-rank em {
+  display: block; font-style: normal; font-family: var(--sans);
+  font-size: 10.5px; color: var(--ink-3); margin-top: 8px; letter-spacing: 0.08em;
+}
+.event-head {
+  display: grid; grid-template-columns: minmax(0, 1fr) 210px;
+  gap: 26px; align-items: start;
+}
+.event h3 {
+  font-family: var(--serif); font-size: clamp(20px, 2.2vw, 25px);
+  line-height: 1.25; font-weight: 600; margin: 0 0 8px;
+}
+.event-meta { display: flex; flex-direction: column; gap: 1px; font-size: 11.5px; color: var(--ink-3); line-height: 1.7; }
+.event-meta .meta-line { display: block; }
+.event-meta .sep { display: inline-block; width: 1px; height: 0.9em; margin: 0 8px; background: var(--rule); vertical-align: -0.05em; }
+.event-meta .meta-time { white-space: nowrap; }
+.dir-pos { color: var(--up); font-weight: 600; }
+.dir-neg { color: var(--down); font-weight: 600; }
+.dir-neutral { color: var(--ink-2); font-weight: 600; }
+.attention { border-left: 1px solid var(--rule); padding-left: 18px; }
+.attention-score { font-family: var(--num); font-variant-numeric: tabular-nums; line-height: 1; }
+.attention-score .num { font-size: 38px; font-weight: 600; }
+.attention-score .den { font-size: 13px; color: var(--ink-3); margin-left: 4px; }
+.attention-label { font-size: 11px; color: var(--ink-3); margin-top: 4px; }
+.ruler {
+  position: relative; height: 14px; margin-top: 12px;
+  border-bottom: 1px solid var(--rule-strong);
+  background: repeating-linear-gradient(90deg, transparent 0, transparent calc(25% - 1px), var(--rule) calc(25% - 1px), var(--rule) 25%);
+}
+.ruler i { position: absolute; top: -3px; bottom: 0; width: 2px; background: var(--ink); transform: translateX(-1px); }
+.ruler i::after {
+  content: ""; position: absolute; top: -4px; left: -3px;
+  width: 8px; height: 8px; background: var(--ink); transform: rotate(45deg);
+}
+.ruler-scale {
+  display: flex; justify-content: space-between;
+  font-family: var(--num); font-size: 9.5px; color: var(--ink-3); margin-top: 3px;
+}
+.event blockquote {
+  margin: 18px 0 0; padding: 0 0 0 16px; border-left: 2px solid var(--ink);
+  font-family: var(--serif); font-size: 15px; line-height: 1.7;
+  color: var(--ink-2); max-width: 74ch;
+}
+.spectrum {
+  margin: 22px 0 0; padding: 14px 0 16px;
+  border-top: 1px dotted var(--rule-strong); border-bottom: 1px dotted var(--rule-strong);
+}
+.spectrum-head {
+  display: flex; justify-content: space-between; align-items: baseline;
+  margin-bottom: 12px; font-size: 10.5px; color: var(--ink-3);
+}
+.spectrum-head strong { font-weight: 600; color: var(--ink-2); }
+.spectrum-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 22px; }
+.group-top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+.group-name { font-size: 12px; font-weight: 600; }
+.group-value { font-family: var(--num); font-size: 17px; font-variant-numeric: tabular-nums; }
+.group-track {
+  position: relative; height: 10px; margin-top: 7px;
+  background: #E9EDE7; overflow: hidden;
+}
+.group-track::before {
+  content: ""; position: absolute; left: 50%; top: -3px; bottom: -3px;
+  width: 1px; background: var(--rule-strong); z-index: 2;
+}
+.group-bar { position: absolute; top: 0; height: 10px; }
+.group-bar.pos { left: 50%; background: var(--up); }
+.group-bar.neg { right: 50%; background: var(--down); }
+.group-meta { margin-top: 6px; font-size: 10.5px; color: var(--ink-3); }
+.is-empty .group-track {
+  background: repeating-linear-gradient(90deg, #E9EDE7 0, #E9EDE7 4px, transparent 4px, transparent 8px);
+}
+.is-empty .group-value { color: var(--ink-3); }
+.event-metrics { display: flex; flex-wrap: wrap; margin: 14px 0 0; }
+.event-metrics span {
+  font-size: 11.5px; color: var(--ink-2);
+  padding: 0 14px; border-left: 1px solid var(--rule);
+}
+.event-metrics span:first-child { padding-left: 0; border-left: none; }
+.event-metrics b { font-weight: 600; color: var(--ink); margin-right: 6px; }
+.alerts { list-style: none; margin: 14px 0 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.alert {
+  padding: 7px 10px; border-left: 3px solid var(--amber);
+  background: var(--amber-soft); font-size: 12px; line-height: 1.5;
+}
+.alert .lvl { font-weight: 700; color: var(--amber); margin-right: 6px; }
+.alert.risk { border-left-color: #8C2F22; background: #F7E4DE; }
+.alert.risk .lvl { color: #8C2F22; }
+.alert.info { border-left-color: var(--teal); background: #E5EFF0; }
+.alert.info .lvl { color: var(--teal); }
+.fold { margin-top: 14px; border-top: 1px solid var(--rule); }
+.fold summary {
+  cursor: pointer; padding: 10px 0 8px; font-size: 12px; font-weight: 600;
+  color: var(--ink); list-style: none; display: flex;
+  justify-content: space-between; align-items: baseline;
+}
+.fold summary::-webkit-details-marker { display: none; }
+.fold summary::after { content: "展开"; font-weight: 400; font-size: 10.5px; color: var(--ink-3); }
+.fold[open] summary::after { content: "收起"; }
+.fold-count { font-weight: 400; color: var(--ink-3); margin-left: 6px; }
+.evidence { list-style: none; margin: 0 0 8px; padding: 0; }
+.evidence li { padding: 10px 0; border-top: 1px dotted var(--rule); }
+.ev-head { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; }
+.ev-tag { font-size: 10.5px; border: 1px solid var(--rule-strong); padding: 1px 5px; color: var(--ink-2); }
+.ev-tag.retail { border-color: #D8A79E; color: #8C3B2E; }
+.ev-tag.institution { border-color: #A9BED0; color: #2C5D7C; }
+.ev-tag.state { border-color: #D6C08D; color: #7A5A18; }
+.ev-tag.media { border-color: #C3C9CE; color: #5B6B73; }
+.ev-weight { font-family: var(--num); font-size: 10.5px; color: var(--ink-3); }
+.evidence q {
+  display: block; margin: 6px 0 4px; font-family: var(--serif);
+  font-size: 13.5px; line-height: 1.7; color: var(--ink-2); quotes: "“" "”";
+}
+.ev-src { display: flex; gap: 8px; font-size: 10.5px; color: var(--ink-3); }
+.ev-kind { color: var(--ink-3); margin-left: 4px; font-weight: 400; }
+.sources { margin: 4px 0 0; padding-left: 18px; }
+.sources li {
+  padding: 6px 0; font-size: 11.5px; line-height: 1.6;
+  color: var(--ink-2); border-bottom: 1px dotted var(--rule);
+}
+.sources li:last-child { border-bottom: none; }
+.sources a { color: var(--ink); font-weight: 600; }
+.sources .src-meta { display: block; color: var(--ink-3); font-size: 10.5px; margin-top: 2px; }
+.score-table { width: 100%; border-collapse: collapse; font-size: 11.5px; margin: 4px 0 10px; }
+.score-table th {
+  text-align: left; font-weight: 400; font-size: 10.5px;
+  color: var(--ink-3); padding: 0 0 6px; border-bottom: 1px solid var(--rule);
+}
+.score-table td { padding: 5px 0; border-bottom: 1px dotted var(--rule); }
+.score-table td:nth-child(2), .score-table td:nth-child(3) {
+  font-family: var(--num); text-align: right; font-variant-numeric: tabular-nums;
+}
+.score-table .mini-bar { display: inline-block; height: 5px; background: var(--ink-3); vertical-align: middle; }
+.sidebar { position: sticky; top: 24px; }
+.side-block { border-top: 2px solid var(--ink); padding-top: 12px; margin-bottom: 30px; }
+.side-block h2 { font-family: var(--serif); font-size: 17px; margin: 0 0 10px; font-weight: 600; }
+.reading-list { margin: 0; padding-left: 0; list-style: none; }
+.reading-list li { position: relative; padding-left: 14px; font-size: 12px; line-height: 1.65; color: var(--ink-2); margin-bottom: 8px; }
+.reading-list li::before {
+  content: ""; position: absolute; left: 0; top: 0.68em;
+  width: 5px; height: 5px; background: var(--rule-strong);
+}
+.group-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+.group-table th {
+  text-align: left; font-weight: 400; font-size: 10.5px;
+  color: var(--ink-3); padding: 0 0 6px; border-bottom: 1px solid var(--rule);
+}
+.group-table td { padding: 6px 0; border-bottom: 1px dotted var(--rule); }
+.group-table td:nth-child(2) {
+  font-family: var(--num); text-align: right; font-variant-numeric: tabular-nums;
+}
+.group-table td:nth-child(3) { text-align: right; color: var(--ink-3); font-size: 11px; }
+.pos-text { color: var(--up); }
+.neg-text { color: var(--down); }
+.risk-list { list-style: none; margin: 0; padding: 0; }
+.risk-list li { padding: 8px 0; border-bottom: 1px dotted var(--rule); font-size: 11.5px; line-height: 1.6; }
+.risk-list li:last-child { border-bottom: none; }
+.risk-list .risk-title { display: block; font-weight: 600; color: var(--ink); }
+.risk-list .risk-text { color: var(--ink-2); }
+.risk-list .risk-level { color: var(--amber); font-weight: 600; }
+.method p { font-size: 11.5px; color: var(--ink-2); line-height: 1.7; margin: 0 0 8px; }
+.method .small { font-size: 10.5px; color: var(--ink-3); }
+footer {
+  margin-top: 40px; padding-top: 16px; border-top: 1px solid var(--rule);
+  display: flex; justify-content: space-between; gap: 20px;
+  font-size: 10.5px; color: var(--ink-3);
+}
+.summary-note {
+  margin: 18px 0 0; padding: 12px 14px;
+  border: 1px solid var(--rule); background: var(--panel);
+  font-size: 11.5px; color: var(--ink-2); line-height: 1.65;
+}
+.summary-note strong { color: var(--ink); }
+.focusable:focus-visible, summary:focus-visible, a:focus-visible {
+  outline: 2px solid var(--teal); outline-offset: 2px;
+}
+@media (max-width: 980px) {
+  .page { padding: 24px 18px 40px; }
+  .masthead { grid-template-columns: 1fr; gap: 20px; }
+  .masthead-meta { border-left: none; padding-left: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 0 16px; }
+  .signal-strip { grid-template-columns: repeat(2, 1fr); }
+  .signal { border-top: 1px solid var(--rule); }
+  .signal:nth-child(-n+2) { border-top: none; }
+  .signal:nth-child(odd) { border-left: none; padding-left: 0; }
+  .layout { grid-template-columns: 1fr; gap: 34px; }
+  .sidebar { position: static; }
+  .event { grid-template-columns: 38px minmax(0, 1fr); gap: 14px; }
+  .event-rank { font-size: 28px; }
+  .event-head { grid-template-columns: 1fr; gap: 14px; }
+  .attention { border-left: none; padding-left: 0; max-width: 100%; }
+  .spectrum-grid { grid-template-columns: repeat(2, 1fr); gap: 16px; }
+  .event-metrics span { padding: 4px 12px 4px 0; border-left: none; }
+  footer { flex-direction: column; gap: 4px; }
+}
+@media print {
+  body { background: #fff; }
+  .page { max-width: none; padding: 0; }
+  .sidebar { position: static; }
+  .event, .side-block, .fold { break-inside: avoid; }
+  .fold:not([open]) { display: block; }
+  a { text-decoration: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { scroll-behavior: auto !important; transition: none !important; animation: none !important; }
+}
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="masthead">
+    <div>
+      <div class="brand"><span class="brand-mark"></span><span class="brand-name">FinHot</span><span class="brand-cn">金融事件情绪雷达</span></div>
+      <h1>今日事件情绪图景</h1>
+      <p class="dek">演示数据。用虚构公司与虚构行情展示：同一件事，散户、机构、国家/政策、媒体各自是什么态度，以及关注度处在哪个发酵阶段。</p>
+      <div class="summary-note"><strong>演示数据：虚构公司与虚构行情</strong>。所有公司、代码、价格、资金流均为虚构，仅用于验证 FinHot 的评分链路，不代表任何真实标的或真实事件。</div>
+    </div>
+    <div class="masthead-meta">
+      <div class="meta-row"><span>数据截止</span><strong>2026-11-12 15:10</strong></div>
+      <div class="meta-row"><span>模式</span><strong>演示数据</strong></div>
+      <div class="meta-row"><span>分析器</span><strong>规则分析</strong></div>
+      <div class="meta-row"><span>生成时间</span><strong>2026-11-13 00:20</strong></div>
+      <div class="mode-stamp">演示数据，非真实行情</div>
+    </div>
+  </header>
+
+  <section class="signal-strip" aria-label="今日概览">
+    <div class="signal"><span class="signal-label">事件</span><strong class="signal-value">5</strong><span class="signal-note">已归并并评分</span></div>
+    <div class="signal"><span class="signal-label">平均关注度</span><strong class="signal-value">65.6</strong><span class="signal-note">0–100</span></div>
+    <div class="signal"><span class="signal-label">高关注</span><strong class="signal-value">3</strong><span class="signal-note">≥65 分</span></div>
+    <div class="signal"><span class="signal-label">平均置信</span><strong class="signal-value">0.84</strong><span class="signal-note">证据覆盖率</span></div>
+    <div class="signal"><span class="signal-label">行情覆盖</span><strong class="signal-value">100%</strong><span class="signal-note">有行情确认的事件</span></div>
+  </section>
+
+  <main class="layout">
+    <section class="events">
+      <div class="section-head"><h2>事件评分</h2><p>按关注度 × 置信度排序 ｜ 最高：示例航空(999001)</p></div>
+      
+<article class="event">
+  <div class="event-rank"><span>01</span><em>高潮</em></div>
+  <div class="event-body">
+    <div class="event-head">
+      <div>
+        <h3>国务院常务会议部署低空经济基础设施建设</h3>
+        <div class="event-meta"><span class="meta-line">政策支持<span class="sep"></span>低空经济<span class="sep"></span>示例航空(999001)<span class="sep"></span><span class="dir-pos">强利好</span></span><span class="meta-line">4 个来源 / 4 篇材料<span class="sep"></span><span class="meta-time">11-11 19:05 → 11-11 21:10</span></span></div>
+      </div>
+      <div class="attention">
+        <div class="attention-score"><span class="num">77.7</span><span class="den">/100</span></div>
+        <div class="attention-label">关注度 很高</div>
+        <div class="ruler"><i style="left:77.7%"></i></div>
+        <div class="ruler-scale"><span>0</span><span>50</span><span>100</span></div>
+      </div>
+    </div>
+    <blockquote>国务院常务会议11月11日召开，会议指出，要加快低空经济基础设施建设，完善空域管理，推动试点城市扩围，支持通信导航监视体系建设，统筹发展和安全。 会议还研究了其他事项。</blockquote>
+    <div class="spectrum"><div class="spectrum-head"><strong>群体态度</strong><span>−1 空（绿） · 0 · +1 多（红，A股习惯）</span></div><div class="spectrum-grid"><div class="group"><div class="group-top"><span class="group-name">散户</span><span class="group-value pos-text">+0.61</span></div><div class="group-track"><span class="group-bar pos" style="width:30.3%"></span></div><div class="group-meta">置信 0.60，2 条证据</div></div><div class="group"><div class="group-top"><span class="group-name">机构</span><span class="group-value pos-text">+0.25</span></div><div class="group-track"><span class="group-bar pos" style="width:12.7%"></span></div><div class="group-meta">置信 0.95，4 条证据</div></div><div class="group"><div class="group-top"><span class="group-name">国家/政策</span><span class="group-value pos-text">+0.71</span></div><div class="group-track"><span class="group-bar pos" style="width:35.3%"></span></div><div class="group-meta">置信 0.55，1 条证据</div></div><div class="group"><div class="group-top"><span class="group-name">媒体</span><span class="group-value pos-text">+0.69</span></div><div class="group-track"><span class="group-bar pos" style="width:34.3%"></span></div><div class="group-meta">置信 0.41，1 条证据</div></div></div></div>
+    <div class="event-metrics">
+      <span><b>情绪</b>+0.51 强偏多</span>
+      <span><b>分歧</b>22.4 低</span>
+      <span><b>烈度</b>69.3</span>
+      <span><b>阶段</b>高潮</span>
+      <span><b>置信</b>0.87 高</span>
+    </div>
+    <ul class="alerts"><li class="alert warn"><span class="lvl">提示</span>散户情绪偏热（+0.61），注意拥挤与追高风险</li></ul>
+    <details class="fold" open><summary>证据链<span class="fold-count">6 条</span></summary><ul class="evidence"><li><div class="ev-head"><span class="ev-tag state">国家/政策<span class="ev-kind">文本</span></span><span class="ev-weight">权重 0.56</span></div><q>国务院常务会议11月11日召开，会议指出，要加快低空经济基础设施建设，完善空域管理，推动试点城市扩围，支持通信导航监视体系建设，统筹发展和安全。</q><div class="ev-src"><span>新闻联播</span><span>11-11 19:05</span></div></li><li><div class="ev-head"><span class="ev-tag institution">机构<span class="ev-kind">行为</span></span><span class="ev-weight">权重 0.45</span></div><q>大单+超大单净流入占成交额 +5.0%</q><div class="ev-src"><span>行情数据</span><span>11-12 15:10</span></div></li><li><div class="ev-head"><span class="ev-tag media">媒体<span class="ev-kind">文本</span></span><span class="ev-weight">权重 0.42</span></div><q>财联社11月11日电，国务院常务会议部署低空经济基础设施建设，提出完善空域管理、推动试点扩围。</q><div class="ev-src"><span>财联社</span><span>11-11 19:25</span></div></li><li><div class="ev-head"><span class="ev-tag institution">机构<span class="ev-kind">文本</span></span><span class="ev-weight">权重 0.36</span></div><q>示例航空(999001)在空管配套领域有布局，但当前估值已反映较多预期，维持中性评级。</q><div class="ev-src"><span>券商研报</span><span>11-11 21:10</span></div></li><li><div class="ev-head"><span class="ev-tag retail">散户<span class="ev-kind">行为</span></span><span class="ev-weight">权重 0.35</span></div><q>小单净流入占成交额 +8.0%</q><div class="ev-src"><span>行情数据</span><span>11-12 15:10</span></div></li><li><div class="ev-head"><span class="ev-tag institution">机构<span class="ev-kind">行为</span></span><span class="ev-weight">权重 0.30</span></div><q>机构席位净买占成交额 +3.0%</q><div class="ev-src"><span>龙虎榜</span><span>11-12 15:10</span></div></li></ul></details>
+    <details class="fold"><summary>评分构成<span class="fold-count">5 个维度</span></summary><table class="score-table"><thead><tr><th>维度</th><th>得分</th><th>权重</th></tr></thead><tbody><tr><td>信息广度 <span class="mini-bar" style="width:32.9px"></span></td><td>54.8</td><td>20%</td></tr><tr><td>材料数量 <span class="mini-bar" style="width:37.9px"></span></td><td>63.2</td><td>10%</td></tr><tr><td>新鲜度 <span class="mini-bar" style="width:34.4px"></span></td><td>57.4</td><td>10%</td></tr><tr><td>行情确认 <span class="mini-bar" style="width:53.3px"></span></td><td>88.8</td><td>45%</td></tr><tr><td>人气榜 <span class="mini-bar" style="width:58.8px"></span></td><td>98.0</td><td>15%</td></tr></tbody></table></details>
+    <details class="fold"><summary>来源<span class="fold-count">4 篇</span></summary><ol class="sources"><li><a href="https://example.com/demo/a-cctv" rel="noreferrer">国务院常务会议部署低空经济基础设施建设</a><span class="src-meta">新闻联播 / T1 官方政策 / 11-11 19:05</span></li><li><a href="https://example.com/demo/a-cls" rel="noreferrer">低空经济再迎政策催化，基础设施建设被重点提及</a><span class="src-meta">财联社 / T1.5 财经快讯 / 11-11 19:25</span></li><li><a href="https://example.com/demo/a-research" rel="noreferrer">低空经济政策点评：基建与空管环节优先受益</a><span class="src-meta">券商研报 / T2 互动/海外/研报 / 11-11 21:10</span></li><li><a href="https://example.com/demo/a-guba" rel="noreferrer">低空经济要起飞了，明天一字板？</a><span class="src-meta">东方财富股吧 / T3 情绪社区 / 11-11 20:05</span></li></ol></details>
+  </div>
+</article>
+
+
+<article class="event">
+  <div class="event-rank"><span>02</span><em>发酵</em></div>
+  <div class="event-body">
+    <div class="event-head">
+      <div>
+        <h3>英伟达财报超预期，光模块板块早盘活跃</h3>
+        <div class="event-meta"><span class="meta-line">海外映射<span class="sep"></span>光模块<span class="sep"></span>示例光电(999004)<span class="sep"></span><span class="dir-pos">强利好</span></span><span class="meta-line">4 个来源 / 4 篇材料<span class="sep"></span><span class="meta-time">11-12 06:30 → 11-12 09:00</span></span></div>
+      </div>
+      <div class="attention">
+        <div class="attention-score"><span class="num">74.1</span><span class="den">/100</span></div>
+        <div class="attention-label">关注度 很高</div>
+        <div class="ruler"><i style="left:74.1%"></i></div>
+        <div class="ruler-scale"><span>0</span><span>50</span><span>100</span></div>
+      </div>
+    </div>
+    <blockquote>财联社11月12日电，英伟达财报超预期，光模块板块早盘活跃，示例光电(999004)高开。 市场关注1.6T产品放量节奏。</blockquote>
+    <div class="spectrum"><div class="spectrum-head"><strong>群体态度</strong><span>−1 空（绿） · 0 · +1 多（红，A股习惯）</span></div><div class="spectrum-grid"><div class="group"><div class="group-top"><span class="group-name">散户</span><span class="group-value pos-text">+0.43</span></div><div class="group-track"><span class="group-bar pos" style="width:21.4%"></span></div><div class="group-meta">置信 0.64，2 条证据</div></div><div class="group"><div class="group-top"><span class="group-name">机构</span><span class="group-value pos-text">+0.49</span></div><div class="group-track"><span class="group-bar pos" style="width:24.8%"></span></div><div class="group-meta">置信 0.95，4 条证据</div></div><div class="group is-empty"><div class="group-top"><span class="group-name">国家/政策</span><span class="group-value">—</span></div><div class="group-track"></div><div class="group-meta">证据不足</div></div><div class="group"><div class="group-top"><span class="group-name">媒体</span><span class="group-value pos-text">+0.89</span></div><div class="group-track"><span class="group-bar pos" style="width:44.3%"></span></div><div class="group-meta">置信 0.95，2 条证据</div></div></div></div>
+    <div class="event-metrics">
+      <span><b>情绪</b>+0.62 强偏多</span>
+      <span><b>分歧</b>22.7 低</span>
+      <span><b>烈度</b>51.6</span>
+      <span><b>阶段</b>发酵</span>
+      <span><b>置信</b>0.82 高</span>
+    </div>
+    
+    <details class="fold"><summary>证据链<span class="fold-count">6 条</span></summary><ul class="evidence"><li><div class="ev-head"><span class="ev-tag media">媒体<span class="ev-kind">文本</span></span><span class="ev-weight">权重 0.50</span></div><q>英伟达财报超预期，光模块板块早盘活跃</q><div class="ev-src"><span>财联社</span><span>11-12 08:30</span></div></li><li><div class="ev-head"><span class="ev-tag institution">机构<span class="ev-kind">行为</span></span><span class="ev-weight">权重 0.45</span></div><q>大单+超大单净流入占成交额 +6.0%</q><div class="ev-src"><span>行情数据</span><span>11-12 15:10</span></div></li><li><div class="ev-head"><span class="ev-tag institution">机构<span class="ev-kind">文本</span></span><span class="ev-weight">权重 0.43</span></div><q>我们上调示例光电(999004)2027年盈利预测，维持买入评级。</q><div class="ev-src"><span>券商研报</span><span>11-12 08:45</span></div></li><li><div class="ev-head"><span class="ev-tag media">媒体<span class="ev-kind">文本</span></span><span class="ev-weight">权重 0.35</span></div><q>英伟达最新财报超预期，数据中心收入同比增长62%，盘后股价上涨6%。</q><div class="ev-src"><span>X 海外科技</span><span>11-12 06:30</span></div></li><li><div class="ev-head"><span class="ev-tag retail">散户<span class="ev-kind">行为</span></span><span class="ev-weight">权重 0.35</span></div><q>小单净流入占成交额 +5.0%</q><div class="ev-src"><span>行情数据</span><span>11-12 15:10</span></div></li><li><div class="ev-head"><span class="ev-tag institution">机构<span class="ev-kind">行为</span></span><span class="ev-weight">权重 0.30</span></div><q>机构席位净买占成交额 +2.0%</q><div class="ev-src"><span>龙虎榜</span><span>11-12 15:10</span></div></li></ul></details>
+    <details class="fold"><summary>评分构成<span class="fold-count">5 个维度</span></summary><table class="score-table"><thead><tr><th>维度</th><th>得分</th><th>权重</th></tr></thead><tbody><tr><td>信息广度 <span class="mini-bar" style="width:37.4px"></span></td><td>62.3</td><td>20%</td></tr><tr><td>材料数量 <span class="mini-bar" style="width:37.9px"></span></td><td>63.2</td><td>10%</td></tr><tr><td>新鲜度 <span class="mini-bar" style="width:49.1px"></span></td><td>81.8</td><td>10%</td></tr><tr><td>行情确认 <span class="mini-bar" style="width:44.3px"></span></td><td>73.8</td><td>45%</td></tr><tr><td>人气榜 <span class="mini-bar" style="width:55.8px"></span></td><td>93.0</td><td>15%</td></tr></tbody></table></details>
+    <details class="fold"><summary>来源<span class="fold-count">4 篇</span></summary><ol class="sources"><li><a href="https://example.com/demo/d-cls" rel="noreferrer">英伟达财报超预期，光模块板块早盘活跃</a><span class="src-meta">财联社 / T1.5 财经快讯 / 11-12 08:30</span></li><li><a href="https://example.com/demo/d-research" rel="noreferrer">海外算力资本开支上修，光模块需求能见度提升</a><span class="src-meta">券商研报 / T2 互动/海外/研报 / 11-12 08:45</span></li><li><a href="https://example.com/demo/d-x" rel="noreferrer">英伟达财报超预期，1.6T 光模块需求强劲</a><span class="src-meta">X 海外科技 / T2 互动/海外/研报 / 11-12 06:30</span></li><li><a href="https://example.com/demo/d-guba" rel="noreferrer">光模块永远的神，今天继续冲</a><span class="src-meta">东方财富股吧 / T3 情绪社区 / 11-12 09:00</span></li></ol></details>
+  </div>
+</article>
+
+
+<article class="event">
+  <div class="event-rank"><span>03</span><em>退潮</em></div>
+  <div class="event-body">
+    <div class="event-head">
+      <div>
+        <h3>示例材料(999003)控股股东减持计划预披露公告</h3>
+        <div class="event-meta"><span class="meta-line">股东减持<span class="sep"></span>示例材料(999003)<span class="sep"></span><span class="dir-neg">强利空</span></span><span class="meta-line">4 个来源 / 4 篇材料<span class="sep"></span><span class="meta-time">11-11 20:00 → 11-11 21:00</span></span></div>
+      </div>
+      <div class="attention">
+        <div class="attention-score"><span class="num">65.9</span><span class="den">/100</span></div>
+        <div class="attention-label">关注度 高</div>
+        <div class="ruler"><i style="left:65.9%"></i></div>
+        <div class="ruler-scale"><span>0</span><span>50</span><span>100</span></div>
+      </div>
+    </div>
+    <blockquote>示例材料公告，控股股东计划自本公告披露之日起15个交易日后的3个月内，通过集中竞价方式减持不超过公司总股本的3%。 减持原因为自身资金需求。</blockquote>
+    <div class="spectrum"><div class="spectrum-head"><strong>群体态度</strong><span>−1 空（绿） · 0 · +1 多（红，A股习惯）</span></div><div class="spectrum-grid"><div class="group"><div class="group-top"><span class="group-name">散户</span><span class="group-value neg-text">-0.56</span></div><div class="group-track"><span class="group-bar neg" style="width:28.1%"></span></div><div class="group-meta">置信 0.60，2 条证据</div></div><div class="group"><div class="group-top"><span class="group-name">机构</span><span class="group-value neg-text">-0.43</span></div><div class="group-track"><span class="group-bar neg" style="width:21.3%"></span></div><div class="group-meta">置信 0.95，4 条证据</div></div><div class="group is-empty"><div class="group-top"><span class="group-name">国家/政策</span><span class="group-value">—</span></div><div class="group-track"></div><div class="group-meta">证据不足</div></div><div class="group"><div class="group-top"><span class="group-name">媒体</span><span class="group-value neg-text">-0.89</span></div><div class="group-track"><span class="group-bar neg" style="width:44.7%"></span></div><div class="group-meta">置信 0.41，1 条证据</div></div></div></div>
+    <div class="event-metrics">
+      <span><b>情绪</b>-0.57 强偏空</span>
+      <span><b>分歧</b>19.9 低</span>
+      <span><b>烈度</b>54.2</span>
+      <span><b>阶段</b>退潮</span>
+      <span><b>置信</b>0.83 高</span>
+    </div>
+    <ul class="alerts"><li class="alert risk"><span class="lvl">风险</span>负面情绪共振，谨慎对待抄底叙事</li></ul>
+    <details class="fold"><summary>证据链<span class="fold-count">6 条</span></summary><ul class="evidence"><li><div class="ev-head"><span class="ev-tag institution">机构<span class="ev-kind">行为</span></span><span class="ev-weight">权重 0.45</span></div><q>大单+超大单净流入占成交额 -4.0%</q><div class="ev-src"><span>行情数据</span><span>11-12 15:10</span></div></li><li><div class="ev-head"><span class="ev-tag media">媒体<span class="ev-kind">文本</span></span><span class="ev-weight">权重 0.42</span></div><q>示例材料控股股东拟减持3%，估算套现约6亿元</q><div class="ev-src"><span>财联社</span><span>11-11 20:10</span></div></li><li><div class="ev-head"><span class="ev-tag institution">机构<span class="ev-kind">文本</span></span><span class="ev-weight">权重 0.36</span></div><q>示例材料(999003)减持点评：短期承压，下调至中性</q><div class="ev-src"><span>券商点评</span><span>11-11 21:00</span></div></li><li><div class="ev-head"><span class="ev-tag retail">散户<span class="ev-kind">行为</span></span><span class="ev-weight">权重 0.35</span></div><q>小单净流入占成交额 -6.0%</q><div class="ev-src"><span>行情数据</span><span>11-12 15:10</span></div></li><li><div class="ev-head"><span class="ev-tag institution">机构<span class="ev-kind">行为</span></span><span class="ev-weight">权重 0.30</span></div><q>机构席位净买占成交额 -2.0%</q><div class="ev-src"><span>龙虎榜</span><span>11-12 15:10</span></div></li><li><div class="ev-head"><span class="ev-tag retail">散户<span class="ev-kind">文本</span></span><span class="ev-weight">权重 0.19</span></div><q>完了，示例材料(999003)大股东要跑，减持3%还得了，明天跌停，赶紧挂单。</q><div class="ev-src"><span>东方财富股吧</span><span>11-11 20:25</span></div></li></ul></details>
+    <details class="fold"><summary>评分构成<span class="fold-count">5 个维度</span></summary><table class="score-table"><thead><tr><th>维度</th><th>得分</th><th>权重</th></tr></thead><tbody><tr><td>信息广度 <span class="mini-bar" style="width:34.0px"></span></td><td>56.7</td><td>20%</td></tr><tr><td>材料数量 <span class="mini-bar" style="width:37.9px"></span></td><td>63.2</td><td>10%</td></tr><tr><td>新鲜度 <span class="mini-bar" style="width:34.9px"></span></td><td>58.2</td><td>10%</td></tr><tr><td>行情确认 <span class="mini-bar" style="width:40.7px"></span></td><td>67.9</td><td>45%</td></tr><tr><td>人气榜 <span class="mini-bar" style="width:47.4px"></span></td><td>79.0</td><td>15%</td></tr></tbody></table></details>
+    <details class="fold"><summary>来源<span class="fold-count">4 篇</span></summary><ol class="sources"><li><a href="https://example.com/demo/c-notice" rel="noreferrer">示例材料(999003)控股股东减持计划预披露公告</a><span class="src-meta">巨潮资讯 / T0 法定披露 / 11-11 20:00</span></li><li><a href="https://example.com/demo/c-cls" rel="noreferrer">示例材料控股股东拟减持3%，估算套现约6亿元</a><span class="src-meta">财联社 / T1.5 财经快讯 / 11-11 20:10</span></li><li><a href="https://example.com/demo/c-research" rel="noreferrer">示例材料(999003)减持点评：短期承压，下调至中性</a><span class="src-meta">券商点评 / T2 互动/海外/研报 / 11-11 21:00</span></li><li><a href="https://example.com/demo/c-guba" rel="noreferrer">大股东减持3%，明天跌停？</a><span class="src-meta">东方财富股吧 / T3 情绪社区 / 11-11 20:25</span></li></ol></details>
+  </div>
+</article>
+
+
+<article class="event">
+  <div class="event-rank"><span>04</span><em>发酵</em></div>
+  <div class="event-body">
+    <div class="event-head">
+      <div>
+        <h3>示例软件(999005)收到交易所问询函</h3>
+        <div class="event-meta"><span class="meta-line">监管问询<span class="sep"></span>示例软件(999005)<span class="sep"></span><span class="dir-neg">强利空</span></span><span class="meta-line">5 个来源 / 5 篇材料<span class="sep"></span><span class="meta-time">11-11 19:45 → 11-11 21:00</span></span></div>
+      </div>
+      <div class="attention">
+        <div class="attention-score"><span class="num">61.2</span><span class="den">/100</span></div>
+        <div class="attention-label">关注度 高</div>
+        <div class="ruler"><i style="left:61.2%"></i></div>
+        <div class="ruler-scale"><span>0</span><span>50</span><span>100</span></div>
+      </div>
+    </div>
+    <blockquote>示例软件(999005)收到交易所问询函，问询函要求说明应收账款大幅增长、关联交易定价公允性等事项。 公司称将尽快回复。</blockquote>
+    <div class="spectrum"><div class="spectrum-head"><strong>群体态度</strong><span>−1 空（绿） · 0 · +1 多（红，A股习惯）</span></div><div class="spectrum-grid"><div class="group"><div class="group-top"><span class="group-name">散户</span><span class="group-value neg-text">-0.54</span></div><div class="group-track"><span class="group-bar neg" style="width:26.8%"></span></div><div class="group-meta">置信 0.60，2 条证据</div></div><div class="group"><div class="group-top"><span class="group-name">机构</span><span class="group-value neg-text">-0.37</span></div><div class="group-track"><span class="group-bar neg" style="width:18.7%"></span></div><div class="group-meta">置信 0.95，4 条证据</div></div><div class="group"><div class="group-top"><span class="group-name">国家/政策</span><span class="group-value neg-text">-0.79</span></div><div class="group-track"><span class="group-bar neg" style="width:39.6%"></span></div><div class="group-meta">置信 0.58，1 条证据</div></div><div class="group"><div class="group-top"><span class="group-name">媒体</span><span class="group-value neg-text">-0.90</span></div><div class="group-track"><span class="group-bar neg" style="width:45.1%"></span></div><div class="group-meta">置信 0.41，1 条证据</div></div></div></div>
+    <div class="event-metrics">
+      <span><b>情绪</b>-0.59 强偏空</span>
+      <span><b>分歧</b>23.1 低</span>
+      <span><b>烈度</b>48.3</span>
+      <span><b>阶段</b>发酵</span>
+      <span><b>置信</b>0.87 高</span>
+    </div>
+    <ul class="alerts"><li class="alert risk"><span class="lvl">风险</span>政策/监管信号偏紧（国家态度 -0.79）</li><li class="alert risk"><span class="lvl">风险</span>负面情绪共振，谨慎对待抄底叙事</li></ul>
+    <details class="fold"><summary>证据链<span class="fold-count">6 条</span></summary><ul class="evidence"><li><div class="ev-head"><span class="ev-tag state">国家/政策<span class="ev-kind">文本</span></span><span class="ev-weight">权重 0.60</span></div><q>关于示例软件(999005)的定期报告信息披露问询函</q><div class="ev-src"><span>上交所</span><span>11-11 19:45</span></div></li><li><div class="ev-head"><span class="ev-tag institution">机构<span class="ev-kind">行为</span></span><span class="ev-weight">权重 0.45</span></div><q>大单+超大单净流入占成交额 -3.0%</q><div class="ev-src"><span>行情数据</span><span>11-12 15:10</span></div></li><li><div class="ev-head"><span class="ev-tag media">媒体<span class="ev-kind">文本</span></span><span class="ev-weight">权重 0.42</span></div><q>财联社11月11日电，示例软件(999005)收问询函，涉及应收账款与关联交易，市场担忧财务质量。</q><div class="ev-src"><span>财联社</span><span>11-11 20:05</span></div></li><li><div class="ev-head"><span class="ev-tag institution">机构<span class="ev-kind">文本</span></span><span class="ev-weight">权重 0.36</span></div><q>问询函指向财务质量，短期风险上升，建议回避，等待公司回复后再评估。</q><div class="ev-src"><span>券商点评</span><span>11-11 21:00</span></div></li><li><div class="ev-head"><span class="ev-tag retail">散户<span class="ev-kind">行为</span></span><span class="ev-weight">权重 0.35</span></div><q>小单净流入占成交额 -5.0%</q><div class="ev-src"><span>行情数据</span><span>11-12 15:10</span></div></li><li><div class="ev-head"><span class="ev-tag institution">机构<span class="ev-kind">行为</span></span><span class="ev-weight">权重 0.30</span></div><q>机构席位净买占成交额 -1.0%</q><div class="ev-src"><span>龙虎榜</span><span>11-12 15:10</span></div></li></ul></details>
+    <details class="fold"><summary>评分构成<span class="fold-count">5 个维度</span></summary><table class="score-table"><thead><tr><th>维度</th><th>得分</th><th>权重</th></tr></thead><tbody><tr><td>信息广度 <span class="mini-bar" style="width:40.4px"></span></td><td>67.4</td><td>20%</td></tr><tr><td>材料数量 <span class="mini-bar" style="width:42.8px"></span></td><td>71.3</td><td>10%</td></tr><tr><td>新鲜度 <span class="mini-bar" style="width:34.7px"></span></td><td>57.8</td><td>10%</td></tr><tr><td>行情确认 <span class="mini-bar" style="width:35.3px"></span></td><td>58.8</td><td>45%</td></tr><tr><td>人气榜 <span class="mini-bar" style="width:33.6px"></span></td><td>56.0</td><td>15%</td></tr></tbody></table></details>
+    <details class="fold"><summary>来源<span class="fold-count">5 篇</span></summary><ol class="sources"><li><a href="https://example.com/demo/e-notice" rel="noreferrer">示例软件(999005)收到交易所问询函</a><span class="src-meta">巨潮资讯 / T0 法定披露 / 11-11 19:50</span></li><li><a href="https://example.com/demo/e-exchange" rel="noreferrer">关于示例软件(999005)的定期报告信息披露问询函</a><span class="src-meta">上交所 / T1 官方政策 / 11-11 19:45</span></li><li><a href="https://example.com/demo/e-cls" rel="noreferrer">示例软件收问询函，涉及应收账款与关联交易</a><span class="src-meta">财联社 / T1.5 财经快讯 / 11-11 20:05</span></li><li><a href="https://example.com/demo/e-research" rel="noreferrer">示例软件(999005)问询函点评：短期建议回避</a><span class="src-meta">券商点评 / T2 互动/海外/研报 / 11-11 21:00</span></li><li><a href="https://example.com/demo/e-guba" rel="noreferrer">问询函来了，明天要崩？</a><span class="src-meta">东方财富股吧 / T3 情绪社区 / 11-11 20:20</span></li></ol></details>
+  </div>
+</article>
+
+
+<article class="event">
+  <div class="event-rank"><span>05</span><em>发酵</em></div>
+  <div class="event-body">
+    <div class="event-head">
+      <div>
+        <h3>示例智造(999002)关于签订日常经营重大合同的公告</h3>
+        <div class="event-meta"><span class="meta-line">重大合同<span class="sep"></span>示例智造(999002)<span class="sep"></span><span class="dir-pos">强利好</span></span><span class="meta-line">4 个来源 / 4 篇材料<span class="sep"></span><span class="meta-time">11-11 19:40 → 11-12 09:30</span></span></div>
+      </div>
+      <div class="attention">
+        <div class="attention-score"><span class="num">49.0</span><span class="den">/100</span></div>
+        <div class="attention-label">关注度 中</div>
+        <div class="ruler"><i style="left:49.0%"></i></div>
+        <div class="ruler-scale"><span>0</span><span>50</span><span>100</span></div>
+      </div>
+    </div>
+    <blockquote>示例智造11月11日晚间公告，公司与某大型能源集团签订设备采购合同，合同金额5.2亿元，约占公司2025年度经审计营业收入的32%。 合同履行期限为2026年12月至2027年12月。</blockquote>
+    <div class="spectrum"><div class="spectrum-head"><strong>群体态度</strong><span>−1 空（绿） · 0 · +1 多（红，A股习惯）</span></div><div class="spectrum-grid"><div class="group"><div class="group-top"><span class="group-name">散户</span><span class="group-value neg-text">-0.27</span></div><div class="group-track"><span class="group-bar neg" style="width:13.5%"></span></div><div class="group-meta">置信 0.64，2 条证据</div></div><div class="group"><div class="group-top"><span class="group-name">机构</span><span class="group-value pos-text">+0.38</span></div><div class="group-track"><span class="group-bar pos" style="width:18.8%"></span></div><div class="group-meta">置信 0.95，4 条证据</div></div><div class="group is-empty"><div class="group-top"><span class="group-name">国家/政策</span><span class="group-value">—</span></div><div class="group-track"></div><div class="group-meta">证据不足</div></div><div class="group"><div class="group-top"><span class="group-name">媒体</span><span class="group-value pos-text">+0.64</span></div><div class="group-track"><span class="group-bar pos" style="width:32.0%"></span></div><div class="group-meta">置信 0.41，1 条证据</div></div></div></div>
+    <div class="event-metrics">
+      <span><b>情绪</b>+0.22 偏多</span>
+      <span><b>分歧</b>39.2 中</span>
+      <span><b>烈度</b>33.9</span>
+      <span><b>阶段</b>发酵</span>
+      <span><b>置信</b>0.83 高</span>
+    </div>
+    <ul class="alerts"><li class="alert warn"><span class="lvl">提示</span>散户与机构态度明显背离，分歧可能放大波动</li><li class="alert warn"><span class="lvl">提示</span>机构偏多而散户偏空，注意信息来源差异</li></ul>
+    <details class="fold"><summary>证据链<span class="fold-count">6 条</span></summary><ul class="evidence"><li><div class="ev-head"><span class="ev-tag institution">机构<span class="ev-kind">行为</span></span><span class="ev-weight">权重 0.45</span></div><q>大单+超大单净流入占成交额 +3.0%</q><div class="ev-src"><span>行情数据</span><span>11-12 15:10</span></div></li><li><div class="ev-head"><span class="ev-tag institution">机构<span class="ev-kind">文本</span></span><span class="ev-weight">权重 0.43</span></div><q>我们上调2027年收入预测，但合同执行周期较长，维持增持评级。</q><div class="ev-src"><span>券商研报</span><span>11-12 09:10</span></div></li><li><div class="ev-head"><span class="ev-tag media">媒体<span class="ev-kind">文本</span></span><span class="ev-weight">权重 0.42</span></div><q>该合同预计将对未来业绩产生积极影响。</q><div class="ev-src"><span>财联社</span><span>11-11 19:45</span></div></li><li><div class="ev-head"><span class="ev-tag retail">散户<span class="ev-kind">行为</span></span><span class="ev-weight">权重 0.35</span></div><q>小单净流入占成交额 -1.0%</q><div class="ev-src"><span>行情数据</span><span>11-12 15:10</span></div></li><li><div class="ev-head"><span class="ev-tag institution">机构<span class="ev-kind">行为</span></span><span class="ev-weight">权重 0.30</span></div><q>机构席位净买占成交额 +0.0%</q><div class="ev-src"><span>龙虎榜</span><span>11-12 15:10</span></div></li><li><div class="ev-head"><span class="ev-tag retail">散户<span class="ev-kind">文本</span></span><span class="ev-weight">权重 0.23</span></div><q>这个合同一般吧，今天也没涨停</q><div class="ev-src"><span>东方财富股吧</span><span>11-12 09:30</span></div></li></ul></details>
+    <details class="fold"><summary>评分构成<span class="fold-count">5 个维度</span></summary><table class="score-table"><thead><tr><th>维度</th><th>得分</th><th>权重</th></tr></thead><tbody><tr><td>信息广度 <span class="mini-bar" style="width:36.8px"></span></td><td>61.4</td><td>20%</td></tr><tr><td>材料数量 <span class="mini-bar" style="width:37.9px"></span></td><td>63.2</td><td>10%</td></tr><tr><td>新鲜度 <span class="mini-bar" style="width:42.5px"></span></td><td>70.8</td><td>10%</td></tr><tr><td>行情确认 <span class="mini-bar" style="width:28.5px"></span></td><td>47.5</td><td>45%</td></tr><tr><td>人气榜 <span class="mini-bar" style="width:7.8px"></span></td><td>13.0</td><td>15%</td></tr></tbody></table></details>
+    <details class="fold"><summary>来源<span class="fold-count">4 篇</span></summary><ol class="sources"><li><a href="https://example.com/demo/b-notice" rel="noreferrer">示例智造(999002)关于签订日常经营重大合同的公告</a><span class="src-meta">巨潮资讯 / T0 法定披露 / 11-11 19:40</span></li><li><a href="https://example.com/demo/b-cls" rel="noreferrer">示例智造签订5.2亿元设备合同，占去年营收32%</a><span class="src-meta">财联社 / T1.5 财经快讯 / 11-11 19:45</span></li><li><a href="https://example.com/demo/b-research" rel="noreferrer">示例智造(999002)合同落地，订单能见度提升</a><span class="src-meta">券商研报 / T2 互动/海外/研报 / 11-12 09:10</span></li><li><a href="https://example.com/demo/b-guba" rel="noreferrer">这个合同一般吧，今天也没涨停</a><span class="src-meta">东方财富股吧 / T3 情绪社区 / 11-12 09:30</span></li></ol></details>
+  </div>
+</article>
+
+    </section>
+    
+<aside class="sidebar">
+  <section class="side-block">
+    <h2>今日读法</h2>
+    <ul class="reading-list"><li>共 5 个事件，平均关注度 65.6；3 个达到高关注（≥65）。阶段：发酵 3、高潮 1、退潮 1。</li><li>关注度最高：示例航空(999001)，77.7 分，阶段为高潮。</li><li>分歧最大：示例智造(999002)关于签订日常经营重大合…，分歧度 39.2。</li><li>国家/政策态度最负：示例软件(999005)（-0.79）。</li><li>先看阶段与分歧，再看关注度；高关注不等于可买。</li></ul>
+  </section>
+  <section class="side-block">
+    <h2>群体中位数</h2>
+    <table class="group-table"><thead><tr><th>群体</th><th>中位</th><th>解读</th></tr></thead><tbody><tr><td>散户</td><td class="neg-text">-0.27</td><td>偏空</td></tr><tr><td>机构</td><td class="pos-text">+0.25</td><td>偏多</td></tr><tr><td>国家/政策</td><td class="">-0.04</td><td>中性</td></tr><tr><td>媒体</td><td class="pos-text">+0.64</td><td>强偏多</td></tr></tbody></table>
+    <p class="small" style="margin-top:8px;color:var(--ink-3);font-size:10.5px;">跨事件中位数，不按证据量加权。</p>
+  </section>
+  <section class="side-block">
+    <h2>风险雷达</h2>
+    <ul class="risk-list"><li><span class="risk-title">示例材料(999003)</span><span class="risk-level">风险</span> <span class="risk-text">负面情绪共振，谨慎对待抄底叙事</span></li><li><span class="risk-title">示例软件(999005)</span><span class="risk-level">风险</span> <span class="risk-text">政策/监管信号偏紧（国家态度 -0.79）</span></li><li><span class="risk-title">示例航空(999001)</span><span class="risk-level">提示</span> <span class="risk-text">散户情绪偏热（+0.61），注意拥挤与追高风险</span></li><li><span class="risk-title">示例智造(999002)</span><span class="risk-level">提示</span> <span class="risk-text">散户与机构态度明显背离，分歧可能放大波动</span></li></ul>
+  </section>
+  <section class="side-block method">
+    <h2>口径</h2>
+    <p>关注度 = 信息广度 20% + 材料数量 10% + 新鲜度 10% + 行情确认 45% + 人气榜 15%；缺失字段按可用项重新归一化。</p>
+    <p>群体态度 = 文本证据与行情行为证据的加权平均；没有证据的群体显示“—”，不自动填 0。</p>
+    <p class="small">来源覆盖不是全网人数；情绪社区可能有水军与噪声；资金流是行为代理，不是真实席位；LLM 可能误读措辞。所有分数都不构成投资建议。</p>
+  </section>
+</aside>
+
+  </main>
+
+  <footer>
+    <span>FinHot 个人研究工具</span><span>不构成投资建议</span>
+    <span>材料 22 篇 ｜ 分析 22 篇 ｜ 事件 5 个 ｜ 生成 2026-11-13 00:20</span>
+  </footer>
+  
+</div>
+</body>
+</html>

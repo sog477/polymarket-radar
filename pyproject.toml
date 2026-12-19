@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "finhot"
+version = "0.1.0"
+description = "FinHot：A 股金融事件的关注度与群体情绪评分系统"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "FinHot" }]
+dependencies = []
+
+[project.optional-dependencies]
+live = [
+  "akshare>=1.16",
+  "pandas>=2.0",
+]
+dev = [
+  "pytest>=8",
+]
+
+[project.scripts]
+finhot = "finhot.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["finhot*", "polymarket_radar*"]
+
+[tool.setuptools.package-data]
+finhot = ["data/*.json"]

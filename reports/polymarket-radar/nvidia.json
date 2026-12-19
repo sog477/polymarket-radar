@@ -1,0 +1,3067 @@
+{
+  "case_id": "nvidia",
+  "title": "NVIDIA / Jensen Huang：低赔率集中买入（2026-11-23）",
+  "generated_at": "2026-12-18T17:49:42.985899Z",
+  "market": {
+    "condition_id": "0x27748e74503ff93d998d1e857980c43eca77c38efd61f642dd43d41a18525250",
+    "question": "Will Jensen Huang rejoin NVIDIA by December 31, 2026?",
+    "slug": "will-jensen-huang-rejoin-nvidia-by-december-31-2026",
+    "event_slug": "jensen-huang-rejoins-nvidia-byptptpt",
+    "outcomes": [
+      "Yes",
+      "No"
+    ],
+    "token_ids": [
+      "4872670756822880674944283038882529075210700927252109488954070437890542145542",
+      "99515425688162145433015537697061766068227910832727697250207811996495663573106"
+    ],
+    "volume": 5678330.221672999,
+    "liquidity": 0.0,
+    "end_date": "2027-01-01T04:59:00Z",
+    "closed": true,
+    "uma_status": "resolved",
+    "resolved_by": "0x65070BE91477460D8A7AeEb94ef92fe056C2f2A7",
+    "question_id": "0x7f948f6d1fc6b96f7c6b7eeaa2063ee21e04c66f643084d6736f777af23a33ca",
+    "created_at": "2026-11-12T21:16:47.864639Z",
+    "description": "On November 12, 2026, NVIDIA announced that Jensen Huang had resigned as its President, Chief Executive Officer, and a member of its Board of Directors, effective immediately.\n\nThis market will resolve to “Yes” if Jensen Huang is officially announced as accepting or beginning a formal role within the corporate or governance structure of NVIDIA between market creation and the specified date, 11:59 PM ET. Otherwise, this market will resolve to “No.”\n\nQualifying roles include employment, executive, officer, director, formal advisory, or governance positions at NVIDIA, including on an interim or acting basis and membership in a body formally responsible for governing or overseeing the company. A role within a subsidiary or controlled entity of NVIDIA will also qualify.\n\nMerely holding or trading NVIDIA shares, voting as a shareholder, entering into a commercial or research partnership with NVIDIA, informally advising, appearing at NVIDIA events, or receiving an honorary or emeritus title will not qualify unless Jensen Huang also accepts or begins a formal role within NVIDIA’s corporate or governance structure.\n\nAn official announcement that Jensen Huang has accepted a qualifying role will be sufficient, regardless of when he formally begins serving in that role.\n\nThe primary resolution source will be official information from NVIDIA (including its filings with the U.S. Securities and Exchange Commission) or Jensen Huang; however, a consensus of credible reporting may also be used.",
+    "outcome_prices": [
+      1.0,
+      0.0
+    ]
+  },
+  "alert": {
+    "alert_id": "4674c5e842e92727aef8",
+    "wallet": "0xdf8616e18da2ad636713f4bf4367794e810606bb",
+    "wallet_name": "ljhggk",
+    "condition_id": "0x27748e74503ff93d998d1e857980c43eca77c38efd61f642dd43d41a18525250",
+    "token_id": "4872670756822880674944283038882529075210700927252109488954070437890542145542",
+    "market": "Will Jensen Huang rejoin NVIDIA by December 31, 2026?",
+    "slug": "will-jensen-huang-rejoin-nvidia-by-december-31-2026",
+    "outcome": "Yes",
+    "score": 71,
+    "trade_count": 5,
+    "shares": 71568.22149,
+    "notional": 4651.934396865122,
+    "vwap": 0.06500000000021129,
+    "concentration": 0.7415603603604302,
+    "observed_age_hours": 81.49111111111111,
+    "history_complete": true,
+    "first_seen_at": 1795107532,
+    "window_start_at": 1795396751,
+    "first_alert_at": 1795396751,
+    "as_of": 1795400900,
+    "transaction_hashes": [
+      "0x1baba00d7edd922917612667b4e24f1fe0dc170f63d0eea70c3a032f723f5839",
+      "0x8175a6af1f58e2f12fe51537ff191aacb833642860359627bb45e216a037a3de",
+      "0x3d047e14e0c459766a70dda3d11921fe5cfefd5202377e15e633ec2879be7418",
+      "0x8c19f3c106e942cf4400c29c5781624a2f755f1ad13a47f49f114115818d1d8c",
+      "0xd59a9a53a0b6d7e747b4cc0aff24d476a1c0ab290c6c33d5402c10f2cdd9dce5"
+    ],
+    "reasons": [
+      "同方向买入 5 笔，金额 4651.93 USDC",
+      "成交均价 0.0650，属于低赔率一侧",
+      "该钱包已观察成交额中 74.2% 集中在此市场",
+      "首笔已观察成交距信号 81.5 小时"
+    ],
+    "caveats": [
+      "规则异常信号，不代表内幕交易或地址身份判断",
+      "未计算历史订单簿吸收比例，也未使用公告时间作为买入后的标签"
+    ],
+    "kind": "accumulation",
+    "first_seen_at_utc": "2026-11-19T16:58:52Z",
+    "window_start_at_utc": "2026-11-23T01:19:11Z",
+    "first_alert_at_utc": "2026-11-23T01:19:11Z",
+    "as_of_utc": "2026-11-23T02:28:20Z",
+    "market_url": "https://polymarket.com/market/will-jensen-huang-rejoin-nvidia-by-december-31-2026",
+    "wallet_url": "https://polygonscan.com/address/0xdf8616e18da2ad636713f4bf4367794e810606bb"
+  },
+  "profile": {
+    "wallet": "0xdf8616e18da2ad636713f4bf4367794e810606bb",
+    "name": "ljhggk",
+    "proxy_kind": "minimal_proxy",
+    "signer": "0x3e0f9ada318fa8753a956a5074272e0279665953",
+    "signer_tx_count": 0,
+    "signer_balance_wei": 0,
+    "signer_has_code": false,
+    "proxy_created_at": null,
+    "first_trade_at": 1795107532,
+    "first_funding_at": 1795047310,
+    "observed_age_hours": 81.49111111111111,
+    "funding_age_hours": 98.21944444444445,
+    "total_turnover": 8929.072270862454,
+    "target_turnover": 6621.446050865085,
+    "target_concentration": 0.7415603603604302,
+    "market_count": 3,
+    "trade_count": 49,
+    "pusd_balance": 99373.111083,
+    "position_value": 65412.6758,
+    "target_position_size": null,
+    "target_position_value": null,
+    "realized_pnl": 0.0,
+    "wallet_url": "https://polygonscan.com/address/0xdf8616e18da2ad636713f4bf4367794e810606bb",
+    "signer_url": "https://polygonscan.com/address/0x3e0f9ada318fa8753a956a5074272e0279665953"
+  },
+  "funding": {
+    "wallet": "0xdf8616e18da2ad636713f4bf4367794e810606bb",
+    "proxy_kind": "minimal_proxy",
+    "signer": "0x3e0f9ada318fa8753a956a5074272e0279665953",
+    "signer_tx_count": 0,
+    "signer_balance_wei": 0,
+    "signer_has_code": false,
+    "pusd_balance": 99373.111083,
+    "hops": [
+      {
+        "timestamp": 1795047304,
+        "chain": "Polygon",
+        "kind": "transfer",
+        "from_address": "0xf70da97812cb96acdf810712aa562db8dfa3dbef",
+        "to_address": "0x23795e8d100cb9f83a87ef6d4da3d2a92dc4be25",
+        "asset": "USDC.e",
+        "amount": 63.999847,
+        "tx_hash": "0x079106ebf2d0507636498593088ff0a84dbeacffbfdc1be96a5544f79d3a0014",
+        "block_number": 97561223,
+        "note": "铸造前稳定币转入 Polymarket 存款地址",
+        "url": "https://polygonscan.com/tx/0x079106ebf2d0507636498593088ff0a84dbeacffbfdc1be96a5544f79d3a0014",
+        "timestamp_utc": "2026-11-19T00:15:04Z"
+      },
+      {
+        "timestamp": 1795047310,
+        "chain": "Polygon",
+        "kind": "deposit",
+        "from_address": "0x23795e8d100cb9f83a87ef6d4da3d2a92dc4be25",
+        "to_address": "0xc011a7e12a19f7b1f670d46f03b03f3342e82dfb",
+        "asset": "USDC.e",
+        "amount": 63.999847,
+        "tx_hash": "0xe148dc9968ac4af5a04cacbf6f02351b5396962ab24123375baff2901e8cdfdd",
+        "block_number": 97561227,
+        "note": "存款地址向 pUSD 合约存入 USDC.e（铸造交易内）",
+        "url": "https://polygonscan.com/tx/0xe148dc9968ac4af5a04cacbf6f02351b5396962ab24123375baff2901e8cdfdd",
+        "timestamp_utc": "2026-11-19T00:15:10Z"
+      },
+      {
+        "timestamp": 1795047310,
+        "chain": "Polygon",
+        "kind": "mint",
+        "from_address": "0x0000000000000000000000000000000000000000",
+        "to_address": "0xdf8616e18da2ad636713f4bf4367794e810606bb",
+        "asset": "pUSD",
+        "amount": 63.999847,
+        "tx_hash": "0xe148dc9968ac4af5a04cacbf6f02351b5396962ab24123375baff2901e8cdfdd",
+        "block_number": 97561227,
+        "note": "pUSD 铸造到 Polymarket 代理钱包",
+        "url": "https://polygonscan.com/tx/0xe148dc9968ac4af5a04cacbf6f02351b5396962ab24123375baff2901e8cdfdd",
+        "timestamp_utc": "2026-11-19T00:15:10Z"
+      },
+      {
+        "timestamp": 1795109554,
+        "chain": "Polygon",
+        "kind": "transfer",
+        "from_address": "0xf70da97812cb96acdf810712aa562db8dfa3dbef",
+        "to_address": "0x23795e8d100cb9f83a87ef6d4da3d2a92dc4be25",
+        "asset": "USDC.e",
+        "amount": 13361.12915,
+        "tx_hash": "0x777d51ec8ef25e7b1cae69821ea3ccc1fd222357db8031419b3cbc41d458b970",
+        "block_number": 97602723,
+        "note": "铸造前稳定币转入 Polymarket 存款地址",
+        "url": "https://polygonscan.com/tx/0x777d51ec8ef25e7b1cae69821ea3ccc1fd222357db8031419b3cbc41d458b970",
+        "timestamp_utc": "2026-11-19T17:32:34Z"
+      },
+      {
+        "timestamp": 1795109560,
+        "chain": "Polygon",
+        "kind": "deposit",
+        "from_address": "0x23795e8d100cb9f83a87ef6d4da3d2a92dc4be25",
+        "to_address": "0xc011a7e12a19f7b1f670d46f03b03f3342e82dfb",
+        "asset": "USDC.e",
+        "amount": 13361.12915,
+        "tx_hash": "0x40ee5220c74ce66bf4c9a64c603bea8b4e99422da3ccc763d4ce9336dacb1a71",
+        "block_number": 97602727,
+        "note": "存款地址向 pUSD 合约存入 USDC.e（铸造交易内）",
+        "url": "https://polygonscan.com/tx/0x40ee5220c74ce66bf4c9a64c603bea8b4e99422da3ccc763d4ce9336dacb1a71",
+        "timestamp_utc": "2026-11-19T17:32:40Z"
+      },
+      {
+        "timestamp": 1795109560,
+        "chain": "Polygon",
+        "kind": "mint",
+        "from_address": "0x0000000000000000000000000000000000000000",
+        "to_address": "0xdf8616e18da2ad636713f4bf4367794e810606bb",
+        "asset": "pUSD",
+        "amount": 13361.12915,
+        "tx_hash": "0x40ee5220c74ce66bf4c9a64c603bea8b4e99422da3ccc763d4ce9336dacb1a71",
+        "block_number": 97602727,
+        "note": "pUSD 铸造到 Polymarket 代理钱包",
+        "url": "https://polygonscan.com/tx/0x40ee5220c74ce66bf4c9a64c603bea8b4e99422da3ccc763d4ce9336dacb1a71",
+        "timestamp_utc": "2026-11-19T17:32:40Z"
+      },
+      {
+        "timestamp": 1795132813,
+        "chain": "Polygon",
+        "kind": "transfer",
+        "from_address": "0x2c2795ea295d5eb51f9121b728ed2ea4e936a709",
+        "to_address": "0xdf8616e18da2ad636713f4bf4367794e810606bb",
+        "asset": "pUSD",
+        "amount": 1.2243,
+        "tx_hash": "0x58c5c09f4cb323b1b5ac98895129a5c53a3a77bd6694771e4c1fe8d3d772cbc4",
+        "block_number": 97618229,
+        "note": "pUSD 转入（0x2c2795ea295d5eb51f9121b728ed2ea4e936a709）",
+        "url": "https://polygonscan.com/tx/0x58c5c09f4cb323b1b5ac98895129a5c53a3a77bd6694771e4c1fe8d3d772cbc4",
+        "timestamp_utc": "2026-11-20T00:00:13Z"
+      },
+      {
+        "timestamp": 1795135523,
+        "chain": "Polygon",
+        "kind": "transfer",
+        "from_address": "0xfdb1b8dc7f5789a0c9a398026585b8b10fba5507",
+        "to_address": "0xdf8616e18da2ad636713f4bf4367794e810606bb",
+        "asset": "pUSD",
+        "amount": 10.6735,
+        "tx_hash": "0x1abeb210fb787851700a9ef8713496f0686c83c2398d42213e21490289f774b4",
+        "block_number": 97620036,
+        "note": "pUSD 转入（0xfdb1b8dc7f5789a0c9a398026585b8b10fba5507）",
+        "url": "https://polygonscan.com/tx/0x1abeb210fb787851700a9ef8713496f0686c83c2398d42213e21490289f774b4",
+        "timestamp_utc": "2026-11-20T00:45:23Z"
+      },
+      {
+        "timestamp": 1795219216,
+        "chain": "Polygon",
+        "kind": "transfer",
+        "from_address": "0x2c2795ea295d5eb51f9121b728ed2ea4e936a709",
+        "to_address": "0xdf8616e18da2ad636713f4bf4367794e810606bb",
+        "asset": "pUSD",
+        "amount": 4.2355,
+        "tx_hash": "0x3c5678e16498e22456d4e988ffd27477c06409bad700778b9c4a88839ef5cb85",
+        "block_number": 97675831,
+        "note": "pUSD 转入（0x2c2795ea295d5eb51f9121b728ed2ea4e936a709）",
+        "url": "https://polygonscan.com/tx/0x3c5678e16498e22456d4e988ffd27477c06409bad700778b9c4a88839ef5cb85",
+        "timestamp_utc": "2026-11-21T00:00:16Z"
+      },
+      {
+        "timestamp": 1795221908,
+        "chain": "Polygon",
+        "kind": "transfer",
+        "from_address": "0xfdb1b8dc7f5789a0c9a398026585b8b10fba5507",
+        "to_address": "0xdf8616e18da2ad636713f4bf4367794e810606bb",
+        "asset": "pUSD",
+        "amount": 32.9,
+        "tx_hash": "0xa1184eae259bfde169a2eb6df2deaa05e9034e7a0229f45442b5ba573238a47e",
+        "block_number": 97677626,
+        "note": "pUSD 转入（0xfdb1b8dc7f5789a0c9a398026585b8b10fba5507）",
+        "url": "https://polygonscan.com/tx/0xa1184eae259bfde169a2eb6df2deaa05e9034e7a0229f45442b5ba573238a47e",
+        "timestamp_utc": "2026-11-21T00:45:08Z"
+      }
+    ],
+    "deposit_addresses": [
+      "0x23795e8d100cb9f83a87ef6d4da3d2a92dc4be25"
+    ],
+    "relay_used": false,
+    "mint_count": 2,
+    "other_inflow_count": 4,
+    "origin_summary": "Relay 求解器交付 USDC.e → Polymarket 存款地址 → pUSD 铸造 → 代理钱包（源链未验证）",
+    "caveats": [
+      "公共 RPC 无历史归档状态：无法查询代理合约部署区块/部署时间；只能用首笔链上入金时间近似账户链上年龄",
+      "另有 4 笔非铸造 pUSD 转入（如奖励/返佣），未计入资金主路径"
+    ]
+  },
+  "order_flow": {
+    "signal_window": {
+      "fills": 5,
+      "wallets": 1,
+      "shares": 71568.22149,
+      "notional": 4651.934396865122,
+      "vwap": 0.06500000000021129
+    },
+    "pre_signal_hour": {
+      "window": [
+        1795393151,
+        1795396751
+      ],
+      "window_utc": [
+        "2026-11-23T00:19:11Z",
+        "2026-11-23T01:19:11Z"
+      ],
+      "buys": {
+        "fills": 18,
+        "wallets": 9,
+        "shares": 9145.869856,
+        "notional": 643.7673549487465,
+        "vwap": 0.070388860227047
+      },
+      "sells": {
+        "fills": 3,
+        "wallets": 2,
+        "shares": 60.06,
+        "notional": 4.26531,
+        "vwap": 0.07101748251748252
+      },
+      "top_buy_wallets": [
+        {
+          "wallet": "0x5b6331e7ff0831a3fe2ed12004747db1a9c911a4",
+          "name": "neutralwave23",
+          "notional": 381.74463495,
+          "shares": 5453.494785,
+          "price": 0.07,
+          "timestamp": 1795396448,
+          "tx_hash": "0x51638688309cee3e45158511cfb6efd4d0c400a8d9a24e5a32df3f6a2686af85"
+        },
+        {
+          "wallet": "0x042fce31a86487eb8316bc7c8ef17d3806bae743",
+          "name": "erichsu",
+          "notional": 71.0,
+          "shares": 1000.0,
+          "price": 0.071,
+          "timestamp": 1795393852,
+          "tx_hash": "0xda67b5635b4d0a34a4af031741ffdebe2b327f55407e9654da1375ec8b5db0a2"
+        },
+        {
+          "wallet": "0x5bcd012df905647463ab8e21b4f13a60cf07fa31",
+          "name": "HoshinoAI",
+          "notional": 35.72152,
+          "shares": 503.12,
+          "price": 0.071,
+          "timestamp": 1795396448,
+          "tx_hash": "0x51638688309cee3e45158511cfb6efd4d0c400a8d9a24e5a32df3f6a2686af85"
+        },
+        {
+          "wallet": "0x7a01054fe4887dfce3b349b65da74990d38a9da7",
+          "name": "0x7a01054Fe4887dfce3B349b65da74990D38A9Da7-1774506659306",
+          "notional": 35.5,
+          "shares": 500.0,
+          "price": 0.071,
+          "timestamp": 1795394468,
+          "tx_hash": "0x4a688d6b7aeb40f7599f15c48453698b0db25b6a283e7dce2fdc70de4bea55a7"
+        },
+        {
+          "wallet": "0x4580c60b08df5577615bc34a1d1902ea7b88d2a9",
+          "name": "newstartA10",
+          "notional": 35.5,
+          "shares": 500.0,
+          "price": 0.071,
+          "timestamp": 1795395839,
+          "tx_hash": "0x92df6eb6bf325f13fed050f0dd2e3cab0c7ac080060bd63e2b6155db55a39f95"
+        }
+      ]
+    },
+    "during_signal_window": {
+      "window": [
+        1795396751,
+        1795400901
+      ],
+      "window_utc": [
+        "2026-11-23T01:19:11Z",
+        "2026-11-23T02:28:21Z"
+      ],
+      "buys": {
+        "fills": 29,
+        "wallets": 12,
+        "shares": 6176.347968,
+        "notional": 418.13703304261185,
+        "vwap": 0.06769972080734488
+      },
+      "sells": {
+        "fills": 3,
+        "wallets": 3,
+        "shares": 1026.407247,
+        "notional": 70.818000043,
+        "vwap": 0.06899600548416626
+      },
+      "top_buy_wallets": [
+        {
+          "wallet": "0x744f7d1ed4d35d057838d03a345fba1c4a65ebcb",
+          "name": "Tedweeboo",
+          "notional": 121.41000004773488,
+          "shares": 1763.007247,
+          "price": 0.068865287,
+          "timestamp": 1795397848,
+          "tx_hash": "0x058f9fda31ae2eeaadfd60c226a199f4943ef3c541feb5d5952a121aeb1e0b1b"
+        },
+        {
+          "wallet": "0x5bcd012df905647463ab8e21b4f13a60cf07fa31",
+          "name": "HoshinoAI",
+          "notional": 35.2569,
+          "shares": 503.67,
+          "price": 0.07,
+          "timestamp": 1795396751,
+          "tx_hash": "0x1baba00d7edd922917612667b4e24f1fe0dc170f63d0eea70c3a032f723f5839"
+        },
+        {
+          "wallet": "0x5bcd012df905647463ab8e21b4f13a60cf07fa31",
+          "name": "HoshinoAI",
+          "notional": 33.55494,
+          "shares": 500.82,
+          "price": 0.067,
+          "timestamp": 1795398530,
+          "tx_hash": "0x8175a6af1f58e2f12fe51537ff191aacb833642860359627bb45e216a037a3de"
+        },
+        {
+          "wallet": "0x5bcd012df905647463ab8e21b4f13a60cf07fa31",
+          "name": "HoshinoAI",
+          "notional": 33.1518,
+          "shares": 502.3,
+          "price": 0.066,
+          "timestamp": 1795398871,
+          "tx_hash": "0x8c19f3c106e942cf4400c29c5781624a2f755f1ad13a47f49f114115818d1d8c"
+        },
+        {
+          "wallet": "0x5bcd012df905647463ab8e21b4f13a60cf07fa31",
+          "name": "HoshinoAI",
+          "notional": 33.01056,
+          "shares": 500.16,
+          "price": 0.066,
+          "timestamp": 1795400900,
+          "tx_hash": "0xd59a9a53a0b6d7e747b4cc0aff24d476a1c0ab290c6c33d5402c10f2cdd9dce5"
+        }
+      ]
+    },
+    "post_signal_hour": {
+      "window": [
+        1795400900,
+        1795404500
+      ],
+      "window_utc": [
+        "2026-11-23T02:28:20Z",
+        "2026-11-23T03:28:20Z"
+      ],
+      "buys": {
+        "fills": 30,
+        "wallets": 24,
+        "shares": 43720.771189,
+        "notional": 3168.0943470886214,
+        "vwap": 0.07246199600170143
+      },
+      "sells": {
+        "fills": 26,
+        "wallets": 7,
+        "shares": 3593.317648,
+        "notional": 258.53637999782353,
+        "vwap": 0.07194921388086076
+      },
+      "top_buy_wallets": [
+        {
+          "wallet": "0xa9e133fc78fb401eab65608f2a1b839158a8ac57",
+          "name": "Mork1e",
+          "notional": 946.1099999149922,
+          "shares": 13123.2688,
+          "price": 0.0720940807,
+          "timestamp": 1795403633,
+          "tx_hash": "0x86bab4db48af98f812c97cdfd91759a6d62289ca0274a6764edb3d709be95c6f"
+        },
+        {
+          "wallet": "0x80035b4c613bc2cdf027fa313879005725f07175",
+          "name": "goofybison3959",
+          "notional": 500.00000001,
+          "shares": 7142.857143,
+          "price": 0.07,
+          "timestamp": 1795403462,
+          "tx_hash": "0x5fa5a2b7c4fcc41bf017845b67336177f1fc5bb50d081497bacce34e07a331f4"
+        },
+        {
+          "wallet": "0xfd8eddb70b9893351face5711c97e89ca649035b",
+          "name": "fullstack77",
+          "notional": 469.61137025776,
+          "shares": 5993.44,
+          "price": 0.078354229,
+          "timestamp": 1795403840,
+          "tx_hash": "0x05302de307c73ac3d2ca0bf9900451cf6a6fb7f9268f41ca97f8e260064bd3c8"
+        },
+        {
+          "wallet": "0x361fb3a936184722f68a408ad5dfd5e908de2761",
+          "name": "crispydove6728",
+          "notional": 300.0000000868731,
+          "shares": 4296.481429,
+          "price": 0.0698245774,
+          "timestamp": 1795403348,
+          "tx_hash": "0xf6226d0cdd288f5cc8e995013c8a26f70a91b0717a4dcc60bf2b1e0921be6125"
+        },
+        {
+          "wallet": "0xafb1cd803291e1ca69642ace32c2dddb10e10329",
+          "name": "noise126trader",
+          "notional": 219.54999989446287,
+          "shares": 2934.347467,
+          "price": 0.0748207233,
+          "timestamp": 1795403699,
+          "tx_hash": "0x066b035adb1dd8b9b4c5ff729ccac4aacee0f8dc2957191749c26436cecce0ea"
+        }
+      ]
+    },
+    "same_minute": {
+      "window": [
+        1795400880,
+        1795400940
+      ],
+      "window_utc": [
+        "2026-11-23T02:28:00Z",
+        "2026-11-23T02:29:00Z"
+      ],
+      "buys": {
+        "fills": 3,
+        "wallets": 3,
+        "shares": 812.66,
+        "notional": 53.64806,
+        "vwap": 0.06601538158639529
+      },
+      "sells": {
+        "fills": 0,
+        "wallets": 0,
+        "shares": 0.0,
+        "notional": 0.0,
+        "vwap": null
+      },
+      "top_buy_wallets": [
+        {
+          "wallet": "0x5bcd012df905647463ab8e21b4f13a60cf07fa31",
+          "name": "HoshinoAI",
+          "notional": 33.01056,
+          "shares": 500.16,
+          "price": 0.066,
+          "timestamp": 1795400900,
+          "tx_hash": "0xd59a9a53a0b6d7e747b4cc0aff24d476a1c0ab290c6c33d5402c10f2cdd9dce5"
+        },
+        {
+          "wallet": "0x350e1ced6ac8ac8b33ba36d8396ef28ef431ed02",
+          "name": "STONKS228",
+          "notional": 19.8,
+          "shares": 300.0,
+          "price": 0.066,
+          "timestamp": 1795400900,
+          "tx_hash": "0xd59a9a53a0b6d7e747b4cc0aff24d476a1c0ab290c6c33d5402c10f2cdd9dce5"
+        },
+        {
+          "wallet": "0x33739438875aee79e98a26f87320d984f0703716",
+          "name": "ogi250",
+          "notional": 0.8375,
+          "shares": 12.5,
+          "price": 0.067,
+          "timestamp": 1795400900,
+          "tx_hash": "0x5c724a4a4c43535e0a543318bed27d208c9667f7729f7a7a8128ccaad2e9164e"
+        }
+      ]
+    },
+    "hourly_buckets": [
+      {
+        "start": 1795389551,
+        "end": 1795393151,
+        "start_utc": "2026-11-22T23:19:11Z",
+        "buy": {
+          "fills": 11,
+          "wallets": 5,
+          "shares": 5675.687044,
+          "notional": 400.73360000005636,
+          "vwap": 0.07060530238778548
+        },
+        "sell": {
+          "fills": 2,
+          "wallets": 2,
+          "shares": 1021.89,
+          "notional": 71.55419,
+          "vwap": 0.07002142109228977
+        },
+        "wallet_buy": {
+          "fills": 0,
+          "wallets": 0,
+          "shares": 0.0,
+          "notional": 0.0,
+          "vwap": null
+        },
+        "wallet_sell": {
+          "fills": 0,
+          "wallets": 0,
+          "shares": 0.0,
+          "notional": 0.0,
+          "vwap": null
+        }
+      },
+      {
+        "start": 1795393151,
+        "end": 1795396751,
+        "start_utc": "2026-11-23T00:19:11Z",
+        "buy": {
+          "fills": 18,
+          "wallets": 9,
+          "shares": 9145.869856,
+          "notional": 643.7673549487465,
+          "vwap": 0.070388860227047
+        },
+        "sell": {
+          "fills": 3,
+          "wallets": 2,
+          "shares": 60.06,
+          "notional": 4.26531,
+          "vwap": 0.07101748251748252
+        },
+        "wallet_buy": {
+          "fills": 0,
+          "wallets": 0,
+          "shares": 0.0,
+          "notional": 0.0,
+          "vwap": null
+        },
+        "wallet_sell": {
+          "fills": 0,
+          "wallets": 0,
+          "shares": 0.0,
+          "notional": 0.0,
+          "vwap": null
+        }
+      },
+      {
+        "start": 1795396751,
+        "end": 1795400351,
+        "start_utc": "2026-11-23T01:19:11Z",
+        "buy": {
+          "fills": 30,
+          "wallets": 13,
+          "shares": 37098.872412,
+          "notional": 2427.275961917733,
+          "vwap": 0.06542721662701012
+        },
+        "sell": {
+          "fills": 3,
+          "wallets": 3,
+          "shares": 1026.407247,
+          "notional": 70.818000043,
+          "vwap": 0.06899600548416626
+        },
+        "wallet_buy": {
+          "fills": 4,
+          "wallets": 1,
+          "shares": 31735.184444,
+          "notional": 2062.7869888751216,
+          "vwap": 0.0650000000004765
+        },
+        "wallet_sell": {
+          "fills": 0,
+          "wallets": 0,
+          "shares": 0.0,
+          "notional": 0.0,
+          "vwap": null
+        }
+      },
+      {
+        "start": 1795400351,
+        "end": 1795403951,
+        "start_utc": "2026-11-23T02:19:11Z",
+        "buy": {
+          "fills": 28,
+          "wallets": 22,
+          "shares": 83087.87317,
+          "notional": 5720.758655076615,
+          "vwap": 0.06885190866989446
+        },
+        "sell": {
+          "fills": 23,
+          "wallets": 6,
+          "shares": 3517.197648,
+          "notional": 252.63951999782353,
+          "vwap": 0.07182977622582089
+        },
+        "wallet_buy": {
+          "fills": 1,
+          "wallets": 1,
+          "shares": 39833.037046,
+          "notional": 2589.14740799,
+          "vwap": 0.065
+        },
+        "wallet_sell": {
+          "fills": 0,
+          "wallets": 0,
+          "shares": 0.0,
+          "notional": 0.0,
+          "vwap": null
+        }
+      },
+      {
+        "start": 1795403951,
+        "end": 1795407551,
+        "start_utc": "2026-11-23T03:19:11Z",
+        "buy": {
+          "fills": 69,
+          "wallets": 20,
+          "shares": 15008.655352,
+          "notional": 1180.1206553725988,
+          "vwap": 0.07862933938418008
+        },
+        "sell": {
+          "fills": 45,
+          "wallets": 20,
+          "shares": 9731.75,
+          "notional": 758.812290104233,
+          "vwap": 0.07797285073129016
+        },
+        "wallet_buy": {
+          "fills": 0,
+          "wallets": 0,
+          "shares": 0.0,
+          "notional": 0.0,
+          "vwap": null
+        },
+        "wallet_sell": {
+          "fills": 0,
+          "wallets": 0,
+          "shares": 0.0,
+          "notional": 0.0,
+          "vwap": null
+        }
+      },
+      {
+        "start": 1795407551,
+        "end": 1795411151,
+        "start_utc": "2026-11-23T04:19:11Z",
+        "buy": {
+          "fills": 46,
+          "wallets": 22,
+          "shares": 42969.267557,
+          "notional": 4125.884911103431,
+          "vwap": 0.09601943774420456
+        },
+        "sell": {
+          "fills": 45,
+          "wallets": 13,
+          "shares": 9431.931423,
+          "notional": 1050.91141999781,
+          "vwap": 0.111420595938085
+        },
+        "wallet_buy": {
+          "fills": 0,
+          "wallets": 0,
+          "shares": 0.0,
+          "notional": 0.0,
+          "vwap": null
+        },
+        "wallet_sell": {
+          "fills": 0,
+          "wallets": 0,
+          "shares": 0.0,
+          "notional": 0.0,
+          "vwap": null
+        }
+      },
+      {
+        "start": 1795411151,
+        "end": 1795411700,
+        "start_utc": "2026-11-23T05:19:11Z",
+        "buy": {
+          "fills": 4,
+          "wallets": 4,
+          "shares": 2418.07424,
+          "notional": 256.57000007058207,
+          "vwap": 0.10610509628959203
+        },
+        "sell": {
+          "fills": 6,
+          "wallets": 2,
+          "shares": 1091.421215,
+          "notional": 116.27604999615887,
+          "vwap": 0.10653636597686887
+        },
+        "wallet_buy": {
+          "fills": 0,
+          "wallets": 0,
+          "shares": 0.0,
+          "notional": 0.0,
+          "vwap": null
+        },
+        "wallet_sell": {
+          "fills": 0,
+          "wallets": 0,
+          "shares": 0.0,
+          "notional": 0.0,
+          "vwap": null
+        }
+      }
+    ],
+    "top_buy_wallets_before_signal": [
+      {
+        "wallet": "0x5b6331e7ff0831a3fe2ed12004747db1a9c911a4",
+        "name": "neutralwave23",
+        "notional": 381.74463495,
+        "shares": 5453.494785,
+        "price": 0.07,
+        "timestamp": 1795396448,
+        "tx_hash": "0x51638688309cee3e45158511cfb6efd4d0c400a8d9a24e5a32df3f6a2686af85"
+      },
+      {
+        "wallet": "0x4b5f4688c71ae0de25d726a437376261eb737469",
+        "name": "0x4b5f4688c71ae0de25d726a437376261eb737469-1793116052277",
+        "notional": 199.936,
+        "shares": 2816.0,
+        "price": 0.071,
+        "timestamp": 1795391878,
+        "tx_hash": "0x72eae3269cda55dc853797710818067d783dc30289e8a2fb79a02bc5d8b63b6e"
+      },
+      {
+        "wallet": "0x744f7d1ed4d35d057838d03a345fba1c4a65ebcb",
+        "name": "Tedweeboo",
+        "notional": 121.41000004773488,
+        "shares": 1763.007247,
+        "price": 0.068865287,
+        "timestamp": 1795397848,
+        "tx_hash": "0x058f9fda31ae2eeaadfd60c226a199f4943ef3c541feb5d5952a121aeb1e0b1b"
+      },
+      {
+        "wallet": "0x5b6331e7ff0831a3fe2ed12004747db1a9c911a4",
+        "name": "neutralwave23",
+        "notional": 75.6,
+        "shares": 1080.0,
+        "price": 0.07,
+        "timestamp": 1795390234,
+        "tx_hash": "0xa4cabd3d5cd4bc152b4c55dbd9281e64388dcc10969afb123dc959e76c6d5bd1"
+      },
+      {
+        "wallet": "0x042fce31a86487eb8316bc7c8ef17d3806bae743",
+        "name": "erichsu",
+        "notional": 71.0,
+        "shares": 1000.0,
+        "price": 0.071,
+        "timestamp": 1795393852,
+        "tx_hash": "0xda67b5635b4d0a34a4af031741ffdebe2b327f55407e9654da1375ec8b5db0a2"
+      }
+    ],
+    "prior_large_buyers_24h": [
+      {
+        "wallet": "0xaf45b5821e7a31c1ab2a0378314f84c1c7cc8dd2",
+        "name": "NateRiver88",
+        "notional": 999.9999994543247,
+        "shares": 14969.620442,
+        "fills": 1,
+        "first_at": 1795387855,
+        "last_at": 1795387855,
+        "max_price": 0.0668019609,
+        "min_price": 0.0668019609,
+        "vwap": 0.0668019609
+      },
+      {
+        "wallet": "0x5b6331e7ff0831a3fe2ed12004747db1a9c911a4",
+        "name": "neutralwave23",
+        "notional": 933.4256498183452,
+        "shares": 13364.935856,
+        "fills": 13,
+        "first_at": 1795388957,
+        "last_at": 1795396448,
+        "max_price": 0.0700000048,
+        "min_price": 0.069613802,
+        "vwap": 0.069841386436531
+      },
+      {
+        "wallet": "0x59253f9a0cdf254fa4518fd3aae2541f9e0ab194",
+        "name": "0x59253f9a0Cdf254fa4518FD3aAe2541f9e0AB194-1730780830728",
+        "notional": 871.857622998335,
+        "shares": 14530.960382,
+        "fills": 19,
+        "first_at": 1795337185,
+        "last_at": 1795371014,
+        "max_price": 0.0600000023,
+        "min_price": 0.06,
+        "vwap": 0.06000000000539091
+      },
+      {
+        "wallet": "0xe441ffcbff4d1042d095e100c34e32f2051e4063",
+        "name": "0x6484FF3728b5b30A128e48cc4216840d60a60A8D-1761648992262",
+        "notional": 249.99999984029748,
+        "shares": 3750.855821,
+        "fills": 1,
+        "first_at": 1795377422,
+        "last_at": 1795377422,
+        "max_price": 0.0666514555,
+        "min_price": 0.0666514555,
+        "vwap": 0.0666514555
+      },
+      {
+        "wallet": "0x4b5f4688c71ae0de25d726a437376261eb737469",
+        "name": "0x4b5f4688c71ae0de25d726a437376261eb737469-1793116052277",
+        "notional": 199.936,
+        "shares": 2816.0,
+        "fills": 1,
+        "first_at": 1795391878,
+        "last_at": 1795391878,
+        "max_price": 0.071,
+        "min_price": 0.071,
+        "vwap": 0.071
+      }
+    ]
+  },
+  "liquidity": {
+    "outcome": "Yes",
+    "simulated": null,
+    "article_claimed_pct": 0.34,
+    "subsequent_flow": {
+      "window": [
+        1795400900,
+        1795404500
+      ],
+      "window_utc": [
+        "2026-11-23T02:28:20Z",
+        "2026-11-23T03:28:20Z"
+      ],
+      "buys": {
+        "fills": 27,
+        "wallets": 22,
+        "shares": 42908.111189,
+        "notional": 3114.4462870886214,
+        "vwap": 0.07258409193008351
+      },
+      "sells": {
+        "fills": 26,
+        "wallets": 7,
+        "shares": 3593.317648,
+        "notional": 258.53637999782353,
+        "vwap": 0.07194921388086076
+      },
+      "note": "信号结束后 60 分钟内其他钱包在相同结果的买入与卖出（已剔除目标钱包）；反映事后跟随/对手盘规模，不是盘口吸收比例的替代品"
+    },
+    "target_share_of_observed_buys_pct": 62.517919481822084,
+    "caveats": [
+      "公开接口没有历史订单簿快照：无法用当时盘口重算“吸收了 x% 卖单流动性”；当时的吸收比例只能引用外部来源，或用当前盘口模拟与事后成交占比做旁证",
+      "simulated 为当前 CLOB 盘口的假设性扫单模拟（按给定金额吃卖盘），不代表信号发生时的盘口"
+    ],
+    "article_claim_source": "https://deucalionn.vercel.app/polymarket-delit-initie-jensen-huang-nvidia/",
+    "article_claim_note": "文章称吸收了约 34% 的卖单流动性；公开接口无当时订单簿，无法重算。"
+  },
+  "timeline": [
+    {
+      "timestamp": 1794484800,
+      "kind": "background",
+      "title": "Jensen Huang 辞任 NVIDIA CEO（日期级）",
+      "detail": "文章背景：黄仁勋于 2026-11-12 辞职；具体时刻未核实，仅作背景。",
+      "source": "文章",
+      "url": "https://deucalionn.vercel.app/polymarket-delit-initie-jensen-huang-nvidia/",
+      "timestamp_utc": "2026-11-12T12:00:00Z"
+    },
+    {
+      "timestamp": 1795047310,
+      "kind": "onchain",
+      "title": "pUSD 铸造入金 64.00（来源：Relay 跨链求解器）",
+      "detail": "存款地址 0x23795e8d100cb9f83a87ef6d4da3d2a92dc4be25；区块 97561227；tx 0xe148dc9968ac4af5a04cacbf6f02351b5396962ab24123375baff2901e8cdfdd；上游 USDC.e 63.999847 来自 0xf70da97812cb96acdf810712aa562db8dfa3dbef",
+      "source": "Polygon RPC eth_getLogs (pUSD Transfer) + receipt",
+      "url": "https://polygonscan.com/tx/0xe148dc9968ac4af5a04cacbf6f02351b5396962ab24123375baff2901e8cdfdd",
+      "timestamp_utc": "2026-11-19T00:15:10Z"
+    },
+    {
+      "timestamp": 1795107532,
+      "kind": "wallet_fill",
+      "title": "钱包买入 1,174.7900 份 @ 0.0520（61.09 USDC）",
+      "detail": "tx 0x8a30873938e77e3ee0f3c4ebfa2a3dbabdb3fd43700f5a8040d3af9625b7c411",
+      "source": "Polymarket Data API v2 /trades",
+      "url": "https://polygonscan.com/tx/0x8a30873938e77e3ee0f3c4ebfa2a3dbabdb3fd43700f5a8040d3af9625b7c411",
+      "timestamp_utc": "2026-11-19T16:58:52Z"
+    },
+    {
+      "timestamp": 1795109560,
+      "kind": "onchain",
+      "title": "pUSD 铸造入金 13,361.13（来源：Relay 跨链求解器）",
+      "detail": "存款地址 0x23795e8d100cb9f83a87ef6d4da3d2a92dc4be25；区块 97602727；tx 0x40ee5220c74ce66bf4c9a64c603bea8b4e99422da3ccc763d4ce9336dacb1a71；上游 USDC.e 13361.12915 来自 0xf70da97812cb96acdf810712aa562db8dfa3dbef",
+      "source": "Polygon RPC eth_getLogs (pUSD Transfer) + receipt",
+      "url": "https://polygonscan.com/tx/0x40ee5220c74ce66bf4c9a64c603bea8b4e99422da3ccc763d4ce9336dacb1a71",
+      "timestamp_utc": "2026-11-19T17:32:40Z"
+    },
+    {
+      "timestamp": 1795111346,
+      "kind": "wallet_fill",
+      "title": "钱包买入 4,346.8900 份 @ 0.0500（217.34 USDC）",
+      "detail": "tx 0x4ebea1118bb1665226a2cf5147a1e9097b2ccb90c9d56cdd2a77a7dcda368daa",
+      "source": "Polymarket Data API v2 /trades",
+      "url": "https://polygonscan.com/tx/0x4ebea1118bb1665226a2cf5147a1e9097b2ccb90c9d56cdd2a77a7dcda368daa",
+      "timestamp_utc": "2026-11-19T18:02:26Z"
+    },
+    {
+      "timestamp": 1795111454,
+      "kind": "wallet_fill",
+      "title": "钱包买入 25.0000 份 @ 0.0500（1.25 USDC）",
+      "detail": "tx 0x0638f9aac065f9e29115a1e6d714ff15ebf0ad5113ef1da73ac58a27fdfbec26",
+      "source": "Polymarket Data API v2 /trades",
+      "url": "https://polygonscan.com/tx/0x0638f9aac065f9e29115a1e6d714ff15ebf0ad5113ef1da73ac58a27fdfbec26",
+      "timestamp_utc": "2026-11-19T18:04:14Z"
+    },
+    {
+      "timestamp": 1795113415,
+      "kind": "wallet_fill",
+      "title": "钱包买入 30.0000 份 @ 0.0500（1.50 USDC）",
+      "detail": "tx 0x317f8a9b04896a576af7b5bfdae78a3c4c62215fa838f8a0b8c6ec0e3f439339",
+      "source": "Polymarket Data API v2 /trades",
+      "url": "https://polygonscan.com/tx/0x317f8a9b04896a576af7b5bfdae78a3c4c62215fa838f8a0b8c6ec0e3f439339",
+      "timestamp_utc": "2026-11-19T18:36:55Z"
+    },
+    {
+      "timestamp": 1795115632,
+      "kind": "wallet_fill",
+      "title": "钱包买入 31.5500 份 @ 0.0500（1.58 USDC）",
+      "detail": "tx 0x6a46d3f0ecb5fabb7b65ad189fa630cfc2428ca79892ae5daf074ac55a24a265",
+      "source": "Polymarket Data API v2 /trades",
+      "url": "https://polygonscan.com/tx/0x6a46d3f0ecb5fabb7b65ad189fa630cfc2428ca79892ae5daf074ac55a24a265",
+      "timestamp_utc": "2026-11-19T19:13:52Z"
+    },
+    {
+      "timestamp": 1795115828,
+      "kind": "wallet_fill",
+      "title": "钱包买入 16.0500 份 @ 0.0500（0.80 USDC）",
+      "detail": "tx 0xad2326cd16260a0d3c466d22ef9ddd55ae496626e95aa9bcd07894e29aca517b",
+      "source": "Polymarket Data API v2 /trades",
+      "url": "https://polygonscan.com/tx/0xad2326cd16260a0d3c466d22ef9ddd55ae496626e95aa9bcd07894e29aca517b",
+      "timestamp_utc": "2026-11-19T19:17:08Z"
+    },
+    {
+      "timestamp": 1795116481,
+      "kind": "wallet_fill",
+      "title": "钱包买入 20.0000 份 @ 0.0500（1.00 USDC）",
+      "detail": "tx 0x05645035475dde226f44e6ee3144a1cde07917b8e20a6f9958321db375b88db2",
+      "source": "Polymarket Data API v2 /trades",
+      "url": "https://polygonscan.com/tx/0x05645035475dde226f44e6ee3144a1cde07917b8e20a6f9958321db375b88db2",
+      "timestamp_utc": "2026-11-19T19:28:01Z"
+    },
+    {
+      "timestamp": 1795117012,
+      "kind": "wallet_fill",
+      "title": "钱包买入 7.8737 份 @ 0.0500（0.39 USDC）",
+      "detail": "tx 0xd6c8f6cf5b79857a8d097f1f7f661fdfcd03439e72a87155f84cf6dda1c4bd4c",
+      "source": "Polymarket Data API v2 /trades",
+      "url": "https://polygonscan.com/tx/0xd6c8f6cf5b79857a8d097f1f7f661fdfcd03439e72a87155f84cf6dda1c4bd4c",
+      "timestamp_utc": "2026-11-19T19:36:52Z"
+    },
+    {
+      "timestamp": 1795117943,
+      "kind": "wallet_fill",
+      "title": "钱包买入 0.5400 份 @ 0.0500（0.03 USDC）",
+      "detail": "tx 0x0f0f5364fae726f961b96426ac80e42a6d2f8c05aba06281d40468b443292d10",
+      "source": "Polymarket Data API v2 /trades",
+      "url": "https://polygonscan.com/tx/0x0f0f5364fae726f961b96426ac80e42a6d2f8c05aba06281d40468b443292d10",
+      "timestamp_utc": "2026-11-19T19:52:23Z"
+    },
+    {
+      "timestamp": 1795120669,
+      "kind": "wallet_fill",
+      "title": "钱包买入 44.5900 份 @ 0.0510（2.27 USDC）",
+      "detail": "tx 0xb60324eba71715957f9deb2b2a57f29154b471b597761341d5a42a2b020c286a",
+      "source": "Polymarket Data API v2 /trades",
+      "url": "https://polygonscan.com/tx/0xb60324eba71715957f9deb2b2a57f29154b471b597761341d5a42a2b020c286a",
+      "timestamp_utc": "2026-11-19T20:37:49Z"
+    },
+    {
+      "timestamp": 1795121588,
+      "kind": "wallet_fill",
+      "title": "钱包买入 86.1100 份 @ 0.0510（4.39 USDC）",
+      "detail": "tx 0xba5c9bfbeb4522a897af4a53cce249eb83374d26c0e5b73e74a224f663a5eb5f",
+      "source": "Polymarket Data API v2 /trades",
+      "url": "https://polygonscan.com/tx/0xba5c9bfbeb4522a897af4a53cce249eb83374d26c0e5b73e74a224f663a5eb5f",
+      "timestamp_utc": "2026-11-19T20:53:08Z"
+    },
+    {
+      "timestamp": 1795122317,
+      "kind": "wallet_fill",
+      "title": "钱包买入 873.7800 份 @ 0.0510（44.56 USDC）",
+      "detail": "tx 0x1b2eaaa45d2df8844cde4b466cc8554a14f3a992c6bd940810ea92458494b128",
+      "source": "Polymarket Data API v2 /trades",
+      "url": "https://polygonscan.com/tx/0x1b2eaaa45d2df8844cde4b466cc8554a14f3a992c6bd940810ea92458494b128",
+      "timestamp_utc": "2026-11-19T21:05:17Z"
+    },
+    {
+      "timestamp": 1795123423,
+      "kind": "wallet_fill",
+      "title": "钱包买入 600.0000 份 @ 0.0510（30.60 USDC）",
+      "detail": "tx 0x5737b302de9afba8b5ed8574d2614ff4e8e0945be8acc46e83cbf2bacabdd499",
+      "source": "Polymarket Data API v2 /trades",
+      "url": "https://polygonscan.com/tx/0x5737b302de9afba8b5ed8574d2614ff4e8e0945be8acc46e83cbf2bacabdd499",
+      "timestamp_utc": "2026-11-19T21:23:43Z"
+    },
+    {
+      "timestamp": 1795123553,
+      "kind": "wallet_fill",
+      "title": "钱包买入 5.0790 份 @ 0.0510（0.26 USDC）",
+      "detail": "tx 0xf62b93e33856a712128a3b278dca9068f03ce9a8c5422e80ce98725136d1483e",
+      "source": "Polymarket Data API v2 /trades",
+      "url": "https://polygonscan.com/tx/0xf62b93e33856a712128a3b278dca9068f03ce9a8c5422e80ce98725136d1483e",
+      "timestamp_utc": "2026-11-19T21:25:53Z"
+    },
+    {
+      "timestamp": 1795123573,
+      "kind": "wallet_fill",
+      "title": "钱包买入 5.0790 份 @ 0.0510（0.26 USDC）",
+      "detail": "tx 0x51e7f3b8cdf532096a8b69a5921acdedd378201b35b5bb36b31eef7365c01788",
+      "source": "Polymarket Data API v2 /trades",
+      "url": "https://polygonscan.com/tx/0x51e7f3b8cdf532096a8b69a5921acdedd378201b35b5bb36b31eef7365c01788",
+      "timestamp_utc": "2026-11-19T21:26:13Z"
+    },
+    {
+      "timestamp": 1795123940,
+      "kind": "wallet_fill",
+      "title": "钱包买入 316.0100 份 @ 0.0510（16.12 USDC）",
+      "detail": "tx 0x42d32f00eafe969d947e367dfedbd14ef26252d5c57092ff579e5f55dfae999a",
+      "source": "Polymarket Data API v2 /trades",
+      "url": "https://polygonscan.com/tx/0x42d32f00eafe969d947e367dfedbd14ef26252d5c57092ff579e5f55dfae999a",
+      "timestamp_utc": "2026-11-19T21:32:20Z"
+    },
+    {
+      "timestamp": 1795125481,
+      "kind": "wallet_fill",
+      "title": "钱包买入 1.2000 份 @ 0.0510（0.06 USDC）",
+      "detail": "tx 0x956e998b56bd3f3f09db4397ed4943e4d8f527a988b60ec2cd04b4bc7f179969",
+      "source": "Polymarket Data API v2 /trades",
+      "url": "https://polygonscan.com/tx/0x956e998b56bd3f3f09db4397ed4943e4d8f527a988b60ec2cd04b4bc7f179969",
+      "timestamp_utc": "2026-11-19T21:58:01Z"
+    },
+    {
+      "timestamp": 1795126657,
+      "kind": "wallet_fill",
+      "title": "钱包买入 12,896.0800 份 @ 0.0510（657.70 USDC）",
+      "detail": "tx 0xa4df56575ab8ef519ae71f24ec4bd21eccb8de3c5842ac59029d15d572c3a1e8",
+      "source": "Polymarket Data API v2 /trades",
+      "url": "https://polygonscan.com/tx/0xa4df56575ab8ef519ae71f24ec4bd21eccb8de3c5842ac59029d15d572c3a1e8",
+      "timestamp_utc": "2026-11-19T22:17:37Z"
+    },
+    {
+      "timestamp": 1795126754,
+      "kind": "wallet_fill",
+      "title": "钱包买入 2,829.0600 份 @ 0.0510（144.28 USDC）",
+      "detail": "tx 0xee676d6b380e6d0d680b4287612ceb2f4de8231106bfc08f5641a755da3bfeb9",
+      "source": "Polymarket Data API v2 /trades",
+      "url": "https://polygonscan.com/tx/0xee676d6b380e6d0d680b4287612ceb2f4de8231106bfc08f5641a755da3bfeb9",
+      "timestamp_utc": "2026-11-19T22:19:14Z"
+    },
+    {
+      "timestamp": 1795132813,
+      "kind": "onchain",
+      "title": "pUSD 转入 1.22（0x2c2795ea295d5eb51f9121b728ed2ea4e936a709）",
+      "detail": "区块 97618229；tx 0x58c5c09f4cb323b1b5ac98895129a5c53a3a77bd6694771e4c1fe8d3d772cbc4",
+      "source": "Polygon RPC eth_getLogs (pUSD Transfer)",
+      "url": "https://polygonscan.com/tx/0x58c5c09f4cb323b1b5ac98895129a5c53a3a77bd6694771e4c1fe8d3d772cbc4",
+      "timestamp_utc": "2026-11-20T00:00:13Z"
+    },
+    {
+      "timestamp": 1795135523,
+      "kind": "onchain",
+      "title": "pUSD 转入 10.67（0xfdb1b8dc7f5789a0c9a398026585b8b10fba5507）",
+      "detail": "区块 97620036；tx 0x1abeb210fb787851700a9ef8713496f0686c83c2398d42213e21490289f774b4",
+      "source": "Polygon RPC eth_getLogs (pUSD Transfer)",
+      "url": "https://polygonscan.com/tx/0x1abeb210fb787851700a9ef8713496f0686c83c2398d42213e21490289f774b4",
+      "timestamp_utc": "2026-11-20T00:45:23Z"
+    },
+    {
+      "timestamp": 1795150633,
+      "kind": "wallet_fill",
+      "title": "钱包买入 10,736.3300 份 @ 0.0500（536.82 USDC）",
+      "detail": "tx 0x4f751f37559d30064f1944bcd95a564e135e2e6663b8d32cf42855bd32f2c808",
+      "source": "Polymarket Data API v2 /trades",
+      "url": "https://polygonscan.com/tx/0x4f751f37559d30064f1944bcd95a564e135e2e6663b8d32cf42855bd32f2c808",
+      "timestamp_utc": "2026-11-20T04:57:13Z"
+    },
+    {
+      "timestamp": 1795167539,
+      "kind": "wallet_fill",
+      "title": "钱包买入 59.6800 份 @ 0.0500（2.98 USDC）",
+      "detail": "tx 0xad9521813c33aef5c6f5deace1da1e56e298143f02f325e128d3d75b4b37fd22",
+      "source": "Polymarket Data API v2 /trades",
+      "url": "https://polygonscan.com/tx/0xad9521813c33aef5c6f5deace1da1e56e298143f02f325e128d3d75b4b37fd22",
+      "timestamp_utc": "2026-11-20T09:38:59Z"
+    },
+    {
+      "timestamp": 1795168814,
+      "kind": "wallet_fill",
+      "title": "钱包买入 372.9800 份 @ 0.0500（18.65 USDC）",
+      "detail": "tx 0xbbd091543d5b119bcd102bbccb12125cde3886c85cd35658221ae205d22111c2",
+      "source": "Polymarket Data API v2 /trades",
+      "url": "https://polygonscan.com/tx/0xbbd091543d5b119bcd102bbccb12125cde3886c85cd35658221ae205d22111c2",
+      "timestamp_utc": "2026-11-20T10:00:14Z"
+    },
+    {
+      "timestamp": 1795168906,
+      "kind": "wallet_fill",
+      "title": "钱包买入 40.0000 份 @ 0.0500（2.00 USDC）",
+      "detail": "tx 0x3f29aa2a93167827211885c7e443a71443205b480d6fdfff51bc38245cb2cd33",
+      "source": "Polymarket Data API v2 /trades",
+      "url": "https://polygonscan.com/tx/0x3f29aa2a93167827211885c7e443a71443205b480d6fdfff51bc38245cb2cd33",
+      "timestamp_utc": "2026-11-20T10:01:46Z"
+    },
+    {
+      "timestamp": 1795170484,
+      "kind": "wallet_fill",
+      "title": "钱包买入 9.9100 份 @ 0.0500（0.50 USDC）",
+      "detail": "tx 0x23fae3f4cc41cae969d8b938e2dd5c2799df2c44a02878cabd955cfee03dff7b",
+      "source": "Polymarket Data API v2 /trades",
+      "url": "https://polygonscan.com/tx/0x23fae3f4cc41cae969d8b938e2dd5c2799df2c44a02878cabd955cfee03dff7b",
+      "timestamp_utc": "2026-11-20T10:28:04Z"
+    },
+    {
+      "timestamp": 1795171175,
+      "kind": "wallet_fill",
+      "title": "钱包买入 524.6800 份 @ 0.0500（26.23 USDC）",
+      "detail": "tx 0x966d9b4266782712d6acdf687f5d01241fc805a90ac0af6a54a489196bbeb4fd",
+      "source": "Polymarket Data API v2 /trades",
+      "url": "https://polygonscan.com/tx/0x966d9b4266782712d6acdf687f5d01241fc805a90ac0af6a54a489196bbeb4fd",
+      "timestamp_utc": "2026-11-20T10:39:35Z"
+    },
+    {
+      "timestamp": 1795171261,
+      "kind": "wallet_fill",
+      "title": "钱包买入 1,973.8400 份 @ 0.0500（98.69 USDC）",
+      "detail": "tx 0x5e46c51601485717bb3b6551d67dff2b0e4e41e22220ad889dcfaaca652575d1",
+      "source": "Polymarket Data API v2 /trades",
+      "url": "https://polygonscan.com/tx/0x5e46c51601485717bb3b6551d67dff2b0e4e41e22220ad889dcfaaca652575d1",
+      "timestamp_utc": "2026-11-20T10:41:01Z"
+    },
+    {
+      "timestamp": 1795175309,
+      "kind": "wallet_fill",
+      "title": "钱包买入 369.3500 份 @ 0.0500（18.47 USDC）",
+      "detail": "tx 0xda57d3d18c6a6c5146acd00bad01361dfa27593768c782bc60f4b9f909a6ca43",
+      "source": "Polymarket Data API v2 /trades",
+      "url": "https://polygonscan.com/tx/0xda57d3d18c6a6c5146acd00bad01361dfa27593768c782bc60f4b9f909a6ca43",
+      "timestamp_utc": "2026-11-20T11:48:29Z"
+    },
+    {
+      "timestamp": 1795175311,
+      "kind": "wallet_fill",
+      "title": "钱包买入 1,574.7900 份 @ 0.0500（78.74 USDC）",
+      "detail": "tx 0x5eb729cf2b71ca74f501fd4a49e2e25d701ae339e7179a93264672d87ae6c5b6",
+      "source": "Polymarket Data API v2 /trades",
+      "url": "https://polygonscan.com/tx/0x5eb729cf2b71ca74f501fd4a49e2e25d701ae339e7179a93264672d87ae6c5b6",
+      "timestamp_utc": "2026-11-20T11:48:31Z"
+    },
+    {
+      "timestamp": 1795175317,
+      "kind": "wallet_fill",
+      "title": "钱包买入 18.8600 份 @ 0.0500（0.94 USDC）",
+      "detail": "tx 0x61df2ea2538d6400b66657bac280b3a12aa7afccf934179f7964209c5d130fbc",
+      "source": "Polymarket Data API v2 /trades",
+      "url": "https://polygonscan.com/tx/0x61df2ea2538d6400b66657bac280b3a12aa7afccf934179f7964209c5d130fbc",
+      "timestamp_utc": "2026-11-20T11:48:37Z"
+    },
+    {
+      "timestamp": 1795219216,
+      "kind": "onchain",
+      "title": "pUSD 转入 4.24（0x2c2795ea295d5eb51f9121b728ed2ea4e936a709）",
+      "detail": "区块 97675831；tx 0x3c5678e16498e22456d4e988ffd27477c06409bad700778b9c4a88839ef5cb85",
+      "source": "Polygon RPC eth_getLogs (pUSD Transfer)",
+      "url": "https://polygonscan.com/tx/0x3c5678e16498e22456d4e988ffd27477c06409bad700778b9c4a88839ef5cb85",
+      "timestamp_utc": "2026-11-21T00:00:16Z"
+    },
+    {
+      "timestamp": 1795221908,
+      "kind": "onchain",
+      "title": "pUSD 转入 32.90（0xfdb1b8dc7f5789a0c9a398026585b8b10fba5507）",
+      "detail": "区块 97677626；tx 0xa1184eae259bfde169a2eb6df2deaa05e9034e7a0229f45442b5ba573238a47e",
+      "source": "Polygon RPC eth_getLogs (pUSD Transfer)",
+      "url": "https://polygonscan.com/tx/0xa1184eae259bfde169a2eb6df2deaa05e9034e7a0229f45442b5ba573238a47e",
+      "timestamp_utc": "2026-11-21T00:45:08Z"
+    },
+    {
+      "timestamp": 1795396751,
+      "kind": "wallet_fill",
+      "title": "钱包买入 24,079.8257 份 @ 0.0650（1,565.19 USDC）",
+      "detail": "tx 0x1baba00d7edd922917612667b4e24f1fe0dc170f63d0eea70c3a032f723f5839",
+      "source": "Polymarket Data API v2 /trades",
+      "url": "https://polygonscan.com/tx/0x1baba00d7edd922917612667b4e24f1fe0dc170f63d0eea70c3a032f723f5839",
+      "timestamp_utc": "2026-11-23T01:19:11Z"
+    },
+    {
+      "timestamp": 1795398530,
+      "kind": "wallet_fill",
+      "title": "钱包买入 4,771.6841 份 @ 0.0650（310.16 USDC）",
+      "detail": "tx 0x8175a6af1f58e2f12fe51537ff191aacb833642860359627bb45e216a037a3de",
+      "source": "Polymarket Data API v2 /trades",
+      "url": "https://polygonscan.com/tx/0x8175a6af1f58e2f12fe51537ff191aacb833642860359627bb45e216a037a3de",
+      "timestamp_utc": "2026-11-23T01:48:50Z"
+    },
+    {
+      "timestamp": 1795398568,
+      "kind": "wallet_fill",
+      "title": "钱包买入 50.4052 份 @ 0.0650（3.28 USDC）",
+      "detail": "tx 0x3d047e14e0c459766a70dda3d11921fe5cfefd5202377e15e633ec2879be7418",
+      "source": "Polymarket Data API v2 /trades",
+      "url": "https://polygonscan.com/tx/0x3d047e14e0c459766a70dda3d11921fe5cfefd5202377e15e633ec2879be7418",
+      "timestamp_utc": "2026-11-23T01:49:28Z"
+    },
+    {
+      "timestamp": 1795398871,
+      "kind": "wallet_fill",
+      "title": "钱包买入 2,833.2694 份 @ 0.0650（184.16 USDC）",
+      "detail": "tx 0x8c19f3c106e942cf4400c29c5781624a2f755f1ad13a47f49f114115818d1d8c",
+      "source": "Polymarket Data API v2 /trades",
+      "url": "https://polygonscan.com/tx/0x8c19f3c106e942cf4400c29c5781624a2f755f1ad13a47f49f114115818d1d8c",
+      "timestamp_utc": "2026-11-23T01:54:31Z"
+    },
+    {
+      "timestamp": 1795400900,
+      "kind": "wallet_fill",
+      "title": "钱包买入 39,833.0370 份 @ 0.0650（2,589.15 USDC）",
+      "detail": "tx 0xd59a9a53a0b6d7e747b4cc0aff24d476a1c0ab290c6c33d5402c10f2cdd9dce5",
+      "source": "Polymarket Data API v2 /trades",
+      "url": "https://polygonscan.com/tx/0xd59a9a53a0b6d7e747b4cc0aff24d476a1c0ab290c6c33d5402c10f2cdd9dce5",
+      "timestamp_utc": "2026-11-23T02:28:20Z"
+    },
+    {
+      "timestamp": 1795402440,
+      "kind": "announcement",
+      "title": "Trump 在 Truth Social 发帖：Jensen Huang 回归 NVIDIA",
+      "detail": "2026-11-22 21:54 EST = 2026-11-23 02:54 UTC；原帖直链未取得，来源为文章所附 Truth Social 来源页。",
+      "source": "Truth Social（经文章来源页）",
+      "url": "https://deucalionn.vercel.app/polymarket-delit-initie-jensen-huang-nvidia/sources/truth-social-trump-rehire-jensen/",
+      "timestamp_utc": "2026-11-23T02:54:00Z"
+    },
+    {
+      "timestamp": 1795440600,
+      "kind": "press_release",
+      "title": "NVIDIA 新闻稿：董事会一致同意即刻恢复黄仁勋 CEO 及董事职务",
+      "detail": "2026-11-23 08:30 EST = 13:30 UTC，华尔街开盘前 1 小时。",
+      "source": "NVIDIA Newsroom（经文章来源页）",
+      "url": "https://deucalionn.vercel.app/polymarket-delit-initie-jensen-huang-nvidia/sources/nvidia-newsroom-reinstatement/",
+      "timestamp_utc": "2026-11-23T13:30:00Z"
+    },
+    {
+      "timestamp": 1795442400,
+      "kind": "price_move",
+      "title": "价格 0.1055 → 0.9950",
+      "detail": "5 分钟粒度价格历史（token 487267075682…）",
+      "source": "Polymarket Data API v2 /prices-history",
+      "url": "",
+      "timestamp_utc": "2026-11-23T14:00:00Z"
+    },
+    {
+      "timestamp": 1795444800,
+      "kind": "resolution",
+      "title": "市场按 $1.00 结算（文章时间线）",
+      "detail": "文章时间线图列 15:40 CET = 14:40 UTC；本系统另以链上赎回记录为准（见下方 onchain 事件）。",
+      "source": "文章",
+      "url": "https://deucalionn.vercel.app/polymarket-delit-initie-jensen-huang-nvidia/",
+      "timestamp_utc": "2026-11-23T14:40:00Z"
+    },
+    {
+      "timestamp": 1795449716,
+      "kind": "onchain",
+      "title": "赎回 110,558.323208 份 → 110,558.32 USDC",
+      "detail": "Will Jensen Huang rejoin NVIDIA by December 31, 2026?；tx 0x77a308f276acf7a7cb55bd40cf0aac2e1e897fcf275a244311417890648b0621",
+      "source": "Polymarket Data API v2 /activity (REDEEM)",
+      "url": "https://polygonscan.com/tx/0x77a308f276acf7a7cb55bd40cf0aac2e1e897fcf275a244311417890648b0621",
+      "timestamp_utc": "2026-11-23T16:01:56Z"
+    },
+    {
+      "timestamp": 1795468852,
+      "kind": "onchain",
+      "title": "赎回 19,999.987657 份 → 19,999.99 USDC",
+      "detail": "Will there be no new be CEO of NVIDIA by December 31, 2028?；tx 0x64a92f18d0d1df6e6b31f81493cc7c2b50c239e3064903094b753bd8929a89fa",
+      "source": "Polymarket Data API v2 /activity (REDEEM)",
+      "url": "https://polygonscan.com/tx/0x64a92f18d0d1df6e6b31f81493cc7c2b50c239e3064903094b753bd8929a89fa",
+      "timestamp_utc": "2026-11-23T21:20:52Z"
+    },
+    {
+      "timestamp": 1797398829,
+      "kind": "onchain",
+      "title": "赎回 73.573845 份 → 73.57 USDC",
+      "detail": "AI bubble burst by June 30, 2027?；tx 0xd535ee47c1865ad670b4a7777d7bb82eb47fe0765d9595307a10402bc3447008",
+      "source": "Polymarket Data API v2 /activity (REDEEM)",
+      "url": "https://polygonscan.com/tx/0xd535ee47c1865ad670b4a7777d7bb82eb47fe0765d9595307a10402bc3447008",
+      "timestamp_utc": "2026-12-16T05:27:09Z"
+    }
+  ],
+  "suspicion": [
+    {
+      "side": "suspicion",
+      "code": "fresh_wallet",
+      "title": "钱包极新",
+      "detail": "以首笔链上 pUSD 入金计，距信号仅 98.2 小时；首笔已观察成交距信号 81.5 小时"
+    },
+    {
+      "side": "suspicion",
+      "code": "low_odds_contrarian",
+      "title": "重注低概率一侧",
+      "detail": "信号窗口买入 VWAP 0.0650，对应市场隐含概率约 6.5%"
+    },
+    {
+      "side": "suspicion",
+      "code": "burst_size",
+      "title": "短时集中大额买入",
+      "detail": "5 笔成交合计 71,568.22 份 / 4,651.93 USDC，集中在 1 小时 9 分（2026-11-23T01:19:11Z → 2026-11-23T02:28:20Z）"
+    },
+    {
+      "side": "suspicion",
+      "code": "single_market_concentration",
+      "title": "成交高度集中于单一市场",
+      "detail": "截至信号，该钱包已观察成交额中 74.2% 在本市场"
+    },
+    {
+      "side": "suspicion",
+      "code": "monotheme",
+      "title": "主题高度集中",
+      "detail": "按标题关键词统计，100.0% 的已观察成交额属于同一主题（关键词 ['nvidia', 'jensen huang', 'h100', 'b200', 'b300', 'ai bubble']）"
+    },
+    {
+      "side": "suspicion",
+      "code": "probe_then_fund",
+      "title": "小额试探后大额加码",
+      "detail": "先入金 64.00 USDC，随后入金 13,361.13 USDC（2026-11-19T00:15:10Z → 2026-11-19T17:32:40Z）"
+    },
+    {
+      "side": "suspicion",
+      "code": "timing_tight",
+      "title": "买入紧贴公开消息",
+      "detail": "最后一笔买入 25 分 40 秒后出现公开事件「Trump 在 Truth Social 发帖：Jensen Huang 回归 NVIDIA」（2026-11-23T02:54:00Z）"
+    },
+    {
+      "side": "suspicion",
+      "code": "signer_zero_tx",
+      "title": "签名 EOA 零交易、资金来源不可由 EOA 直接解释",
+      "detail": "代理钱包 0xdf8616e18da2ad636713f4bf4367794e810606bb 的签名地址 0x3e0f9ada318fa8753a956a5074272e0279665953 交易数为 0（余额 0 wei，无代码），gas 由 Polymarket relayer 代付；资金来源只能沿代理钱包的 pUSD 铸造路径追查"
+    }
+  ],
+  "tempering": [
+    {
+      "side": "tempering",
+      "code": "prior_small_buys",
+      "title": "并非空降新号：此前已在同市场小额建仓",
+      "detail": "首笔已观察成交在信号前 81.5 小时；信号前已在本市场买入 29 笔、合计 1,969.51 USDC，更像持续建仓而非一次性精准下注"
+    },
+    {
+      "side": "tempering",
+      "code": "market_already_priced",
+      "title": "信号前市场已有大量同方向成交",
+      "detail": "信号前 1 小时，除目标钱包外市场已有 18 笔 / 9 个钱包买入 Yes，合计 643.77 USDC，VWAP 0.0704"
+    },
+    {
+      "side": "tempering",
+      "code": "funding_not_identity",
+      "title": "链上资金路径不能证明身份关联",
+      "detail": "追踪结果：Relay 求解器交付 USDC.e → Polymarket 存款地址 → pUSD 铸造 → 代理钱包（源链未验证）。Relay 是公开跨链桥、Tron 是常见 USDT 网络；本系统没有发现（也无法从公开数据证明）该路径与 Polymarket 员工或 UMA 投票人的链上关联"
+    },
+    {
+      "side": "tempering",
+      "code": "not_proof",
+      "title": "规则信号不是内幕证据",
+      "detail": "以上全部为公开数据上的异常与时间相关性；内幕交易需要身份、信息传递与主观故意的证据，本系统不作此判断"
+    }
+  ],
+  "pnl": {
+    "wallet": "0xdf8616e18da2ad636713f4bf4367794e810606bb",
+    "condition_id": "0x27748e74503ff93d998d1e857980c43eca77c38efd61f642dd43d41a18525250",
+    "token_id": "4872670756822880674944283038882529075210700927252109488954070437890542145542",
+    "buy_fills": 34,
+    "buy_shares": 110558.323208,
+    "buy_cost_usdc": 6621.446050865085,
+    "avg_cost": 0.05989097752873623,
+    "sell_fills": 0,
+    "sell_shares": 0.0,
+    "sell_proceeds_usdc": 0.0,
+    "sell_vwap": null,
+    "first_sell_at": null,
+    "last_sell_at": null,
+    "redeemed_shares": 110558.323208,
+    "redeemed_value_usdc": 110558.323208,
+    "redeemed_at": 1795449716,
+    "remaining_shares": 0.0,
+    "remaining_cost_usdc": 0.0,
+    "realized_pnl_usdc": 103936.87715713492,
+    "mark_price": null,
+    "mark_value_usdc": null,
+    "unrealized_pnl_usdc": null,
+    "api_position": null,
+    "latent_marks": [
+      {
+        "label": "Trump 帖后 30 分钟（2026-11-23 03:30 UTC）",
+        "timestamp": 1795404600,
+        "price": 0.0775,
+        "price_timestamp": 1795404600,
+        "shares": 71568.22149,
+        "avg_cost": 0.06500000000021129,
+        "value_usdc": 5546.537165475,
+        "cost_usdc": 4651.934396865122,
+        "pnl_usdc": 894.6027686098785,
+        "pnl_pct": 19.23076923038166,
+        "basis": "price_history"
+      },
+      {
+        "label": "NVIDIA 新闻稿发布时（2026-11-23 13:30 UTC）",
+        "timestamp": 1795440600,
+        "price": 0.105,
+        "price_timestamp": 1795440600,
+        "shares": 71568.22149,
+        "avg_cost": 0.06500000000021129,
+        "value_usdc": 7514.66325645,
+        "cost_usdc": 4651.934396865122,
+        "pnl_usdc": 2862.7288595848786,
+        "pnl_pct": 61.53846153793644,
+        "basis": "price_history"
+      },
+      {
+        "label": "结算前（2026-11-23 14:25 UTC）",
+        "timestamp": 1795443900,
+        "price": 0.9755,
+        "price_timestamp": 1795443900,
+        "shares": 71568.22149,
+        "avg_cost": 0.06500000000021129,
+        "value_usdc": 69814.800063495,
+        "cost_usdc": 4651.934396865122,
+        "pnl_usdc": 65162.86566662988,
+        "pnl_pct": 1400.7692307643524,
+        "basis": "price_history"
+      }
+    ],
+    "notes": [
+      "已实现盈亏 = 卖出所得 + 赎回所得 − 已卖出/已赎回份额的移动平均成本",
+      "未实现盈亏 = 剩余份额 × 当前标记价 − 剩余份额成本（无持仓接口数据时为 None）",
+      "latent_marks 用价格历史在给定时间点的最近价对全部买入份额做盯市，不含卖出/赎回"
+    ]
+  },
+  "limitations": [
+    "公开接口不提供历史订单簿快照：吸收比例只能引用外部主张或做当前盘口模拟，不能重算当时盘口",
+    "公共 Polygon RPC 无历史归档状态：无法查询代理合约部署区块与部署时间；“钱包年龄”以首笔链上入金/首笔已观察成交为准",
+    "Polymarket 市场页的澄清通知、UMA 投票实时快照等不是公开 API 可追溯数据，作为带来源的外部时间线事件记录，并与本系统重算值分栏展示",
+    "钱包历史来自 Data API v2 /trades（taker_only=false，含 maker/taker），若 API 漏记或分页未拉全则以 history_complete 标记",
+    "本报告是公开数据上的异常与时间相关性梳理，不构成内幕交易、欺诈或身份判断，也不构成投资建议"
+  ],
+  "sources": [
+    {
+      "name": "Polymarket Data API v2 /trades",
+      "url": "https://data-api.polymarket.com/v2/trades"
+    },
+    {
+      "name": "Polymarket Data API v2 /prices-history",
+      "url": "https://data-api.polymarket.com/v2/prices-history"
+    },
+    {
+      "name": "Polymarket Data API v2 /activity & /positions",
+      "url": "https://data-api.polymarket.com/v2/activity"
+    },
+    {
+      "name": "Polymarket Gamma API",
+      "url": "https://gamma-api.polymarket.com/markets"
+    },
+    {
+      "name": "Polymarket CLOB /book",
+      "url": "https://clob.polymarket.com/book"
+    },
+    {
+      "name": "Polygon RPC (publicnode / drpc / 1rpc)",
+      "url": "https://polygonscan.com/address/0xdf8616e18da2ad636713f4bf4367794e810606bb"
+    },
+    {
+      "name": "Relay status API",
+      "url": "https://api.relay.link/intents/status/v3"
+    },
+    {
+      "name": "TronGrid / Tronscan",
+      "url": "https://tronscan.org"
+    },
+    {
+      "name": "UMA Voting v2 subgraph (Goldsky)",
+      "url": "https://vote.uma.xyz"
+    },
+    {
+      "name": "文章：Polymarket délit d'initié — Jensen Huang / NVIDIA",
+      "url": "https://deucalionn.vercel.app/polymarket-delit-initie-jensen-huang-nvidia/"
+    },
+    {
+      "name": "文章来源页：Polygonscan 代理钱包",
+      "url": "https://deucalionn.vercel.app/polymarket-delit-initie-jensen-huang-nvidia/sources/polygonscan-proxy-ljhggk/"
+    },
+    {
+      "name": "文章来源页：成交交易",
+      "url": "https://deucalionn.vercel.app/polymarket-delit-initie-jensen-huang-nvidia/sources/polygonscan-tx-accumulation/"
+    },
+    {
+      "name": "文章来源页：Polymarket 市场",
+      "url": "https://deucalionn.vercel.app/polymarket-delit-initie-jensen-huang-nvidia/sources/polymarket-marche-jensen-huang/"
+    },
+    {
+      "name": "文章来源页：Truth Social 帖",
+      "url": "https://deucalionn.vercel.app/polymarket-delit-initie-jensen-huang-nvidia/sources/truth-social-trump-rehire-jensen/"
+    },
+    {
+      "name": "文章来源页：NVIDIA Newsroom",
+      "url": "https://deucalionn.vercel.app/polymarket-delit-initie-jensen-huang-nvidia/sources/nvidia-newsroom-reinstatement/"
+    }
+  ],
+  "meta": {
+    "wallet": "0xdf8616e18da2ad636713f4bf4367794e810606bb",
+    "token_id": "4872670756822880674944283038882529075210700927252109488954070437890542145542",
+    "outcome": "Yes",
+    "history_complete": true,
+    "context_complete": true,
+    "context_trades": 10364,
+    "alert_at": 1795400900,
+    "alert_at_utc": "2026-11-23T02:28:20Z",
+    "event_gaps": [
+      {
+        "timestamp": 1795402440,
+        "timestamp_utc": "2026-11-23T02:54:00Z",
+        "kind": "announcement",
+        "title": "Trump 在 Truth Social 发帖：Jensen Huang 回归 NVIDIA",
+        "seconds_after_last_buy": 1540,
+        "text_after_last_buy": "25 分 40 秒后",
+        "seconds_after_first_buy": 294908,
+        "seconds_after_first_funding": 355130
+      },
+      {
+        "timestamp": 1795440600,
+        "timestamp_utc": "2026-11-23T13:30:00Z",
+        "kind": "press_release",
+        "title": "NVIDIA 新闻稿：董事会一致同意即刻恢复黄仁勋 CEO 及董事职务",
+        "seconds_after_last_buy": 39700,
+        "text_after_last_buy": "11 小时 1 分后",
+        "seconds_after_first_buy": 333068,
+        "seconds_after_first_funding": 393290
+      },
+      {
+        "timestamp": 1795444800,
+        "timestamp_utc": "2026-11-23T14:40:00Z",
+        "kind": "resolution",
+        "title": "市场按 $1.00 结算（文章时间线）",
+        "seconds_after_last_buy": 43900,
+        "text_after_last_buy": "12 小时 11 分后",
+        "seconds_after_first_buy": 337268,
+        "seconds_after_first_funding": 397490
+      }
+    ],
+    "leading_event": {
+      "timestamp": 1795402440,
+      "timestamp_utc": "2026-11-23T02:54:00Z",
+      "kind": "announcement",
+      "title": "Trump 在 Truth Social 发帖：Jensen Huang 回归 NVIDIA",
+      "seconds_after_last_buy": 1540,
+      "text_after_last_buy": "25 分 40 秒后",
+      "seconds_after_first_buy": 294908,
+      "seconds_after_first_funding": 355130
+    },
+    "pre_notice_funding": [],
+    "price_marks": [
+      {
+        "label": "信号前 1 小时",
+        "at": 1795397300,
+        "at_utc": "2026-11-23T01:28:20Z",
+        "price": 0.0685,
+        "price_timestamp": 1795397100
+      },
+      {
+        "label": "信号开始",
+        "at": 1795396751,
+        "at_utc": "2026-11-23T01:19:11Z",
+        "price": 0.0705,
+        "price_timestamp": 1795396500
+      },
+      {
+        "label": "信号结束",
+        "at": 1795400900,
+        "at_utc": "2026-11-23T02:28:20Z",
+        "price": 0.0665,
+        "price_timestamp": 1795400700
+      },
+      {
+        "label": "信号后 1 小时",
+        "at": 1795404500,
+        "at_utc": "2026-11-23T03:28:20Z",
+        "price": 0.0775,
+        "price_timestamp": 1795404300
+      }
+    ],
+    "price_moves": [],
+    "price_series": [
+      {
+        "timestamp": 1795382400,
+        "timestamp_utc": "2026-11-22T21:20:00Z",
+        "price": 0.0665
+      },
+      {
+        "timestamp": 1795382700,
+        "timestamp_utc": "2026-11-22T21:25:00Z",
+        "price": 0.0665
+      },
+      {
+        "timestamp": 1795383000,
+        "timestamp_utc": "2026-11-22T21:30:00Z",
+        "price": 0.0655
+      },
+      {
+        "timestamp": 1795383300,
+        "timestamp_utc": "2026-11-22T21:35:00Z",
+        "price": 0.0655
+      },
+      {
+        "timestamp": 1795383600,
+        "timestamp_utc": "2026-11-22T21:40:00Z",
+        "price": 0.0655
+      },
+      {
+        "timestamp": 1795383900,
+        "timestamp_utc": "2026-11-22T21:45:00Z",
+        "price": 0.0655
+      },
+      {
+        "timestamp": 1795384200,
+        "timestamp_utc": "2026-11-22T21:50:00Z",
+        "price": 0.0655
+      },
+      {
+        "timestamp": 1795384500,
+        "timestamp_utc": "2026-11-22T21:55:00Z",
+        "price": 0.0655
+      },
+      {
+        "timestamp": 1795384800,
+        "timestamp_utc": "2026-11-22T22:00:00Z",
+        "price": 0.0655
+      },
+      {
+        "timestamp": 1795385100,
+        "timestamp_utc": "2026-11-22T22:05:00Z",
+        "price": 0.0655
+      },
+      {
+        "timestamp": 1795385400,
+        "timestamp_utc": "2026-11-22T22:10:00Z",
+        "price": 0.0655
+      },
+      {
+        "timestamp": 1795385700,
+        "timestamp_utc": "2026-11-22T22:15:00Z",
+        "price": 0.0655
+      },
+      {
+        "timestamp": 1795386000,
+        "timestamp_utc": "2026-11-22T22:20:00Z",
+        "price": 0.0655
+      },
+      {
+        "timestamp": 1795386300,
+        "timestamp_utc": "2026-11-22T22:25:00Z",
+        "price": 0.0655
+      },
+      {
+        "timestamp": 1795386600,
+        "timestamp_utc": "2026-11-22T22:30:00Z",
+        "price": 0.0655
+      },
+      {
+        "timestamp": 1795386900,
+        "timestamp_utc": "2026-11-22T22:35:00Z",
+        "price": 0.0655
+      },
+      {
+        "timestamp": 1795387200,
+        "timestamp_utc": "2026-11-22T22:40:00Z",
+        "price": 0.0655
+      },
+      {
+        "timestamp": 1795387500,
+        "timestamp_utc": "2026-11-22T22:45:00Z",
+        "price": 0.0655
+      },
+      {
+        "timestamp": 1795387800,
+        "timestamp_utc": "2026-11-22T22:50:00Z",
+        "price": 0.0655
+      },
+      {
+        "timestamp": 1795388100,
+        "timestamp_utc": "2026-11-22T22:55:00Z",
+        "price": 0.067
+      },
+      {
+        "timestamp": 1795388400,
+        "timestamp_utc": "2026-11-22T23:00:00Z",
+        "price": 0.0665
+      },
+      {
+        "timestamp": 1795388700,
+        "timestamp_utc": "2026-11-22T23:05:00Z",
+        "price": 0.0665
+      },
+      {
+        "timestamp": 1795389000,
+        "timestamp_utc": "2026-11-22T23:10:00Z",
+        "price": 0.0705
+      },
+      {
+        "timestamp": 1795389300,
+        "timestamp_utc": "2026-11-22T23:15:00Z",
+        "price": 0.0705
+      },
+      {
+        "timestamp": 1795389600,
+        "timestamp_utc": "2026-11-22T23:20:00Z",
+        "price": 0.0705
+      },
+      {
+        "timestamp": 1795389900,
+        "timestamp_utc": "2026-11-22T23:25:00Z",
+        "price": 0.0705
+      },
+      {
+        "timestamp": 1795390200,
+        "timestamp_utc": "2026-11-22T23:30:00Z",
+        "price": 0.0705
+      },
+      {
+        "timestamp": 1795390500,
+        "timestamp_utc": "2026-11-22T23:35:00Z",
+        "price": 0.0705
+      },
+      {
+        "timestamp": 1795390800,
+        "timestamp_utc": "2026-11-22T23:40:00Z",
+        "price": 0.0705
+      },
+      {
+        "timestamp": 1795391100,
+        "timestamp_utc": "2026-11-22T23:45:00Z",
+        "price": 0.0705
+      },
+      {
+        "timestamp": 1795391400,
+        "timestamp_utc": "2026-11-22T23:50:00Z",
+        "price": 0.0705
+      },
+      {
+        "timestamp": 1795391700,
+        "timestamp_utc": "2026-11-22T23:55:00Z",
+        "price": 0.0705
+      },
+      {
+        "timestamp": 1795392000,
+        "timestamp_utc": "2026-11-23T00:00:00Z",
+        "price": 0.0705
+      },
+      {
+        "timestamp": 1795392300,
+        "timestamp_utc": "2026-11-23T00:05:00Z",
+        "price": 0.0705
+      },
+      {
+        "timestamp": 1795392600,
+        "timestamp_utc": "2026-11-23T00:10:00Z",
+        "price": 0.0705
+      },
+      {
+        "timestamp": 1795392900,
+        "timestamp_utc": "2026-11-23T00:15:00Z",
+        "price": 0.0705
+      },
+      {
+        "timestamp": 1795393200,
+        "timestamp_utc": "2026-11-23T00:20:00Z",
+        "price": 0.0705
+      },
+      {
+        "timestamp": 1795393500,
+        "timestamp_utc": "2026-11-23T00:25:00Z",
+        "price": 0.0705
+      },
+      {
+        "timestamp": 1795393800,
+        "timestamp_utc": "2026-11-23T00:30:00Z",
+        "price": 0.0705
+      },
+      {
+        "timestamp": 1795394100,
+        "timestamp_utc": "2026-11-23T00:35:00Z",
+        "price": 0.0705
+      },
+      {
+        "timestamp": 1795394400,
+        "timestamp_utc": "2026-11-23T00:40:00Z",
+        "price": 0.0705
+      },
+      {
+        "timestamp": 1795394700,
+        "timestamp_utc": "2026-11-23T00:45:00Z",
+        "price": 0.0705
+      },
+      {
+        "timestamp": 1795395000,
+        "timestamp_utc": "2026-11-23T00:50:00Z",
+        "price": 0.0705
+      },
+      {
+        "timestamp": 1795395300,
+        "timestamp_utc": "2026-11-23T00:55:00Z",
+        "price": 0.0705
+      },
+      {
+        "timestamp": 1795395600,
+        "timestamp_utc": "2026-11-23T01:00:00Z",
+        "price": 0.0705
+      },
+      {
+        "timestamp": 1795395900,
+        "timestamp_utc": "2026-11-23T01:05:00Z",
+        "price": 0.0715
+      },
+      {
+        "timestamp": 1795396200,
+        "timestamp_utc": "2026-11-23T01:10:00Z",
+        "price": 0.0725
+      },
+      {
+        "timestamp": 1795396500,
+        "timestamp_utc": "2026-11-23T01:15:00Z",
+        "price": 0.0705
+      },
+      {
+        "timestamp": 1795396800,
+        "timestamp_utc": "2026-11-23T01:20:00Z",
+        "price": 0.0685
+      },
+      {
+        "timestamp": 1795397100,
+        "timestamp_utc": "2026-11-23T01:25:00Z",
+        "price": 0.0685
+      },
+      {
+        "timestamp": 1795397400,
+        "timestamp_utc": "2026-11-23T01:30:00Z",
+        "price": 0.0685
+      },
+      {
+        "timestamp": 1795397700,
+        "timestamp_utc": "2026-11-23T01:35:00Z",
+        "price": 0.0685
+      },
+      {
+        "timestamp": 1795398000,
+        "timestamp_utc": "2026-11-23T01:40:00Z",
+        "price": 0.0685
+      },
+      {
+        "timestamp": 1795398300,
+        "timestamp_utc": "2026-11-23T01:45:00Z",
+        "price": 0.068
+      },
+      {
+        "timestamp": 1795398600,
+        "timestamp_utc": "2026-11-23T01:50:00Z",
+        "price": 0.0675
+      },
+      {
+        "timestamp": 1795398900,
+        "timestamp_utc": "2026-11-23T01:55:00Z",
+        "price": 0.066
+      },
+      {
+        "timestamp": 1795399200,
+        "timestamp_utc": "2026-11-23T02:00:00Z",
+        "price": 0.0665
+      },
+      {
+        "timestamp": 1795399500,
+        "timestamp_utc": "2026-11-23T02:05:00Z",
+        "price": 0.0665
+      },
+      {
+        "timestamp": 1795399800,
+        "timestamp_utc": "2026-11-23T02:10:00Z",
+        "price": 0.0665
+      },
+      {
+        "timestamp": 1795400100,
+        "timestamp_utc": "2026-11-23T02:15:00Z",
+        "price": 0.0665
+      },
+      {
+        "timestamp": 1795400400,
+        "timestamp_utc": "2026-11-23T02:20:00Z",
+        "price": 0.0665
+      },
+      {
+        "timestamp": 1795400700,
+        "timestamp_utc": "2026-11-23T02:25:00Z",
+        "price": 0.0665
+      },
+      {
+        "timestamp": 1795401000,
+        "timestamp_utc": "2026-11-23T02:30:00Z",
+        "price": 0.066
+      },
+      {
+        "timestamp": 1795401300,
+        "timestamp_utc": "2026-11-23T02:35:00Z",
+        "price": 0.0675
+      },
+      {
+        "timestamp": 1795401600,
+        "timestamp_utc": "2026-11-23T02:40:00Z",
+        "price": 0.0675
+      },
+      {
+        "timestamp": 1795401900,
+        "timestamp_utc": "2026-11-23T02:45:00Z",
+        "price": 0.0675
+      },
+      {
+        "timestamp": 1795402200,
+        "timestamp_utc": "2026-11-23T02:50:00Z",
+        "price": 0.0675
+      },
+      {
+        "timestamp": 1795402500,
+        "timestamp_utc": "2026-11-23T02:55:00Z",
+        "price": 0.0675
+      },
+      {
+        "timestamp": 1795402800,
+        "timestamp_utc": "2026-11-23T03:00:00Z",
+        "price": 0.0685
+      },
+      {
+        "timestamp": 1795403100,
+        "timestamp_utc": "2026-11-23T03:05:00Z",
+        "price": 0.069
+      },
+      {
+        "timestamp": 1795403400,
+        "timestamp_utc": "2026-11-23T03:10:00Z",
+        "price": 0.069
+      },
+      {
+        "timestamp": 1795403700,
+        "timestamp_utc": "2026-11-23T03:15:00Z",
+        "price": 0.0735
+      },
+      {
+        "timestamp": 1795404000,
+        "timestamp_utc": "2026-11-23T03:20:00Z",
+        "price": 0.078
+      },
+      {
+        "timestamp": 1795404300,
+        "timestamp_utc": "2026-11-23T03:25:00Z",
+        "price": 0.0775
+      },
+      {
+        "timestamp": 1795404600,
+        "timestamp_utc": "2026-11-23T03:30:00Z",
+        "price": 0.0775
+      },
+      {
+        "timestamp": 1795404900,
+        "timestamp_utc": "2026-11-23T03:35:00Z",
+        "price": 0.079
+      },
+      {
+        "timestamp": 1795405200,
+        "timestamp_utc": "2026-11-23T03:40:00Z",
+        "price": 0.0795
+      },
+      {
+        "timestamp": 1795405500,
+        "timestamp_utc": "2026-11-23T03:45:00Z",
+        "price": 0.0775
+      },
+      {
+        "timestamp": 1795405800,
+        "timestamp_utc": "2026-11-23T03:50:00Z",
+        "price": 0.0765
+      },
+      {
+        "timestamp": 1795406100,
+        "timestamp_utc": "2026-11-23T03:55:00Z",
+        "price": 0.077
+      },
+      {
+        "timestamp": 1795406400,
+        "timestamp_utc": "2026-11-23T04:00:00Z",
+        "price": 0.076
+      },
+      {
+        "timestamp": 1795406700,
+        "timestamp_utc": "2026-11-23T04:05:00Z",
+        "price": 0.076
+      },
+      {
+        "timestamp": 1795407000,
+        "timestamp_utc": "2026-11-23T04:10:00Z",
+        "price": 0.076
+      },
+      {
+        "timestamp": 1795407300,
+        "timestamp_utc": "2026-11-23T04:15:00Z",
+        "price": 0.0775
+      },
+      {
+        "timestamp": 1795407600,
+        "timestamp_utc": "2026-11-23T04:20:00Z",
+        "price": 0.0775
+      },
+      {
+        "timestamp": 1795407900,
+        "timestamp_utc": "2026-11-23T04:25:00Z",
+        "price": 0.0805
+      },
+      {
+        "timestamp": 1795408200,
+        "timestamp_utc": "2026-11-23T04:30:00Z",
+        "price": 0.08
+      },
+      {
+        "timestamp": 1795408500,
+        "timestamp_utc": "2026-11-23T04:35:00Z",
+        "price": 0.085
+      },
+      {
+        "timestamp": 1795408800,
+        "timestamp_utc": "2026-11-23T04:40:00Z",
+        "price": 0.085
+      },
+      {
+        "timestamp": 1795409100,
+        "timestamp_utc": "2026-11-23T04:45:00Z",
+        "price": 0.084
+      },
+      {
+        "timestamp": 1795409400,
+        "timestamp_utc": "2026-11-23T04:50:00Z",
+        "price": 0.084
+      },
+      {
+        "timestamp": 1795409700,
+        "timestamp_utc": "2026-11-23T04:55:00Z",
+        "price": 0.092
+      },
+      {
+        "timestamp": 1795410000,
+        "timestamp_utc": "2026-11-23T05:00:00Z",
+        "price": 0.092
+      },
+      {
+        "timestamp": 1795410300,
+        "timestamp_utc": "2026-11-23T05:05:00Z",
+        "price": 0.091
+      },
+      {
+        "timestamp": 1795410600,
+        "timestamp_utc": "2026-11-23T05:10:00Z",
+        "price": 0.1015
+      },
+      {
+        "timestamp": 1795410900,
+        "timestamp_utc": "2026-11-23T05:15:00Z",
+        "price": 0.1015
+      },
+      {
+        "timestamp": 1795411200,
+        "timestamp_utc": "2026-11-23T05:20:00Z",
+        "price": 0.104
+      },
+      {
+        "timestamp": 1795411500,
+        "timestamp_utc": "2026-11-23T05:25:00Z",
+        "price": 0.1065
+      },
+      {
+        "timestamp": 1795411800,
+        "timestamp_utc": "2026-11-23T05:30:00Z",
+        "price": 0.1065
+      },
+      {
+        "timestamp": 1795412100,
+        "timestamp_utc": "2026-11-23T05:35:00Z",
+        "price": 0.1095
+      },
+      {
+        "timestamp": 1795412400,
+        "timestamp_utc": "2026-11-23T05:40:00Z",
+        "price": 0.1095
+      },
+      {
+        "timestamp": 1795412700,
+        "timestamp_utc": "2026-11-23T05:45:00Z",
+        "price": 0.1095
+      },
+      {
+        "timestamp": 1795413000,
+        "timestamp_utc": "2026-11-23T05:50:00Z",
+        "price": 0.1095
+      },
+      {
+        "timestamp": 1795413300,
+        "timestamp_utc": "2026-11-23T05:55:00Z",
+        "price": 0.1095
+      },
+      {
+        "timestamp": 1795413600,
+        "timestamp_utc": "2026-11-23T06:00:00Z",
+        "price": 0.1095
+      },
+      {
+        "timestamp": 1795413900,
+        "timestamp_utc": "2026-11-23T06:05:00Z",
+        "price": 0.1095
+      },
+      {
+        "timestamp": 1795414200,
+        "timestamp_utc": "2026-11-23T06:10:00Z",
+        "price": 0.1095
+      },
+      {
+        "timestamp": 1795414500,
+        "timestamp_utc": "2026-11-23T06:15:00Z",
+        "price": 0.101
+      },
+      {
+        "timestamp": 1795414800,
+        "timestamp_utc": "2026-11-23T06:20:00Z",
+        "price": 0.0975
+      },
+      {
+        "timestamp": 1795415100,
+        "timestamp_utc": "2026-11-23T06:25:00Z",
+        "price": 0.0965
+      },
+      {
+        "timestamp": 1795415400,
+        "timestamp_utc": "2026-11-23T06:30:00Z",
+        "price": 0.0955
+      },
+      {
+        "timestamp": 1795415700,
+        "timestamp_utc": "2026-11-23T06:35:00Z",
+        "price": 0.0955
+      },
+      {
+        "timestamp": 1795416000,
+        "timestamp_utc": "2026-11-23T06:40:00Z",
+        "price": 0.0945
+      },
+      {
+        "timestamp": 1795416300,
+        "timestamp_utc": "2026-11-23T06:45:00Z",
+        "price": 0.0945
+      },
+      {
+        "timestamp": 1795416600,
+        "timestamp_utc": "2026-11-23T06:50:00Z",
+        "price": 0.0945
+      },
+      {
+        "timestamp": 1795416900,
+        "timestamp_utc": "2026-11-23T06:55:00Z",
+        "price": 0.0935
+      },
+      {
+        "timestamp": 1795417200,
+        "timestamp_utc": "2026-11-23T07:00:00Z",
+        "price": 0.0985
+      },
+      {
+        "timestamp": 1795417500,
+        "timestamp_utc": "2026-11-23T07:05:00Z",
+        "price": 0.0975
+      },
+      {
+        "timestamp": 1795417800,
+        "timestamp_utc": "2026-11-23T07:10:00Z",
+        "price": 0.0975
+      },
+      {
+        "timestamp": 1795418100,
+        "timestamp_utc": "2026-11-23T07:15:00Z",
+        "price": 0.0975
+      },
+      {
+        "timestamp": 1795418400,
+        "timestamp_utc": "2026-11-23T07:20:00Z",
+        "price": 0.0975
+      },
+      {
+        "timestamp": 1795418700,
+        "timestamp_utc": "2026-11-23T07:25:00Z",
+        "price": 0.0975
+      },
+      {
+        "timestamp": 1795419000,
+        "timestamp_utc": "2026-11-23T07:30:00Z",
+        "price": 0.0975
+      },
+      {
+        "timestamp": 1795419300,
+        "timestamp_utc": "2026-11-23T07:35:00Z",
+        "price": 0.098
+      },
+      {
+        "timestamp": 1795419600,
+        "timestamp_utc": "2026-11-23T07:40:00Z",
+        "price": 0.098
+      },
+      {
+        "timestamp": 1795419900,
+        "timestamp_utc": "2026-11-23T07:45:00Z",
+        "price": 0.0975
+      },
+      {
+        "timestamp": 1795420200,
+        "timestamp_utc": "2026-11-23T07:50:00Z",
+        "price": 0.0975
+      },
+      {
+        "timestamp": 1795420500,
+        "timestamp_utc": "2026-11-23T07:55:00Z",
+        "price": 0.0975
+      },
+      {
+        "timestamp": 1795420800,
+        "timestamp_utc": "2026-11-23T08:00:00Z",
+        "price": 0.0975
+      },
+      {
+        "timestamp": 1795421100,
+        "timestamp_utc": "2026-11-23T08:05:00Z",
+        "price": 0.0975
+      },
+      {
+        "timestamp": 1795421400,
+        "timestamp_utc": "2026-11-23T08:10:00Z",
+        "price": 0.0985
+      },
+      {
+        "timestamp": 1795421700,
+        "timestamp_utc": "2026-11-23T08:15:00Z",
+        "price": 0.0985
+      },
+      {
+        "timestamp": 1795422000,
+        "timestamp_utc": "2026-11-23T08:20:00Z",
+        "price": 0.0955
+      },
+      {
+        "timestamp": 1795422300,
+        "timestamp_utc": "2026-11-23T08:25:00Z",
+        "price": 0.096
+      },
+      {
+        "timestamp": 1795422600,
+        "timestamp_utc": "2026-11-23T08:30:00Z",
+        "price": 0.096
+      },
+      {
+        "timestamp": 1795422900,
+        "timestamp_utc": "2026-11-23T08:35:00Z",
+        "price": 0.096
+      },
+      {
+        "timestamp": 1795423200,
+        "timestamp_utc": "2026-11-23T08:40:00Z",
+        "price": 0.1035
+      },
+      {
+        "timestamp": 1795423500,
+        "timestamp_utc": "2026-11-23T08:45:00Z",
+        "price": 0.097
+      },
+      {
+        "timestamp": 1795423800,
+        "timestamp_utc": "2026-11-23T08:50:00Z",
+        "price": 0.0955
+      },
+      {
+        "timestamp": 1795424100,
+        "timestamp_utc": "2026-11-23T08:55:00Z",
+        "price": 0.095
+      },
+      {
+        "timestamp": 1795424400,
+        "timestamp_utc": "2026-11-23T09:00:00Z",
+        "price": 0.096
+      },
+      {
+        "timestamp": 1795424700,
+        "timestamp_utc": "2026-11-23T09:05:00Z",
+        "price": 0.096
+      },
+      {
+        "timestamp": 1795425000,
+        "timestamp_utc": "2026-11-23T09:10:00Z",
+        "price": 0.0955
+      },
+      {
+        "timestamp": 1795425300,
+        "timestamp_utc": "2026-11-23T09:15:00Z",
+        "price": 0.1005
+      },
+      {
+        "timestamp": 1795425600,
+        "timestamp_utc": "2026-11-23T09:20:00Z",
+        "price": 0.0995
+      },
+      {
+        "timestamp": 1795425900,
+        "timestamp_utc": "2026-11-23T09:25:00Z",
+        "price": 0.0985
+      },
+      {
+        "timestamp": 1795426200,
+        "timestamp_utc": "2026-11-23T09:30:00Z",
+        "price": 0.1005
+      },
+      {
+        "timestamp": 1795426500,
+        "timestamp_utc": "2026-11-23T09:35:00Z",
+        "price": 0.1005
+      },
+      {
+        "timestamp": 1795426800,
+        "timestamp_utc": "2026-11-23T09:40:00Z",
+        "price": 0.102
+      },
+      {
+        "timestamp": 1795427100,
+        "timestamp_utc": "2026-11-23T09:45:00Z",
+        "price": 0.1015
+      },
+      {
+        "timestamp": 1795427400,
+        "timestamp_utc": "2026-11-23T09:50:00Z",
+        "price": 0.1045
+      },
+      {
+        "timestamp": 1795427700,
+        "timestamp_utc": "2026-11-23T09:55:00Z",
+        "price": 0.1025
+      },
+      {
+        "timestamp": 1795428000,
+        "timestamp_utc": "2026-11-23T10:00:00Z",
+        "price": 0.102
+      },
+      {
+        "timestamp": 1795428300,
+        "timestamp_utc": "2026-11-23T10:05:00Z",
+        "price": 0.1015
+      },
+      {
+        "timestamp": 1795428600,
+        "timestamp_utc": "2026-11-23T10:10:00Z",
+        "price": 0.0985
+      },
+      {
+        "timestamp": 1795428900,
+        "timestamp_utc": "2026-11-23T10:15:00Z",
+        "price": 0.0985
+      },
+      {
+        "timestamp": 1795429200,
+        "timestamp_utc": "2026-11-23T10:20:00Z",
+        "price": 0.096
+      },
+      {
+        "timestamp": 1795429500,
+        "timestamp_utc": "2026-11-23T10:25:00Z",
+        "price": 0.0955
+      },
+      {
+        "timestamp": 1795429800,
+        "timestamp_utc": "2026-11-23T10:30:00Z",
+        "price": 0.0945
+      },
+      {
+        "timestamp": 1795430100,
+        "timestamp_utc": "2026-11-23T10:35:00Z",
+        "price": 0.0925
+      },
+      {
+        "timestamp": 1795430400,
+        "timestamp_utc": "2026-11-23T10:40:00Z",
+        "price": 0.0955
+      },
+      {
+        "timestamp": 1795430700,
+        "timestamp_utc": "2026-11-23T10:45:00Z",
+        "price": 0.096
+      },
+      {
+        "timestamp": 1795431000,
+        "timestamp_utc": "2026-11-23T10:50:00Z",
+        "price": 0.1035
+      },
+      {
+        "timestamp": 1795431300,
+        "timestamp_utc": "2026-11-23T10:55:00Z",
+        "price": 0.0995
+      },
+      {
+        "timestamp": 1795431600,
+        "timestamp_utc": "2026-11-23T11:00:00Z",
+        "price": 0.0995
+      },
+      {
+        "timestamp": 1795431900,
+        "timestamp_utc": "2026-11-23T11:05:00Z",
+        "price": 0.098
+      },
+      {
+        "timestamp": 1795432200,
+        "timestamp_utc": "2026-11-23T11:10:00Z",
+        "price": 0.0995
+      },
+      {
+        "timestamp": 1795432500,
+        "timestamp_utc": "2026-11-23T11:15:00Z",
+        "price": 0.0995
+      },
+      {
+        "timestamp": 1795432800,
+        "timestamp_utc": "2026-11-23T11:20:00Z",
+        "price": 0.0965
+      },
+      {
+        "timestamp": 1795433100,
+        "timestamp_utc": "2026-11-23T11:25:00Z",
+        "price": 0.0965
+      },
+      {
+        "timestamp": 1795433400,
+        "timestamp_utc": "2026-11-23T11:30:00Z",
+        "price": 0.0985
+      },
+      {
+        "timestamp": 1795433700,
+        "timestamp_utc": "2026-11-23T11:35:00Z",
+        "price": 0.0995
+      },
+      {
+        "timestamp": 1795434000,
+        "timestamp_utc": "2026-11-23T11:40:00Z",
+        "price": 0.0995
+      },
+      {
+        "timestamp": 1795434300,
+        "timestamp_utc": "2026-11-23T11:45:00Z",
+        "price": 0.117
+      },
+      {
+        "timestamp": 1795434600,
+        "timestamp_utc": "2026-11-23T11:50:00Z",
+        "price": 0.1075
+      },
+      {
+        "timestamp": 1795434900,
+        "timestamp_utc": "2026-11-23T11:55:00Z",
+        "price": 0.1075
+      },
+      {
+        "timestamp": 1795435200,
+        "timestamp_utc": "2026-11-23T12:00:00Z",
+        "price": 0.1075
+      },
+      {
+        "timestamp": 1795435500,
+        "timestamp_utc": "2026-11-23T12:05:00Z",
+        "price": 0.1045
+      },
+      {
+        "timestamp": 1795435800,
+        "timestamp_utc": "2026-11-23T12:10:00Z",
+        "price": 0.1085
+      },
+      {
+        "timestamp": 1795436100,
+        "timestamp_utc": "2026-11-23T12:15:00Z",
+        "price": 0.108
+      },
+      {
+        "timestamp": 1795436400,
+        "timestamp_utc": "2026-11-23T12:20:00Z",
+        "price": 0.107
+      },
+      {
+        "timestamp": 1795436700,
+        "timestamp_utc": "2026-11-23T12:25:00Z",
+        "price": 0.1065
+      },
+      {
+        "timestamp": 1795437000,
+        "timestamp_utc": "2026-11-23T12:30:00Z",
+        "price": 0.1065
+      },
+      {
+        "timestamp": 1795437300,
+        "timestamp_utc": "2026-11-23T12:35:00Z",
+        "price": 0.108
+      },
+      {
+        "timestamp": 1795437600,
+        "timestamp_utc": "2026-11-23T12:40:00Z",
+        "price": 0.1055
+      },
+      {
+        "timestamp": 1795437900,
+        "timestamp_utc": "2026-11-23T12:45:00Z",
+        "price": 0.1055
+      },
+      {
+        "timestamp": 1795438200,
+        "timestamp_utc": "2026-11-23T12:50:00Z",
+        "price": 0.1065
+      },
+      {
+        "timestamp": 1795438500,
+        "timestamp_utc": "2026-11-23T12:55:00Z",
+        "price": 0.1055
+      },
+      {
+        "timestamp": 1795438800,
+        "timestamp_utc": "2026-11-23T13:00:00Z",
+        "price": 0.1055
+      },
+      {
+        "timestamp": 1795439100,
+        "timestamp_utc": "2026-11-23T13:05:00Z",
+        "price": 0.105
+      },
+      {
+        "timestamp": 1795439400,
+        "timestamp_utc": "2026-11-23T13:10:00Z",
+        "price": 0.1045
+      },
+      {
+        "timestamp": 1795439700,
+        "timestamp_utc": "2026-11-23T13:15:00Z",
+        "price": 0.1045
+      },
+      {
+        "timestamp": 1795440000,
+        "timestamp_utc": "2026-11-23T13:20:00Z",
+        "price": 0.1095
+      },
+      {
+        "timestamp": 1795440300,
+        "timestamp_utc": "2026-11-23T13:25:00Z",
+        "price": 0.1105
+      },
+      {
+        "timestamp": 1795440600,
+        "timestamp_utc": "2026-11-23T13:30:00Z",
+        "price": 0.105
+      },
+      {
+        "timestamp": 1795440900,
+        "timestamp_utc": "2026-11-23T13:35:00Z",
+        "price": 0.1255
+      },
+      {
+        "timestamp": 1795441200,
+        "timestamp_utc": "2026-11-23T13:40:00Z",
+        "price": 0.1335
+      },
+      {
+        "timestamp": 1795441500,
+        "timestamp_utc": "2026-11-23T13:45:00Z",
+        "price": 0.1225
+      },
+      {
+        "timestamp": 1795441800,
+        "timestamp_utc": "2026-11-23T13:50:00Z",
+        "price": 0.1165
+      },
+      {
+        "timestamp": 1795442100,
+        "timestamp_utc": "2026-11-23T13:55:00Z",
+        "price": 0.1055
+      },
+      {
+        "timestamp": 1795442400,
+        "timestamp_utc": "2026-11-23T14:00:00Z",
+        "price": 0.995
+      },
+      {
+        "timestamp": 1795442700,
+        "timestamp_utc": "2026-11-23T14:05:00Z",
+        "price": 0.9985
+      },
+      {
+        "timestamp": 1795443000,
+        "timestamp_utc": "2026-11-23T14:10:00Z",
+        "price": 0.9955
+      },
+      {
+        "timestamp": 1795443300,
+        "timestamp_utc": "2026-11-23T14:15:00Z",
+        "price": 0.9985
+      },
+      {
+        "timestamp": 1795443600,
+        "timestamp_utc": "2026-11-23T14:20:00Z",
+        "price": 0.9975
+      },
+      {
+        "timestamp": 1795443900,
+        "timestamp_utc": "2026-11-23T14:25:00Z",
+        "price": 0.9755
+      }
+    ],
+    "signal_window": [
+      1795396751,
+      1795400900
+    ],
+    "post_event_prices": [
+      {
+        "timestamp": 1795402440,
+        "timestamp_utc": "2026-11-23T02:54:00Z",
+        "kind": "announcement",
+        "price": 0.0675
+      },
+      {
+        "timestamp": 1795440600,
+        "timestamp_utc": "2026-11-23T13:30:00Z",
+        "kind": "press_release",
+        "price": 0.105
+      },
+      {
+        "timestamp": 1795444800,
+        "timestamp_utc": "2026-11-23T14:40:00Z",
+        "kind": "resolution",
+        "price": 0.991
+      }
+    ],
+    "prior_buyers": [
+      {
+        "wallet": "0xaf45b5821e7a31c1ab2a0378314f84c1c7cc8dd2",
+        "name": "NateRiver88",
+        "notional": 999.9999994543247,
+        "shares": 14969.620442,
+        "fills": 1,
+        "first_at": 1795387855,
+        "last_at": 1795387855,
+        "max_price": 0.0668019609,
+        "min_price": 0.0668019609,
+        "vwap": 0.0668019609
+      },
+      {
+        "wallet": "0x5b6331e7ff0831a3fe2ed12004747db1a9c911a4",
+        "name": "neutralwave23",
+        "notional": 933.4256498183452,
+        "shares": 13364.935856,
+        "fills": 13,
+        "first_at": 1795388957,
+        "last_at": 1795396448,
+        "max_price": 0.0700000048,
+        "min_price": 0.069613802,
+        "vwap": 0.069841386436531
+      },
+      {
+        "wallet": "0x59253f9a0cdf254fa4518fd3aae2541f9e0ab194",
+        "name": "0x59253f9a0Cdf254fa4518FD3aAe2541f9e0AB194-1730780830728",
+        "notional": 871.857622998335,
+        "shares": 14530.960382,
+        "fills": 19,
+        "first_at": 1795337185,
+        "last_at": 1795371014,
+        "max_price": 0.0600000023,
+        "min_price": 0.06,
+        "vwap": 0.06000000000539091
+      },
+      {
+        "wallet": "0xe441ffcbff4d1042d095e100c34e32f2051e4063",
+        "name": "0x6484FF3728b5b30A128e48cc4216840d60a60A8D-1761648992262",
+        "notional": 249.99999984029748,
+        "shares": 3750.855821,
+        "fills": 1,
+        "first_at": 1795377422,
+        "last_at": 1795377422,
+        "max_price": 0.0666514555,
+        "min_price": 0.0666514555,
+        "vwap": 0.0666514555
+      },
+      {
+        "wallet": "0x4b5f4688c71ae0de25d726a437376261eb737469",
+        "name": "0x4b5f4688c71ae0de25d726a437376261eb737469-1793116052277",
+        "notional": 199.936,
+        "shares": 2816.0,
+        "fills": 1,
+        "first_at": 1795391878,
+        "last_at": 1795391878,
+        "max_price": 0.071,
+        "min_price": 0.071,
+        "vwap": 0.071
+      }
+    ],
+    "prior_buys_count": 29,
+    "prior_buys_notional": 1969.511653999964,
+    "theme_share": 1.0,
+    "same_minute_flow": {
+      "window": [
+        1795400880,
+        1795400940
+      ],
+      "window_utc": [
+        "2026-11-23T02:28:00Z",
+        "2026-11-23T02:29:00Z"
+      ],
+      "buys": {
+        "fills": 3,
+        "wallets": 3,
+        "shares": 812.66,
+        "notional": 53.64806,
+        "vwap": 0.06601538158639529
+      },
+      "sells": {
+        "fills": 0,
+        "wallets": 0,
+        "shares": 0.0,
+        "notional": 0.0,
+        "vwap": null
+      },
+      "top_buy_wallets": [
+        {
+          "wallet": "0x5bcd012df905647463ab8e21b4f13a60cf07fa31",
+          "name": "HoshinoAI",
+          "notional": 33.01056,
+          "shares": 500.16,
+          "price": 0.066,
+          "timestamp": 1795400900,
+          "tx_hash": "0xd59a9a53a0b6d7e747b4cc0aff24d476a1c0ab290c6c33d5402c10f2cdd9dce5"
+        },
+        {
+          "wallet": "0x350e1ced6ac8ac8b33ba36d8396ef28ef431ed02",
+          "name": "STONKS228",
+          "notional": 19.8,
+          "shares": 300.0,
+          "price": 0.066,
+          "timestamp": 1795400900,
+          "tx_hash": "0xd59a9a53a0b6d7e747b4cc0aff24d476a1c0ab290c6c33d5402c10f2cdd9dce5"
+        },
+        {
+          "wallet": "0x33739438875aee79e98a26f87320d984f0703716",
+          "name": "ogi250",
+          "notional": 0.8375,
+          "shares": 12.5,
+          "price": 0.067,
+          "timestamp": 1795400900,
+          "tx_hash": "0x5c724a4a4c43535e0a543318bed27d208c9667f7729f7a7a8128ccaad2e9164e"
+        }
+      ]
+    },
+    "article_claims": [
+      {
+        "item": "主成交笔数",
+        "article": "4 笔限价/市价单",
+        "observed": "5 笔（含文章未列出的 0x3d047e14…，50.405169 份 @ 0.0650000003）",
+        "status": "close"
+      },
+      {
+        "item": "份额 / 成本",
+        "article": "71,517.8 份 / 4,648.66 USDC @ 0.065",
+        "observed": "71,568.22149 份 / 4,651.9344 USDC，VWAP≈0.065",
+        "status": "close"
+      },
+      {
+        "item": "钱包年龄",
+        "article": "81 小时（另称 19/11 00:48 CET 部署，两者相差约 16h 自相矛盾）",
+        "observed": "首笔链上入金 2026-11-19 00:15:10 UTC → 距信号 97.1h；首笔已观察成交 16:58:52 UTC → 80.3h",
+        "status": "differs"
+      },
+      {
+        "item": "主题集中",
+        "article": "100% 单一主题（NVIDIA）",
+        "observed": "按标题关键词统计全部已观察历史；截至信号的单一市场集中度见画像（并非 100%）",
+        "status": "differs"
+      },
+      {
+        "item": "签名 EOA",
+        "article": "0 交易",
+        "observed": "链上核验：0 交易、0 余额、无代码",
+        "status": "match"
+      },
+      {
+        "item": "流动性吸收",
+        "article": "34% 卖单流动性",
+        "observed": "公开接口无历史盘口，无法重算；仅做当前盘口模拟（市场已关闭）",
+        "status": "unverified"
+      },
+      {
+        "item": "Trump 帖时差",
+        "article": "最后买入后 26 分钟（25 分 39 秒）",
+        "observed": "02:28:20 → 02:54:00 = 25 分 40 秒",
+        "status": "match"
+      },
+      {
+        "item": "NVIDIA 新闻稿时差",
+        "article": "+11 小时 02 分",
+        "observed": "02:28:20 → 13:30:00 = 11 小时 01 分 40 秒",
+        "status": "match"
+      },
+      {
+        "item": "收益",
+        "article": "+1,438%，兑付 71,518 USDC",
+        "observed": "窗口 5 笔按 $1.00 结算 = +66,916.29 USDC（+1,438.6%）；全部 34 笔目标市场买入 110,558.32 份成本 6,621.45，于 11-23 16:01 UTC 赎回 110,558.32 pUSD → 已实现 +103,936.88",
+        "status": "match"
+      }
+    ],
+    "article_facts": {
+      "article_claimed_age_hours": 81,
+      "article_claimed_deployment": "2026-11-19 00:48 CET",
+      "article_execution_window": "2026-11-23 02:19:11–03:28:20 CET（01:19:11–02:28:20 UTC）"
+    },
+    "background": [],
+    "platform_status": "市场已结算（closed），CLOB 订单簿不可用（HTTP 404）。",
+    "case_notes": [
+      "文章称算法在 2 天前完成，并在 Trump 发帖前不到 1 小时由告警触发热分析；未公开模型与阈值。"
+    ],
+    "market_breakdown": [
+      {
+        "condition_id": "0x53a280561a220196cdbc9f01a3749ef2c7e389495a3261094f7dc1b583394d91",
+        "title": "Will the average Ornn H100 rental price in January 2027 be above $2.90?",
+        "slug": "h100-average-rental-price-in-january-2027-above-2pt90",
+        "notional": 21499.97503182214,
+        "shares": 49999.941929,
+        "fills": 17,
+        "share": 0.4721817461173732
+      },
+      {
+        "condition_id": "0x6dfcb9b361853768edfee746361b45aa1df575bac4740151b567bc69634c8a16",
+        "title": "Will the average Ornn H100 rental price in January 2027 be above $3.00?",
+        "slug": "h100-average-rental-price-in-january-2027-above-3pt00",
+        "notional": 7650.0,
+        "shares": 15000.0,
+        "fills": 6,
+        "share": 0.16800904896175448
+      },
+      {
+        "condition_id": "0x27748e74503ff93d998d1e857980c43eca77c38efd61f642dd43d41a18525250",
+        "title": "Will Jensen Huang rejoin NVIDIA by December 31, 2026?",
+        "slug": "will-jensen-huang-rejoin-nvidia-by-december-31-2026",
+        "notional": 6621.446050865085,
+        "shares": 110558.323208,
+        "fills": 34,
+        "share": 0.1454199808833213
+      },
+      {
+        "condition_id": "0x8c9606cd58a31b882ec02479261a5ca0f355df89b4ee35a7fcf3a29035a10757",
+        "title": "Will the average Ornn B300 rental price in January 2027 be above $10.50?",
+        "slug": "b300-average-rental-price-in-january-2027-above-10pt50",
+        "notional": 3200.0,
+        "shares": 10000.0,
+        "fills": 2,
+        "share": 0.07027829499053782
+      },
+      {
+        "condition_id": "0xb0bb7942c22576470a9b6bc8a91b5f35cebe3c1b55d2df090af460c09a84263e",
+        "title": "Will the average Ornn H100 rental price in January 2027 be above $2.80?",
+        "slug": "h100-average-rental-price-in-january-2027-above-2pt80",
+        "notional": 3099.998742004365,
+        "shares": 9999.995941,
+        "fills": 2,
+        "share": 0.06808207064402466
+      },
+      {
+        "condition_id": "0xfe28d93c0729d1e099a0359caaf1277e4e6560034c2e3900d65921515f467282",
+        "title": "Will there be no new be CEO of NVIDIA by December 31, 2028?",
+        "slug": "will-candidate-a-be-the-next-ceo-of-nvidia",
+        "notional": 2159.99866699698,
+        "shares": 19999.987657,
+        "fills": 8,
+        "share": 0.04743781984324444
+      },
+      {
+        "condition_id": "0xef5f5536aa1053d6046722315563660d649b876ef289970dd02df2375056012a",
+        "title": "Will the average Ornn B200 rental price in January 2027 be above $8.50?",
+        "slug": "b200-average-rental-price-in-january-2027-above-8pt50",
+        "notional": 1128.4648429778997,
+        "shares": 2624.336841,
+        "fills": 12,
+        "share": 0.02478330785039118
+      },
+      {
+        "condition_id": "0xf24ee57d6ca0020518692e737764f8553f110554fb6c634614ba694c5510dcc4",
+        "title": "Will Rene Haas be the next CEO of NVIDIA?",
+        "slug": "will-rene-haas-be-the-next-ceo-of-nvidia",
+        "notional": 147.62755300038867,
+        "shares": 569.990552,
+        "fills": 7,
+        "share": 0.0032421914745289285
+      },
+      {
+        "condition_id": "0x4e6916e7df7f81a6ffe55e512bc97942280f451ff133561f900f404177c52d89",
+        "title": "AI bubble burst by June 30, 2027?",
+        "slug": "ai-bubble-burst-by-june-30-2027",
+        "notional": 25.75084599989997,
+        "shares": 73.573845,
+        "fills": 3,
+        "share": 0.0005655392348240252
+      }
+    ],
+    "activity_counts": {
+      "MAKER_REBATE": 2,
+      "REDEEM": 3,
+      "REWARD": 12,
+      "TRADE": 91,
+      "YIELD": 23
+    },
+    "profile_markets_before_signal": [
+      {
+        "condition_id": "0x27748e74503ff93d998d1e857980c43eca77c38efd61f642dd43d41a18525250",
+        "title": "Will Jensen Huang rejoin NVIDIA by December 31, 2026?",
+        "slug": "will-jensen-huang-rejoin-nvidia-by-december-31-2026",
+        "notional": 6621.446050865085,
+        "shares": 110558.323208,
+        "fills": 34,
+        "share": 0.7415603603604302
+      },
+      {
+        "condition_id": "0xfe28d93c0729d1e099a0359caaf1277e4e6560034c2e3900d65921515f467282",
+        "title": "Will there be no new be CEO of NVIDIA by December 31, 2028?",
+        "slug": "will-candidate-a-be-the-next-ceo-of-nvidia",
+        "notional": 2159.99866699698,
+        "shares": 19999.987657,
+        "fills": 8,
+        "share": 0.24190628113130355
+      },
+      {
+        "condition_id": "0xf24ee57d6ca0020518692e737764f8553f110554fb6c634614ba694c5510dcc4",
+        "title": "Will Rene Haas be the next CEO of NVIDIA?",
+        "slug": "will-rene-haas-be-the-next-ceo-of-nvidia",
+        "notional": 147.62755300038867,
+        "shares": 569.990552,
+        "fills": 7,
+        "share": 0.016533358508266323
+      }
+    ],
+    "window_fills": [
+      {
+        "timestamp": 1795396751,
+        "timestamp_utc": "2026-11-23T01:19:11Z",
+        "side": "BUY",
+        "shares": 24079.825707,
+        "price": 0.065,
+        "notional": 1565.188670955,
+        "tx_hash": "0x1baba00d7edd922917612667b4e24f1fe0dc170f63d0eea70c3a032f723f5839",
+        "outcome": "Yes"
+      },
+      {
+        "timestamp": 1795398530,
+        "timestamp_utc": "2026-11-23T01:48:50Z",
+        "side": "BUY",
+        "shares": 4771.684138,
+        "price": 0.065,
+        "notional": 310.15946897,
+        "tx_hash": "0x8175a6af1f58e2f12fe51537ff191aacb833642860359627bb45e216a037a3de",
+        "outcome": "Yes"
+      },
+      {
+        "timestamp": 1795398568,
+        "timestamp_utc": "2026-11-23T01:49:28Z",
+        "side": "BUY",
+        "shares": 50.405169,
+        "price": 0.0650000003,
+        "notional": 3.276336000121551,
+        "tx_hash": "0x3d047e14e0c459766a70dda3d11921fe5cfefd5202377e15e633ec2879be7418",
+        "outcome": "Yes"
+      },
+      {
+        "timestamp": 1795398871,
+        "timestamp_utc": "2026-11-23T01:54:31Z",
+        "side": "BUY",
+        "shares": 2833.26943,
+        "price": 0.065,
+        "notional": 184.16251295,
+        "tx_hash": "0x8c19f3c106e942cf4400c29c5781624a2f755f1ad13a47f49f114115818d1d8c",
+        "outcome": "Yes"
+      },
+      {
+        "timestamp": 1795400900,
+        "timestamp_utc": "2026-11-23T02:28:20Z",
+        "side": "BUY",
+        "shares": 39833.037046,
+        "price": 0.065,
+        "notional": 2589.14740799,
+        "tx_hash": "0xd59a9a53a0b6d7e747b4cc0aff24d476a1c0ab290c6c33d5402c10f2cdd9dce5",
+        "outcome": "Yes"
+      }
+    ],
+    "book_available": false,
+    "article_url": "https://deucalionn.vercel.app/polymarket-delit-initie-jensen-huang-nvidia/"
+  }
+}

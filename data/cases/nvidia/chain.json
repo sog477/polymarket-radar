@@ -1,0 +1,132 @@
+{
+ "wallet": "0xdf8616e18da2ad636713f4bf4367794e810606bb",
+ "source": "Polygon RPC (public nodes, rotated); eth_getLogs pUSD Transfer + receipts",
+ "inspection": {
+  "wallet": "0xdf8616e18da2ad636713f4bf4367794e810606bb",
+  "code_len": 146,
+  "kind": "minimal_proxy",
+  "signer": "0x3e0f9ada318fa8753a956a5074272e0279665953",
+  "signer_tx_count": 0,
+  "signer_balance_wei": 0,
+  "signer_has_code": false,
+  "pusd_balance": null
+ },
+ "pusd_balance": "99373.111083",
+ "inflows": [
+  {
+   "tx_hash": "0xe148dc9968ac4af5a04cacbf6f02351b5396962ab24123375baff2901e8cdfdd",
+   "block_number": 97561227,
+   "timestamp": 1795047310,
+   "from": "0x0000000000000000000000000000000000000000",
+   "to": "0xdf8616e18da2ad636713f4bf4367794e810606bb",
+   "amount": "63.999847",
+   "token": "pUSD"
+  },
+  {
+   "tx_hash": "0x40ee5220c74ce66bf4c9a64c603bea8b4e99422da3ccc763d4ce9336dacb1a71",
+   "block_number": 97602727,
+   "timestamp": 1795109560,
+   "from": "0x0000000000000000000000000000000000000000",
+   "to": "0xdf8616e18da2ad636713f4bf4367794e810606bb",
+   "amount": "13361.12915",
+   "token": "pUSD"
+  },
+  {
+   "tx_hash": "0x58c5c09f4cb323b1b5ac98895129a5c53a3a77bd6694771e4c1fe8d3d772cbc4",
+   "block_number": 97618229,
+   "timestamp": 1795132813,
+   "from": "0x2c2795ea295d5eb51f9121b728ed2ea4e936a709",
+   "to": "0xdf8616e18da2ad636713f4bf4367794e810606bb",
+   "amount": "1.2243",
+   "token": "pUSD"
+  },
+  {
+   "tx_hash": "0x1abeb210fb787851700a9ef8713496f0686c83c2398d42213e21490289f774b4",
+   "block_number": 97620036,
+   "timestamp": 1795135523,
+   "from": "0xfdb1b8dc7f5789a0c9a398026585b8b10fba5507",
+   "to": "0xdf8616e18da2ad636713f4bf4367794e810606bb",
+   "amount": "10.6735",
+   "token": "pUSD"
+  },
+  {
+   "tx_hash": "0x3c5678e16498e22456d4e988ffd27477c06409bad700778b9c4a88839ef5cb85",
+   "block_number": 97675831,
+   "timestamp": 1795219216,
+   "from": "0x2c2795ea295d5eb51f9121b728ed2ea4e936a709",
+   "to": "0xdf8616e18da2ad636713f4bf4367794e810606bb",
+   "amount": "4.2355",
+   "token": "pUSD"
+  },
+  {
+   "tx_hash": "0xa1184eae259bfde169a2eb6df2deaa05e9034e7a0229f45442b5ba573238a47e",
+   "block_number": 97677626,
+   "timestamp": 1795221908,
+   "from": "0xfdb1b8dc7f5789a0c9a398026585b8b10fba5507",
+   "to": "0xdf8616e18da2ad636713f4bf4367794e810606bb",
+   "amount": "32.9",
+   "token": "pUSD"
+  }
+ ],
+ "mints": {
+  "0xe148dc9968ac4af5a04cacbf6f02351b5396962ab24123375baff2901e8cdfdd": {
+   "deposit_address": "0x23795e8d100cb9f83a87ef6d4da3d2a92dc4be25",
+   "usdc_in": "63.999847",
+   "usdc_to_vault": "63.999847",
+   "pusd_minted": "63.999847",
+   "deposit_splits": [
+    {
+     "from": "0x23795e8d100cb9f83a87ef6d4da3d2a92dc4be25",
+     "amount": "63.999847"
+    }
+   ],
+   "tx_hash": "0xe148dc9968ac4af5a04cacbf6f02351b5396962ab24123375baff2901e8cdfdd",
+   "block_number": 97561227,
+   "timestamp": 1795047310,
+   "upstream": [
+    {
+     "tx_hash": "0x079106ebf2d0507636498593088ff0a84dbeacffbfdc1be96a5544f79d3a0014",
+     "block_number": 97561223,
+     "timestamp": 1795047304,
+     "from": "0xf70da97812cb96acdf810712aa562db8dfa3dbef",
+     "to": "0x23795e8d100cb9f83a87ef6d4da3d2a92dc4be25",
+     "amount": "63.999847",
+     "token": "USDC.e"
+    }
+   ],
+   "deposit_tx_hash": null
+  },
+  "0x40ee5220c74ce66bf4c9a64c603bea8b4e99422da3ccc763d4ce9336dacb1a71": {
+   "deposit_address": "0x23795e8d100cb9f83a87ef6d4da3d2a92dc4be25",
+   "usdc_in": "13361.12915",
+   "usdc_to_vault": "13361.12915",
+   "pusd_minted": "13361.12915",
+   "deposit_splits": [
+    {
+     "from": "0x23795e8d100cb9f83a87ef6d4da3d2a92dc4be25",
+     "amount": "13361.12915"
+    }
+   ],
+   "tx_hash": "0x40ee5220c74ce66bf4c9a64c603bea8b4e99422da3ccc763d4ce9336dacb1a71",
+   "block_number": 97602727,
+   "timestamp": 1795109560,
+   "upstream": [
+    {
+     "tx_hash": "0x777d51ec8ef25e7b1cae69821ea3ccc1fd222357db8031419b3cbc41d458b970",
+     "block_number": 97602723,
+     "timestamp": 1795109554,
+     "from": "0xf70da97812cb96acdf810712aa562db8dfa3dbef",
+     "to": "0x23795e8d100cb9f83a87ef6d4da3d2a92dc4be25",
+     "amount": "13361.12915",
+     "token": "USDC.e"
+    }
+   ],
+   "deposit_tx_hash": null
+  }
+ },
+ "tron": null,
+ "relay": [],
+ "caveats": [
+  "公共 RPC 无历史归档状态：无法查询代理合约部署区块/部署时间；只能用首笔链上入金时间近似账户链上年龄"
+ ]
+}

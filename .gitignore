@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+*.egg-info/
+.coverage
+
+# 本地配置与密钥
+.env
+.env.*
+!.env.example
+
+# 本地数据库与缓存
+data/*.db
+data/*.db-journal
+data/*.db-wal
+data/*.db-shm
+data/stock_names.json
+data/radar-state.json
+data/radar-*.json
+
+# 临时预览
+reports/_preview*
+
+# 参考仓库（只用于研究，不随产品提交）
+reference/
+
+# 本地调研资料与抓取缓存（不随产品提交）
+research/
+.tmp_bigquant/
+.claude/

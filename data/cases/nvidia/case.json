@@ -1,0 +1,177 @@
+{
+ "case_id": "nvidia",
+ "title": "NVIDIA / Jensen Huang：低赔率集中买入（2026-11-23）",
+ "market": {
+  "condition_id": "0x27748e74503ff93d998d1e857980c43eca77c38efd61f642dd43d41a18525250",
+  "question": "Will Jensen Huang rejoin NVIDIA by December 31, 2026?",
+  "slug": "will-jensen-huang-rejoin-nvidia-by-december-31-2026",
+  "event_slug": "jensen-huang-rejoins-nvidia-byptptpt",
+  "outcomes": [
+   "Yes",
+   "No"
+  ],
+  "token_ids": [
+   "4872670756822880674944283038882529075210700927252109488954070437890542145542",
+   "99515425688162145433015537697061766068227910832727697250207811996495663573106"
+  ],
+  "volume": 5678330.221672999,
+  "liquidity": 0.0,
+  "end_date": "2027-01-01T04:59:00Z",
+  "closed": true,
+  "uma_status": "resolved",
+  "resolved_by": "0x65070BE91477460D8A7AeEb94ef92fe056C2f2A7",
+  "question_id": "0x7f948f6d1fc6b96f7c6b7eeaa2063ee21e04c66f643084d6736f777af23a33ca",
+  "created_at": "2026-11-12T21:16:47.864639Z",
+  "description": "On November 12, 2026, NVIDIA announced that Jensen Huang had resigned as its President, Chief Executive Officer, and a member of its Board of Directors, effective immediately.\n\nThis market will resolve to “Yes” if Jensen Huang is officially announced as accepting or beginning a formal role within the corporate or governance structure of NVIDIA between market creation and the specified date, 11:59 PM ET. Otherwise, this market will resolve to “No.”\n\nQualifying roles include employment, executive, officer, director, formal advisory, or governance positions at NVIDIA, including on an interim or acting basis and membership in a body formally responsible for governing or overseeing the company. A role within a subsidiary or controlled entity of NVIDIA will also qualify.\n\nMerely holding or trading NVIDIA shares, voting as a shareholder, entering into a commercial or research partnership with NVIDIA, informally advising, appearing at NVIDIA events, or receiving an honorary or emeritus title will not qualify unless Jensen Huang also accepts or begins a formal role within NVIDIA’s corporate or governance structure.\n\nAn official announcement that Jensen Huang has accepted a qualifying role will be sufficient, regardless of when he formally begins serving in that role.\n\nThe primary resolution source will be official information from NVIDIA (including its filings with the U.S. Securities and Exchange Commission) or Jensen Huang; however, a consensus of credible reporting may also be used.",
+  "outcome_prices": [
+   1.0,
+   0.0
+  ]
+ },
+ "events": [
+  {
+   "timestamp": 1794484800,
+   "kind": "background",
+   "title": "Jensen Huang 辞任 NVIDIA CEO（日期级）",
+   "detail": "文章背景：黄仁勋于 2026-11-12 辞职；具体时刻未核实，仅作背景。",
+   "source": "文章",
+   "url": "https://deucalionn.vercel.app/polymarket-delit-initie-jensen-huang-nvidia/"
+  },
+  {
+   "timestamp": 1795402440,
+   "kind": "announcement",
+   "title": "Trump 在 Truth Social 发帖：Jensen Huang 回归 NVIDIA",
+   "detail": "2026-11-22 21:54 EST = 2026-11-23 02:54 UTC；原帖直链未取得，来源为文章所附 Truth Social 来源页。",
+   "source": "Truth Social（经文章来源页）",
+   "url": "https://deucalionn.vercel.app/polymarket-delit-initie-jensen-huang-nvidia/sources/truth-social-trump-rehire-jensen/"
+  },
+  {
+   "timestamp": 1795440600,
+   "kind": "press_release",
+   "title": "NVIDIA 新闻稿：董事会一致同意即刻恢复黄仁勋 CEO 及董事职务",
+   "detail": "2026-11-23 08:30 EST = 13:30 UTC，华尔街开盘前 1 小时。",
+   "source": "NVIDIA Newsroom（经文章来源页）",
+   "url": "https://deucalionn.vercel.app/polymarket-delit-initie-jensen-huang-nvidia/sources/nvidia-newsroom-reinstatement/"
+  },
+  {
+   "timestamp": 1795444800,
+   "kind": "resolution",
+   "title": "市场按 $1.00 结算（文章时间线）",
+   "detail": "文章时间线图列 15:40 CET = 14:40 UTC；本系统另以链上赎回记录为准（见下方 onchain 事件）。",
+   "source": "文章",
+   "url": "https://deucalionn.vercel.app/polymarket-delit-initie-jensen-huang-nvidia/"
+  }
+ ],
+ "article": {
+  "window_seconds": 7200,
+  "thresholds": {
+   "fresh_wallet_hours": 168
+  },
+  "prior_lookback_hours": 24,
+  "theme_keywords": [
+   "nvidia",
+   "jensen huang",
+   "h100",
+   "b200",
+   "b300",
+   "ai bubble"
+  ],
+  "liquidity_claim": {
+   "absorbed_pct": 0.34,
+   "source": "https://deucalionn.vercel.app/polymarket-delit-initie-jensen-huang-nvidia/",
+   "note": "文章称吸收了约 34% 的卖单流动性；公开接口无当时订单簿，无法重算。"
+  },
+  "claims": [
+   {
+    "item": "主成交笔数",
+    "article": "4 笔限价/市价单",
+    "observed": "5 笔（含文章未列出的 0x3d047e14…，50.405169 份 @ 0.0650000003）",
+    "status": "close"
+   },
+   {
+    "item": "份额 / 成本",
+    "article": "71,517.8 份 / 4,648.66 USDC @ 0.065",
+    "observed": "71,568.22149 份 / 4,651.9344 USDC，VWAP≈0.065",
+    "status": "close"
+   },
+   {
+    "item": "钱包年龄",
+    "article": "81 小时（另称 19/11 00:48 CET 部署，两者相差约 16h 自相矛盾）",
+    "observed": "首笔链上入金 2026-11-19 00:15:10 UTC → 距信号 97.1h；首笔已观察成交 16:58:52 UTC → 80.3h",
+    "status": "differs"
+   },
+   {
+    "item": "主题集中",
+    "article": "100% 单一主题（NVIDIA）",
+    "observed": "按标题关键词统计全部已观察历史；截至信号的单一市场集中度见画像（并非 100%）",
+    "status": "differs"
+   },
+   {
+    "item": "签名 EOA",
+    "article": "0 交易",
+    "observed": "链上核验：0 交易、0 余额、无代码",
+    "status": "match"
+   },
+   {
+    "item": "流动性吸收",
+    "article": "34% 卖单流动性",
+    "observed": "公开接口无历史盘口，无法重算；仅做当前盘口模拟（市场已关闭）",
+    "status": "unverified"
+   },
+   {
+    "item": "Trump 帖时差",
+    "article": "最后买入后 26 分钟（25 分 39 秒）",
+    "observed": "02:28:20 → 02:54:00 = 25 分 40 秒",
+    "status": "match"
+   },
+   {
+    "item": "NVIDIA 新闻稿时差",
+    "article": "+11 小时 02 分",
+    "observed": "02:28:20 → 13:30:00 = 11 小时 01 分 40 秒",
+    "status": "match"
+   },
+   {
+    "item": "收益",
+    "article": "+1,438%，兑付 71,518 USDC",
+    "observed": "窗口 5 笔按 $1.00 结算 = +66,916.29 USDC（+1,438.6%）；全部 34 笔目标市场买入 110,558.32 份成本 6,621.45，于 11-23 16:01 UTC 赎回 110,558.32 pUSD → 已实现 +103,936.88",
+    "status": "match"
+   }
+  ],
+  "facts": {
+   "article_claimed_age_hours": 81,
+   "article_claimed_deployment": "2026-11-19 00:48 CET",
+   "article_execution_window": "2026-11-23 02:19:11–03:28:20 CET（01:19:11–02:28:20 UTC）"
+  },
+  "sources": [
+   {
+    "name": "文章：Polymarket délit d'initié — Jensen Huang / NVIDIA",
+    "url": "https://deucalionn.vercel.app/polymarket-delit-initie-jensen-huang-nvidia/"
+   },
+   {
+    "name": "文章来源页：Polygonscan 代理钱包",
+    "url": "https://deucalionn.vercel.app/polymarket-delit-initie-jensen-huang-nvidia/sources/polygonscan-proxy-ljhggk/"
+   },
+   {
+    "name": "文章来源页：成交交易",
+    "url": "https://deucalionn.vercel.app/polymarket-delit-initie-jensen-huang-nvidia/sources/polygonscan-tx-accumulation/"
+   },
+   {
+    "name": "文章来源页：Polymarket 市场",
+    "url": "https://deucalionn.vercel.app/polymarket-delit-initie-jensen-huang-nvidia/sources/polymarket-marche-jensen-huang/"
+   },
+   {
+    "name": "文章来源页：Truth Social 帖",
+    "url": "https://deucalionn.vercel.app/polymarket-delit-initie-jensen-huang-nvidia/sources/truth-social-trump-rehire-jensen/"
+   },
+   {
+    "name": "文章来源页：NVIDIA Newsroom",
+    "url": "https://deucalionn.vercel.app/polymarket-delit-initie-jensen-huang-nvidia/sources/nvidia-newsroom-reinstatement/"
+   }
+  ],
+  "platform_status": "市场已结算（closed），CLOB 订单簿不可用（HTTP 404）。",
+  "notes": [
+   "文章称算法在 2 天前完成，并在 Trump 发帖前不到 1 小时由告警触发热分析；未公开模型与阈值。"
+  ]
+ },
+ "fetched_at": "2026-12-18T17:13:56.978465Z"
+}
