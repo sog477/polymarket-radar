@@ -32,9 +32,9 @@ python -m polymarket_radar export --out-dir reports/polymarket-radar --db data/r
 python -m unittest discover -s tests
 ```
 
-- 完整文档：[docs/polymarket-radar.md](docs/polymarket-radar.md)（架构、数据源与接口细节、两类检测器公式、画像/资金/订单流/盈亏/报告、SQLite 表结构、9 个命令、Web 路由、两案例全部实测数字、已知限制、免责声明）
-- 两案例导出报告：[reports/polymarket-radar/](reports/polymarket-radar/)（`nvidia.*`、`uma.*` 各 md/txt/json）
-- 真实公开数据快照：[data/cases/](data/cases/)（Data API v2、Gamma、CLOB、Polygon RPC、Relay、Tron、UMA subgraph）
+- 完整文档：[docs/polymarket-radar.md](https://github.com/sog477/polymarket-radar/blob/main/docs/polymarket-radar.md)（架构、数据源与接口细节、两类检测器公式、画像/资金/订单流/盈亏/报告、SQLite 表结构、9 个命令、Web 路由、两案例全部实测数字、已知限制、免责声明）
+- 两案例导出报告：可直接在 GitHub 上阅读 [reports/polymarket-radar/nvidia.md](https://github.com/sog477/polymarket-radar/blob/main/reports/polymarket-radar/nvidia.md) 与 [reports/polymarket-radar/uma.md](https://github.com/sog477/polymarket-radar/blob/main/reports/polymarket-radar/uma.md)（同目录下另有 `.txt` / `.json`）
+- 真实公开数据快照：[data/cases/](https://github.com/sog477/polymarket-radar/tree/main/data/cases)（Data API v2、Gamma、CLOB、Polygon RPC、Relay、Tron、UMA subgraph）
 
 **它不判断内幕交易、不识别真实身份、不下单，也不是投资建议。**
 
