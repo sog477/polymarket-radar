@@ -433,7 +433,16 @@ class StoreTests(unittest.TestCase):
 # ---------------------------------------------------------------------------
 
 
+def observed_fixture():
+    # Simulated market was already under dispute before the first test fill.
+    return patch("polymarket_radar.monitor.observe", return_value=monitor.States([
+        dict(condition_id="0xdisp", timestamp=800, kind="disputed")]))
+
+
 class MonitorTests(unittest.TestCase):
+    def setUp(self):
+        self.enterContext(observed_fixture())
+
     def test_run_scan_once_disputed_stores_alert_and_scan_row(self):
         with Store(":memory:") as store:
             client = _disputed_fixture_client()
@@ -518,7 +527,7 @@ class MonitorTests(unittest.TestCase):
         )
         with Store(":memory:") as store:
             outcomes = monitor.run_scan_once(store, kinds=("accumulation",), client=client,
-                                             radar_config=RadarConfig(), condition="0xmkt")
+                                             radar_config=RadarConfig(min_score=50), condition="0xmkt")
             out = outcomes[0]
             self.assertEqual(out.status, "ok")
             self.assertEqual(out.markets_scanned, 1)
@@ -1022,6 +1031,7 @@ class ServerScanTests(unittest.TestCase):
 
     def setUp(self):
         self.store = Store(":memory:")
+        self.enterContext(observed_fixture())
         self.client = _disputed_fixture_client()
         self.gate = threading.Event()
         self.gate.set()
@@ -1324,7 +1334,7 @@ class CliOfflineReplayTests(unittest.TestCase):
     def test_scan_once_and_watch_once_offline_via_mocked_client(self):
         # cmd_scan_once/cmd_watch use cmd_scan(client=PolymarketClient()) → patch the client class
         rows = [{"proxy_wallet": "0xabc00001", "side": "BUY", "token_id": "yes", "condition_id": "0xmkt",
-                 "size": 30000, "price": 0.05, "timestamp": 100_000, "transaction_hash": "0xh1",
+                 "size": 80000, "price": 0.05, "timestamp": 100_000, "transaction_hash": "0xh1",
                  "title": "Low odds", "slug": "low", "outcome": "Yes", "name": "acc"}]
         old = {"proxy_wallet": "0xabc00001", "side": "BUY", "token_id": "other", "condition_id": "0xother",
                "size": 1000, "price": 0.5, "timestamp": 1, "transaction_hash": "0xh0",

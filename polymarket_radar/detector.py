@@ -8,6 +8,7 @@ from dataclasses import dataclass, replace
 from decimal import Decimal
 
 from .models import Alert, Trade
+from .states import States
 
 
 @dataclass(frozen=True, slots=True)
@@ -21,12 +22,16 @@ class RadarConfig:
     min_score: int = 60
 
 
+def burst_score(distinct_hashes: int) -> int:
+    return min(10, 3 * max(0, distinct_hashes - 1))
+
+
 def score_candidate(notional: Decimal, vwap: Decimal, concentration: Decimal | None,
                     age_hours: Decimal | None, count: int, config: RadarConfig) -> int:
     """Score observed evidence only; unknown age/concentration receive no points."""
     odds_points = int(25 * (Decimal("1") - vwap / config.max_vwap))
     amount_points = min(25, int(25 * notional / Decimal("10000")))
-    burst_points = 10
+    burst_points = burst_score(count)
     concentration_points = 0 if concentration is None else int(20 * concentration)
     age_points = 0
     if age_hours is not None:
@@ -42,7 +47,7 @@ def _score(notional: Decimal, vwap: Decimal, concentration: Decimal | None,
     # Heuristic ranking points, deliberately not a probability or statistical confidence.
     score = score_candidate(notional, vwap, concentration, age_hours, count, config)
     reasons = [
-        f"同方向买入 {count} 笔，金额 {notional:.2f} USDC",
+        f"同方向买入 {count} 个独立交易哈希，金额 {notional:.2f} USDC",
         f"成交均价 {vwap:.4f}，属于低赔率一侧",
     ]
     if concentration is not None:
@@ -92,6 +97,9 @@ def detect_accumulation(
     config: RadarConfig | None = None,
     *,
     history_complete: bool = True,
+    states: States | None = None,
+    first_only: bool = False,
+    since: int = 0,
 ) -> list[Alert]:
     """Return the strongest rolling window per wallet/outcome, plus first trigger.
 
@@ -115,8 +123,13 @@ def detect_accumulation(
         wallet_first.setdefault(wallet, trigger.timestamp)
         if trigger.side != "BUY":
             continue
+        status, changed = states.at(trigger.condition_id, trigger.timestamp) if states else ("unknown", None)
+        if status in ("closed", "resolved"):
+            continue
         rows = windows.add(trigger)
-        if trigger.price <= 0 or trigger.price > config.max_vwap:
+        if status == "open":
+            rows = [row for row in rows if row.timestamp >= changed]
+        if trigger.timestamp < since or trigger.price <= 0 or trigger.price > config.max_vwap:
             continue
         if len(rows) < config.min_trades:
             continue
@@ -135,14 +148,16 @@ def detect_accumulation(
         concentration = market_turnover / turnover if history_complete and turnover else None
         first_seen = wallet_first[wallet]
         age_hours = Decimal(trigger.timestamp - first_seen) / Decimal("3600") if history_complete else None
-        score, reasons = _score(notional, vwap, concentration, age_hours, len(rows), config)
+        hash_count = len({r.transaction_hash for r in rows if r.transaction_hash})
+        score, reasons = _score(notional, vwap, concentration, age_hours, hash_count, config)
+        reasons.append(f"窗口内 {len(rows)} 笔成交，连续买入加分 {burst_score(hash_count)}")
         if score < config.min_score:
             continue
         # Record a trigger only after every final gate has passed. In particular,
         # an optional concentration veto must not create an earlier alert time.
-        first_alerts.setdefault(key, trigger.timestamp)
         if concentration is not None and concentration < config.min_concentration:
             continue
+        first_alerts.setdefault(key, trigger.timestamp)
         identity = f"{trigger.wallet}|{trigger.condition_id}|{trigger.token_id}"
         caveats = [
             "规则异常信号，不代表内幕交易或地址身份判断",
@@ -177,7 +192,7 @@ def detect_accumulation(
         )
         previous = best.get(key)
         # Prefer the latest window on a tie; keep the earliest qualifying alert time.
-        if previous is None or (score, trigger.timestamp) >= (previous[0].score, previous[0].as_of):
+        if previous is None or (not first_only and (score, trigger.timestamp) >= (previous[0].score, previous[0].as_of)):
             alert.first_alert_at = first_alerts[key]
             best[key] = (alert, notional)
     return [item[0] for item in sorted(best.values(), key=lambda item: item[0].score, reverse=True)]
@@ -244,16 +259,21 @@ def detect_disputed_whales(
     config: DisputedConfig | None = None,
     *,
     history_complete: bool = True,
+    states: States | None = None,
+    first_only: bool = False,
+    since: int = 0,
     disputed: bool = True,
     anchor_at: int | None = None,
 ) -> list[Alert]:
     """Detect fresh wallets making large one-sided BUY accumulations.
 
-    ``disputed`` says whether the market is in a disputed UMA resolution window
-    (the scanner sets it from Gamma ``uma_resolution_status=disputed``).
+    Require a dated dispute even when the market is currently disputed.
+    disputed=False is a score ablation for research, never a state override.
     ``anchor_at`` (a public notice / clarification time) is only used to record
     how long before/after the anchor the window ended; it never enters scoring.
     """
+    if states is None:
+        return []
     config = config or DisputedConfig()
     ordered = sorted(trades, key=lambda t: (t.timestamp, t.transaction_hash, t.key))
     best: dict[tuple[str, str, str], tuple[Alert, int]] = {}
@@ -269,8 +289,11 @@ def detect_disputed_whales(
         wallet_first.setdefault(wallet, trigger.timestamp)
         if trigger.side != "BUY":
             continue
-        rows = windows.add(trigger)
-        if trigger.price <= 0:
+        start = states.dispute(trigger.condition_id, trigger.timestamp)
+        if start is None:
+            continue
+        rows = [r for r in windows.add(trigger) if r.timestamp >= start]
+        if trigger.timestamp < since or trigger.price <= 0:
             continue
         if not rows:
             continue
@@ -290,16 +313,16 @@ def detect_disputed_whales(
         score = score_disputed(notional, vwap, concentration, age_hours, len(rows), disputed, config)
         if score < config.min_score:
             continue
-        first_alerts.setdefault(key, trigger.timestamp)
         if concentration is not None and concentration < Decimal("0.5"):
             continue  # A "one-sided bet" must actually be concentrated in this market.
+        first_alerts.setdefault(key, trigger.timestamp)
         identity = f"disputed|{trigger.wallet}|{trigger.condition_id}|{trigger.token_id}"
         reasons = [
             f"同方向买入 {len(rows)} 笔，金额 {notional:.2f} USDC",
             f"成交均价 {vwap:.4f}（重注区间 {config.min_price}–{config.max_price}）",
         ]
         if disputed:
-            reasons.append("市场处于 UMA 争议裁决状态（Gamma uma_resolution_status=disputed）")
+            reasons.append(f"成交窗口处于已观察到的 UMA 争议时段，起始时间戳 {start}")
         if concentration is not None:
             reasons.append(f"该钱包已观察成交额中 {concentration * 100:.1f}% 集中在此市场")
         if age_hours is not None:
@@ -342,13 +365,13 @@ def detect_disputed_whales(
             kind="disputed_whale",
         )
         previous = best.get(key)
-        if previous is None or (score, trigger.timestamp) >= (previous[0].score, previous[0].as_of):
+        if previous is None or (not first_only and (score, trigger.timestamp) >= (previous[0].score, previous[0].as_of)):
             alert.first_alert_at = first_alerts[key]
             best[key] = (alert, score)
     return [item[0] for item in sorted(best.values(), key=lambda item: item[0].score, reverse=True)]
 
 
-def find_disputed_candidates(trades: list[Trade], config: DisputedConfig | None = None) -> list[Alert]:
+def find_disputed_candidates(trades: list[Trade], config: DisputedConfig | None = None, *, states: States | None = None) -> list[Alert]:
     """Partial-feed screening for the disputed-market detector (no final gates)."""
     screening = replace(config or DisputedConfig(), min_score=0)
-    return detect_disputed_whales(trades, screening, history_complete=False)
+    return detect_disputed_whales(trades, screening, history_complete=False, states=states)

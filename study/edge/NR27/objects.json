@@ -1,0 +1,62 @@
+{
+  "2026-02-27": {
+    "type": "file",
+    "oid": "a29fb9000eab6334eaf4ab8767bbd6fc43c74165",
+    "size": 796088073,
+    "lfs": {
+      "oid": "b0566eb82e39b495dc808ed6b5b266385089e010bdd272683d64ff4210e37c1e",
+      "size": 796088073,
+      "pointerSize": 134
+    },
+    "xetHash": "218191df82d280aa73a633f4f41794c748f76f77d36818cef8293a60b1b06b1d",
+    "path": "orderbook_1min/date=2026-02-27/data_0.parquet"
+  },
+  "2026-03-27": {
+    "type": "file",
+    "oid": "117f79bc7a67de5904875ffb49ab1d885b195fcd",
+    "size": 466200146,
+    "lfs": {
+      "oid": "7ab0e1905dd8dbb158ddaef6c791b10709d4c57cb83029d1ad4cd5865444c8f7",
+      "size": 466200146,
+      "pointerSize": 134
+    },
+    "xetHash": "8d392259f3ce92ca0a6091e636b4c6d0ed0b0500b8c98a3f75a3c852d0a1e94f",
+    "path": "orderbook_1min/date=2026-03-27/data_0.parquet"
+  },
+  "2026-04-27": {
+    "type": "file",
+    "oid": "45a3e1b0f475e4ff8be3fe0134b51e6e473cc382",
+    "size": 1372269992,
+    "lfs": {
+      "oid": "7a0dd1f4e75a6908a07f9bf2f6cf2b52d8655b9ccdbb5519bf297477b5f1b955",
+      "size": 1372269992,
+      "pointerSize": 135
+    },
+    "xetHash": "33cd74438a1ae1a1fef377a4a79a9e1f0e732a7838874b8c092df0d58f2b5da8",
+    "path": "orderbook_1min/date=2026-04-27/data_0.parquet"
+  },
+  "2026-05-27": {
+    "type": "file",
+    "oid": "78343d30c40fa08ce46afa2f475b8753381099e5",
+    "size": 1211034530,
+    "lfs": {
+      "oid": "ef1ad2cc679c69336eedb80f08659330160482b890c008bcbe110957444a4e43",
+      "size": 1211034530,
+      "pointerSize": 135
+    },
+    "xetHash": "20e02a34935288941ba611999cf9e204f5095c72105c9d413c9c76bdd85b86d5",
+    "path": "orderbook_1min/date=2026-05-27/data_0.parquet"
+  },
+  "2026-06-27": {
+    "type": "file",
+    "oid": "f1a3d2dcded13eab031f3f17f6995df2353dd9ab",
+    "size": 895220258,
+    "lfs": {
+      "oid": "d8c472675a55a28f2010831b10fdb6e64ff64f546d99546cc64781c7e12de544",
+      "size": 895220258,
+      "pointerSize": 134
+    },
+    "xetHash": "7fce7b14b5eceee65cf22972f3cdad1047e83a788c3bbc5dbd363274ce7fbb6e",
+    "path": "orderbook_1min/date=2026-06-27/data_0.parquet"
+  }
+}

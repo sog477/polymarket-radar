@@ -35,7 +35,7 @@ class DetectorTests(unittest.TestCase):
         self.assertEqual(alert.trade_count, 5)  # Includes the article's omitted small fill.
         self.assertEqual(alert.shares, Decimal("71568.221490"))
         self.assertEqual(alert.notional, Decimal("4651.9343968651215507"))
-        self.assertEqual(alert.first_alert_at, 1795396751)
+        self.assertEqual(alert.first_alert_at, 1795398871)
         self.assertLess(alert.concentration, Decimal("0.90"))
 
     def test_single_large_low_price_buy_can_alert(self):
@@ -57,7 +57,7 @@ class DetectorTests(unittest.TestCase):
     def test_incomplete_history_never_claims_fresh_wallet(self):
         rows = [trade(1_000_000, 1000), trade(1_000_100, 1000)]
         alerts = detect_accumulation(rows, history_complete=False)
-        self.assertEqual(alerts, [])  # Observable evidence alone scores 54, below the final threshold.
+        self.assertEqual(alerts, [])  # Observable evidence alone scores below 60, below the final threshold.
         candidates = find_candidates(rows)
         self.assertEqual(len(candidates), 1)
         self.assertIsNone(candidates[0].observed_age_hours)
@@ -142,7 +142,8 @@ class CliTests(unittest.TestCase):
             def trades(self, *, wallet=None, **kwargs):
                 return histories[wallet] if wallet else market
 
-        alerts = cmd_scan(self.scan_args(), FakeClient())
+        self.assertEqual(cmd_scan(self.scan_args(), FakeClient()), [])  # 53 without the single-fill bonus
+        alerts = cmd_scan(self.scan_args(min_score=50), FakeClient())
         self.assertEqual({a.wallet for a in alerts}, {"0xnew"})
         target = alerts[0]
         self.assertTrue(target.history_complete)

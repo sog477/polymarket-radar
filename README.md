@@ -1,42 +1,46 @@
-# Polymarket Radar（含 FinHot）
+# Polymarket Radar
 
-本仓库包含两个互相独立、都只用 Python 标准库的项目：
+从 Polymarket 公开成交中发现异常钱包，追踪资金路径，将建仓时间与公告、争议和结算记录对齐。每份案卷同时列出支持与削弱判断的证据。项目只读，无需私钥，没有下单功能。
 
-1. **Polymarket Radar**（`polymarket_radar/`，本仓库主角）—— Polymarket 公开数据上的异常钱包发现与取证报告系统：只读、不下单，两类检测器、钱包画像、链上资金路径、订单流与流动性吸收、事件时间线、正反并列的取证报告、SQLite 存储、本地 Web 工作台。
-2. **FinHot**（`finhot/`，较早的项目，保留在本仓库）—— A 股金融事件的“关注度 + 群体态度”评分器。
+**研究结论**　截至本次归档，尚无策略通过每笔等额净收益率稳定超过 40% 的验证。异常分用于排查线索，不能解释为知情概率或胜率。历史模拟无法保证未来收益。
 
----
+## 本地快速开始
 
-## Polymarket Radar
-
-只读、无第三方依赖。它持续监控 Polymarket 公开成交，用两类检测器发现"像是有信息优势的钱包"（低赔率累积、UMA 争议市场新钱包重注），做钱包画像、链上资金路径追踪、订单流与流动性吸收分析、事件时间线对齐，并输出正反并列的取证报告与本地 Web 工作台。
-
-它复现并工程化了两篇博客里的两个发现（NVIDIA / Jensen Huang 低赔率集中买入；UMA 争议市场新钱包逆向重注），全部基于真实公开数据快照离线回放，`--live` 可重抓。
-
-要求：Python 3.11+。零第三方依赖。
+使用 Python 3.11 或更高版本，在项目根目录执行。Radar 核心功能、随包样本回放和测试均使用标准库。FinHot 为独立的 A 股研究子项目，使用方法见下半部分。
 
 ```bash
-# 1) 离线回放两篇案例的完整取证报告（不触网），并写入 SQLite
+# 将 NVIDIA 与 UMA 两个离线案例写入本地数据库
 python -m polymarket_radar case all --db data/radar.db --quiet
 
-# 2) 启动本地取证工作台（只读 HTTP，默认 127.0.0.1:8765；被占用会自动换端口，以终端打印的 URL 为准）
+# 打开只读工作台，在浏览器访问终端显示的本地地址
 python -m polymarket_radar serve --db data/radar.db
-
-# 3) 实时扫一轮：开放中的 UMA 争议市场 + 低赔率累积
-python -m polymarket_radar monitor --once --db data/radar.db
-
-# 4) 把两份案例报告导出为 md / txt / json
-python -m polymarket_radar export --out-dir reports/polymarket-radar --db data/radar.db
-
-# 5) 测试（131 个，全部离线、确定性、不触网，约 6 秒）
-python -m unittest discover -s tests
 ```
 
-- 完整文档：[docs/polymarket-radar.md](https://github.com/sog477/polymarket-radar/blob/main/docs/polymarket-radar.md)（架构、数据源与接口细节、两类检测器公式、画像/资金/订单流/盈亏/报告、SQLite 表结构、9 个命令、Web 路由、两案例全部实测数字、已知限制、免责声明）
-- 两案例导出报告：可直接在 GitHub 上阅读 [reports/polymarket-radar/nvidia.md](https://github.com/sog477/polymarket-radar/blob/main/reports/polymarket-radar/nvidia.md) 与 [reports/polymarket-radar/uma.md](https://github.com/sog477/polymarket-radar/blob/main/reports/polymarket-radar/uma.md)（同目录下另有 `.txt` / `.json`）
-- 真实公开数据快照：[data/cases/](https://github.com/sog477/polymarket-radar/tree/main/data/cases)（Data API v2、Gamma、CLOB、Polygon RPC、Relay、Tron、UMA subgraph）
+如需在线取证，退出上面的服务后执行 `python -m polymarket_radar serve --allow-scan`。只在本机使用，工作台没有账户鉴权。运行 `python -m polymarket_radar --help` 可以查看所有子命令。
 
-**它不判断内幕交易、不识别真实身份、不下单，也不是投资建议。**
+## 功能与研究记录
+
+| 用途 | 入口 |
+|---|---|
+| 从告警生成案卷，分析任意钱包、共同资金来源和 UMA 争议时间 | [取证与历史回放](docs/research.md) |
+| 复盘 NVIDIA 和 UMA 两个原始案例 | [基线说明](docs/polymarket-radar.md) · [公开快照](data/cases/) · [案卷](reports/polymarket-radar/) |
+| 比较协同建仓、跨候选下注、投票、提案与公告前后的交易 | [模式分析](docs/patterns.md) · [初期跟单实验](docs/signal-study.md) |
+| 区分异常程度、信息优势和可交易性，按订单簿深度模拟成交 | [盘口复盘](docs/radar-depth.md) · [逐笔账本](study/radar-ledger.csv) |
+| 检查 780 条去重信号与两段样本外结果 | [校准研究](docs/radar-validation.md) · [信号表](study/validation/radar-signals.csv) |
+| 复核跨事件钱包、资金来源、卖盘补回与 UMA 争议 | [策略复核](docs/radar-edge.md) · [方法与来源](study/edge/research.md) |
+| 对比互斥结果组合与相对价格策略 | [NR27 实验](study/edge/NR27/README.md) · [协议](study/edge/NR27/protocol.json) · [逐笔账本](study/edge/NR27/ledger.csv) |
+
+## 离线验证
+
+```bash
+# 校验研究文件，运行主项目及 NR27 测试
+python tools/verify_release.py
+
+# 加入各阶段离线复算，在临时副本中核对结果
+python tools/verify_release.py --replay
+```
+
+[复现指南与数据许可](docs/research-release.md)列出了分步命令、覆盖范围与依赖。源码使用 [MIT 许可](LICENSE)。第三方数据适用各自许可，其中 PendulumFlow 盘口切片采用 [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/)，仅限署名非商业使用。
 
 ---
 
@@ -250,7 +254,7 @@ python -m unittest discover -s tests -v
 - demo 端到端、HTML 转义、单条材料回退；
 - LLM 兼容接口在不支持 `response_format` 时的重试。
 
-FinHot 本体的测试（`tests/test_core.py`）全部通过；全仓库当前共 131 个测试（FinHot 26 个 + Polymarket Radar 105 个），`python -m unittest discover -s tests` 一次跑完。
+FinHot 的测试位于 `tests/test_core.py`。在仓库根目录运行 `python tools/verify_release.py` 可同时检查 Radar、FinHot 和 NR27。
 
 ---
 

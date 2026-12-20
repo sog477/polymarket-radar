@@ -1,0 +1,44 @@
+{
+  "days": [
+    "2026-02-26",
+    "2026-03-30",
+    "2026-04-22",
+    "2026-05-20",
+    "2026-06-24",
+    "2026-07-22",
+    "2026-08-05"
+  ],
+  "development_days": 2,
+  "screen": "First event across slices. Largest wallet taker buy >=1000 USD at VWAP <=.4 per UTC 5min bucket, skip ambiguous tie. No resolution filters. Exclude last 35min and first 5min of each day. Minute bars labeled by start, act at end.",
+  "methods": [
+    "follow",
+    "fade",
+    "follow_low20",
+    "fade_low20",
+    "sweep_follow",
+    "sweep_fade",
+    "refill_fade",
+    "consensus",
+    "major",
+    "prior_hits",
+    "bid_support",
+    "no_chase"
+  ],
+  "stake": [
+    100,
+    1000
+  ],
+  "fee": 0.05,
+  "stress_fee": 0.07,
+  "delay_seconds": [
+    60,
+    120
+  ],
+  "hold": 1800,
+  "target": "5 evaluation days, 100+ distinct events, positive on every day with at least 5 fills, mean and drop-best and stress above .40, one-sided Bonferroni day block bootstrap lower >.40. Passing still requires independent prospective confirmation.",
+  "uma": "July 10 to September 13: Yes/No only, first dated dispute per event, first 2-sided top after 60s within 1h, hold to market payout, proposal vs opposite vs favorite. Depth unknown.",
+  "qualifications": {
+    "uma": "No eligible two-sided quotes. Print and capacity analyses are exploratory.",
+    "screen": "Wallet evaluation, later confirmation filters and the two-day wallet execution audit are additional historical analyses, not prospective holdouts."
+  }
+}

@@ -6,3 +6,8 @@
 # Treat archived JSON snapshots and reports as binary for diffs (they are large single-line JSON).
 data/cases/**/*.json -diff
 reports/polymarket-radar/*.json -diff
+
+# Study CSV exports contain mixed LF and CRLF. Keep source bytes for SHA-256.
+study/**/*.csv -text !eol
+study/**/*.gz binary
+study/edge/**/*.csv whitespace=cr-at-eol

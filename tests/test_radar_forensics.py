@@ -248,10 +248,15 @@ class FundingTests(unittest.TestCase):
 
 
 class DisputedDetectorTests(unittest.TestCase):
+    def setUp(self):
+        from polymarket_radar.states import States
+        self.states = States(dict(condition_id=cid, timestamp=ts, kind="disputed")
+                             for cid, ts in (("0xmarket", 1), ("c", 1), (cases.UMA.condition_id, 1796406832)))
+
     def test_uma_snapshot_triggers_exactly_the_three_fills(self):
         spec = cases.UMA
         bundle = cases.bundle_from_snapshot(spec)
-        alerts = detect_disputed_whales(bundle.wallet_trades, DisputedConfig(), history_complete=True, disputed=True)
+        alerts = detect_disputed_whales(bundle.wallet_trades, DisputedConfig(), states=self.states, history_complete=True, disputed=True)
         self.assertEqual(len(alerts), 1)
         alert = alerts[0]
         self.assertEqual(alert.kind, "disputed_whale")
@@ -273,8 +278,8 @@ class DisputedDetectorTests(unittest.TestCase):
     def test_disputed_context_points_matter(self):
         rows = [_trade(1000 + i, 6000, "0.70", wallet="0xnew", token="t", condition="c") for i in range(3)]
         rows = [_trade(1, 10, "0.70", wallet="0xnew", token="t", condition="c")] + rows
-        flagged = detect_disputed_whales(rows, DisputedConfig(), disputed=True)
-        plain = detect_disputed_whales(rows, DisputedConfig(), disputed=False)
+        flagged = detect_disputed_whales(rows, DisputedConfig(), states=self.states, disputed=True)
+        plain = detect_disputed_whales(rows, DisputedConfig(), states=self.states, disputed=False)
         # amount 7 + price 8 + burst 8 + context 16 + concentration 20 + age 28 = 87
         self.assertEqual([a.score for a in flagged], [87])
         # Without the disputed context the same fills lose exactly 16 points: 71.
@@ -283,42 +288,42 @@ class DisputedDetectorTests(unittest.TestCase):
     def test_unknown_history_cannot_reach_threshold(self):
         rows = [_trade(1000 + i, 3000, "0.70", wallet="0xnew", token="t") for i in range(3)]
         # observable ceiling 52 < min_score 60
-        self.assertEqual(detect_disputed_whales(rows, DisputedConfig(), history_complete=False), [])
-        self.assertEqual(len(detect_disputed_whales(rows, DisputedConfig(), history_complete=True)), 1)
+        self.assertEqual(detect_disputed_whales(rows, DisputedConfig(), states=self.states, history_complete=False), [])
+        self.assertEqual(len(detect_disputed_whales(rows, DisputedConfig(), states=self.states, history_complete=True)), 1)
 
     def test_price_band_and_concentration_gate(self):
         cheap = [_trade(1000, 6000, "0.20", wallet="0xa", token="t")]
-        self.assertEqual(detect_disputed_whales(cheap, DisputedConfig()), [])
+        self.assertEqual(detect_disputed_whales(cheap, DisputedConfig(), states=self.states), [])
         expensive = [_trade(1000, 6000, "0.985", wallet="0xa", token="t")]
-        self.assertEqual(detect_disputed_whales(expensive, DisputedConfig()), [])
+        self.assertEqual(detect_disputed_whales(expensive, DisputedConfig(), states=self.states), [])
         # The wallet already sold 9,000 on another market: the 6,000 buy still
         # clears the score gate (66) but only 40% of its turnover is in this
         # market, so the concentration gate drops it.
         spread = [_trade(1, 9000, "0.9", wallet="0xa", token="other-token", condition="other", side="SELL")]
         spread += [_trade(1000, 6000, "0.70", wallet="0xa", token="t")]
-        self.assertEqual(detect_disputed_whales(spread, DisputedConfig()), [])
+        self.assertEqual(detect_disputed_whales(spread, DisputedConfig(), states=self.states), [])
 
     def test_sells_are_ignored_and_anchor_never_changes_score(self):
         rows = [
             _trade(500, 9000, "0.70", wallet="0xa", token="t", side="SELL"),
             _trade(1000, 6000, "0.70", wallet="0xa", token="t"),
         ]
-        without = detect_disputed_whales(rows, DisputedConfig())[0]
-        with_anchor = detect_disputed_whales(rows, DisputedConfig(), anchor_at=1200)[0]
+        without = detect_disputed_whales(rows, DisputedConfig(), states=self.states)[0]
+        with_anchor = detect_disputed_whales(rows, DisputedConfig(), states=self.states, anchor_at=1200)[0]
         self.assertEqual(with_anchor.score, without.score)
         self.assertEqual(with_anchor.trade_count, 1)
         self.assertTrue(any("锚点" in r for r in with_anchor.reasons))
 
     def test_find_candidates_screens_without_history_gates(self):
         context = cases.bundle_from_snapshot(cases.UMA).context_trades
-        candidates = find_disputed_candidates(context, DisputedConfig())
+        candidates = find_disputed_candidates(context, DisputedConfig(), states=self.states)
         self.assertGreaterEqual(len(candidates), 20)
         self.assertEqual(candidates[0].wallet, cases.UMA.wallet)
         self.assertEqual(candidates[0].notional, Decimal("75686.16100004500"))
         self.assertTrue(all(c.notional >= Decimal("5000") for c in candidates))
         self.assertTrue(all(Decimal("0.30") <= c.vwap <= Decimal("0.97") for c in candidates))
         # Unconcentrated context traders never appear as final alerts on a full pass.
-        alert_wallets = {a.wallet for a in detect_disputed_whales(context, DisputedConfig())}
+        alert_wallets = {a.wallet for a in detect_disputed_whales(context, DisputedConfig(), states=self.states)}
         self.assertIn(cases.UMA.wallet, alert_wallets)
         self.assertLess(len(alert_wallets), len(candidates))
 
@@ -662,7 +667,7 @@ class CaseReportTests(unittest.TestCase):
         self.assertAlmostEqual(alert["shares"], 71568.22149, places=5)
         self.assertAlmostEqual(alert["notional"], 4651.9344, places=3)
         self.assertAlmostEqual(alert["vwap"], 0.065, places=6)
-        self.assertEqual(alert["first_alert_at"], 1795396751)
+        self.assertEqual(alert["first_alert_at"], 1795398871)
         self.assertEqual(alert["as_of"], 1795400900)
         self.assertEqual(len(alert["transaction_hashes"]), 5)
         pnl_ = rep["pnl"]

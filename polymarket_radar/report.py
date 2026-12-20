@@ -53,6 +53,7 @@ class CaseBundle:
     context_complete: bool = True
     marks: list[dict[str, Any]] = field(default_factory=list)
     generated_at: str | None = None
+    focus_token: str | None = None
 
 
 def _h(hours: Decimal | None) -> str:
@@ -78,9 +79,7 @@ def _duration(seconds: int) -> str:
 def compute_facts(bundle: CaseBundle) -> dict[str, Any]:
     market = bundle.market
     wallet = bundle.wallet.lower()
-    token_id = bundle.alert.token_id if bundle.alert else (
-        market.token_for(bundle.alert.outcome) if bundle.alert else None
-    )
+    token_id = bundle.alert.token_id if bundle.alert else bundle.focus_token
     if not token_id:
         # Default: outcome the wallet bought most in this market.
         bought: dict[str, Decimal] = {}
@@ -116,7 +115,7 @@ def compute_facts(bundle: CaseBundle) -> dict[str, Any]:
         wallet,
         market.condition_id,
         signal_at=alert_at or 0,
-        history_complete=bundle.history_complete or bundle.alert is None,
+        history_complete=bundle.history_complete,
         chain=bundle.chain,
         activity=bundle.activity,
         positions=bundle.positions,
@@ -389,7 +388,7 @@ def _evidence(facts: dict[str, Any], bundle: CaseBundle) -> tuple[list[EvidenceI
             f"{claim}；同时本钱包在 {facts['outcome']} 方向投入 {alert.notional:,.2f} USDC（VWAP {alert.vwap:.4f}）",
         ))
     signal_flow = facts["signal_flow"]
-    if signal_flow["notional"]:
+    if signal_flow["notional"] and (alert or signal_flow["notional"] >= 1000):
         fills = signal_flow["fills"]
         suspicion.append(EvidenceItem(
             "suspicion", "burst_size", "短时集中大额买入",

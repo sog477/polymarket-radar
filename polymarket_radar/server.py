@@ -26,7 +26,8 @@ from http import HTTPStatus
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from typing import Any, Callable
 
-from . import monitor, render, webui
+from . import investigate, monitor, render, webui
+from .client import PolymarketClient, DataSourceError
 from .detector import DisputedConfig, RadarConfig
 from .store import Store
 
@@ -80,6 +81,7 @@ class ScanRunner:
         self._lock = threading.Lock()
         self._thread: threading.Thread | None = None
         self.last_error = ""
+        self.report_lock = threading.Lock()
 
     @property
     def running(self) -> bool:
@@ -278,6 +280,10 @@ class RadarHandler(BaseHTTPRequestHandler):
                 "scans": store.latest_scans(_int_param(query, "limit") or 20),
             })
             return
+        if path == "/api/links":
+            reports = (store.get_report(m["case_id"]) for m in store.list_reports())
+            self._json(HTTPStatus.OK, investigate.correlate(reports), head_only=head_only)
+            return
         if path == "/api/reports":
             self._json(HTTPStatus.OK, {"reports": store.list_reports()})
             return
@@ -340,6 +346,43 @@ class RadarHandler(BaseHTTPRequestHandler):
                 self._json(HTTPStatus.REQUEST_ENTITY_TOO_LARGE, {"error": "body_too_large"})
             return
         raw = self.rfile.read(length) if length else b""
+        if path == "/api/investigate":
+            scanner = self.scanner
+            if not self.allow_scan or scanner is None:
+                self._json(HTTPStatus.FORBIDDEN, {"error": "取证未开启"})
+                return
+            if self.headers.get_content_type() != "application/json":
+                self._json(HTTPStatus.UNSUPPORTED_MEDIA_TYPE, {"error": "请使用 JSON"})
+                return
+            if not scanner.report_lock.acquire(blocking=False):
+                self._json(HTTPStatus.CONFLICT, {"error": "已有取证任务运行中"})
+                return
+            try:
+                data = json.loads(raw.decode("utf8"))
+                if not isinstance(data, dict):
+                    raise ValueError("请输入钱包地址")
+                client = scanner.client_factory() if scanner.client_factory else PolymarketClient()
+                trigger = None
+                if data.get("alert_id"):
+                    saved = self.store.get_alert(str(data["alert_id"]))
+                    if not saved:
+                        raise ValueError("找不到告警")
+                    trigger = investigate.saved_alert(saved)
+                report = investigate.investigate(
+                    client, trigger.wallet if trigger else str(data.get("wallet", "")),
+                    condition=trigger.condition_id if trigger else str(data.get("condition") or ""),
+                    trigger=trigger, states=investigate.observed_states(self.store))
+                self.store.save_report(report, source="investigate")
+                self._json(HTTPStatus.OK, {"case_id": report.case_id})
+            except (ValueError, KeyError) as exc:
+                self._json(HTTPStatus.BAD_REQUEST, {"error": str(exc)[:200]})
+            except (OSError, DataSourceError) as exc:
+                self._json(HTTPStatus.BAD_GATEWAY, {"error": str(exc)[:200]})
+            except Exception:
+                self._json(HTTPStatus.INTERNAL_SERVER_ERROR, {"error": "取证未完成，请检查数据源"})
+            finally:
+                scanner.report_lock.release()
+            return
         if path == "/api/scan":
             if not self.allow_scan or self.scanner is None:
                 self._json(HTTPStatus.FORBIDDEN, {

@@ -38,6 +38,7 @@ from .models import (
     Trade,
 )
 from .onchain import OnchainTracer
+from .states import States
 from .report import CaseBundle, build_report
 from .uma import fetch_price_request
 
@@ -460,7 +461,11 @@ def bundle_from_snapshot(spec: CaseSpec) -> CaseBundle:
                         url="https://vote.uma.xyz/?vote=" + str(item.get("id")),
                     ))
 
-    alert = _detect_alert(spec, wallet_trades, wallet_meta.get("complete", True), article)
+    request = (votes or {}).get("price_request") or {}
+    transitions = [dict(condition_id=market.condition_id, timestamp=request[field], kind=kind)
+                   for field, kind in (("request_time", "disputed"), ("resolution_timestamp", "resolved"))
+                   if request.get(field)]
+    alert = _detect_alert(spec, wallet_trades, wallet_meta.get("complete", True), article, States(transitions))
     marks = _marks(spec, alert, article)
     bundle = CaseBundle(
         case_id=spec.case_id,
@@ -500,7 +505,7 @@ def _events_default(spec: CaseSpec) -> list[dict[str, Any]]:
 
 
 def _detect_alert(spec: CaseSpec, wallet_trades: list[Trade], history_complete: bool,
-                  article: dict[str, Any]):
+                  article: dict[str, Any], states: States):
     if not history_complete:
         return None
     if spec.kind == "accumulation":
@@ -514,7 +519,7 @@ def _detect_alert(spec: CaseSpec, wallet_trades: list[Trade], history_complete: 
             wallet_trades,
             DisputedConfig(),
             history_complete=True,
-            disputed=True,
+            states=states,
             anchor_at=notice,
         )
     for alert in alerts:

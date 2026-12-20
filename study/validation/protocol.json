@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "archive": "SII-WANGZJ/Polymarket_data v2026-12-14",
+  "history": "2022-11-21",
+  "start": "2024-01-01",
+  "split": "2025-07-01",
+  "stop": "2025-12-01",
+  "embargo_seconds": 18100,
+  "anomaly_min": 60,
+  "universe": "all valid user records, aggregate fills at same second, first trigger per event, simultaneous distinct directions/markets excluded, then first retained event per wallet across both periods",
+  "exclusions": "known examples via event text and 2025 Nobel / Google rankings / Ukraine minerals, no event id, ambiguous or missing direction",
+  "target": "positive net proxy at 4h, using next taker print same token, first-second median, no own wallet prints",
+  "entry_delay": 60,
+  "tolerance": 1800,
+  "holding": 14400,
+  "slip_each": 0.005,
+  "rate": 0.02,
+  "capital": 100,
+  "scores": "ridge logistic, train mean, price, numeric without category, full with category, ridge=5 (intercept unpenalized); upper quartile cutoff from full training predictions",
+  "metrics": "Brier score primary. Secondary: cost proxy, calibration gap, tail removal, settlement if final, positive fraction. No settlement labels used for fitting.",
+  "focus": ["personnel", "government", "ranking"]
+}

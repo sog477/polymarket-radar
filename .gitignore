@@ -30,3 +30,23 @@ reference/
 research/
 .tmp_bigquant/
 .claude/
+
+# Local research downloads and transient archives
+*.parquet
+*.parquet.tmp
+*.sqlite
+*.sqlite3
+*.db-wal
+*.db-shm
+/cache/
+/study/edge/cache/
+/study/edge/NR27/data/
+/study/edge/source/part[0-9]*
+/study/edge/source/footer
+/study/edge/source/*.tmp
+/study/edge/source/protocol.json
+/study/edge/source/wallet_trades.csv
+/dist/
+/build/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,18 @@
+{
+  "kind": "accumulation",
+  "history_complete": true,
+  "score": 66,
+  "as_of": 1723531213,
+  "first_alert_at": 1723531213,
+  "first_seen_at": 1723529871,
+  "market": "Will Biden resign before the election?",
+  "slug": "biden-resigns-from-presidency-before-election",
+  "event_slug": "biden-resigns-from-presidency-before-election",
+  "event_title": "Will Biden resign before the election?",
+  "transaction_hashes": [
+    "0x1339f427cb71a5544742880f14f6c3f2bf7fca2537e7248751fdec6b609da1fd"
+  ],
+  "notional": 4500.0,
+  "shares": 65050.11,
+  "concentration": 0.9784735812133072
+}

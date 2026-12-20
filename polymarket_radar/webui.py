@@ -192,6 +192,33 @@ JS = """
       });
     });
   });
+  async function investigate(button, body) {
+    var label = button.textContent;
+    button.disabled = true;
+    button.textContent = '正在读取公开数据…';
+    try {
+      var response = await fetch('/api/investigate', {
+        method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(body)
+      });
+      var data = await response.json();
+      if (!response.ok) throw new Error(data.error);
+      window.location.assign('/case/' + encodeURIComponent(data.case_id));
+    } catch (err) {
+      button.disabled = false;
+      button.textContent = label;
+      window.alert(err.message);
+    }
+  }
+  var form = document.getElementById('investigate-form');
+  if (form) form.addEventListener('submit', function(e) {
+    e.preventDefault();
+    investigate(form.querySelector('button'), {
+      wallet:form.elements.wallet.value.trim(), condition:form.elements.condition.value.trim()
+    });
+  });
+  document.querySelectorAll('[data-investigate]').forEach(function(button) {
+    button.addEventListener('click',function(){ investigate(button,{alert_id:button.dataset.investigate}); });
+  });
   var scanBtn = document.getElementById('scan-btn');
   if (scanBtn) {
     scanBtn.addEventListener('click', function(){
@@ -1133,6 +1160,8 @@ def dashboard_page(
         links = []
         if case_id:
             links.append(f'<a href="/case/{esc(case_id)}">案卷</a>')
+        elif can_scan:
+            links.append(f'<button class="btn" data-investigate="{esc(a.get("alert_id"))}">生成案卷</button>')
         if a.get("slug"):
             links.append(link(f"https://polymarket.com/market/{a.get('slug')}", "市场"))
         links.append(link(f"https://polygonscan.com/address/{a.get('wallet')}", "钱包"))
@@ -1192,6 +1221,12 @@ def dashboard_page(
             f'{"扫描中…" if scan_running else "触发一次扫描（实时网络）"}</button>{scan_status}'
             '<span class="small muted">扫描为只读公开接口调用：Gamma 争议市场 → 条件成交流水 → 补拉候选钱包全历史 → 写入 SQLite</span></div>'
         )
+    tools = (
+        '<form id="investigate-form" class="toolbar">'
+        '<label>钱包 <input required name="wallet" placeholder="0x…" pattern="0x[a-fA-F0-9]{40}"></label>'
+        '<label>市场 <input name="condition" placeholder="ID 或 slug，默认最近成交"></label>'
+        '<button class="btn primary" type="submit">生成取证报告</button></form>'
+    ) if can_scan else ""
     last_ok = store.last_ok_scan()
     kinds_summary = " · ".join(
         f"{KIND_LABELS.get(k['kind'], k['kind'])} {k['count']}" for k in kinds_info
@@ -1200,7 +1235,7 @@ def dashboard_page(
     last_ok_summary = esc((last_ok or {}).get("summary", "尚无扫描记录"))[:60]
     stats_tiles = (
         '<div class="tiles">'
-        f'<div class="tile"><div class="k">已存案卷</div><div class="v">{len(reports_meta)}</div><div class="s">离线快照 → 取证报告</div></div>'
+        f'<div class="tile"><div class="k">已存案卷</div><div class="v">{len(reports_meta)}</div><div class="s">钱包调查与案例复盘</div></div>'
         f'<div class="tile"><div class="k">告警总数</div><div class="v">{total_alerts}</div>'
         f'<div class="s">{esc(kinds_summary)}</div></div>'
         f'<div class="tile"><div class="k">最近成功扫描</div><div class="v small">{last_ok_text}</div>'
@@ -1210,10 +1245,10 @@ def dashboard_page(
     )
     body = (
         '<div class="banner"><strong>这是什么：</strong>把“发现异常钱包 → 画像是谁 → 钱从哪来 → 盘口与成交怎么配合 → 公开事件何时发生 → 正反两种读法”'
-        '做成一条可重复运行的流水线。检测器只使用成交本身；公告/通知时间只在报告阶段作为外部标签对照，不参与打分。只读公开数据，不下单。</div>'
-        + stats_tiles
-        + '<section class="card" id="cases"><div class="card-head"><h2>案卷（离线回放的两篇博客案例）</h2>'
-          '<span class="hint">全部数字来自已归档的真实公开数据快照；文章主张单独列在第 11 节对照</span></div>'
+        '做成一条可重复运行的流水线。争议检测按成交当时可见的市场状态计分。只读公开数据，不下单。</div>'
+        + stats_tiles + tools
+        + '<section class="card" id="cases"><div class="card-head"><h2>取证案卷</h2>'
+          '<span class="hint"><a href="/api/links">查看钱包关联与资金来源 JSON</a></span></div>'
         + f'<div class="case-grid">{cards}</div></section>'
         + '<section class="card" id="alerts"><div class="card-head"><h2>告警</h2>'
           '<span class="hint">来自 SQLite alerts 表：案卷注入 + 实时扫描新增，按信号时间倒序</span></div>'

@@ -17,13 +17,14 @@ from __future__ import annotations
 
 import argparse
 import json
+import sqlite3
 import sys
 import time
 from decimal import Decimal, InvalidOperation
 from pathlib import Path
 from typing import Any
 
-from . import cases, monitor, render, server
+from . import cases, investigate, monitor, render, replay, server
 from .client import DataSourceError, PolymarketClient
 from .detector import DisputedConfig, RadarConfig, detect_accumulation, find_candidates
 from .models import Alert, Trade, iso_utc
@@ -49,6 +50,7 @@ def config(args: argparse.Namespace) -> RadarConfig:
         min_notional=args.min_notional,
         max_vwap=args.max_price,
         min_trades=args.min_trades,
+        min_score=getattr(args, "min_score", 60),
         min_concentration=args.min_concentration,
     )
 
@@ -316,6 +318,8 @@ def _run_monitor_pass(args: argparse.Namespace, store: Store, *, kinds: tuple[st
         client=client,
         radar_config=radar_config,
         disputed_config=_disputed_config(args),
+        states=monitor.States.load(args.events) if args.events else None,
+        auto_report=args.auto_report,
         condition=getattr(args, "condition", None),
         pages=args.pages,
         max_candidates=args.max_candidates,
@@ -354,6 +358,8 @@ def _monitor_loop(args: argparse.Namespace, store: Store, *, kinds: tuple[str, .
         once=args.once,
         radar_config=radar_config,
         disputed_config=_disputed_config(args),
+        states=monitor.States.load(args.events) if args.events else None,
+        auto_report=args.auto_report,
         condition=getattr(args, "condition", None),
         pages=args.pages,
         max_candidates=args.max_candidates,
@@ -410,6 +416,8 @@ def add_scan_rules(parser: argparse.ArgumentParser) -> None:
 
 
 def add_monitor_rules(parser: argparse.ArgumentParser, *, default_kinds: str = "disputed,accumulation") -> None:
+    parser.add_argument("--auto-report", action="store_true", help="为新增告警生成案卷并写入工作台")
+    parser.add_argument("--events", type=Path, help="历史市场状态 JSONL，默认从首次观测争议开始")
     parser.add_argument("--kinds", default=default_kinds,
                         help="逗号分隔：disputed（争议市场重注）, accumulation（低赔率累积）")
     parser.add_argument("--window-minutes", type=int, default=120)
@@ -491,9 +499,17 @@ def build_parser() -> argparse.ArgumentParser:
     srv.add_argument("--db", type=Path, default=DEFAULT_DB)
     srv.add_argument("--refresh-cases", action="store_true", help="启动前重新生成两篇案例报告并写入数据库")
     srv.add_argument("--live-refresh", action="store_true", help="与 --refresh-cases 合用：先实时抓取快照")
-    srv.add_argument("--allow-scan", action="store_true", help="启用 POST /api/scan（页面上的“触发一次扫描”按钮）")
+    srv.add_argument("--allow-scan", action="store_true", help="启用本地工作台的只读扫描和钱包取证请求")
     srv.add_argument("--quiet", action="store_true")
     srv.set_defaults(func=cmd_serve)
+    replay.register(sub)
+    from . import depth_cli
+    depth_cli.register(sub)
+    from . import patterns
+    patterns.register(sub)
+    from . import oracle_evidence
+    oracle_evidence.register(sub)
+    investigate.register(sub, DEFAULT_DB)
     return parser
 
 
@@ -534,7 +550,7 @@ def main(argv: list[str] | None = None) -> int:
             args.live = bool(args.live or args.refresh)
         _validate(args)
         return int(args.func(args))
-    except (DataSourceError, InvalidOperation, OSError, json.JSONDecodeError, KeyError) as exc:
+    except (DataSourceError, InvalidOperation, OSError, json.JSONDecodeError, KeyError, sqlite3.Error) as exc:
         message = "金额、价格和集中度必须是有效数字" if isinstance(exc, InvalidOperation) else str(exc)
         print(f"错误: {message}", file=sys.stderr)
         return 2

@@ -1,0 +1,594 @@
+{
+  "0x0293808a62c73ebb8366403da9ca5c64f3000300000000000000000000000200": {
+    "slug": "lal-mala-bar-2026-12-12-bar",
+    "source": "https://gamma-api.polymarket.com/markets/slug/lal-mala-bar-2026-12-12-bar",
+    "fee": 0.05,
+    "fee_type": "sports_fees_v3"
+  },
+  "0x0b4cc3b739e1dfe5d73274740e7308b6fb389c5af040c3a174923d928d134bee": {
+    "slug": "will-jesus-christ-return-before-2027",
+    "source": "https://gamma-api.polymarket.com/markets/slug/will-jesus-christ-return-before-2027",
+    "fee": 0.05,
+    "fee_type": "general_fees"
+  },
+  "0x0cde03f1db9753f89cedcb5fa8f72d000bba76d8ecd1b11298c343263499c02e": {
+    "slug": "nba-sac-mem-2026-10-31-spread-home-7pt5",
+    "source": "https://gamma-api.polymarket.com/markets/slug/nba-sac-mem-2026-10-31-spread-home-7pt5",
+    "fee": 0,
+    "fee_type": "zero_fees",
+    "timestamp": 1793501552,
+    "prices": {
+      "71563465158160181126437119407983805809240947199173808251958353343349220867677": "1",
+      "73018605955489049011471173695661902913502721077825986506514837483846241611777": "0"
+    }
+  },
+  "0x0d9ab45fce9b9fe38e06ef1da9a8f49bbc164fdad895ef7031a809bd918a4f8a": {
+    "slug": "atp-butvila-basavar-2026-11-20",
+    "source": "https://gamma-api.polymarket.com/markets/slug/atp-butvila-basavar-2026-11-20",
+    "fee": 0.05,
+    "fee_type": "sports_fees_v3",
+    "timestamp": 1795187244,
+    "prices": {
+      "70853052359131343113162817108135100607272479323389425216183478007109493662926": "0",
+      "81005137525390207884913782770118382746652378593974245222778227541812274064559": "1"
+    }
+  },
+  "0x15a6bca8a41c400ca908761651a9bb5cbc2f53260c65a2891b8d3930968e16ff": {
+    "slug": "nba-sac-mem-2026-10-31-spread-home-9pt5",
+    "source": "https://gamma-api.polymarket.com/markets/slug/nba-sac-mem-2026-10-31-spread-home-9pt5",
+    "fee": 0,
+    "fee_type": "zero_fees",
+    "timestamp": 1793501552,
+    "prices": {
+      "42199181298636388388160332873333592196470232386648897166008611879733236334122": "1",
+      "70811722468541968836458298150857204010770067966100054593485663684538309337097": "0"
+    }
+  },
+  "0x183329d89fff48a5d1297b25ee5ed77c33f833347a65c509680e7a11077365fd": {
+    "slug": "sea-com-ven-2026-11-01-spread-home-1pt5",
+    "source": "https://gamma-api.polymarket.com/markets/slug/sea-com-ven-2026-11-01-spread-home-1pt5",
+    "fee": 0.05,
+    "fee_type": "sports_fees_v3",
+    "timestamp": 1793540557,
+    "prices": {
+      "27443738660586801889541516572967702122694496375351375894087759345543700562563": "0",
+      "849219669199015114080078359545937830487554105863694575515838850301826222991": "1"
+    }
+  },
+  "0x18bd9ba8d56e033f823cdb488cc7a3c354b61977014355649bc35bb971c4bb79": {
+    "slug": "nba-sac-mem-2026-10-31-spread-home-10pt5",
+    "source": "https://gamma-api.polymarket.com/markets/slug/nba-sac-mem-2026-10-31-spread-home-10pt5",
+    "fee": 0,
+    "fee_type": "zero_fees",
+    "timestamp": 1793501552,
+    "prices": {
+      "34549298673867365493091905608133726071219556992148461606893799105382045196176": "1",
+      "45978365788127134410022336634020217010791656345303696083508899344692419410028": "0"
+    }
+  },
+  "0x19273754083479c599086b1954e43f55db491bc3a1c76ed168a491f86378d6f6": {
+    "slug": "nba-sac-mem-2026-10-31-spread-home-8pt5",
+    "source": "https://gamma-api.polymarket.com/markets/slug/nba-sac-mem-2026-10-31-spread-home-8pt5",
+    "fee": 0,
+    "fee_type": "zero_fees",
+    "timestamp": 1793501552,
+    "prices": {
+      "14855618982894027943503119326574756241979504340097824475430378685514046617591": "1",
+      "59590693366849162361588272815157453563223054278090867495713181626142905627558": "0"
+    }
+  },
+  "0x1ccdaa22c5f0e374aebf0512a8ab42406721273cb0edf0055a4ce183108f2867": {
+    "slug": "nba-tor-lal-2026-11-01-spread-home-3pt5",
+    "source": "https://gamma-api.polymarket.com/markets/slug/nba-tor-lal-2026-11-01-spread-home-3pt5",
+    "fee": 0.05,
+    "fee_type": "sports_fees_v3",
+    "timestamp": 1793595513,
+    "prices": {
+      "18975678035686349988961961701751462789819706450042116972555417638130057060091": "1",
+      "7847869748529973353565854176682116240511835408453528516073389898775804246651": "0"
+    }
+  },
+  "0x1f879a0da3c89e534a37d64a0bf35f6eefe37c016c75805392adec3e5e9ddae0": {
+    "slug": "nba-bos-orl-2026-11-01-spread-away-6pt5",
+    "source": "https://gamma-api.polymarket.com/markets/slug/nba-bos-orl-2026-11-01-spread-away-6pt5",
+    "fee": 0.05,
+    "fee_type": "sports_fees_v3",
+    "timestamp": 1793575119,
+    "prices": {
+      "22926679898919490038887539742835410112758688460486366410518234626612036397882": "1",
+      "98051836455905413540715277365845189785606584541702381889823093517990867066479": "0"
+    }
+  },
+  "0x27748e74503ff93d998d1e857980c43eca77c38efd61f642dd43d41a18525250": {
+    "slug": "will-jensen-huang-rejoin-nvidia-by-december-31-2026",
+    "source": "https://gamma-api.polymarket.com/markets/slug/will-jensen-huang-rejoin-nvidia-by-december-31-2026",
+    "fee": 0.05,
+    "fee_type": "tech_fees",
+    "timestamp": 1795449684,
+    "prices": {
+      "4872670756822880674944283038882529075210700927252109488954070437890542145542": "1",
+      "99515425688162145433015537697061766068227910832727697250207811996495663573106": "0"
+    }
+  },
+  "0x31377dfc28f477c6f1ce5f6badec3edd66fc27c8fa67af6c5f8a37e94fb113e9": {
+    "slug": "anthropic-acquired-before-2027",
+    "source": "https://gamma-api.polymarket.com/markets/slug/anthropic-acquired-before-2027",
+    "fee": 0,
+    "fee_type": null
+  },
+  "0x3242b643a0452825cb80a26cf8b775a0fc4dc5b473a0923664f00fb88951ebc4": {
+    "slug": "russia-x-ukraine-ceasefire-by-march-31-2027",
+    "source": "https://gamma-api.polymarket.com/markets/slug/russia-x-ukraine-ceasefire-by-march-31-2027",
+    "fee": 0,
+    "fee_type": null
+  },
+  "0x346543618b5077cedcabb9da57cf643922dbc752a7f332fc26e0256a38bb74c7": {
+    "slug": "russia-x-ukraine-ceasefire-agreement-by-november-30-2026",
+    "source": "https://gamma-api.polymarket.com/markets/slug/russia-x-ukraine-ceasefire-agreement-by-november-30-2026",
+    "fee": 0,
+    "fee_type": null,
+    "timestamp": 1796108647,
+    "prices": {
+      "92891603310020284971853769274013951144660180302451630607247552989141667117598": "0",
+      "13274969701074786593458491024179777953579994335319473707625563805797711139412": "1"
+    }
+  },
+  "0x3b0107a80edd066fe987784d7ab5963c177888433efbec10689951c17320606c": {
+    "slug": "will-satoshi-move-any-bitcoin-in-2026",
+    "source": "https://gamma-api.polymarket.com/markets/slug/will-satoshi-move-any-bitcoin-in-2026",
+    "fee": 0.01,
+    "fee_type": "crypto_fees_v2"
+  },
+  "0x3babe91f8d2fac44027f9ba7f0f1a59e61b72419828e6e517f96bbcf4e132498": {
+    "slug": "will-the-democrats-win-the-ohio-governor-race-in-2026",
+    "source": "https://gamma-api.polymarket.com/markets/slug/will-the-democrats-win-the-ohio-governor-race-in-2026",
+    "fee": 0.01,
+    "fee_type": "politics_fees",
+    "timestamp": 1793775300,
+    "prices": {
+      "63255709540320761353971859526848930870803944190764324681913735372035438815215": "1",
+      "16976595754865702888942253430173145813500518669245701188211359895815715104826": "0"
+    }
+  },
+  "0x3f67a0bbef53b112984c3fe112b98ade275b2f7aa7e3c44e7bc61ff0ed55d899": {
+    "slug": "will-real-madrid-win-the-2026-27-uefa-champions-league-championship-20260701202025561",
+    "source": "https://gamma-api.polymarket.com/markets/slug/will-real-madrid-win-the-2026-27-uefa-champions-league-championship-20260701202025561",
+    "fee": 0.05,
+    "fee_type": "sports_fees_v3"
+  },
+  "0x40bcd3d26a4f4227cc41c0a5e0eef8ec2d98109f3b6f97f366e70488453dcedd": {
+    "slug": "cs2-nemi1-mibr-2026-12-01",
+    "source": "https://gamma-api.polymarket.com/markets/slug/cs2-nemi1-mibr-2026-12-01",
+    "fee": 0.05,
+    "fee_type": "sports_fees_v3",
+    "timestamp": 1796113149,
+    "prices": {
+      "10764565426934447976733419576475509952830168520703639693626428647909792823093": "1",
+      "70878455243273905470880148918424428961848441243536788481753654667565126611788": "0"
+    }
+  },
+  "0x4167e22670f31e5f93d132f78108f3fae809bd15cadf78983eff096845ed1415": {
+    "slug": "ukraine-signs-peace-deal-with-russia-before-2027",
+    "source": "https://gamma-api.polymarket.com/markets/slug/ukraine-signs-peace-deal-with-russia-before-2027",
+    "fee": 0,
+    "fee_type": null
+  },
+  "0x478598ca22b0cdccde2b5bf73616ab654ad9f704536d1420c3f522c852cc5890": {
+    "slug": "atp-grippo-olivier-2026-11-02",
+    "source": "https://gamma-api.polymarket.com/markets/slug/atp-grippo-olivier-2026-11-02",
+    "fee": 0.05,
+    "fee_type": "sports_fees_v3",
+    "timestamp": 1793737412,
+    "prices": {
+      "115215757748775542717921218770649583976626058085534463163942656805437451182654": "0",
+      "109891916088639363257094512625928168183862729682090125483412399333670368990787": "1"
+    }
+  },
+  "0x48b0b0bca515f68fccf95af4793dbd0edbfec1f8ec6e8df2c0f69ba74f8c4722": {
+    "slug": "trump-out-as-president-before-2027",
+    "source": "https://gamma-api.polymarket.com/markets/slug/trump-out-as-president-before-2027",
+    "fee": 0,
+    "fee_type": null
+  },
+  "0x56f9da24fa2c5ed006352e05c9834dab8c499a35bd2370e5c3bb37e2fd3699b6": {
+    "slug": "ukraine-signs-peace-deal-with-russia-by-december-31-2027",
+    "source": "https://gamma-api.polymarket.com/markets/slug/ukraine-signs-peace-deal-with-russia-by-december-31-2027",
+    "fee": 0,
+    "fee_type": null
+  },
+  "0x575d41dd1659790a3d92bcd3c078d5d6a9f0f5d16c9a828e600cc85d1d08ea37": {
+    "slug": "russia-military-action-against-eu-country-by-december-31-2026",
+    "source": "https://gamma-api.polymarket.com/markets/slug/russia-military-action-against-eu-country-by-december-31-2026",
+    "fee": 0,
+    "fee_type": "zero_fees"
+  },
+  "0x5ff20b6ea51a62cc0e8775b36d704e392f115f86748c5b83789e4a6cb1d99a18": {
+    "slug": "nfl-ten-det-2026-12-13",
+    "source": "https://gamma-api.polymarket.com/markets/slug/nfl-ten-det-2026-12-13",
+    "fee": 0.05,
+    "fee_type": "sports_fees_v3",
+    "timestamp": 1797196827,
+    "prices": {
+      "1048681773819329344084678170259587805711828016654828555660216566251860445399": "0",
+      "8461688768658702920987801289991892210536057455166355210370707836103285261518": "1"
+    }
+  },
+  "0x650e3ebc043ddbcfa1d1ffda0c5830f19da7389827889fb5db3474bde5b007fb": {
+    "slug": "will-the-republicans-win-the-ohio-governor-race-in-2026",
+    "source": "https://gamma-api.polymarket.com/markets/slug/will-the-republicans-win-the-ohio-governor-race-in-2026",
+    "fee": 0.01,
+    "fee_type": "politics_fees",
+    "timestamp": 1793775300,
+    "prices": {
+      "3104629708171062356498135654472461762731791851667035051301931240755518332250": "0",
+      "104526794566859391085042814952967251260974275524059793655101271789052995794634": "1"
+    }
+  },
+  "0x67b60ef1a1e81dd62157f8b8fef315c6791a47d229d39f5b77c0e8d3286392ea": {
+    "slug": "putin-out-as-president-of-russia-by-march-31-2027",
+    "source": "https://gamma-api.polymarket.com/markets/slug/putin-out-as-president-of-russia-by-march-31-2027",
+    "fee": 0,
+    "fee_type": null
+  },
+  "0x6bd56627aa21311850825edb27e53434a0e17a4f782be0086bc07f71eee00d0d": {
+    "slug": "putin-out-before-2027-346",
+    "source": "https://gamma-api.polymarket.com/markets/slug/putin-out-before-2027-346",
+    "fee": 0,
+    "fee_type": null
+  },
+  "0x6d45dd622664867b3c6b4e42ff4abeee20fb670b19bff9a68a8000d8f947e3e8": {
+    "slug": "cs2-run2-lph-2026-11-27",
+    "source": "https://gamma-api.polymarket.com/markets/slug/cs2-run2-lph-2026-11-27",
+    "fee": 0.05,
+    "fee_type": "sports_fees_v3",
+    "timestamp": 1795801800,
+    "prices": {
+      "42019028762636805590370096238822072393063222226441147163716255274246425455326": "1",
+      "89040872602969978152694138777987053932665911191379401861904135957976829356357": "0"
+    }
+  },
+  "0x723822eb2b143cee54c0bd7c1efba322b21f0051984c266df8879c394f1011c0": {
+    "slug": "will-there-be-no-change-in-fed-interest-rates-after-the-december-2026-meeting-20260729232808635",
+    "source": "https://gamma-api.polymarket.com/markets/slug/will-there-be-no-change-in-fed-interest-rates-after-the-december-2026-meeting-20260729232808635",
+    "fee": 0.01,
+    "fee_type": "economics_fees",
+    "timestamp": 1796850113,
+    "prices": {
+      "42865728742506860386768556888821101266630139112044622335353850919229585308601": "0",
+      "8077351031134730167836761678618167504307708651130165095377248922919635337796": "1"
+    }
+  },
+  "0x7340887f982ddaa2da2d1343bf0999190b115cc06338dad404a25ba956c83c75": {
+    "slug": "cs2-sng2-is-2026-12-01",
+    "source": "https://gamma-api.polymarket.com/markets/slug/cs2-sng2-is-2026-12-01",
+    "fee": 0.05,
+    "fee_type": "sports_fees_v3",
+    "timestamp": 1796130787,
+    "prices": {
+      "15651347226986452643334713896664637079001324640566456471617782830539557819564": "0",
+      "35437149554396064249893719232147730738489252427797216780400619356403510881011": "1"
+    }
+  },
+  "0x771b8990dd903471dee5c821201059e1b44bbfd77d0429d80e68f679fb89206d": {
+    "slug": "ucl-bay-slp-2026-12-08-bay",
+    "source": "https://gamma-api.polymarket.com/markets/slug/ucl-bay-slp-2026-12-08-bay",
+    "fee": 0.05,
+    "fee_type": "sports_fees_v3",
+    "timestamp": 1796767721,
+    "prices": {
+      "111351985532100518199972830753169242541282093854184832921235395587934900896119": "0",
+      "62559167028265668864714043136249382931504617832210957717414035627997522740651": "1"
+    }
+  },
+  "0x7dd681de58b43f936d0a3ff16c4bdec46eb58c46816a467e48f842246bcfbe31": {
+    "slug": "nba-por-uta-2026-10-31",
+    "source": "https://gamma-api.polymarket.com/markets/slug/nba-por-uta-2026-10-31",
+    "fee": 0,
+    "fee_type": "zero_fees",
+    "timestamp": 1793483032,
+    "prices": {
+      "44307709745922315566592677373800020807951962352130800039942248659924567992013": "1",
+      "17033992448617605087466196080031527540409479054004603302469188415237487897830": "0"
+    }
+  },
+  "0x800376dc64e4e2376a495ed0df4a789192256c821bb4d1452acdd5931bca2fa5": {
+    "slug": "will-anthropics-market-cap-be-less-than-1pt25t-at-market-close-on-ipo-day",
+    "source": "https://gamma-api.polymarket.com/markets/slug/will-anthropics-market-cap-be-less-than-1pt25t-at-market-close-on-ipo-day",
+    "fee": 0.05,
+    "fee_type": "finance_prices_fees",
+    "timestamp": 1795129664,
+    "prices": {
+      "112320928806010548033202438997015358299610795310513429342055221960679493917": "0",
+      "97835730826504088023775585649282026423448935249156759049180415585128284134832": "1"
+    }
+  },
+  "0x84c625fdccf5c5246a15e476361e4563033906ee225800e1136c0d737596a72f": {
+    "slug": "russia-x-ukraine-ceasefire-by-december-31-2026",
+    "source": "https://gamma-api.polymarket.com/markets/slug/russia-x-ukraine-ceasefire-by-december-31-2026",
+    "fee": 0,
+    "fee_type": null
+  },
+  "0x87091dc5932f015d80c40e71e47cb043c3f8b6098484eb5bc3943cf35ee9afc1": {
+    "slug": "will-kylian-mbapp-win-the-2026-ballon-dor",
+    "source": "https://gamma-api.polymarket.com/markets/slug/will-kylian-mbapp-win-the-2026-ballon-dor",
+    "fee": 0.03,
+    "fee_type": "sports_fees_v2",
+    "timestamp": 1793065981,
+    "prices": {
+      "95640549996905293510297955529586737178285694064878854803914367446504739764113": "0",
+      "43681720319477188597878188429504394796986333625436226983885469009299707562545": "1"
+    }
+  },
+  "0x877f5d7c7d731ed6498d6b33c8cf18ea07679e09f3819303b6398b207e16c68f": {
+    "slug": "ucl-vf-fey-2026-12-08-total-4pt5",
+    "source": "https://gamma-api.polymarket.com/markets/slug/ucl-vf-fey-2026-12-08-total-4pt5",
+    "fee": 0.05,
+    "fee_type": "sports_fees_v3",
+    "timestamp": 1796759790,
+    "prices": {
+      "38008538027383494160670017610162447550424958712265532992573914074663822621530": "1",
+      "114009683653523418654304259363098227857279259234801710559779453498097347526385": "0"
+    }
+  },
+  "0x8a4196617dcb703e49d9bb36d3847bf6a75fd364dbd19f8d408ac944bf1a03d8": {
+    "slug": "will-the-fed-increase-interest-rates-by-25-bps-after-the-december-2026-meeting-20260729232808636",
+    "source": "https://gamma-api.polymarket.com/markets/slug/will-the-fed-increase-interest-rates-by-25-bps-after-the-december-2026-meeting-20260729232808636",
+    "fee": 0.01,
+    "fee_type": "economics_fees",
+    "timestamp": 1796850113,
+    "prices": {
+      "111662129652828266889360374468657435151479595863413519836161861837506140152890": "1",
+      "94483965432909797688470702512207472940215538148754820061518518664128018848687": "0"
+    }
+  },
+  "0x8ec7a062dfcb27ff89b560c3bf323d9842ee97f147d91b0223d1139e5bcd6843": {
+    "slug": "will-the-highest-score-achieved-on-humanitys-last-exam-in-2026-be-70-or-higher-20260723190142925",
+    "source": "https://gamma-api.polymarket.com/markets/slug/will-the-highest-score-achieved-on-humanitys-last-exam-in-2026-be-70-or-higher-20260723190142925",
+    "fee": 0.05,
+    "fee_type": "tech_fees"
+  },
+  "0x90d501df83390d61bca53d489e8bb1e775f4ae6d165ac727e533057139307171": {
+    "slug": "atp-sachko-kwon-2026-11-16",
+    "source": "https://gamma-api.polymarket.com/markets/slug/atp-sachko-kwon-2026-11-16",
+    "fee": 0.05,
+    "fee_type": "sports_fees_v3",
+    "timestamp": 1794916747,
+    "prices": {
+      "58786231408244629740231965811371206840847245381523670077807696605213629830050": "0",
+      "68619309572194410864279581905293549976511553757043860902010632384152453204907": "1"
+    }
+  },
+  "0x94521176f57d2ce81dde01e0b7699ca4279423042d37ed53908f0c8bfefe7e14": {
+    "slug": "will-the-republicans-win-the-texas-senate-race-in-2026",
+    "source": "https://gamma-api.polymarket.com/markets/slug/will-the-republicans-win-the-texas-senate-race-in-2026",
+    "fee": 0.01,
+    "fee_type": "politics_fees",
+    "timestamp": 1793776261,
+    "prices": {
+      "21265207456609426291246075480390336499088453711419597084147957999650569091884": "0",
+      "9846414914422486942750462555692240718767368950832862364324602361738794436048": "1"
+    }
+  },
+  "0x9d03dc73aeadaa0c31e31de3f4ac946fe1cf7c67a72020c5223aeab23a16ac9c": {
+    "slug": "russia-x-ukraine-ceasefire-by-december-31-2027",
+    "source": "https://gamma-api.polymarket.com/markets/slug/russia-x-ukraine-ceasefire-by-december-31-2027",
+    "fee": 0,
+    "fee_type": null
+  },
+  "0x9d82c253fe99ec963d2d641e99f6c608524d0fe61a5ded02b81ef75abc9a6ed0": {
+    "slug": "nba-okc-cle-2026-11-02-spread-home-4pt5",
+    "source": "https://gamma-api.polymarket.com/markets/slug/nba-okc-cle-2026-11-02-spread-home-4pt5",
+    "fee": 0.05,
+    "fee_type": "sports_fees_v3",
+    "timestamp": 1793674237,
+    "prices": {
+      "30468666546688866505394697590352710177066942967691997658439023534686980904573": "0",
+      "15701212688873377952092186496917728612028878645819632738234345329492180381952": "1"
+    }
+  },
+  "0xa34edb6c898232378a9cc08744842df2cd89d278ba45b012bed3ac10c7241c4d": {
+    "slug": "will-lamine-yamal-win-the-2026-ballon-dor",
+    "source": "https://gamma-api.polymarket.com/markets/slug/will-lamine-yamal-win-the-2026-ballon-dor",
+    "fee": 0.03,
+    "fee_type": "sports_fees_v2",
+    "timestamp": 1793066475,
+    "prices": {
+      "10466835326554416965099784068156829774726248334728156046559014834812912458273": "0",
+      "115364229170068359509280114761107502298430910856477421813089992309112580316620": "1"
+    }
+  },
+  "0xa467b14d51f01b957109d9cbb1d6c124fab2a089d52ed8f471d23c2812e743b7": {
+    "slug": "xi-jinping-out-before-2027",
+    "source": "https://gamma-api.polymarket.com/markets/slug/xi-jinping-out-before-2027",
+    "fee": 0.01,
+    "fee_type": "politics_fees"
+  },
+  "0xa54108c7e2c9764f25d43aaa84a1a389a0ad27d4a7396f72e2195c32f7dca7b2": {
+    "slug": "nba-phi-cha-2026-10-31",
+    "source": "https://gamma-api.polymarket.com/markets/slug/nba-phi-cha-2026-10-31",
+    "fee": 0,
+    "fee_type": "zero_fees",
+    "timestamp": 1793494557,
+    "prices": {
+      "10884723436295823847490944846420542489324348225113142157523265067026747433452": "1",
+      "63066883240502395157907848966581056033418482625131124489143915905261888331687": "0"
+    }
+  },
+  "0xa8431dcd774084bb9a0192f064efa8cbe2bbd9e41b3863c7667a5c8b0cb99e84": {
+    "slug": "will-zelenskyy-and-putin-meet-next-in-us",
+    "source": "https://gamma-api.polymarket.com/markets/slug/will-zelenskyy-and-putin-meet-next-in-us",
+    "fee": 0,
+    "fee_type": null
+  },
+  "0xaa95b8ce7b2c7f04102c173447ef24a8724bed88687442ab8742a73aa7bafeff": {
+    "slug": "will-jude-bellingham-win-the-2026-ballon-dor",
+    "source": "https://gamma-api.polymarket.com/markets/slug/will-jude-bellingham-win-the-2026-ballon-dor",
+    "fee": 0.03,
+    "fee_type": "sports_fees_v2",
+    "timestamp": 1793050015,
+    "prices": {
+      "35466012767924254839738113787085950010503473575312851228505226571790709275819": "0",
+      "24122299862711914013738626986097179741774791999132542027561549123320843148963": "1"
+    }
+  },
+  "0xb1d48634f85dae4ebd1b141ec4e4631279c741245e704c8f802762c885bc4f3d": {
+    "slug": "epl-liv-ars-2026-11-01-draw",
+    "source": "https://gamma-api.polymarket.com/markets/slug/epl-liv-ars-2026-11-01-draw",
+    "fee": 0.05,
+    "fee_type": "sports_fees_v3",
+    "timestamp": 1793558551,
+    "prices": {
+      "39608863049964161777707561973178223242153566179070013607298124389064170647628": "0",
+      "27784961808177120673599402722332990726096041122610671480974589481760329501559": "1"
+    }
+  },
+  "0xb28a59022569bfec91bb01f152fe16f097c2e859d31895dc04e25081804a8d86": {
+    "slug": "cs2-fut-mouz-2026-11-12",
+    "source": "https://gamma-api.polymarket.com/markets/slug/cs2-fut-mouz-2026-11-12",
+    "fee": 0.05,
+    "fee_type": "sports_fees_v3",
+    "timestamp": 1794480465,
+    "prices": {
+      "59006491745101648674594896791047077914163787302412593975933494442597361527941": "0",
+      "36710183397989773897244117787554732775581823427325875898337461580842690839877": "1"
+    }
+  },
+  "0xbc2051ec205f9489da5fb08ebf2c7577d63d29bab5d5a89b4f609293be81eec3": {
+    "slug": "nba-por-uta-2026-10-31-spread-away-8pt5",
+    "source": "https://gamma-api.polymarket.com/markets/slug/nba-por-uta-2026-10-31-spread-away-8pt5",
+    "fee": 0,
+    "fee_type": "zero_fees",
+    "timestamp": 1793483032,
+    "prices": {
+      "55380138255615539230211006606339893249828531040991039040724244332806933303042": "1",
+      "82881188164338409573550238142394450345318208162884547288509906283880932811168": "0"
+    }
+  },
+  "0xbea417c075afe4a2257a2bc0c7409826066e5f45c29b6fa499575dfec15c7544": {
+    "slug": "sea-laz-cag-2026-11-01-laz",
+    "source": "https://gamma-api.polymarket.com/markets/slug/sea-laz-cag-2026-11-01-laz",
+    "fee": 0.05,
+    "fee_type": "sports_fees_v3",
+    "timestamp": 1793549802,
+    "prices": {
+      "66223043539157872442132614673138385124662196551962139599830125088117540522708": "1",
+      "32254722960291477784633774279229636957638219220953700924519699664311066696436": "0"
+    }
+  },
+  "0xc5eae79d1ffe716572353962eb926b1e3964c500a4880a7a94f58408218ee76b": {
+    "slug": "2026-balance-of-power-r-senate-r-house-537",
+    "source": "https://gamma-api.polymarket.com/markets/slug/2026-balance-of-power-r-senate-r-house-537",
+    "fee": 0.01,
+    "fee_type": "politics_fees",
+    "timestamp": 1793812490,
+    "prices": {
+      "103704141773947678931823410030956181918562062788486034785782641603149828893320": "0",
+      "25869296386911654049715489068824757745174681288397238521780118949553760488529": "1"
+    }
+  },
+  "0xcb8f349b16bec4336a72dd7a849f34193911ac3af9cc86a30b5ab912e559c648": {
+    "slug": "ucl-vil-sf-2026-12-08-total-5pt5",
+    "source": "https://gamma-api.polymarket.com/markets/slug/ucl-vil-sf-2026-12-08-total-5pt5",
+    "fee": 0.05,
+    "fee_type": "sports_fees_v3",
+    "timestamp": 1796759789,
+    "prices": {
+      "37485331111938953960149311958274414602691184609964370504155256540274413475281": "1",
+      "69528831633154570484482648772711661061536553456145964203120537422743547394026": "0"
+    }
+  },
+  "0xcd98388d3efdf367aa39e54ad1964db20dbdc2e996d285d1c98f5d942fdecb3f": {
+    "slug": "sea-laz-cag-2026-11-01-spread-home-1pt5",
+    "source": "https://gamma-api.polymarket.com/markets/slug/sea-laz-cag-2026-11-01-spread-home-1pt5",
+    "fee": 0.05,
+    "fee_type": "sports_fees_v3",
+    "timestamp": 1793549812,
+    "prices": {
+      "10423077017536227744893458626689827433694835791617256424008626851311947883843": "0",
+      "23947803356422423955530623055971034811820303404938247057185049143667716962164": "1"
+    }
+  },
+  "0xce020263693fd2189f633197a53aaf2576a83780598a424680c48fe9595b1e44": {
+    "slug": "nba-okc-cle-2026-11-02",
+    "source": "https://gamma-api.polymarket.com/markets/slug/nba-okc-cle-2026-11-02",
+    "fee": 0.05,
+    "fee_type": "sports_fees_v3",
+    "timestamp": 1793674237,
+    "prices": {
+      "14583251329593959177631534748820383653857880992961217833363852442607504152499": "1",
+      "44984977077062027065497684218738772931193008296361388066707047646609235224292": "0"
+    }
+  },
+  "0xd1f3539dd05813a0dee804f1880d834b68cab01e6bd39d6531c1d0726eb30b91": {
+    "slug": "lal-bar-ala-2026-10-31-spread-home-2pt5",
+    "source": "https://gamma-api.polymarket.com/markets/slug/lal-bar-ala-2026-10-31-spread-home-2pt5",
+    "fee": 0.05,
+    "fee_type": "sports_fees_v3",
+    "timestamp": 1793484951,
+    "prices": {
+      "81051235027752172341863159610435511661153628371812141442349613043571049586054": "1",
+      "19496162327796121734750393029535598248122383807946646057501889682831254511542": "0"
+    }
+  },
+  "0xd940515f5526f103b1aa4d3b297792d22ee82c24953c5e2ad3ae9687403f7f00": {
+    "slug": "will-ian-buck-be-the-next-ceo-of-nvidia",
+    "source": "https://gamma-api.polymarket.com/markets/slug/will-ian-buck-be-the-next-ceo-of-nvidia",
+    "fee": 0.01,
+    "fee_type": "culture_fees",
+    "timestamp": 1795457738,
+    "prices": {
+      "99229860408944522254879554396438469667542967403476665734798833722418006527513": "0",
+      "67969491587793877942184109858743632751787028653373109736430612838948613606491": "1"
+    }
+  },
+  "0xdded1086ea6aca11f88b997328ff3b0f5bb9374e5ecb450422c862f67c9f3cbe": {
+    "slug": "will-anthropics-market-cap-be-between-1pt75t-and-2pt0t-at-market-close-on-ipo-day",
+    "source": "https://gamma-api.polymarket.com/markets/slug/will-anthropics-market-cap-be-between-1pt75t-and-2pt0t-at-market-close-on-ipo-day",
+    "fee": 0.05,
+    "fee_type": "finance_prices_fees",
+    "timestamp": 1795129844,
+    "prices": {
+      "45517673568329213011628206692415591806951323843085365275618265124514828297886": "0",
+      "82878016116525793891651176820437682108169497314050392985866657471799788760781": "1"
+    }
+  },
+  "0xdea0165ba24e2f044c34f1ea735f5b1eb4497d514dd941005a4ef69aa35f4a3e": {
+    "slug": "cs2-ts7-ast10-2026-12-02",
+    "source": "https://gamma-api.polymarket.com/markets/slug/cs2-ts7-ast10-2026-12-02",
+    "fee": 0.05,
+    "fee_type": "sports_fees_v3",
+    "timestamp": 1796204507,
+    "prices": {
+      "31426970864560258637748835396747063174042175976352528235267034694006711101441": "1",
+      "69553038929408778389293106233990492675703571314151484919117579686744322330646": "0"
+    }
+  },
+  "0xe02dadd92c84112fce087b6f260d62c8df1648e071acaef35b0851c8dde64163": {
+    "slug": "will-anthropics-market-cap-be-between-1pt5t-and-1pt75t-at-market-close-on-ipo-day",
+    "source": "https://gamma-api.polymarket.com/markets/slug/will-anthropics-market-cap-be-between-1pt5t-and-1pt75t-at-market-close-on-ipo-day",
+    "fee": 0.05,
+    "fee_type": "finance_prices_fees",
+    "timestamp": 1795129965,
+    "prices": {
+      "14887282092770509848305647762516934764168109933492314637062192765707086600213": "0",
+      "92065010279459266908754598391881813012406279161964171131738038649749443819630": "1"
+    }
+  },
+  "0xefa35d30849e8a41afdfa1112ca65d682767ff237a113c191f60ef1bf88e6f13": {
+    "slug": "nba-tor-lal-2026-11-01",
+    "source": "https://gamma-api.polymarket.com/markets/slug/nba-tor-lal-2026-11-01",
+    "fee": 0.05,
+    "fee_type": "sports_fees_v3",
+    "timestamp": 1793595210,
+    "prices": {
+      "107233764096652635498102126358392597867884642956934085345556282111568086662534": "0",
+      "26401827966858531433045645027397582002113554868313898820664277947787484557174": "1"
+    }
+  },
+  "0xf6e7c89ec4b5d3c887ed9b70dfbcac9392e287367783ce475d32e8c16ed9f61c": {
+    "slug": "will-there-be-no-change-in-fed-interest-rates-after-the-january-2027-meeting-20260729233815505",
+    "source": "https://gamma-api.polymarket.com/markets/slug/will-there-be-no-change-in-fed-interest-rates-after-the-january-2027-meeting-20260729233815505",
+    "fee": 0.01,
+    "fee_type": "economics_fees"
+  }
+}

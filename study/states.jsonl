@@ -1,0 +1,5 @@
+{"condition_id": "0x575d41dd1659790a3d92bcd3c078d5d6a9f0f5d16c9a828e600cc85d1d08ea37", "timestamp": 1796406832, "kind": "disputed", "source": "data/cases/uma/votes.json"}
+{"condition_id": "0x575d41dd1659790a3d92bcd3c078d5d6a9f0f5d16c9a828e600cc85d1d08ea37", "timestamp": 1796601623, "kind": "resolved", "source": "data/cases/uma/votes.json"}
+{"condition_id": "0x3b0107a80edd066fe987784d7ab5963c177888433efbec10689951c17320606c", "kind": "disputed", "timestamp": 1796476169, "source": "0xf922bef542d64b81ca48a36be04167d67493f6b7dd4fbe39caea074b4000aff7"}
+{"condition_id": "0x3b0107a80edd066fe987784d7ab5963c177888433efbec10689951c17320606c", "kind": "disputed", "timestamp": 1796492362, "source": "0x30c548ac930fbdb84199c19009b6f6642b47371d85d6fe02efa7b75b081f6b4b"}
+{"condition_id": "0x3b0107a80edd066fe987784d7ab5963c177888433efbec10689951c17320606c", "kind": "unknown", "timestamp": 1796520600}

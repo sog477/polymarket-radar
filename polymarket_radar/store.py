@@ -51,6 +51,13 @@ CREATE INDEX IF NOT EXISTS idx_alerts_as_of ON alerts(as_of DESC);
 CREATE INDEX IF NOT EXISTS idx_alerts_kind ON alerts(kind, score DESC);
 CREATE INDEX IF NOT EXISTS idx_alerts_case ON alerts(case_id);
 
+CREATE TABLE IF NOT EXISTS dispute_observations (
+    condition_id TEXT NOT NULL,
+    first_seen INTEGER NOT NULL,
+    last_seen INTEGER NOT NULL,
+    PRIMARY KEY (condition_id, first_seen)
+);
+
 CREATE TABLE IF NOT EXISTS scans (
     scan_id INTEGER PRIMARY KEY AUTOINCREMENT,
     kind TEXT NOT NULL,
@@ -382,6 +389,18 @@ class Store:
         return [dict(row) for row in rows]
 
     # ------------------------------------------------------------------ meta
+    def dispute_intervals(self):
+        return self._fetchall("SELECT condition_id, first_seen, last_seen FROM dispute_observations")
+
+    def record_disputes(self, current: dict[str, dict[str, int]]) -> None:
+        """Keep each contiguous observed interval even after it leaves Gamma."""
+        with self._lock, self.conn:
+            self.conn.executemany(
+                "INSERT OR REPLACE INTO dispute_observations VALUES (?,?,?)",
+                ((cid, row["start"], row["last"]) for cid, row in current.items()),
+            )
+            self.set_meta("uma_observed", current)
+
     def set_meta(self, key: str, value: Any) -> None:
         self._execute(
             "INSERT INTO meta (key, value) VALUES (?, ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value",

@@ -1,7 +1,7 @@
 {
   "case_id": "nvidia",
   "title": "NVIDIA / Jensen Huang：低赔率集中买入（2026-11-23）",
-  "generated_at": "2026-12-18T17:49:42.985899Z",
+  "generated_at": "2026-12-19T09:24:12.386230Z",
   "market": {
     "condition_id": "0x27748e74503ff93d998d1e857980c43eca77c38efd61f642dd43d41a18525250",
     "question": "Will Jensen Huang rejoin NVIDIA by December 31, 2026?",
@@ -48,7 +48,7 @@
     "history_complete": true,
     "first_seen_at": 1795107532,
     "window_start_at": 1795396751,
-    "first_alert_at": 1795396751,
+    "first_alert_at": 1795398871,
     "as_of": 1795400900,
     "transaction_hashes": [
       "0x1baba00d7edd922917612667b4e24f1fe0dc170f63d0eea70c3a032f723f5839",
@@ -58,10 +58,11 @@
       "0xd59a9a53a0b6d7e747b4cc0aff24d476a1c0ab290c6c33d5402c10f2cdd9dce5"
     ],
     "reasons": [
-      "同方向买入 5 笔，金额 4651.93 USDC",
+      "同方向买入 5 个独立交易哈希，金额 4651.93 USDC",
       "成交均价 0.0650，属于低赔率一侧",
       "该钱包已观察成交额中 74.2% 集中在此市场",
-      "首笔已观察成交距信号 81.5 小时"
+      "首笔已观察成交距信号 81.5 小时",
+      "窗口内 5 笔成交，连续买入加分 10"
     ],
     "caveats": [
       "规则异常信号，不代表内幕交易或地址身份判断",
@@ -70,7 +71,7 @@
     "kind": "accumulation",
     "first_seen_at_utc": "2026-11-19T16:58:52Z",
     "window_start_at_utc": "2026-11-23T01:19:11Z",
-    "first_alert_at_utc": "2026-11-23T01:19:11Z",
+    "first_alert_at_utc": "2026-11-23T01:54:31Z",
     "as_of_utc": "2026-11-23T02:28:20Z",
     "market_url": "https://polymarket.com/market/will-jensen-huang-rejoin-nvidia-by-december-31-2026",
     "wallet_url": "https://polygonscan.com/address/0xdf8616e18da2ad636713f4bf4367794e810606bb"

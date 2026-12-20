@@ -23,6 +23,7 @@ from decimal import Decimal
 from typing import Any, Callable, Iterable
 
 from . import cases
+from .states import States, observe
 from .client import DataSourceError, PolymarketClient
 from .detector import (
     DisputedConfig,
@@ -101,6 +102,7 @@ def scan_accumulation_markets(
     pages: int = 2,
     max_candidates: int = 10,
     history_pages: int = DEFAULT_HISTORY_PAGES,
+    states: States | None = None,
 ) -> tuple[list[Alert], int]:
     """One accumulation pass. Returns ``(alerts, candidate_count)``."""
     batch = client.trades(condition=condition, max_pages=pages)
@@ -108,7 +110,7 @@ def scan_accumulation_markets(
     alerts: list[Alert] = []
     for candidate in candidates[:max_candidates]:
         history = client.trades(wallet=candidate.wallet, max_pages=max(1, history_pages))
-        enriched = detect_accumulation(history.trades, config, history_complete=history.complete)
+        enriched = detect_accumulation(history.trades, config, history_complete=history.complete, states=states)
         alerts.extend(
             alert for alert in enriched
             if alert.condition_id == candidate.condition_id and alert.token_id == candidate.token_id
@@ -130,9 +132,15 @@ def scan_disputed_markets(
     max_candidates: int = 10,
     history_pages: int = DEFAULT_HISTORY_PAGES,
     marker: Callable[[str], None] | None = None,
+    states: States | None = None,
+    observation_store: Store | None = None,
 ) -> tuple[list[Alert], dict[str, Any]]:
     """One pass over open disputed UMA markets. Returns ``(alerts, stats)``."""
     markets = client.disputed_markets()
+    now = int(time.time())
+    observed = observe(markets, observation_store, now)
+    states = states or observed
+    stats_observation = states is observed
     markets = markets[:max_markets] if max_markets > 0 else markets
     alerts: list[Alert] = []
     stats: dict[str, Any] = {
@@ -148,7 +156,10 @@ def scan_disputed_markets(
         except DataSourceError as exc:
             stats["markets"].append({"condition_id": market.condition_id, "error": str(exc)[:200]})
             continue
-        candidates = find_disputed_candidates(batch.trades, config)
+        active = states.dispute(market.condition_id, now)
+        rows = [t for t in batch.trades if t.condition_id == market.condition_id
+                and active is not None and active <= t.timestamp <= now]
+        candidates = find_disputed_candidates(rows, config, states=states)
         stats["candidates"] += len(candidates)
         if not batch.complete:
             stats["incomplete_markets"] += 1
@@ -157,13 +168,16 @@ def scan_disputed_markets(
         for candidate in candidates[:max_candidates]:
             history = client.trades(wallet=candidate.wallet, max_pages=max(1, history_pages))
             enriched = detect_disputed_whales(
-                history.trades,
+                [t for t in history.trades if t.timestamp <= now],
                 config,
                 history_complete=history.complete,
-                disputed=True,
+                states=states, since=active,
             )
             for alert in enriched:
-                if alert.condition_id == candidate.condition_id and alert.token_id == candidate.token_id:
+                if (alert.condition_id == candidate.condition_id and alert.token_id == candidate.token_id
+                        and active is not None and alert.window_start_at >= active):
+                    if stats_observation:
+                        alert.caveats.append("争议起点取 Gamma 首次连续观测，轮询之间状态不可验证")
                     if not batch.complete:
                         alert.caveats.append("市场成交分页未拉全；钱包历史已补拉，但候选筛查可能不完整")
                     alerts.append(alert)
@@ -198,6 +212,8 @@ def run_scan_once(
     max_markets: int = 8,
     history_pages: int = DEFAULT_HISTORY_PAGES,
     marker: Callable[[str], None] | None = None,
+    states: States | None = None,
+    auto_report: bool = False,
 ) -> list[ScanOutcome]:
     """Run each requested detector once, persist alerts and scan rows."""
     store.abandon_stale_scans()
@@ -213,14 +229,15 @@ def run_scan_once(
             if kind == "disputed":
                 alerts, stats = scan_disputed_markets(
                     client, disputed_config, max_markets=max_markets, pages=pages,
-                    max_candidates=max_candidates, history_pages=history_pages, marker=marker,
+                    max_candidates=max_candidates, history_pages=history_pages, marker=marker, states=states, observation_store=store,
                 )
                 outcome.markets_scanned = int(stats["markets_scanned"])
                 outcome.candidates = int(stats["candidates"])
+
             elif kind == "accumulation":
                 alerts, candidates = scan_accumulation_markets(
                     client, radar_config, condition=condition, pages=pages,
-                    max_candidates=max_candidates, history_pages=history_pages,
+                    max_candidates=max_candidates, history_pages=history_pages, states=states,
                 )
                 outcome.markets_scanned = 1
                 outcome.candidates = int(candidates)
@@ -235,6 +252,24 @@ def run_scan_once(
             outcome.new_alert_ids = new_ids
             outcome.summary = _summary_text(kind, outcome.markets_scanned, outcome.candidates,
                                             len(payloads), len(new_ids))
+            if auto_report:
+                from .investigate import investigate
+                for alert in alerts:
+                    if alert.alert_id in new_ids:
+                        try:
+                            timeline = states
+                            if timeline is None and kind == "disputed":
+                                observed = store.get_meta("uma_observed", {}).get(alert.condition_id)
+                                if observed:
+                                    timeline = States([{"condition_id": alert.condition_id,
+                                                        "kind": "disputed", "timestamp": observed["start"],
+                                                        "source": "Gamma 连续观测"}])
+                            report = investigate(client, alert.wallet, condition=alert.condition_id,
+                                                 trigger=alert, states=timeline, pages=history_pages)
+                            store.save_report(report, source=f"{kind}_scan")
+                            outcome.summary += f" · /case/{report.case_id}"
+                        except Exception as exc:
+                            outcome.summary += f" · {alert.alert_id} 报告未完成 {str(exc)[:100]}"
         except DataSourceError as exc:
             outcome.status = "failed"
             outcome.error = str(exc)[:500]
@@ -277,6 +312,8 @@ def watch_loop(
     max_candidates: int = 10,
     max_markets: int = 8,
     history_pages: int = DEFAULT_HISTORY_PAGES,
+    states: States | None = None,
+    auto_report: bool = False,
     notify: Callable[[list[dict[str, Any]]], None] | None = None,
     log: Callable[[str], None] = print,
 ) -> int:
@@ -311,7 +348,7 @@ def watch_loop(
                 pages=pages,
                 max_candidates=max_candidates,
                 max_markets=max_markets,
-                history_pages=history_pages,
+                history_pages=history_pages, states=states, auto_report=auto_report,
             )
             new_alerts: list[dict[str, Any]] = []
             for outcome in outcomes:

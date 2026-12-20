@@ -1,0 +1,252 @@
+{
+  "2026-11-02T18.elections.parquet": {
+    "sha256": "99b647cebd7f24ee5ba374228dafd14304eef89440d05b071f5f8e8cd3fdcf30",
+    "generation": "dab44888-5f38-461e-bdea-87e6c6de6eba",
+    "url": "https://dl.pendulumflow.com/v3.1/2026-11-02/18/2026-11-02T18.elections.parquet"
+  },
+  "2026-11-02T18.elections.provenance.parquet": {
+    "sha256": "e36f0af237ed3f7bd60708ea63206697d47efbf8a0aca7a01029fee7a4b52ddf",
+    "generation": "dab44888-5f38-461e-bdea-87e6c6de6eba",
+    "url": "https://dl.pendulumflow.com/v3.1/2026-11-02/18/2026-11-02T18.elections.provenance.parquet"
+  },
+  "2026-11-03T14.sports.parquet": {
+    "sha256": "f1621c1bf107ca9f2495d5eaf79258ddb528b63bf6cbc21bad50d2dafe9e5dcf",
+    "generation": "ab9030e5-e5e3-4270-a127-8b939f6285f8",
+    "url": "https://dl.pendulumflow.com/v3.1/2026-11-03/14/2026-11-03T14.sports.parquet"
+  },
+  "2026-11-03T14.sports.provenance.parquet": {
+    "sha256": "03a1ed340270bfe2a4a42beb562bb7eacdfd3eb7ab7be56f673a7d7dcb70bd2b",
+    "generation": "ab9030e5-e5e3-4270-a127-8b939f6285f8",
+    "url": "https://dl.pendulumflow.com/v3.1/2026-11-03/14/2026-11-03T14.sports.provenance.parquet"
+  },
+  "2026-11-12T01.esports.parquet": {
+    "sha256": "f7c998f205a407b3afa9b91d2ee0fbcd7aad064c215105903b1197696b5fa26f",
+    "generation": "709e05b2-af3d-42af-8c64-3845a45e0b01",
+    "url": "https://dl.pendulumflow.com/v3.1/2026-11-12/01/2026-11-12T01.esports.parquet"
+  },
+  "2026-11-12T01.esports.provenance.parquet": {
+    "sha256": "118a38939545c8dda4ffb584358b4f90cb9f0775808a460880d5622cccf5722f",
+    "generation": "709e05b2-af3d-42af-8c64-3845a45e0b01",
+    "url": "https://dl.pendulumflow.com/v3.1/2026-11-12/01/2026-11-12T01.esports.provenance.parquet"
+  },
+  "2026-11-12T02.esports.parquet": {
+    "sha256": "611c7581bf1ebe4262f289b818afea9429e2b33b5d4c9578a88b32a5a1318608",
+    "generation": "05a5151c-edc6-4d88-a4d5-4e171412dd60",
+    "url": "https://dl.pendulumflow.com/v3.1/2026-11-12/02/2026-11-12T02.esports.parquet"
+  },
+  "2026-11-12T02.esports.provenance.parquet": {
+    "sha256": "2a7d1e8db2513103a087cd6fae8a0ff80eb7235771411107e787beea7451bfc0",
+    "generation": "05a5151c-edc6-4d88-a4d5-4e171412dd60",
+    "url": "https://dl.pendulumflow.com/v3.1/2026-11-12/02/2026-11-12T02.esports.provenance.parquet"
+  },
+  "2026-11-12T20.pop-culture.parquet": {
+    "sha256": "7b5ae91b3b80a097dfc9cd653cdbdc969d0095397322fefbb3a1bdc4ea85d615",
+    "generation": "88013e62-d778-4fab-853e-86811fd01ccd",
+    "url": "https://dl.pendulumflow.com/v3.1/2026-11-12/20/2026-11-12T20.pop-culture.parquet"
+  },
+  "2026-11-12T20.pop-culture.provenance.parquet": {
+    "sha256": "efebd11f031eed86fd6599bb3abb1852084ab77a1ed3f8df790ea49a32bd6606",
+    "generation": "88013e62-d778-4fab-853e-86811fd01ccd",
+    "url": "https://dl.pendulumflow.com/v3.1/2026-11-12/20/2026-11-12T20.pop-culture.provenance.parquet"
+  },
+  "2026-11-12T21.pop-culture.parquet": {
+    "sha256": "f9a3ecc5369835397954bde76864b5992cae711fa65fec2d5efddbae9097a21a",
+    "generation": "8c25c7f8-b96c-4b92-bdf7-41be04596a67",
+    "url": "https://dl.pendulumflow.com/v3.1/2026-11-12/21/2026-11-12T21.pop-culture.parquet"
+  },
+  "2026-11-12T21.pop-culture.provenance.parquet": {
+    "sha256": "9de4f157db9d99ee3f8fe7d9a29df009311d795ed03c8e05186d92360d0aad14",
+    "generation": "8c25c7f8-b96c-4b92-bdf7-41be04596a67",
+    "url": "https://dl.pendulumflow.com/v3.1/2026-11-12/21/2026-11-12T21.pop-culture.provenance.parquet"
+  },
+  "2026-11-17T11.sports.parquet": {
+    "sha256": "5c8aa8d4ba93d88b60d8e1095896f2929bacb08b3e5c4c894f53ca85845e5439",
+    "generation": "0e0f0412-35af-41f1-8f25-79f67823bc24",
+    "url": "https://dl.pendulumflow.com/v3.1/2026-11-17/11/2026-11-17T11.sports.parquet"
+  },
+  "2026-11-17T11.sports.provenance.parquet": {
+    "sha256": "1f23a3e750eaa4001966b6d1edaa508c5090d72ae7f3b276c0dce0389c4a4bd0",
+    "generation": "0e0f0412-35af-41f1-8f25-79f67823bc24",
+    "url": "https://dl.pendulumflow.com/v3.1/2026-11-17/11/2026-11-17T11.sports.provenance.parquet"
+  },
+  "2026-11-20T13.sports.parquet": {
+    "sha256": "e9152a7e241ffae88ff0b683b12688b38ad8caaded941d486fd16515a25603d0",
+    "generation": "a420977b-6f68-4d0d-9a9f-a6208fb6b2a1",
+    "url": "https://dl.pendulumflow.com/v3.1/2026-11-20/13/2026-11-20T13.sports.parquet"
+  },
+  "2026-11-20T13.sports.provenance.parquet": {
+    "sha256": "24cad1c8f0d3b7abf7c211678af9f2848a18e065c3cac6985dec64f41afc0011",
+    "generation": "a420977b-6f68-4d0d-9a9f-a6208fb6b2a1",
+    "url": "https://dl.pendulumflow.com/v3.1/2026-11-20/13/2026-11-20T13.sports.provenance.parquet"
+  },
+  "2026-11-20T14.sports.parquet": {
+    "sha256": "d1a09aaf5849816b98cda77b74ed71a6050d04c39ab0851aabcf359a4e7e0ea7",
+    "generation": "3e67778d-83cd-4d8f-8841-8556aeb7671b",
+    "url": "https://dl.pendulumflow.com/v3.1/2026-11-20/14/2026-11-20T14.sports.parquet"
+  },
+  "2026-11-20T14.sports.provenance.parquet": {
+    "sha256": "705228bc8aa896589ba1a4e6d5bf3fe4b1e82402fa55e0f3227c94d09d4dbf99",
+    "generation": "3e67778d-83cd-4d8f-8841-8556aeb7671b",
+    "url": "https://dl.pendulumflow.com/v3.1/2026-11-20/14/2026-11-20T14.sports.provenance.parquet"
+  },
+  "2026-12-08T19.sports.parquet": {
+    "sha256": "cd14873a2c159eabf2f6db3ca73b2cc9157356379b062ae9271c96cd41f8ca6f",
+    "generation": "4b2bab58-f74f-4deb-b43e-39f1a9f2c37e",
+    "url": "https://dl.pendulumflow.com/v3.1/2026-12-08/19/2026-12-08T19.sports.parquet"
+  },
+  "2026-12-08T19.sports.provenance.parquet": {
+    "sha256": "c614d87cabf383613a59e71704a42ad9f33c57ce7a539e61503686262a707374",
+    "generation": "4b2bab58-f74f-4deb-b43e-39f1a9f2c37e",
+    "url": "https://dl.pendulumflow.com/v3.1/2026-12-08/19/2026-12-08T19.sports.provenance.parquet"
+  },
+  "2026-12-08T20.sports.parquet": {
+    "sha256": "68082388aec9eb0ae851a45c031e3f2103f51f9fcfb02c09956519344e2c6fca",
+    "generation": "f55b5b93-9c8e-4861-b27b-e13862ee5297",
+    "url": "https://dl.pendulumflow.com/v3.1/2026-12-08/20/2026-12-08T20.sports.parquet"
+  },
+  "2026-12-08T20.sports.provenance.parquet": {
+    "sha256": "315aa6c231097e8fdace81ca585c2ee7b050fd18e9e0f3d02e23205e1f13041b",
+    "generation": "f55b5b93-9c8e-4861-b27b-e13862ee5297",
+    "url": "https://dl.pendulumflow.com/v3.1/2026-12-08/20/2026-12-08T20.sports.provenance.parquet"
+  },
+  "2026-11-23T01.tech.parquet": {
+    "sha256": "7df7c49eb31a5213585d7ec11df09cf067c1c7f113a1f00480a19f51fe04be4d",
+    "generation": "ccba7b26-1cbd-463d-a945-170343ca9230",
+    "url": "https://dl.pendulumflow.com/v3.1/2026-11-23/01/2026-11-23T01.tech.parquet"
+  },
+  "2026-11-23T01.tech.provenance.parquet": {
+    "sha256": "bcd4bff39c28049237299487ccc8da04790e931a61b06c0f5aedb7872666718d",
+    "generation": "ccba7b26-1cbd-463d-a945-170343ca9230",
+    "url": "https://dl.pendulumflow.com/v3.1/2026-11-23/01/2026-11-23T01.tech.provenance.parquet"
+  },
+  "2026-11-23T02.tech.parquet": {
+    "sha256": "44c08f7b5d5b4e8c72682fb86c78957916ed5b43c8df33ca67481d4662d70936",
+    "generation": "67f13db4-4682-4598-a315-fcc55ebd2c89",
+    "url": "https://dl.pendulumflow.com/v3.1/2026-11-23/02/2026-11-23T02.tech.parquet"
+  },
+  "2026-11-23T02.tech.provenance.parquet": {
+    "sha256": "5b53dbf7b459a2b42f445594cd57639aa0423a1c92cb543ea8881f695ac2c356",
+    "generation": "67f13db4-4682-4598-a315-fcc55ebd2c89",
+    "url": "https://dl.pendulumflow.com/v3.1/2026-11-23/02/2026-11-23T02.tech.provenance.parquet"
+  },
+  "2026-11-23T05.tech.parquet": {
+    "sha256": "a41a0823e384fac42fcb74f1d1557ba8b83f8b12fba0ff20d12c001ac4dda4aa",
+    "generation": "2dc9edb6-e0d9-4bce-afac-1da7e88795f4",
+    "url": "https://dl.pendulumflow.com/v3.1/2026-11-23/05/2026-11-23T05.tech.parquet"
+  },
+  "2026-11-23T05.tech.provenance.parquet": {
+    "sha256": "257906383a8cda4293af81461d8848a232ab7cc67e439394f457665ff47693f0",
+    "generation": "2dc9edb6-e0d9-4bce-afac-1da7e88795f4",
+    "url": "https://dl.pendulumflow.com/v3.1/2026-11-23/05/2026-11-23T05.tech.provenance.parquet"
+  },
+  "2026-12-06T21.geopolitics.parquet": {
+    "sha256": "b46e7e9dda88c68dc2d9fc86d572271143951b957e57af79c4d85b12f55fd8c6",
+    "generation": "f4053632-60fd-4c95-84c7-ba5b37a905a2",
+    "url": "https://dl.pendulumflow.com/v3.1/2026-12-06/21/2026-12-06T21.geopolitics.parquet"
+  },
+  "2026-12-06T21.geopolitics.provenance.parquet": {
+    "sha256": "c4bae168cb7fc283abd02dab066f0eca0fc85b1b9d4f217481c7de7713e1e330",
+    "generation": "f4053632-60fd-4c95-84c7-ba5b37a905a2",
+    "url": "https://dl.pendulumflow.com/v3.1/2026-12-06/21/2026-12-06T21.geopolitics.provenance.parquet"
+  },
+  "2026-12-06T22.geopolitics.parquet": {
+    "sha256": "dbdf82f1b56147937ae5f788cda9cb5ef805266703290390d568fbbfb908048e",
+    "generation": "30cfc8f5-dce2-41aa-8f41-f9ea47ad54ec",
+    "url": "https://dl.pendulumflow.com/v3.1/2026-12-06/22/2026-12-06T22.geopolitics.parquet"
+  },
+  "2026-12-06T22.geopolitics.provenance.parquet": {
+    "sha256": "e787e1813d9d706a750074ee08765f70f6e06dd4e137ac8a676cbf434a074c91",
+    "generation": "30cfc8f5-dce2-41aa-8f41-f9ea47ad54ec",
+    "url": "https://dl.pendulumflow.com/v3.1/2026-12-06/22/2026-12-06T22.geopolitics.provenance.parquet"
+  },
+  "2026-12-05T13.crypto.bitcoin.parquet": {
+    "sha256": "539646da9d6c436ce97e00778438f4af0137b5ea4a5edf742cc2d6ecd0c58ced",
+    "generation": "bf6cacb8-baf9-4f42-ab0b-807c9f3c7d39",
+    "url": "https://dl.pendulumflow.com/v3.1/2026-12-05/13/2026-12-05T13.crypto.bitcoin.parquet"
+  },
+  "2026-12-05T13.crypto.bitcoin.provenance.parquet": {
+    "sha256": "a3c4b1ad540a2b9d41cbd34ca12481017a0c45fb667e8dfb929af4f5fa5b5346",
+    "generation": "bf6cacb8-baf9-4f42-ab0b-807c9f3c7d39",
+    "url": "https://dl.pendulumflow.com/v3.1/2026-12-05/13/2026-12-05T13.crypto.bitcoin.provenance.parquet"
+  },
+  "2026-12-05T14.crypto.bitcoin.parquet": {
+    "sha256": "f9307d9779732c28ebab0754c1b61074923779b5854591bc3a5a0036dcf4e96e",
+    "generation": "f61d7630-bfda-434a-87c4-b017686c67f0",
+    "url": "https://dl.pendulumflow.com/v3.1/2026-12-05/14/2026-12-05T14.crypto.bitcoin.parquet"
+  },
+  "2026-12-05T14.crypto.bitcoin.provenance.parquet": {
+    "sha256": "fe2ba71cad422d24c204217368a460a3c89e59d25824579af50b448bc163d8ca",
+    "generation": "f61d7630-bfda-434a-87c4-b017686c67f0",
+    "url": "https://dl.pendulumflow.com/v3.1/2026-12-05/14/2026-12-05T14.crypto.bitcoin.provenance.parquet"
+  },
+  "2026-11-01T19.elections.parquet": {
+    "sha256": "2416b57de1c2ea71ddbe2543d625d6323c43926322e92be853806aea479ec20d",
+    "generation": "56944461-bdd1-47f7-b478-6be008a51de6",
+    "url": "https://dl.pendulumflow.com/v3.1/2026-11-01/19/2026-11-01T19.elections.parquet"
+  },
+  "2026-11-01T19.elections.provenance.parquet": {
+    "sha256": "e35d8b853eec881365ed6d59cca620a986688dd870a3cdfa9819d9c344509036",
+    "generation": "56944461-bdd1-47f7-b478-6be008a51de6",
+    "url": "https://dl.pendulumflow.com/v3.1/2026-11-01/19/2026-11-01T19.elections.provenance.parquet"
+  },
+  "2026-11-18T19.ai.parquet": {
+    "sha256": "e4c300d5d30ba3beb3a887bebe4fb8158b26f8c1017f94442979ab15599399c2",
+    "generation": "3b6bfb23-c00b-413a-8c49-d9b67943c392",
+    "url": "https://dl.pendulumflow.com/v3.1/2026-11-18/19/2026-11-18T19.ai.parquet"
+  },
+  "2026-11-18T19.ai.provenance.parquet": {
+    "sha256": "36f782656912e977b5f8cc610148a03b41fa974c0e6640aabe3595aba282dc06",
+    "generation": "3b6bfb23-c00b-413a-8c49-d9b67943c392",
+    "url": "https://dl.pendulumflow.com/v3.1/2026-11-18/19/2026-11-18T19.ai.provenance.parquet"
+  },
+  "2026-12-02T05.esports.parquet": {
+    "sha256": "ee1d3a25bd39e40038dbf77c4b5b409639d6a124d971b7c8b0b80a95e6b39335",
+    "generation": "e647ce63-946f-4b5d-b0fd-2b1036234db7",
+    "url": "https://dl.pendulumflow.com/v3.1/2026-12-02/05/2026-12-02T05.esports.parquet"
+  },
+  "2026-12-02T05.esports.provenance.parquet": {
+    "sha256": "2ff653cd4cd9ae405d1398bbd73f2c9ea800392d6f1aee731e1992ad339604c0",
+    "generation": "e647ce63-946f-4b5d-b0fd-2b1036234db7",
+    "url": "https://dl.pendulumflow.com/v3.1/2026-12-02/05/2026-12-02T05.esports.provenance.parquet"
+  },
+  "2026-12-13T17.sports.parquet": {
+    "sha256": "dcd345d269e4c1b42e03121ef5e9d1b80d2db3273cc67e7239560263e5a099b1",
+    "generation": "4b0c594f-ca23-4d68-a43b-430cf1b52fec",
+    "url": "https://dl.pendulumflow.com/v3.1/2026-12-13/17/2026-12-13T17.sports.parquet"
+  },
+  "2026-12-13T17.sports.provenance.parquet": {
+    "sha256": "b09abbea6d64349a42ec65b1c1ad6d88edccf032c439837bddbf12b88fe05b8f",
+    "generation": "4b0c594f-ca23-4d68-a43b-430cf1b52fec",
+    "url": "https://dl.pendulumflow.com/v3.1/2026-12-13/17/2026-12-13T17.sports.provenance.parquet"
+  },
+  "2026-12-13T18.sports.parquet": {
+    "sha256": "b893f1cc33410237a0411e0c876f00a1bf8a555585b39302092688da17b4adfd",
+    "generation": "4acccab8-6e9c-4cae-92ca-f886104604e1",
+    "url": "https://dl.pendulumflow.com/v3.1/2026-12-13/18/2026-12-13T18.sports.parquet"
+  },
+  "2026-12-13T18.sports.provenance.parquet": {
+    "sha256": "7bdb01903b139d05ae93aba3061d4cdd8983476ac4af61e3435217cce0272809",
+    "generation": "4acccab8-6e9c-4cae-92ca-f886104604e1",
+    "url": "https://dl.pendulumflow.com/v3.1/2026-12-13/18/2026-12-13T18.sports.provenance.parquet"
+  },
+  "2026-12-15T09.economy.parquet": {
+    "sha256": "d601da3d3a717fbc26d9b1408c4a570b6ec995a33e6b87437cd9c65f5095e420",
+    "generation": "f09786df-4735-4dfe-8a01-90b3bc2501b1",
+    "url": "https://dl.pendulumflow.com/v3.1/2026-12-15/09/2026-12-15T09.economy.parquet"
+  },
+  "2026-12-15T09.economy.provenance.parquet": {
+    "sha256": "b036d14d0063b03491a91f2d18fbcbb5793fc505d8e0b14e7ec65e34fd77a8ed",
+    "generation": "f09786df-4735-4dfe-8a01-90b3bc2501b1",
+    "url": "https://dl.pendulumflow.com/v3.1/2026-12-15/09/2026-12-15T09.economy.provenance.parquet"
+  },
+  "2026-12-15T11.economy.parquet": {
+    "sha256": "9a1527e80da5895c061f2a264718bd3459c0697413b1a3d80024f7de5862eb1c",
+    "generation": "e1e40cf1-d60b-4175-821f-2ef80f4b82d2",
+    "url": "https://dl.pendulumflow.com/v3.1/2026-12-15/11/2026-12-15T11.economy.parquet"
+  },
+  "2026-12-15T11.economy.provenance.parquet": {
+    "sha256": "9b575bc499dd9a3c7f67746d63b1e1d4a8af0a9134d576f1ce5d672cb7de7a14",
+    "generation": "e1e40cf1-d60b-4175-821f-2ef80f4b82d2",
+    "url": "https://dl.pendulumflow.com/v3.1/2026-12-15/11/2026-12-15T11.economy.provenance.parquet"
+  }
+}

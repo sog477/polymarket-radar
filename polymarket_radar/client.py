@@ -95,6 +95,7 @@ class PolymarketClient:
         base = f"{self.data_api}/trades?{urllib.parse.urlencode(params)}"
         url = base
         found: dict[str, Trade] = {}
+        seen_cursors: set[str] = set()
         pages = 0
         complete = False
         for _ in range(max_pages):
@@ -108,9 +109,12 @@ class PolymarketClient:
                 found[trade.key] = trade
             pagination = payload.get("pagination") or {}
             cursor = pagination.get("next_cursor")
-            if not pagination.get("has_more") or not cursor or not rows:
+            if pagination.get("has_more") is False:
                 complete = True
                 break
+            if not rows or not cursor or str(cursor) in seen_cursors:
+                break  # Missing or cyclic cursor must not certify complete history.
+            seen_cursors.add(str(cursor))
             url = base + "&cursor=" + urllib.parse.quote(str(cursor), safe="")
             if self.pause:
                 time.sleep(self.pause)
