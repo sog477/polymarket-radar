@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="utf-8" />
+  <title>EchoMarket</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      width: 365px;
+      margin: 0;
+      background: #f7f7f1;
+      font: 13px/1.55 system-ui;
+      color: #183b3a;
+    }
+    header {
+      background: #083b3d;
+      color: #fff;
+      padding: 15px 18px;
+      font-weight: 700;
+      font-size: 18px;
+    }
+    header span {
+      color: #c5f78c;
+      font-size: 12px;
+      float: right;
+      margin-top: 4px;
+    }
+    main {
+      padding: 12px 16px;
+    }
+    p {
+      margin: 6px 0;
+    }
+    small {
+      font-size: 12px;
+      color: #506b64;
+    }
+    #match {
+      padding: 12px;
+      border-radius: 8px;
+      background: #dfefe2;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+    input,
+    textarea,
+    select,
+    button,
+    .btn {
+      font: inherit;
+      color: inherit;
+      border-radius: 6px;
+      padding: 7px;
+      background: #fff;
+      border: 1px solid #ced7ce;
+    }
+    input,
+    textarea {
+      display: block;
+      width: 100%;
+      margin: 5px 0;
+    }
+    label {
+      display: block;
+      margin-top: 7px;
+    }
+    button,
+    .btn {
+      cursor: pointer;
+      display: inline-block;
+      font-weight: 600;
+    }
+    button:disabled {
+      opacity: 0.45;
+    }
+    #save {
+      background: #006b61;
+      color: white;
+    }
+    #feedback {
+      color: #a74012;
+    }
+    summary {
+      cursor: pointer;
+    }
+    details {
+      margin-top: 8px;
+    }
+    a {
+      color: #006b61;
+    }
+    #links {
+      white-space: pre-wrap;
+      word-break: break-all;
+      max-height: 96px;
+      overflow: auto;
+    }
+    #attach {
+      display: none;
+    }
+    hr {
+      border: 0;
+      border-top: 1px solid #ccdacf;
+      margin: 12px 0;
+    }
+  </style>
+  <header>EchoMarket<span>本机核查</span></header>
+  <main>
+    <p id="match">正在核对本地报告…</p>
+    <label class="btn">载入报告 JSON<input id="attach" type="file" accept=".json" /></label>
+    <button id="clear">清除报告</button>
+    <hr />
+    <b id="scan">读取当前公开网页</b>
+    <label>标题<input id="title" /></label>
+    <label>相关摘录（请核对并精简）<textarea rows="3" id="text"></textarea></label>
+    <label>发布时间 · UTC<input type="datetime-local" step="1" id="ts" /></label>
+    <select id="kind">
+      <option value="news">新闻报道</option>
+      <option value="post">社交帖子</option>
+    </select>
+    <details>
+      <summary id="amount">相关链接</summary>
+      <textarea id="links" rows="3"></textarea>
+    </details>
+    <p id="feedback" role="alert"></p>
+    <button id="save" disabled>保存待核来源</button>　<a
+      target="_blank"
+      href="http://127.0.0.1:8765/echo"
+      >打开本地工作台 ↗</a
+    >
+    <p>
+      <small
+        >只读取当前标签页。导出的 JSON
+        包含页面地址、摘录和可编辑的链接。请勿收录私密内容。报告只保存在本机。</small
+      >
+    </p>
+  </main>
+  <script src="popup.js"></script>
+</html>

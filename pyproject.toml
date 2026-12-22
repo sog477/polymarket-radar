@@ -29,3 +29,5 @@ include = ["finhot*", "polymarket_radar*"]
 
 [tool.setuptools.package-data]
 finhot = ["data/*.json"]
+
+"polymarket_radar.echo" = ["*.html", "*.json"]

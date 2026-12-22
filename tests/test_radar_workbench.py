@@ -9,9 +9,11 @@ from __future__ import annotations
 
 import io
 import json
+import os
 import socket
 import tempfile
 import threading
+import time
 import unittest
 import urllib.error
 import urllib.request
@@ -61,6 +63,29 @@ def _market_row(condition="0xdisp", question="Will X happen?", slug="disputed-ma
         "createdAt": "2026-12-01T00:00:00Z",
         "outcomePrices": json.dumps(["0.3", "0.7"]),
     }
+
+
+def _report_client(base, wallet, rows):
+    """FakeClient extended with the read-only calls ``investigate`` makes for ``wallet``."""
+    from decimal import Decimal as D
+
+    base.wallet_trades = {wallet: TradeBatch(rows, 1, True)}
+
+    def market_by_condition(cid):
+        base.calls.append({"method": "market_by_condition", "condition": cid})
+        return base.markets[0]
+
+    base.market_by_condition = market_by_condition
+    base.market_by_slug = lambda slug: base.markets[0]
+    base.prices_history = lambda token, **kw: [PricePoint(1000, D("0.70")), PricePoint(1100, D("0.70"))]
+    base.book = lambda token: OrderBook(
+        token_id=token, timestamp_ms=1, bids=[(D("0.69"), D("100"))], asks=[(D("0.70"), D("100"))],
+        last_trade_price=D("0.70"),
+    )
+    base.activity = lambda w, **kw: ([], True)
+    base.positions = lambda w, **kw: ([], True)
+    base.value = lambda w: D(0)
+    return base
 
 
 class FakeClient:
@@ -680,6 +705,56 @@ class MonitorTests(unittest.TestCase):
             self.assertEqual(hb["interval"], 7)
             self.assertIsNotNone(hb["stopped_at"])
 
+    def test_watch_loop_stop_event_and_pass_lock(self):
+        import contextlib
+
+        with Store(":memory:") as store:
+            stop = threading.Event()
+            held = {"n": 0}
+
+            @contextlib.contextmanager
+            def counting_lock():
+                held["n"] += 1
+                yield
+
+            logs: list[str] = []
+            thread = threading.Thread(
+                target=monitor.watch_loop,
+                args=(store,),
+                kwargs=dict(kinds=("disputed",), interval=60, once=False, client=_disputed_fixture_client(),
+                            log=logs.append, stop_event=stop, pass_lock=counting_lock()),
+                daemon=True,
+            )
+            thread.start()
+            for _ in range(200):
+                if (store.get_meta("monitor") or {}).get("ticks"):
+                    break
+                threading.Event().wait(0.02)
+            hb = store.get_meta("monitor")
+            self.assertTrue(hb["running"])
+            self.assertEqual(hb["ticks"], 1)
+            self.assertEqual(hb["pid"], os.getpid())
+            self.assertIn("在网页点“停止自动监控”", logs[0])
+            # while the loop waits out its interval, a stop request wakes it promptly
+            self.assertTrue(thread.is_alive())
+            stop.set()
+            thread.join(timeout=3)
+            self.assertFalse(thread.is_alive())
+            hb = store.get_meta("monitor")
+            self.assertFalse(hb["running"])
+            self.assertIsNotNone(hb["stopped_at"])
+            self.assertEqual(hb["ticks"], 1)
+            self.assertEqual(held["n"], 1)
+        # a stop event that is already set exits before any pass or heartbeat write
+        with Store(":memory:") as store:
+            stop = threading.Event()
+            stop.set()
+            rc = monitor.watch_loop(store, kinds=("disputed",), interval=60, client=FakeClient(),
+                                    log=lambda _: None, stop_event=stop)
+            self.assertEqual(rc, 0)
+            self.assertFalse(store.get_meta("monitor")["running"])
+            self.assertEqual(store.latest_scans(), [])
+
 
 # ---------------------------------------------------------------------------
 # Render + Web UI
@@ -841,6 +916,134 @@ class WebUiTests(unittest.TestCase):
             self.assertIn("404", msg)
             self.assertNotIn("<b>hint</b>", msg)
             self.assertIn("&lt;b&gt;hint&lt;/b&gt;", msg)
+
+    def test_dashboard_has_two_entry_cards_controls_exports_and_links_block(self):
+        with Store(":memory:") as store:
+            store.save_report(self.nvidia, source="case")
+            store.save_report(self.uma, source="case")
+            html = webui.dashboard_page(store, can_scan=True)
+            for marker in ('class="entry-card" href="/"', 'class="entry-card" href="/echo"',
+                           "① Polymarket Radar", "② EchoMarket",
+                           'id="scan-kind"', 'id="scan-pages"', 'id="scan-max-candidates"',
+                           'id="scan-max-markets"', 'id="scan-history-pages"', 'id="scan-auto"',
+                           'id="scan-state"', 'id="investigate-form"', 'id="investigate-status"',
+                           'name="wallet"', 'name="condition"', 'name="pages"', 'name="chain"'):
+                self.assertIn(marker, html, marker)
+            self.assertIn("钱包关联与资金来源", html)
+            self.assertIn("/api/links", html)
+            self.assertNotIn("暂无法计算关联", html)
+            # read-only rendering keeps the static entry cards but drops the controls
+            plain = webui.dashboard_page(store)
+            self.assertIn('class="entry-card" href="/echo"', plain)
+            self.assertNotIn('id="investigate-form"', plain)
+            self.assertNotIn('id="scan-btn"', plain)
+            # case pages carry export links and a way back
+            page = webui.case_page(self.uma)
+            for marker in ('href="/case/uma.json"', 'href="/case/uma.md"', 'href="/case/uma.txt"', "← 返回总览"):
+                self.assertIn(marker, page, marker)
+
+    def test_scan_kind_labels_are_readable_in_dropdown_and_scan_table(self):
+        with Store(":memory:") as store:
+            scan_id = store.start_scan("disputed")
+            store.finish_scan(scan_id, status="ok", markets_scanned=1,
+                              summary="争议市场 1 个，候选 0 个，警报 0 条（新增 0 条）")
+            html = webui.dashboard_page(store, can_scan=True)
+            # dropdown keeps raw values for the API but shows Chinese labels
+            self.assertIn('<option value="disputed">争议市场重注</option>', html)
+            self.assertIn('<option value="accumulation">低赔率累积</option>', html)
+            self.assertIn('<option value="">两类都扫</option>', html)
+            # the scan table row uses the readable label instead of the raw scan kind
+            self.assertIn('<span class="chip blue">争议市场重注</span>', html)
+            self.assertNotIn(">disputed</span>", html)
+            # JS receives the label map; placeholder and Python repr never reach the page
+            self.assertNotIn("__SCAN_KIND_LABELS__", html)
+            self.assertIn('"disputed": "争议市场重注"', html)
+            self.assertIn('"accumulation": "低赔率累积"', html)
+            self.assertNotIn("&#x27;disputed&#x27;", html)
+            # monitor heartbeat line uses the same readable labels for its kinds
+            store.set_meta("monitor", {"running": True, "last_tick_at": "2026-12-22T10:00:00Z",
+                                       "ticks": 2, "interval": 120, "kinds": ["disputed", "accumulation"]})
+            self.assertIn("类型 争议市场重注, 低赔率累积", webui.dashboard_page(store))
+            self.assertNotIn("类型 disputed", webui.dashboard_page(store))
+
+    def test_dashboard_scan_console_and_monitor_controls(self):
+        with Store(":memory:") as store:
+            html = webui.dashboard_page(store, can_scan=True)
+            # the scan + auto-monitor controls are a top-level card, before cases/alerts/scans
+            self.assertIn('id="scan-console"', html)
+            self.assertLess(html.index('id="scan-console"'), html.index('id="cases"'))
+            self.assertLess(html.index('id="scan-console"'), html.index('id="alerts"'))
+            self.assertLess(html.index('id="scan-console"'), html.index('id="investigate-form"'))
+            for marker in ('id="monitor-kind"', 'id="monitor-interval"', 'id="monitor-start-btn"',
+                           'id="monitor-stop-btn"', 'id="monitor-state"', 'id="monitor-tile-chip"',
+                           'id="monitor-tile-sub"', "开始自动监控", "停止自动监控", "扫描与自动监控"):
+                self.assertIn(marker, html, marker)
+            self.assertIn('<option value="disputed">争议市场重注</option>', html)
+            self.assertIn('<option value="accumulation">低赔率累积</option>', html)
+            self.assertIn('<option value="">两类都扫</option>', html)
+            # start is enabled, stop is disabled until this process owns the loop
+            self.assertRegex(html, r'<button id="monitor-start-btn" class="btn primary" *>开始自动监控</button>')
+            self.assertRegex(html, r'<button id="monitor-stop-btn" class="btn" disabled>停止自动监控</button>')
+            self.assertIn("监控进程未运行", html)
+            # read-only rendering hides every control and shows the read-only hint instead
+            plain = webui.dashboard_page(store)
+            for marker in ('id="scan-console"', 'id="monitor-start-btn"', 'id="monitor-stop-btn"',
+                           'id="monitor-interval"', 'id="monitor-state"'):
+                self.assertNotIn(marker, plain, marker)
+            self.assertIn('id="monitor-tile-chip"', plain)
+            # live monitor: tile flips, start is disabled, stop is enabled when in-process
+            store.set_meta("monitor", {"running": True, "ticks": 4, "interval": 60,
+                                       "kinds": ["disputed"], "last_tick_at": "2026-12-22T10:00:00Z",
+                                       "pid": 12345})
+            live = webui.dashboard_page(store, can_scan=True, monitor_live=True, monitor_in_process=True)
+            self.assertIn("监控进程运行中", live)
+            self.assertIn("自动监控 · 已扫 4 轮", live)
+            self.assertIn("自动监控已在后台运行（每 60 秒一轮，已完成 4 轮）", live)
+            self.assertRegex(live, r'<button id="monitor-start-btn" class="btn primary" disabled>自动监控运行中</button>')
+            self.assertRegex(live, r'<button id="monitor-stop-btn" class="btn" *>停止自动监控</button>')
+            # heartbeat line uses the readable labels for its kinds
+            self.assertIn("最近心跳 2026-12-22T10:00:00Z · 轮次 4 · 间隔 60 秒 · 类型 争议市场重注", live)
+            # a CLI monitor (not in this process) can be detected but not stopped from here
+            cli = webui.dashboard_page(store, can_scan=True, monitor_live=True, monitor_in_process=False)
+            self.assertIn("监控进程运行中", cli)
+            self.assertRegex(cli, r'<button id="monitor-start-btn" class="btn primary" disabled>自动监控运行中</button>')
+            self.assertRegex(cli, r'<button id="monitor-stop-btn" class="btn" disabled>停止自动监控</button>')
+            # the explicit monitor_live=False override wins over the stored heartbeat
+            off = webui.dashboard_page(store, can_scan=True, monitor_live=False)
+            self.assertIn("监控进程未运行", off)
+            self.assertRegex(off, r'<button id="monitor-start-btn" class="btn primary" *>开始自动监控</button>')
+            self.assertIn("监控进程运行中", webui.dashboard_page(store))
+            self.assertEqual(webui.alerts_page(store, can_scan=True, monitor_live=True, monitor_in_process=True),
+                             webui.dashboard_page(store, can_scan=True, monitor_live=True, monitor_in_process=True))
+
+    def test_links_block_shows_shared_source_and_escapes_untrusted_values(self):
+        wallet_a, wallet_b = "0x" + "a" * 40, "0x" + "b" * 40
+        source = "<script>alert(1)</script>"
+
+        def report(wallet, ts, tx):
+            return {
+                "case_id": "wallet-" + wallet[-6:], "title": "t", "generated_at": "",
+                "alert": {}, "market": {"condition_id": "0x" + "c" * 64},
+                "meta": {"wallet": wallet, "token_id": "1", "window_fills": []},
+                "funding": {"deposit_addresses": [], "hops": [{
+                    "kind": "transfer", "chain": "Polygon", "timestamp": ts, "from_address": source,
+                    "to_address": wallet, "asset": "USDC", "amount": 10, "tx_hash": tx,
+                }]},
+            }
+
+        with Store(":memory:") as store:
+            store.save_report(report(wallet_a, 100, "0xtx1"))
+            store.save_report(report(wallet_b, 120, "0xtx2"))
+            html = webui.dashboard_page(store)
+            self.assertIn("钱包关联与资金来源", html)
+            self.assertIn("共同来源（Polygon）", html)
+            self.assertIn("共同资金来源 1 组 · 关联对 1 对", html)
+            self.assertNotIn(source, html)
+            self.assertIn("&lt;script&gt;alert(1)&lt;/script&gt;", html)
+            # a single report has nothing to correlate yet: no block
+            with Store(":memory:") as one:
+                one.save_report(report(wallet_a, 100, "0xtx1"))
+                self.assertNotIn('<div class="links-block">', webui.dashboard_page(one))
 
 
 # ---------------------------------------------------------------------------
@@ -1018,12 +1221,56 @@ class ServerTests(unittest.TestCase):
                                        headers={"Content-Type": "application/json"})
         self.assertEqual(status, 403)
         self.assertEqual(json.loads(body)["error"], "scan_disabled")
+        status, _, body = self.request("/api/monitor", method="POST", body=b"{}",
+                                       headers={"Content-Type": "application/json"})
+        self.assertEqual(status, 403)
+        self.assertEqual(json.loads(body)["error"], "monitor_disabled")
+        self.assertIn("--allow-scan", json.loads(body)["hint"])
         status, _, body = self.request("/api/other", method="POST", body=b"{}")
         self.assertEqual(status, 404)
         self.assertEqual(json.loads(body)["error"], "not_found")
         status, _, body = self.request("/case/uma", method="POST", body=b"x")
         self.assertEqual(status, 405)
         self.assertIn("只接受 GET", body.decode("utf-8"))
+
+    def test_monitor_status_get_is_read_only_and_reports_cli_heartbeats(self):
+        status, _, body = self.request("/api/monitor")
+        self.assertEqual(status, 200)
+        data = json.loads(body)
+        self.assertFalse(data["in_process"])
+        self.assertFalse(data["foreign"])
+        self.assertFalse(data["active"])
+        self.assertFalse(data["stopping"])
+        self.assertFalse(data["scan_running"])
+        self.assertEqual(data["monitor"], {})
+        self.assertEqual(data["default_interval"], 120)
+        self.assertEqual(data["interval_range"], [1, 86400])
+        self.assertEqual(data["scan_ranges"]["pages"], [1, 50])
+        health = json.loads(self.request("/api/health")[2])
+        self.assertFalse(health["monitor_api_enabled"])
+        self.assertFalse(health["monitor_running"])
+        self.assertFalse(health["monitor_in_process"])
+        # a heartbeat whose pid is this live process but not the runner is stale, not foreign
+        self.store.set_meta("monitor", {"running": True, "pid": os.getpid(), "ticks": 2})
+        data = json.loads(self.request("/api/monitor")[2])
+        self.assertTrue(data["monitor_running"])
+        self.assertFalse(data["in_process"])
+        self.assertFalse(data["foreign"])
+        self.assertFalse(data["active"])
+        self.assertFalse(json.loads(self.request("/api/health")[2])["monitor_running"])
+        # a live *other* process id counts as a foreign (CLI) monitor
+        with patch.object(server, "_pid_alive", return_value=True) as alive:
+            self.store.set_meta("monitor", {"running": True, "pid": os.getpid() + 424242, "ticks": 3})
+            data = json.loads(self.request("/api/monitor")[2])
+            self.assertTrue(data["foreign"])
+            self.assertTrue(data["active"])
+            self.assertTrue(json.loads(self.request("/api/health")[2])["monitor_running"])
+            alive.assert_called()
+        # a dead pid is not a running monitor
+        self.store.set_meta("monitor", {"running": True, "pid": os.getpid() + 424242, "ticks": 3})
+        data = json.loads(self.request("/api/monitor")[2])
+        self.assertFalse(data["foreign"])
+        self.assertFalse(data["active"])
 
 
 class ServerScanTests(unittest.TestCase):
@@ -1129,6 +1376,63 @@ class ServerScanTests(unittest.TestCase):
         self.server.RequestHandlerClass.scanner.join(timeout=5)
         self.assertEqual(len(self.get("/api/scans")["scans"]), 2)
 
+    def test_scan_runner_auto_report_creates_case_and_is_deduplicated(self):
+        from polymarket_radar import investigate
+
+        wallet = "0x" + "ab" * 20
+        rows = [_trade(1000 + i * 60, 2500, wallet=wallet) for i in range(3)]
+        base = FakeClient(
+            markets=[Market.from_gamma(_market_row())],
+            condition_trades={"0xdisp": TradeBatch(rows, 1, True)},
+        )
+        client = _report_client(base, wallet, rows)
+        with Store(":memory:") as store, \
+                patch("polymarket_radar.monitor.observe", return_value=monitor.States([
+                    dict(condition_id="0xdisp", timestamp=800, kind="disputed")])), \
+                patch.object(investigate, "chain_for", return_value={}) as chain:
+            runner = server.ScanRunner(store, client_factory=lambda: client)
+            self.assertTrue(runner.trigger(["disputed"]))
+            runner.join(timeout=10)
+            self.assertEqual(runner.last_error, "")
+            self.assertEqual(runner.last_request, {"kinds": ["disputed"], "auto_report": True})
+            self.assertEqual(chain.call_count, 1)
+            reports = store.list_reports()
+            self.assertEqual(len(reports), 1)
+            case_id = reports[0]["case_id"]
+            self.assertTrue(case_id.startswith("wallet-"))
+            scan = store.latest_scans()[0]
+            self.assertEqual(scan["status"], "ok")
+            self.assertEqual(scan["alerts_new"], 1)
+            self.assertIn(f"/case/{case_id}", scan["summary"])
+            report = store.get_report(case_id)
+            self.assertEqual(report["alert"]["kind"], "disputed_whale")
+            self.assertEqual(report["meta"]["wallet"], wallet)
+            self.assertEqual(report["meta"]["token_id"], "tok-no")
+            self.assertIn("Will X happen?", webui.case_page(report))
+            self.assertEqual(store.get_alert(report["alert"]["alert_id"])["_case_id"], case_id)
+            # second pass: the alert is already known, so no second investigation is run
+            self.assertTrue(runner.trigger(["disputed"]))
+            runner.join(timeout=10)
+            self.assertEqual(chain.call_count, 1)
+            self.assertEqual(len(store.list_reports()), 1)
+            self.assertIn("新增 0 条", store.latest_scans()[0]["summary"])
+            self.assertNotIn("/case/", store.latest_scans()[0]["summary"])
+            # auto_report=false on the runner skips the investigation entirely
+            client2 = _report_client(FakeClient(
+                markets=[Market.from_gamma(_market_row())],
+                condition_trades={"0xdisp": TradeBatch(rows, 1, True)},
+            ), wallet, rows)
+            with Store(":memory:") as plain, \
+                    patch("polymarket_radar.monitor.observe", return_value=monitor.States([
+                        dict(condition_id="0xdisp", timestamp=800, kind="disputed")])):
+                off = server.ScanRunner(plain, client_factory=lambda: client2, auto_report=False)
+                self.assertTrue(off.trigger(["disputed"]))
+                off.join(timeout=10)
+                self.assertEqual(off.last_error, "")
+                self.assertEqual(off.last_request, {"kinds": ["disputed"], "auto_report": False})
+                self.assertEqual(plain.list_reports(), [])
+                self.assertEqual(plain.latest_scans()[0]["alerts_new"], 1)
+
     def test_scan_runner_reports_worker_exceptions(self):
         with Store(":memory:") as store:
             runner = server.ScanRunner(store, client_factory=lambda: (_ for _ in ()).throw(RuntimeError("factory boom")))
@@ -1138,6 +1442,441 @@ class ServerScanTests(unittest.TestCase):
             self.assertFalse(runner.running)
             with self.assertRaises(ValueError):
                 runner.trigger(["bogus"])
+
+    def test_scan_endpoint_options_validation_and_auto_report_toggle(self):
+        # invalid options never start a scan
+        for body in ({"pages": 0}, {"pages": True}, {"pages": "abc"}, {"max_candidates": 101},
+                     {"max_markets": 0}, {"history_pages": 1.5}, {"auto_report": "maybe"},
+                     {"condition": "x" * 121}):
+            status, payload = self.post("/api/scan", {"kinds": ["disputed"], **body})
+            self.assertEqual(status, 400, body)
+            self.assertFalse(payload["started"])
+        self.assertEqual(self.get("/api/scans")["scans"], [])
+        self.assertEqual(self.get("/api/scans")["last_request"], {})
+        # explicit auto_report=false: string integers are accepted, echoed back, no case is generated
+        status, payload = self.post("/api/scan", {"kinds": ["disputed"], "pages": "1",
+                                                   "history_pages": 2, "auto_report": False})
+        self.assertEqual(status, 202, payload)
+        self.assertFalse(payload["auto_report"])
+        self.assertEqual(payload["options"], {"pages": 1, "history_pages": 2})
+        self.assertNotIn("自动生成取证案卷", payload["note"])
+        self.assertIn("不自动生成案卷", payload["note"])
+        self.server.RequestHandlerClass.scanner.join(timeout=5)
+        self.assertEqual(self.server.RequestHandlerClass.scanner.last_error, "")
+        scans = self.get("/api/scans")
+        self.assertEqual(scans["scans"][0]["status"], "ok")
+        self.assertEqual(scans["scans"][0]["alerts_new"], 1)
+        self.assertNotIn("/case/", scans["scans"][0]["summary"])
+        self.assertEqual(scans["last_request"], {"kinds": ["disputed"], "pages": 1,
+                                                 "history_pages": 2, "auto_report": False})
+        self.assertEqual(self.get("/api/reports")["reports"], [])
+        # a second pass with the same (non-hex) fixture wallet reports the failed case without breaking the scan
+        status, payload = self.post("/api/scan", {"kinds": ["disputed"], "auto_report": True})
+        self.assertEqual(status, 202, payload)
+        self.assertTrue(payload["auto_report"])
+        self.assertIn("自动生成取证案卷", payload["note"])
+        self.server.RequestHandlerClass.scanner.join(timeout=5)
+        summary = self.get("/api/scans")["scans"][0]["summary"]
+        self.assertIn("新增 0 条", summary)
+        self.assertEqual(self.get("/api/reports")["reports"], [])
+
+
+class ServerMonitorTests(unittest.TestCase):
+    """allow_scan=True: POST /api/monitor drives the same watch_loop as the CLI."""
+
+    def setUp(self):
+        self.store = Store(":memory:")
+        self.enterContext(observed_fixture())
+        self.client = _disputed_fixture_client()
+        self.gate = threading.Event()
+        self.gate.set()
+        self.server = server.make_server(self.store, "127.0.0.1", 0, allow_scan=True,
+                                         client_factory=self._factory, quiet=True)
+        self.port = self.server.server_address[1]
+        self.thread = threading.Thread(target=self.server.serve_forever, kwargs={"poll_interval": 0.05}, daemon=True)
+        self.thread.start()
+        self.opener = urllib.request.build_opener(_NoRedirect)
+
+    def _factory(self):
+        self.gate.wait(timeout=5)
+        return self.client
+
+    def tearDown(self):
+        self.gate.set()
+        server.stop_background(self.server, timeout=3)
+        self.server.shutdown()
+        self.server.server_close()
+        self.thread.join(timeout=5)
+        self.store.close()
+
+    def post(self, path, body=None, *, raw=None):
+        data = raw if raw is not None else (None if body is None else json.dumps(body).encode("utf-8"))
+        req = urllib.request.Request(f"http://127.0.0.1:{self.port}{path}", method="POST", data=data,
+                                     headers={"Content-Type": "application/json"})
+        try:
+            with self.opener.open(req, timeout=10) as response:
+                return response.status, json.loads(response.read())
+        except urllib.error.HTTPError as exc:
+            return exc.code, json.loads(exc.read())
+
+    def get(self, path):
+        with self.opener.open(f"http://127.0.0.1:{self.port}{path}", timeout=10) as response:
+            return json.loads(response.read())
+
+    def html(self, path="/"):
+        with self.opener.open(f"http://127.0.0.1:{self.port}{path}", timeout=10) as response:
+            return response.read().decode("utf-8")
+
+    def wait_for(self, predicate, timeout=8.0):
+        deadline = time.monotonic() + timeout
+        while time.monotonic() < deadline:
+            if predicate():
+                return True
+            time.sleep(0.02)
+        return False
+
+    def test_monitor_start_heartbeat_conflicts_and_stop(self):
+        data = self.get("/api/monitor")
+        self.assertFalse(data["in_process"])
+        self.assertFalse(data["active"])
+        self.assertEqual(data["monitor"], {})
+        health = self.get("/api/health")
+        self.assertTrue(health["monitor_api_enabled"])
+        self.assertFalse(health["monitor_in_process"])
+        self.assertFalse(health["monitor_running"])
+        # validation errors never start a loop or write a heartbeat
+        status, payload = self.post("/api/monitor", {"action": "bogus"})
+        self.assertEqual(status, 400)
+        self.assertFalse(payload["started"])
+        status, payload = self.post("/api/monitor", {"kinds": "disputed"})
+        self.assertEqual((status, payload["error"]), (400, "kinds_must_be_list"))
+        status, payload = self.post("/api/monitor", {"kinds": ["bogus"]})
+        self.assertEqual(status, 400)
+        self.assertIn("未知扫描类型", payload["error"])
+        for bad in ({"interval": 0}, {"interval": 86401}, {"interval": True}, {"interval": "abc"},
+                    {"pages": 0}, {"pages": True}, {"auto_report": "maybe"}):
+            status, payload = self.post("/api/monitor", {"kinds": ["disputed"], **bad})
+            self.assertEqual(status, 400, bad)
+            self.assertFalse(payload["started"])
+        status, payload = self.post("/api/monitor", raw=b"{not json")
+        self.assertEqual((status, payload["error"]), (400, "invalid_json"))
+        status, payload = self.post("/api/monitor", raw=b"[1, 2]")
+        self.assertEqual((status, payload["error"]), (400, "invalid_json"))
+        self.assertIsNone(self.store.get_meta("monitor"))
+        self.assertEqual(self.store.latest_scans(), [])
+
+        # start → 202, the first pass runs immediately and writes the CLI heartbeat
+        status, payload = self.post("/api/monitor", {"kinds": ["disputed"], "interval": 60,
+                                                     "pages": 1, "auto_report": False})
+        self.assertEqual(status, 202, payload)
+        self.assertTrue(payload["started"])
+        self.assertTrue(payload["running"])
+        self.assertEqual(payload["kinds"], ["disputed"])
+        self.assertEqual(payload["interval"], 60)
+        self.assertFalse(payload["auto_report"])
+        self.assertEqual(payload["options"], {"pages": 1})
+        self.assertIn("每 60 秒扫一轮", payload["note"])
+        self.assertIn("不自动生成案卷", payload["note"])
+        self.assertTrue(self.wait_for(lambda: (self.store.get_meta("monitor") or {}).get("ticks", 0) >= 1))
+        data = self.get("/api/monitor")
+        self.assertTrue(data["in_process"])
+        self.assertTrue(data["active"])
+        self.assertFalse(data["foreign"])
+        self.assertFalse(data["stopping"])
+        self.assertTrue(data["monitor_running"])
+        hb = data["monitor"]
+        self.assertTrue(hb["running"])
+        self.assertEqual(hb["pid"], os.getpid())
+        self.assertEqual(hb["ticks"], 1)
+        self.assertEqual(hb["interval"], 60)
+        self.assertEqual(hb["kinds"], ["disputed"])
+        self.assertIsNotNone(hb["last_tick_at"])
+        self.assertEqual(data["last_request"],
+                         {"kinds": ["disputed"], "pages": 1, "auto_report": False, "interval": 60})
+        self.assertEqual(data["error"], "")
+        health = self.get("/api/health")
+        self.assertTrue(health["monitor_running"])
+        self.assertTrue(health["monitor_in_process"])
+        self.assertEqual(health["alerts"], 1)
+        scans = self.get("/api/scans")
+        self.assertTrue(scans["monitor_running"])
+        self.assertTrue(scans["monitor"]["running"])
+        self.assertFalse(scans["scan_running"])
+        self.assertEqual([s["kind"] for s in scans["scans"]], ["disputed"])
+        self.assertEqual(scans["scans"][0]["status"], "ok")
+        page = self.html()
+        self.assertIn("监控进程运行中", page)
+        self.assertIn("自动监控运行中", page)
+        self.assertIn("已扫 1 轮", page)
+        self.assertIn("最近心跳 ", page)
+
+        # a second start while running → 409 running; manual scan → 409 monitor_running
+        status, payload = self.post("/api/monitor", {"action": "start"})
+        self.assertEqual(status, 409)
+        self.assertEqual(payload["error"], "running")
+        self.assertFalse(payload["started"])
+        self.assertIn("自动监控已在运行", payload["hint"])
+        status, payload = self.post("/api/scan", {"kinds": ["disputed"]})
+        self.assertEqual(status, 409)
+        self.assertEqual(payload["error"], "monitor_running")
+        self.assertFalse(payload["started"])
+        self.assertIn("停止自动监控", payload["note"])
+        self.assertEqual(len(self.get("/api/scans")["scans"]), 1)  # rejected scan never started
+        # action=status is a read-only alias of GET /api/monitor
+        status, payload = self.post("/api/monitor", {"action": "status"})
+        self.assertEqual(status, 200)
+        self.assertTrue(payload["ok"])
+        self.assertTrue(payload["in_process"])
+
+        # stop → the waiting loop wakes immediately, heartbeat says stopped, manual scan works again
+        status, payload = self.post("/api/monitor", {"action": "stop"})
+        self.assertEqual(status, 200, payload)
+        self.assertTrue(payload["stopped"])
+        self.assertTrue(self.wait_for(lambda: not self.get("/api/monitor")["in_process"]))
+        data = self.get("/api/monitor")
+        self.assertFalse(data["active"])
+        self.assertFalse(data["stopping"])
+        self.assertFalse(data["monitor"]["running"])
+        self.assertIsNotNone(data["monitor"]["stopped_at"])
+        self.assertEqual(data["monitor"]["ticks"], 1)
+        self.assertFalse(self.get("/api/health")["monitor_running"])
+        self.assertIn("监控进程未运行", self.html())
+        status, payload = self.post("/api/monitor", {"action": "stop"})
+        self.assertEqual(status, 200)
+        self.assertFalse(payload["stopped"])
+        self.assertIn("未在本进程运行", payload["note"])
+        status, payload = self.post("/api/scan", {"kinds": ["disputed"]})
+        self.assertEqual(status, 202, payload)
+        self.server.RequestHandlerClass.scanner.join(timeout=5)
+        self.assertEqual(len(self.get("/api/scans")["scans"]), 2)
+
+        # a fresh start after stop works and reports generated cases
+        status, payload = self.post("/api/monitor", {"kinds": ["disputed"], "interval": "30"})
+        self.assertEqual(status, 202, payload)
+        self.assertEqual(payload["interval"], 30)
+        self.assertTrue(payload["auto_report"])
+        self.assertIn("自动生成取证案卷", payload["note"])
+        server.stop_background(self.server, timeout=3)
+
+    def test_monitor_conflicts_with_scan_busy_and_foreign_process(self):
+        scanner = self.server.RequestHandlerClass.scanner
+        # a one-shot scan is running (blocked in the client factory) → 409 scan_running
+        self.gate.clear()
+        status, payload = self.post("/api/scan", {"kinds": ["disputed"]})
+        self.assertEqual(status, 202, payload)
+        status, payload = self.post("/api/monitor", {"action": "start", "kinds": ["disputed"]})
+        self.assertEqual(status, 409, payload)
+        self.assertEqual(payload["error"], "scan_running")
+        self.assertIn("一次性扫描在运行", payload["hint"])
+        self.gate.set()
+        scanner.join(timeout=5)
+        self.assertFalse(scanner.running)
+        # the report lock is held (e.g. an investigate request) → 409 busy
+        self.assertTrue(scanner.report_lock.acquire(blocking=False))
+        try:
+            status, payload = self.post("/api/monitor", {"action": "start"})
+            self.assertEqual(status, 409, payload)
+            self.assertEqual(payload["error"], "busy")
+            self.assertIn("正在占用数据源", payload["hint"])
+        finally:
+            scanner.report_lock.release()
+        self.assertFalse(self.get("/api/monitor")["in_process"])
+        # a live monitor owned by another process (CLI) → 409 foreign, shown as foreign
+        other_pid = os.getpid() + 424242
+        self.store.set_meta("monitor", {"running": True, "pid": other_pid, "ticks": 7, "interval": 120,
+                                        "kinds": ["disputed", "accumulation"], "last_tick_at": "2026-12-22T10:00:00Z"})
+        with patch.object(server, "_pid_alive", return_value=True):
+            status, payload = self.post("/api/monitor", {"action": "start"})
+            self.assertEqual(status, 409, payload)
+            self.assertEqual(payload["error"], "foreign")
+            self.assertTrue(payload["monitor_running"])
+            self.assertIn("另一个监控进程", payload["hint"])
+            data = self.get("/api/monitor")
+            self.assertTrue(data["foreign"])
+            self.assertTrue(data["active"])
+            self.assertFalse(data["in_process"])
+            status, payload = self.post("/api/monitor", {"action": "stop"})
+            self.assertEqual(status, 200)
+            self.assertFalse(payload["stopped"])  # cannot stop another process's loop
+            self.assertIn("未在本进程运行", payload["note"])
+            self.assertTrue(self.get("/api/monitor")["foreign"])
+            self.assertTrue(self.get("/api/health")["monitor_running"])
+            page = self.html()
+            self.assertIn("监控进程运行中", page)
+        # once the foreign process is gone the stale heartbeat no longer blocks a start
+        with patch.object(server, "_pid_alive", return_value=False):
+            self.assertFalse(self.get("/api/monitor")["foreign"])
+            status, payload = self.post("/api/monitor", {"action": "start", "kinds": ["disputed"], "interval": 60})
+            self.assertEqual(status, 202, payload)
+        self.assertTrue(self.wait_for(lambda: (self.store.get_meta("monitor") or {}).get("ticks") == 1))
+
+    def test_monitor_pass_blocks_investigate_only_while_scanning(self):
+        blocker = threading.Event()
+        entered = threading.Event()
+        base = self.client
+
+        class SlowClient:
+            def disputed_markets(self):
+                entered.set()
+                blocker.wait(timeout=5)
+                return base.disputed_markets()
+
+            def trades(self, **kw):
+                return base.trades(**kw)
+
+        self.server.RequestHandlerClass.monitor_runner.client_factory = lambda: SlowClient()
+        status, payload = self.post("/api/monitor", {"kinds": ["disputed"], "interval": 60, "auto_report": False})
+        self.assertEqual(status, 202, payload)
+        self.assertTrue(entered.wait(timeout=5))
+        # while the pass holds the report lock, interactive investigate answers 409
+        status, payload = self.post("/api/investigate", {"wallet": "0x" + "ab" * 20, "condition": "0xdisp"})
+        self.assertEqual(status, 409, payload)
+        self.assertIn("已有扫描或取证任务运行中", payload["error"])
+        blocker.set()
+        self.assertTrue(self.wait_for(lambda: (self.store.get_meta("monitor") or {}).get("ticks") == 1))
+        # between passes the lock is free again: investigate gets past the lock (validation 400 here)
+        status, payload = self.post("/api/investigate", {"wallet": "not-a-wallet"})
+        self.assertEqual(status, 400, payload)
+        self.assertIn("钱包地址", payload["error"])
+
+    def test_manual_scan_running_renders_disabled_monitor_start(self):
+        self.gate.clear()
+        status, payload = self.post("/api/scan", {"kinds": ["disputed"]})
+        self.assertEqual(status, 202, payload)
+        page = self.html()
+        self.assertIn("扫描中…", page)
+        self.assertRegex(page, r'<button id="monitor-start-btn" class="btn primary" disabled>开始自动监控</button>')
+        self.gate.set()
+        self.server.RequestHandlerClass.scanner.join(timeout=5)
+
+
+class MonitorRunnerUnitTests(unittest.TestCase):
+    def test_runner_surfaces_loop_exception_and_stop_background_clears_it(self):
+        with Store(":memory:") as store, observed_fixture():
+            scanner = server.ScanRunner(store, client_factory=_disputed_fixture_client)
+            runner = server.MonitorRunner(store, scanner=scanner, client_factory=_disputed_fixture_client,
+                                          log=lambda _: None)
+            with patch("polymarket_radar.monitor.watch_loop", side_effect=RuntimeError("loop boom")):
+                self.assertEqual(runner.start(["disputed"], {"interval": 60}), (True, ""))
+                runner.join(timeout=5)
+            self.assertFalse(runner.running)
+            self.assertIn("loop boom", runner.last_error)
+            hb = store.get_meta("monitor")
+            self.assertFalse(hb["running"])
+            self.assertIn("error", hb)
+            self.assertIsNotNone(hb["stopped_at"])
+            # a clean run can be stopped through stop_background()
+            self.assertEqual(runner.start(["disputed"], {"interval": 60}), (True, ""))
+            deadline = time.monotonic() + 5
+            while time.monotonic() < deadline and not (store.get_meta("monitor") or {}).get("ticks"):
+                time.sleep(0.02)
+            self.assertEqual(store.get_meta("monitor")["ticks"], 1)
+            self.assertEqual(runner.last_error, "")
+            fake_server = SimpleNamespace(monitor_runner=runner,
+                                          RequestHandlerClass=SimpleNamespace(scanner=scanner))
+            server.stop_background(fake_server, timeout=3)
+            self.assertFalse(runner.running)
+            with self.assertRaises(ValueError):
+                runner.start(["bogus"])
+            with self.assertRaises(ValueError):
+                runner.start(["disputed"], {"interval": 0})
+            self.assertEqual(runner.start(["disputed"], {"interval": 60}), (True, ""))
+            server.stop_background(fake_server, timeout=3)
+            self.assertFalse(runner.running)
+            self.assertFalse(runner.stop())  # not running any more
+
+    def test_pid_alive_and_clean_monitor_options(self):
+        self.assertTrue(server._pid_alive(os.getpid()))
+        for bad in (0, -1, True, None, "123", 1.5):
+            self.assertFalse(server._pid_alive(bad), bad)
+        self.assertEqual(server.clean_monitor_options({"interval": "30", "pages": "2"}), {"pages": 2, "interval": 30})
+        self.assertEqual(server.clean_monitor_options(None), {})
+        for bad in ({"interval": 0}, {"interval": 86401}, {"interval": True}, {"interval": "x"},
+                    {"interval": 1.5}, {"pages": 51}, []):
+            with self.assertRaises(ValueError):
+                server.clean_monitor_options(bad)
+
+
+class InvestigateEndpointTests(unittest.TestCase):
+    """POST /api/investigate from the web form: chain/pages options and validation."""
+
+    def setUp(self):
+        from polymarket_radar import investigate
+
+        self.wallet = "0x" + "ab" * 20
+        self.rows = [_trade(1000 + i * 60, 2500, wallet=self.wallet) for i in range(3)]
+        self.client = _report_client(FakeClient(
+            markets=[Market.from_gamma(_market_row())],
+            condition_trades={"0xdisp": TradeBatch(self.rows, 1, True)},
+        ), self.wallet, self.rows)
+        self.chain = patch.object(investigate, "chain_for", return_value={})
+        self.chain_mock = self.chain.start()
+        self.addCleanup(self.chain.stop)
+        self.enterContext(observed_fixture())
+        self.store = Store(":memory:")
+        self.addCleanup(self.store.close)
+        self.server = server.make_server(self.store, "127.0.0.1", 0, allow_scan=True,
+                                         client_factory=lambda: self.client, quiet=True)
+        self.port = self.server.server_address[1]
+        self.thread = threading.Thread(target=self.server.serve_forever, kwargs={"poll_interval": 0.05}, daemon=True)
+        self.thread.start()
+        self.addCleanup(self._stop)
+        self.opener = urllib.request.build_opener(_NoRedirect)
+
+    def _stop(self):
+        self.server.shutdown()
+        self.server.server_close()
+        self.thread.join(timeout=5)
+
+    def post(self, body):
+        data = None if body is None else json.dumps(body).encode("utf-8")
+        req = urllib.request.Request(f"http://127.0.0.1:{self.port}/api/investigate", method="POST", data=data,
+                                     headers={"Content-Type": "application/json"})
+        try:
+            with self.opener.open(req, timeout=10) as response:
+                return response.status, json.loads(response.read())
+        except urllib.error.HTTPError as exc:
+            return exc.code, json.loads(exc.read())
+
+    def test_validation_errors_do_not_touch_the_store(self):
+        for body in ({"wallet": "not-a-wallet"}, {"wallet": self.wallet, "pages": 0},
+                     {"wallet": self.wallet, "pages": 51}, {"wallet": self.wallet, "pages": True},
+                     {"wallet": self.wallet, "pages": "abc"}, {"wallet": self.wallet, "alert_id": "missing"}):
+            status, payload = self.post(body)
+            self.assertEqual(status, 400, body)
+            self.assertIn("error", payload)
+        self.assertEqual(self.store.list_reports(), [])
+        status, payload = self.post(None)
+        self.assertEqual(status, 400, payload)
+
+    def test_chain_false_skips_onchain_and_pages_is_forwarded(self):
+        status, payload = self.post({"wallet": self.wallet, "condition": "0xdisp", "chain": False, "pages": 2})
+        self.assertEqual(status, 200, payload)
+        case_id = payload["case_id"]
+        self.assertTrue(case_id.startswith("wallet-"))
+        self.chain_mock.assert_not_called()
+        report = self.store.get_report(case_id)
+        self.assertEqual(report["meta"]["wallet"], self.wallet)
+        self.assertIn("本次没有可用的链上资金记录，不表示没有入金。", report["meta"]["gaps"])
+        self.assertEqual([r["case_id"] for r in self.store.list_reports()], [case_id])
+        # default (no chain flag) does call the chain tracer; no_chain is accepted as an alias
+        status, payload = self.post({"wallet": self.wallet, "condition": "0xdisp", "no_chain": True})
+        self.assertEqual(status, 200, payload)
+        self.chain_mock.assert_not_called()
+        status, payload = self.post({"wallet": self.wallet, "condition": "0xdisp", "pages": "1"})
+        self.assertEqual(status, 200, payload)
+        self.assertEqual(self.chain_mock.call_count, 1)
+
+    def test_conflict_while_a_scan_holds_the_report_lock(self):
+        scanner = self.server.RequestHandlerClass.scanner
+        self.assertTrue(scanner.report_lock.acquire(blocking=False))
+        try:
+            status, payload = self.post({"wallet": self.wallet, "condition": "0xdisp"})
+            self.assertEqual(status, 409, payload)
+            self.assertIn("已有扫描或取证任务运行中", payload["error"])
+        finally:
+            scanner.report_lock.release()
+        self.assertEqual(self.store.list_reports(), [])
 
 
 # ---------------------------------------------------------------------------

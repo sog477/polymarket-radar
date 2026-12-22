@@ -16,7 +16,9 @@ given it is called with the list of alerts that are *new in this pass*.
 from __future__ import annotations
 
 import os
+import threading
 import time
+from contextlib import nullcontext
 from dataclasses import dataclass, field
 from datetime import UTC, datetime
 from decimal import Decimal
@@ -316,8 +318,18 @@ def watch_loop(
     auto_report: bool = False,
     notify: Callable[[list[dict[str, Any]]], None] | None = None,
     log: Callable[[str], None] = print,
+    stop_event: threading.Event | None = None,
+    pass_lock: Any = None,
 ) -> int:
-    """Scan every ``interval`` seconds until interrupted (or once)."""
+    """Scan every ``interval`` seconds until interrupted (or once).
+
+    ``stop_event`` lets an embedding process (the web workbench) ask the loop
+    to exit: it is checked before each pass and used to wait out ``interval``
+    instead of ``time.sleep`` so a stop request wakes the loop immediately.
+    ``pass_lock`` (any context manager, normally a ``threading.Lock``) is held
+    only while one pass is running, so interactive jobs can still run between
+    passes.
+    """
     kinds = tuple(kinds)
     invalid = [k for k in kinds if k not in SCAN_KINDS]
     if invalid:
@@ -334,22 +346,28 @@ def watch_loop(
         "ticks": 0,
     }
     store.set_meta("monitor", {**heartbeat, "running": True})
-    log(f"开始监控（{', '.join(kinds)}），每 {interval} 秒一次；只读，不下单。Ctrl+C 停止。")
+    stop_hint = "在网页点“停止自动监控”或 Ctrl+C 停止。" if stop_event is not None else "Ctrl+C 停止。"
+    log(f"开始监控（{', '.join(kinds)}），每 {interval} 秒一次；只读，不下单。{stop_hint}")
     try:
         while True:
+            if stop_event is not None and stop_event.is_set():
+                return 0
             tick_started = _now_iso()
-            outcomes = run_scan_once(
-                store,
-                kinds=kinds,
-                client=client,
-                radar_config=radar_config,
-                disputed_config=disputed_config,
-                condition=condition,
-                pages=pages,
-                max_candidates=max_candidates,
-                max_markets=max_markets,
-                history_pages=history_pages, states=states, auto_report=auto_report,
-            )
+            with (pass_lock if pass_lock is not None else nullcontext()):
+                if stop_event is not None and stop_event.is_set():
+                    return 0
+                outcomes = run_scan_once(
+                    store,
+                    kinds=kinds,
+                    client=client,
+                    radar_config=radar_config,
+                    disputed_config=disputed_config,
+                    condition=condition,
+                    pages=pages,
+                    max_candidates=max_candidates,
+                    max_markets=max_markets,
+                    history_pages=history_pages, states=states, auto_report=auto_report,
+                )
             new_alerts: list[dict[str, Any]] = []
             for outcome in outcomes:
                 if outcome.status != "ok":
@@ -366,7 +384,11 @@ def watch_loop(
             store.set_meta("monitor", {**heartbeat, "running": True})
             if once:
                 return 0
-            time.sleep(interval)
+            if stop_event is not None:
+                if stop_event.wait(interval):
+                    return 0
+            else:
+                time.sleep(interval)
     except KeyboardInterrupt:
         log("已停止。")
         return 130

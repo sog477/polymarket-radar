@@ -1,0 +1,844 @@
+{
+  "validation": {
+    "protocol": {
+      "version": 1,
+      "archive": "SII-WANGZJ/Polymarket_data v2026-12-14",
+      "history": "2022-11-21",
+      "start": "2024-01-01",
+      "split": "2025-07-01",
+      "stop": "2025-12-01",
+      "embargo_seconds": 18100,
+      "anomaly_min": 60,
+      "universe": "all valid user records, aggregate fills at same second, first trigger per event, simultaneous distinct directions/markets excluded, then first retained event per wallet across both periods",
+      "exclusions": "known examples via event text and 2025 Nobel / Google rankings / Ukraine minerals, no event id, ambiguous or missing direction",
+      "target": "positive net proxy at 4h, using next taker print same token, first-second median, no own wallet prints",
+      "entry_delay": 60,
+      "tolerance": 1800,
+      "holding": 14400,
+      "slip_each": 0.005,
+      "rate": 0.02,
+      "capital": 100,
+      "scores": "ridge logistic, train mean, price, numeric without category, full with category, ridge=5 (intercept unpenalized); upper quartile cutoff from full training predictions",
+      "metrics": "Brier score primary. Secondary: cost proxy, calibration gap, tail removal, settlement if final, positive fraction. No settlement labels used for fitting.",
+      "focus": [
+        "personnel",
+        "government",
+        "ranking"
+      ]
+    },
+    "end": "2026-02-01",
+    "training_n": 190,
+    "training_p95_change": 0.099726,
+    "ranking": {
+      "n": 157,
+      "score": 0.44127155172413796,
+      "amount": 0.5595366379310345,
+      "delta": -0.11826508620689652,
+      "delta_ci": [
+        -0.29040948275862066,
+        0.0607489224137931
+      ]
+    },
+    "cohorts": {
+      "60": {
+        "train": {
+          "days": 547,
+          "active_days": 247,
+          "max_daily": 8,
+          "signals": 413,
+          "wallets": 413,
+          "daily": 0.7550274223034735,
+          "statuses": {
+            "四小时双边可估": 190,
+            "缺入场价": 90,
+            "转结算": 133
+          },
+          "entries": 323,
+          "priced": 190,
+          "wins": 28,
+          "hit": 0.14736842105263157,
+          "hit_ci": [
+            0.1039682587715899,
+            0.20474566022206261
+          ],
+          "nonprofit": 0.8526315789473684,
+          "nonprofit_ci": [
+            0.7952543397779374,
+            0.89603174122841
+          ],
+          "mean": -0.15155430526315788,
+          "up": 53,
+          "tail_up": 9,
+          "settlement_n": 323,
+          "settlement_payouts": 22,
+          "score_auc": 0.4957010582010582,
+          "entry_gap_median": 0.0,
+          "entry_above": 155,
+          "entry_over_10pct": 69,
+          "entry_delay_median": 168,
+          "mean_ci": [
+            -0.363933595019211,
+            0.1627210613315341
+          ],
+          "zero_cost": 0.09543865251981962,
+          "exit_loss_stress": -0.5009143032997256,
+          "brier": {
+            "constant": 0.12565096952908586,
+            "price": 0.12463457474685022,
+            "behavior": 0.12239154208239619,
+            "full": 0.12017996911833517
+          },
+          "ex_best": -0.2752603043218614
+        },
+        "blind": {
+          "days": 153,
+          "active_days": 105,
+          "max_daily": 7,
+          "signals": 202,
+          "wallets": 202,
+          "daily": 1.3202614379084967,
+          "statuses": {
+            "四小时双边可估": 73,
+            "缺入场价": 49,
+            "转结算": 75,
+            "余仓待定": 5
+          },
+          "entries": 153,
+          "priced": 73,
+          "wins": 15,
+          "hit": 0.2054794520547945,
+          "hit_ci": [
+            0.1286685959377339,
+            0.3117386834525963
+          ],
+          "nonprofit": 0.7945205479452054,
+          "nonprofit_ci": [
+            0.6882613165474036,
+            0.8713314040622661
+          ],
+          "mean": -0.06351071232876712,
+          "up": 26,
+          "tail_up": 6,
+          "settlement_n": 148,
+          "settlement_payouts": 9,
+          "score_auc": 0.4379310344827586,
+          "entry_gap_median": -0.029890460774313565,
+          "entry_above": 62,
+          "entry_over_10pct": 31,
+          "entry_delay_median": 196,
+          "mean_ci": [
+            -0.27633419737161563,
+            0.2008487568905188
+          ],
+          "zero_cost": 0.10995222058816365,
+          "exit_loss_stress": -0.5531783151699264,
+          "brier": {
+            "constant": 0.16663453876219025,
+            "price": 0.16301189766655486,
+            "behavior": 0.16912235469458528,
+            "full": 0.17142997291881285
+          },
+          "ex_best": -0.1432385126041796
+        },
+        "extra": {
+          "days": 62,
+          "active_days": 58,
+          "max_daily": 6,
+          "signals": 165,
+          "wallets": 165,
+          "daily": 2.661290322580645,
+          "statuses": {
+            "四小时双边可估": 84,
+            "转结算": 51,
+            "缺入场价": 26,
+            "余仓待定": 4
+          },
+          "entries": 139,
+          "priced": 84,
+          "wins": 14,
+          "hit": 0.16666666666666666,
+          "hit_ci": [
+            0.10195649348099849,
+            0.2605323500737637
+          ],
+          "nonprofit": 0.8333333333333334,
+          "nonprofit_ci": [
+            0.7394676499262364,
+            0.8980435065190014
+          ],
+          "mean": -0.17360278571428572,
+          "up": 29,
+          "tail_up": 3,
+          "settlement_n": 128,
+          "settlement_payouts": 16,
+          "score_auc": 0.4443877551020408,
+          "entry_gap_median": 0.0,
+          "entry_above": 64,
+          "entry_over_10pct": 30,
+          "entry_delay_median": 142,
+          "mean_ci": [
+            -0.31582361347269916,
+            -0.001580126224310868
+          ],
+          "zero_cost": 0.07165440304913889,
+          "exit_loss_stress": -0.5005944788955873,
+          "brier": {
+            "constant": 0.13926131117266852,
+            "price": 0.1402636446808407,
+            "behavior": 0.13926320644313173,
+            "full": 0.1406445164843608
+          },
+          "ex_best": -0.23502664592271086
+        },
+        "combined": {
+          "days": 215,
+          "active_days": 163,
+          "max_daily": 7,
+          "signals": 367,
+          "wallets": 367,
+          "daily": 1.7069767441860466,
+          "statuses": {
+            "四小时双边可估": 157,
+            "缺入场价": 75,
+            "转结算": 126,
+            "余仓待定": 9
+          },
+          "entries": 292,
+          "priced": 157,
+          "wins": 29,
+          "hit": 0.18471337579617833,
+          "hit_ci": [
+            0.13179912844996683,
+            0.2526884667990235
+          ],
+          "nonprofit": 0.8152866242038217,
+          "nonprofit_ci": [
+            0.7473115332009765,
+            0.8682008715500332
+          ],
+          "mean": -0.12241347770700638,
+          "up": 55,
+          "tail_up": 9,
+          "settlement_n": 276,
+          "settlement_payouts": 25,
+          "score_auc": 0.44127155172413796,
+          "entry_gap_median": -8.333261111770351e-06,
+          "entry_above": 126,
+          "entry_over_10pct": 61,
+          "entry_delay_median": 163.0,
+          "mean_ci": [
+            -0.25425984019495246,
+            0.02929351319206364
+          ],
+          "zero_cost": 0.08946166852906759,
+          "exit_loss_stress": -0.5281469684502924,
+          "brier": {
+            "constant": 0.1519889902429557,
+            "price": 0.1508408578525422,
+            "behavior": 0.15314675945176937,
+            "full": 0.15495877329783214
+          },
+          "ex_best": -0.1595884966281254
+        },
+        "all": {
+          "days": 762,
+          "active_days": 410,
+          "max_daily": 8,
+          "signals": 780,
+          "wallets": 780,
+          "daily": 1.0236220472440944,
+          "statuses": {
+            "四小时双边可估": 347,
+            "缺入场价": 165,
+            "转结算": 259,
+            "余仓待定": 9
+          },
+          "entries": 615,
+          "priced": 347,
+          "wins": 57,
+          "hit": 0.1642651296829971,
+          "hit_ci": [
+            0.12899637914735154,
+            0.2068862527868319
+          ],
+          "nonprofit": 0.8357348703170029,
+          "nonprofit_ci": [
+            0.7931137472131682,
+            0.8710036208526485
+          ],
+          "mean": -0.13836955043227667,
+          "up": 108,
+          "tail_up": 18,
+          "settlement_n": 599,
+          "settlement_payouts": 47,
+          "score_auc": 0.47147610405323653,
+          "entry_gap_median": 0.0,
+          "entry_above": 281,
+          "entry_over_10pct": 130,
+          "entry_delay_median": 166
+        }
+      },
+      "80": {
+        "train": {
+          "days": 547,
+          "active_days": 71,
+          "max_daily": 3,
+          "signals": 83,
+          "wallets": 83,
+          "daily": 0.15173674588665448,
+          "statuses": {
+            "四小时双边可估": 50,
+            "缺入场价": 13,
+            "转结算": 20
+          },
+          "entries": 70,
+          "priced": 50,
+          "wins": 4,
+          "hit": 0.08,
+          "hit_ci": [
+            0.031549003255790686,
+            0.18838502545063707
+          ],
+          "nonprofit": 0.92,
+          "nonprofit_ci": [
+            0.811614974549363,
+            0.9684509967442093
+          ],
+          "mean": -0.27907679999999996,
+          "up": 9,
+          "tail_up": 2,
+          "settlement_n": 70,
+          "settlement_payouts": 3,
+          "score_auc": 0.4375,
+          "entry_gap_median": 0.0,
+          "entry_above": 33,
+          "entry_over_10pct": 14,
+          "entry_delay_median": 114.0,
+          "mean_ci": [
+            -0.5998696540239732,
+            0.166712347017601
+          ],
+          "zero_cost": 0.1572165849830967,
+          "exit_loss_stress": -0.48505489346142594,
+          "brier": {
+            "constant": 0.07813850415512465,
+            "price": 0.07039008375137322,
+            "behavior": 0.07034840145743676,
+            "full": 0.06935071738039035
+          },
+          "ex_best": -0.45537250756637565
+        },
+        "blind": {
+          "days": 153,
+          "active_days": 21,
+          "max_daily": 2,
+          "signals": 23,
+          "wallets": 23,
+          "daily": 0.1503267973856209,
+          "statuses": {
+            "四小时双边可估": 11,
+            "缺入场价": 3,
+            "转结算": 9
+          },
+          "entries": 20,
+          "priced": 11,
+          "wins": 0,
+          "hit": 0.0,
+          "hit_ci": [
+            2.057132194452876e-17,
+            0.2588400172488141
+          ],
+          "nonprofit": 1.0,
+          "nonprofit_ci": [
+            0.7411599827511859,
+            1
+          ],
+          "mean": -0.42115363636363634,
+          "up": 2,
+          "tail_up": 0,
+          "settlement_n": 20,
+          "settlement_payouts": 0,
+          "score_auc": null,
+          "entry_gap_median": 5.000500050011958e-05,
+          "entry_above": 10,
+          "entry_over_10pct": 5,
+          "entry_delay_median": 81.0,
+          "mean_ci": [
+            -0.5893550397504284,
+            -0.2688519289781561
+          ],
+          "zero_cost": -0.2723634813860511,
+          "exit_loss_stress": -0.6816345344504849,
+          "brier": {
+            "constant": 0.021717451523545702,
+            "price": 0.020834091745202506,
+            "behavior": 0.00958045994567425,
+            "full": 0.009640367402905428
+          },
+          "ex_best": -0.454455464047148
+        },
+        "extra": {
+          "days": 62,
+          "active_days": 25,
+          "max_daily": 2,
+          "signals": 27,
+          "wallets": 27,
+          "daily": 0.43548387096774194,
+          "statuses": {
+            "四小时双边可估": 23,
+            "转结算": 1,
+            "缺入场价": 3
+          },
+          "entries": 24,
+          "priced": 23,
+          "wins": 0,
+          "hit": 0.0,
+          "hit_ci": [
+            0,
+            0.14312112541726274
+          ],
+          "nonprofit": 1.0,
+          "nonprofit_ci": [
+            0.8568788745827373,
+            1
+          ],
+          "mean": -0.5029660434782609,
+          "up": 6,
+          "tail_up": 0,
+          "settlement_n": 23,
+          "settlement_payouts": 0,
+          "score_auc": null,
+          "entry_gap_median": 0.049106507376905584,
+          "entry_above": 13,
+          "entry_over_10pct": 8,
+          "entry_delay_median": 110.0,
+          "mean_ci": [
+            -0.6271566521614856,
+            -0.38293069633061144
+          ],
+          "zero_cost": -0.15861072331035497,
+          "exit_loss_stress": -0.5236757603679375,
+          "brier": {
+            "constant": 0.021717451523545702,
+            "price": 0.017343521324791507,
+            "behavior": 0.009308803697011715,
+            "full": 0.008698684832735894
+          },
+          "ex_best": -0.5216366628364817
+        },
+        "combined": {
+          "days": 215,
+          "active_days": 46,
+          "max_daily": 2,
+          "signals": 50,
+          "wallets": 50,
+          "daily": 0.23255813953488372,
+          "statuses": {
+            "四小时双边可估": 34,
+            "缺入场价": 6,
+            "转结算": 10
+          },
+          "entries": 44,
+          "priced": 34,
+          "wins": 0,
+          "hit": 0.0,
+          "hit_ci": [
+            0,
+            0.10151790621961015
+          ],
+          "nonprofit": 1.0,
+          "nonprofit_ci": [
+            0.8984820937803899,
+            1
+          ],
+          "mean": -0.47649732352941176,
+          "up": 8,
+          "tail_up": 0,
+          "settlement_n": 43,
+          "settlement_payouts": 0,
+          "score_auc": null,
+          "entry_gap_median": 0.0058093995991082,
+          "entry_above": 23,
+          "entry_over_10pct": 13,
+          "entry_delay_median": 105.0,
+          "mean_ci": [
+            -0.5839471511806837,
+            -0.37788909625625433
+          ],
+          "zero_cost": -0.19541308621719786,
+          "exit_loss_stress": -0.5954752031327317,
+          "brier": {
+            "constant": 0.021717451523545702,
+            "price": 0.01847282351963036,
+            "behavior": 0.009396692483343712,
+            "full": 0.00900334684073192
+          },
+          "ex_best": -0.48826584513036303
+        },
+        "all": {
+          "days": 762,
+          "active_days": 117,
+          "max_daily": 3,
+          "signals": 133,
+          "wallets": 133,
+          "daily": 0.17454068241469817,
+          "statuses": {
+            "四小时双边可估": 84,
+            "缺入场价": 19,
+            "转结算": 30
+          },
+          "entries": 114,
+          "priced": 84,
+          "wins": 4,
+          "hit": 0.047619047619047616,
+          "hit_ci": [
+            0.01867144465444291,
+            0.11613484302702005
+          ],
+          "nonprofit": 0.9523809523809523,
+          "nonprofit_ci": [
+            0.8838651569729798,
+            0.9813285553455571
+          ],
+          "mean": -0.35898510714285714,
+          "up": 17,
+          "tail_up": 2,
+          "settlement_n": 113,
+          "settlement_payouts": 3,
+          "score_auc": 0.41875,
+          "entry_gap_median": 0.0,
+          "entry_above": 56,
+          "entry_over_10pct": 27,
+          "entry_delay_median": 114.0
+        }
+      }
+    }
+  },
+  "broad": {
+    "feed": 58567,
+    "tapes": 32,
+    "screened": 397,
+    "wallets": 135,
+    "verified": 39,
+    "matched": {
+      "base": {
+        "stats": {
+          "signals": 17,
+          "statuses": {
+            "no_exit": 3,
+            "priced": 9,
+            "no_entry": 5
+          },
+          "priced": 9,
+          "markets": 9,
+          "wins": 3,
+          "win_rate": 0.3333333333333333,
+          "mean_return": -0.11925772355291978,
+          "median_return": -0.030914640149650487,
+          "excluding_best": -0.18302340835311146,
+          "missing_exit_as_loss": -0.3394432926646898,
+          "pnl": -107.3319511976278,
+          "realized_drawdown": 171.74138246422388
+        },
+        "tp": 3,
+        "fp": 6,
+        "fn": 0,
+        "tn": 0,
+        "recall": 1.0,
+        "proxy_fpr": 1.0,
+        "precision_delta": 0.0,
+        "reduction": 0.0
+      },
+      "60": {
+        "stats": {
+          "signals": 11,
+          "statuses": {
+            "priced": 6,
+            "no_entry": 3,
+            "no_exit": 2
+          },
+          "priced": 6,
+          "markets": 6,
+          "wins": 2,
+          "win_rate": 0.3333333333333333,
+          "mean_return": -0.19508438155360242,
+          "median_return": -0.016479099355511187,
+          "excluding_best": -0.3122748088340456,
+          "missing_exit_as_loss": -0.3963132861652018,
+          "pnl": -117.05062893216144,
+          "realized_drawdown": 156.13740441702282
+        },
+        "tp": 2,
+        "fp": 4,
+        "fn": 1,
+        "tn": 2,
+        "recall": 0.6666666666666666,
+        "proxy_fpr": 0.6666666666666666,
+        "precision_delta": 0.0,
+        "reduction": 0.3529411764705882
+      },
+      "80": {
+        "stats": {
+          "signals": 4,
+          "statuses": {
+            "priced": 2,
+            "no_exit": 2
+          },
+          "priced": 2,
+          "markets": 2,
+          "wins": 1,
+          "win_rate": 0.5,
+          "mean_return": 0.1944120981436209,
+          "median_return": 0.1944120981436209,
+          "excluding_best": -0.0020435585613718943,
+          "missing_exit_as_loss": -0.40279395092818954,
+          "pnl": 38.88241962872418,
+          "realized_drawdown": 0.20435585613719098
+        },
+        "tp": 1,
+        "fp": 1,
+        "fn": 2,
+        "tn": 5,
+        "recall": 0.3333333333333333,
+        "proxy_fpr": 0.16666666666666666,
+        "precision_delta": 0.16666666666666669,
+        "reduction": 0.7647058823529411
+      }
+    },
+    "policies": {
+      "large": {
+        "signals": 16,
+        "statuses": {
+          "conflict": 9,
+          "no_entry": 3,
+          "no_exit": 2,
+          "priced": 2
+        },
+        "priced": 2,
+        "markets": 2,
+        "wins": 1,
+        "win_rate": 0.5,
+        "mean_return": 0.010639311009281872,
+        "median_return": 0.010639311009281872,
+        "excluding_best": -0.02083908984816539,
+        "missing_exit_as_loss": -0.4946803444953591,
+        "pnl": 2.127862201856374,
+        "realized_drawdown": 2.083908984816539
+      },
+      "60": {
+        "signals": 13,
+        "statuses": {
+          "no_entry": 5,
+          "priced": 5,
+          "no_exit": 3
+        },
+        "priced": 5,
+        "markets": 5,
+        "wins": 1,
+        "win_rate": 0.2,
+        "mean_return": -0.3122748088340456,
+        "median_return": -0.030914640149650487,
+        "excluding_best": -0.39545612006507364,
+        "missing_exit_as_loss": -0.5701717555212785,
+        "pnl": -156.1374044170228,
+        "realized_drawdown": 156.1374044170228
+      },
+      "80": {
+        "signals": 6,
+        "statuses": {
+          "no_exit": 3,
+          "priced": 3
+        },
+        "priced": 3,
+        "markets": 3,
+        "wins": 2,
+        "win_rate": 0.6666666666666666,
+        "mean_return": 1.0434637355421492,
+        "median_return": 0.3908677548486137,
+        "excluding_best": 0.19441209814362082,
+        "missing_exit_as_loss": 0.021731867771074647,
+        "pnl": 313.0391206626448,
+        "realized_drawdown": 0.20435585613719098
+      }
+    },
+    "pre_alert": {
+      "60": {
+        "total": 13,
+        "n": 7,
+        "up": 4,
+        "down": 3,
+        "median": 0.05555536496917021
+      },
+      "80": {
+        "total": 6,
+        "n": 3,
+        "up": 1,
+        "down": 1,
+        "median": 0.0
+      }
+    }
+  },
+  "cases": {
+    "nvidia": {
+      "score": 71,
+      "first": "2026-11-23T01:54:31Z",
+      "peak": "2026-11-23T02:28:20Z",
+      "kind": "accumulation",
+      "marks": [
+        {
+          "label": "信号前 1 小时",
+          "at": 1795397300,
+          "at_utc": "2026-11-23T01:28:20Z",
+          "price": 0.0685,
+          "price_timestamp": 1795397100
+        },
+        {
+          "label": "信号开始",
+          "at": 1795396751,
+          "at_utc": "2026-11-23T01:19:11Z",
+          "price": 0.0705,
+          "price_timestamp": 1795396500
+        },
+        {
+          "label": "信号结束",
+          "at": 1795400900,
+          "at_utc": "2026-11-23T02:28:20Z",
+          "price": 0.0665,
+          "price_timestamp": 1795400700
+        },
+        {
+          "label": "信号后 1 小时",
+          "at": 1795404500,
+          "at_utc": "2026-11-23T03:28:20Z",
+          "price": 0.0775,
+          "price_timestamp": 1795404300
+        }
+      ],
+      "support": [
+        "fresh_wallet",
+        "low_odds_contrarian",
+        "burst_size",
+        "single_market_concentration",
+        "monotheme",
+        "probe_then_fund",
+        "timing_tight",
+        "signer_zero_tx"
+      ],
+      "counter": [
+        "prior_small_buys",
+        "market_already_priced",
+        "funding_not_identity",
+        "not_proof"
+      ],
+      "domains": [
+        "api.relay.link",
+        "clob.polymarket.com",
+        "data-api.polymarket.com",
+        "deucalionn.vercel.app",
+        "gamma-api.polymarket.com",
+        "polygonscan.com",
+        "tronscan.org",
+        "vote.uma.xyz"
+      ]
+    },
+    "uma": {
+      "score": 100,
+      "first": "2026-12-06T21:36:16Z",
+      "peak": "2026-12-06T21:36:16Z",
+      "kind": "disputed_whale",
+      "marks": [
+        {
+          "label": "信号前 1 小时",
+          "at": 1796589376,
+          "at_utc": "2026-12-06T20:36:16Z",
+          "price": 0.6315,
+          "price_timestamp": 1796589300
+        },
+        {
+          "label": "信号开始",
+          "at": 1796591069,
+          "at_utc": "2026-12-06T21:04:29Z",
+          "price": 0.7195,
+          "price_timestamp": 1796590800
+        },
+        {
+          "label": "信号结束",
+          "at": 1796592976,
+          "at_utc": "2026-12-06T21:36:16Z",
+          "price": 0.7265,
+          "price_timestamp": 1796592900
+        },
+        {
+          "label": "信号后 1 小时",
+          "at": 1796596576,
+          "at_utc": "2026-12-06T22:36:16Z",
+          "price": 0.92,
+          "price_timestamp": 1796596500
+        }
+      ],
+      "support": [
+        "fresh_wallet",
+        "contradicts_oracle_vote",
+        "burst_size",
+        "single_market_concentration",
+        "monotheme",
+        "probe_then_fund",
+        "timing_tight",
+        "pre_notice_funding",
+        "signer_zero_tx",
+        "cross_chain_tron_relay",
+        "tron_passthrough",
+        "case_context_notice",
+        "case_context_single_market"
+      ],
+      "counter": [
+        "prior_same_side_buyers",
+        "market_already_priced",
+        "not_low_odds",
+        "post_notice_actions",
+        "same_minute_buyers",
+        "post_signal_sellers",
+        "case_context_prior_buyer",
+        "case_context_public_rule",
+        "case_context_no_link",
+        "funding_not_identity",
+        "not_proof"
+      ],
+      "domains": [
+        "api.relay.link",
+        "clob.polymarket.com",
+        "data-api.polymarket.com",
+        "deucalionn.vercel.app",
+        "gamma-api.polymarket.com",
+        "polygonscan.com",
+        "polymarket.com",
+        "relay.link",
+        "tronscan.org",
+        "vote.uma.xyz"
+      ]
+    }
+  },
+  "gates": {
+    "edge_pass": 0,
+    "edge_n": 12,
+    "nr_pass": 0,
+    "nr_n": 8,
+    "roi80": {
+      "100": 0.03270342242539757,
+      "1000": -0.039652657667606124
+    }
+  },
+  "originality": {
+    "criteria": {
+      "双向案卷：两案各有支持、反证及至少两个来源域名": true,
+      "时序复核：两档均有独立钱包的告警前价格对照": true,
+      "增量价值：异常分相对金额排序的 AUC 差值区间下限大于零": false,
+      "外部差异：至少三款同类工具按同一任务盲评且至少一项独有": null
+    },
+    "demonstrated": 2,
+    "total": 4
+  },
+  "insider_ground_truth": false,
+  "insider_fpr": null,
+  "verified_insider_precision": null
+}

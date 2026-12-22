@@ -1,0 +1,8 @@
+{
+  "manifest_version": 3,
+  "name": "EchoMarket · 赔率引用核查",
+  "version": "1.0.0",
+  "description": "在用户点击时提取当前文章的赔率引用和来源链接，与本地 EchoMarket 报告比对。",
+  "permissions": ["activeTab", "scripting", "storage"],
+  "action": { "default_popup": "popup.html", "default_title": "核对这篇报道的赔率来源" }
+}

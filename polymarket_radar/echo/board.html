@@ -1,0 +1,2233 @@
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="referrer" content="no-referrer" />
+  <meta
+    http-equiv="Content-Security-Policy"
+    content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'self'; img-src data:; base-uri 'none'; form-action 'none'"
+  />
+  <title>EchoMarket · 消息溯源</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      color: #142f32;
+      background: #f5f5ef;
+      font:
+        14px/1.6 "Segoe UI",
+        "PingFang SC",
+        "Microsoft Yahei",
+        system-ui,
+        sans-serif;
+      --green: #006b61;
+      --muted: #5b706d;
+      --rule: #dbe2dd;
+      --teal: #063f40;
+      --orange: #d44c22;
+      --lime: #c5f78c;
+    }
+    button,
+    select,
+    input,
+    textarea {
+      font: inherit;
+      color: inherit;
+    }
+    button,
+    select,
+    .button {
+      cursor: pointer;
+      background: transparent;
+      padding: 8px 13px;
+      border: 1px solid #c7d2cb;
+      border-radius: 8px;
+      font-weight: 600;
+    }
+    button:hover,
+    .button:hover {
+      background: #e2eee6;
+    }
+    button:focus-visible,
+    a:focus-visible {
+      outline: 3px solid #e47738;
+    }
+    button:disabled {
+      opacity: 0.55;
+    }
+    a {
+      color: var(--green);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    b,
+    strong {
+      font-weight: 670;
+    }
+    header {
+      background: #fff;
+      border-bottom: 1px solid var(--rule);
+    }
+    .wrap {
+      width: min(1190px, 93%);
+      margin: auto;
+    }
+    .row,
+    nav,
+    .brand,
+    .actions,
+    .line {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    nav,
+    .row {
+      justify-content: space-between;
+    }
+    nav {
+      min-height: 72px;
+      padding: 10px 0;
+    }
+    .brand {
+      font: bold 23px/1 Arial;
+      letter-spacing: -1.1px;
+      gap: 9px;
+    }
+    .brand small {
+      border-left: 1px solid #cddbd3;
+      padding-left: 12px;
+      font: 600 13px system-ui;
+      letter-spacing: 1px;
+      color: #46675d;
+    }
+    .actions {
+      gap: 8px;
+      font-size: 13px;
+    }
+    .solid {
+      background: var(--teal);
+      color: white;
+      border-color: transparent;
+    }
+    .solid:hover {
+      background: #0a655e;
+    }
+    .tabs {
+      display: flex;
+      gap: 4px;
+      background: #e5ebe3;
+      padding: 4px;
+      border-radius: 9px;
+    }
+    .tabs button {
+      padding: 6px 15px;
+      border: 0;
+      font-size: 13px;
+      color: #536660;
+    }
+    .tabs button.active {
+      background: white;
+      box-shadow: 0 1px 3px #002e2424;
+      color: #133836;
+    }
+    .tabs {flex-wrap:wrap}
+    .desk {padding:16px 20px; margin:16px 0; overflow-wrap:anywhere}
+    .desk summary {color:var(--teal)}
+    .desk details {margin:8px 0}
+    .desk button {font-size:13px}
+    .desk .line {padding:6px 0;gap:8px}
+    .desk .pick {text-align:left;flex:1;min-width:170px}
+    .desk .line + .line {border-top:1px solid var(--rule)}
+    .desk .cluster-docs {display:flex;flex-wrap:wrap;gap:6px;flex-basis:100%}
+    .auto-candidates {border-top:1px solid var(--rule);padding-top:6px}
+    .ai-review {border-top:1px solid var(--rule);padding-top:6px}
+    .desk .mono {font-size:12px;color:var(--green)}
+    #agenda input {margin:0;width:auto;flex:1;min-width:155px;background:white}
+    #agenda input[type=checkbox] {min-width:0;flex:none}
+    #choices {max-height:240px;overflow:auto}
+    #choices button {display:block;margin:6px 0;text-align:left}
+    .intro {
+      padding: 32px 0 19px;
+    }
+    h1,
+    h2,
+    h3,
+    p {
+      margin: 0;
+    }
+    h1 {
+      font-size: clamp(25px, 3vw, 37px);
+      letter-spacing: -1.1px;
+      line-height: 1.3;
+      margin-top: 9px;
+    }
+    h2 {
+      font-size: 19px;
+    }
+    h3 {
+      font-size: 16px;
+    }
+    p {
+      color: var(--muted);
+    }
+    .meta,
+    .mini,
+    small {
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .mono,
+    time,
+    .value {
+      font-family: "SFMono-Regular", Consolas, monospace;
+      font-variant-numeric: tabular-nums;
+    }
+    .meta {
+      font: 600 12px/1.6 monospace;
+      letter-spacing: 0.6px;
+    }
+    .status,
+    .badge {
+      border-radius: 6px;
+      padding: 4px 8px;
+      font-size: 12px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: #365b58;
+      background: #e6efea;
+    }
+    .status {
+      font-size: 14px;
+      padding: 7px 12px;
+    }
+    .warm {
+      color: #923309;
+      background: #ffe6d6;
+    }
+    .cool {
+      color: #145597;
+      background: #e9f0fc;
+    }
+    .plain {
+      color: #646861;
+      background: #f1f1ed;
+    }
+    .purple {
+      color: #6b499b;
+      background: #f2eafb;
+    }
+    .panel {
+      background: white;
+      border: 1px solid var(--rule);
+      border-radius: 15px;
+      overflow: hidden;
+    }
+    .hero {
+      display: grid;
+      grid-template-columns: 1.98fr 1fr;
+      gap: 16px;
+    }
+    .chart {
+      background: #083b3d;
+      border: 1px solid #083b3d;
+      padding: 20px 24px 10px;
+      color: white;
+      position: relative;
+    }
+    .chart p,
+    .chart .mini,
+    .chart .meta {
+      color: #abd0c9;
+    }
+    .chart .value {
+      font: 500 30px/1.3 Arial;
+      letter-spacing: -1px;
+      margin-right: 6px;
+    }
+    .plot {
+      display: block;
+      width: 100%;
+      height: 210px;
+      margin: 4px 0;
+    }
+    .legend {
+      display: flex;
+      gap: 18px;
+      font-size: 12px;
+      flex-wrap: wrap;
+      color: #d5e8df;
+    }
+    .legend i {
+      display: inline-block;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      margin-right: 6px;
+    }
+    .focus {
+      padding: 21px 23px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .focus p {
+      font-size: 13px;
+      line-height: 1.75;
+    }
+    .focus h2 {
+      font-size: 21px;
+      margin: 6px 0;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1px;
+      background: var(--rule);
+      border: 1px solid var(--rule);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    .stat {
+      padding: 10px 14px;
+      background: #fbfcf9;
+    }
+    .stat b {
+      display: block;
+      font: 600 25px/1.35 Arial;
+    }
+    .stat small {
+      display: block;
+    }
+    .info {
+      margin-top: 11px;
+    }
+    .track {
+      display: flex;
+      align-items: stretch;
+      gap: 0;
+      padding: 14px 0;
+      margin: 16px 0 24px;
+    }
+    .track button {
+      border: 0;
+      border-radius: 0;
+      flex: 1;
+      min-width: 0;
+      text-align: left;
+      border-right: 1px solid var(--rule);
+      padding: 0 18px;
+      display: grid;
+      gap: 4px;
+      font-weight: 500;
+    }
+    .track button:last-child {
+      border: none;
+    }
+    .track button b {
+      font-size: 13px;
+      line-height: 1.5;
+    }
+    .track button span {
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .track button.active b {
+      color: #067966;
+    }
+    .track button.active {
+      box-shadow: inset 3px 0 var(--green);
+    }
+    .track i {
+      font: 500 11px monospace;
+      background: #d8eee6;
+      color: #066151;
+      padding: 3px 5px;
+      border-radius: 4px;
+      margin-right: 6px;
+    }
+    .lower {
+      display: grid;
+      grid-template-columns: 1.16fr 1fr;
+      gap: 16px;
+      align-items: start;
+    }
+    .heading {
+      padding: 18px 20px;
+      border-bottom: 1px solid var(--rule);
+    }
+    .heading select {
+      font-size: 12px;
+      padding: 6px 9px;
+    }
+    .records {
+      max-height: 650px;
+      overflow: auto;
+    }
+    .entry {
+      display: grid;
+      width: 100%;
+      grid-template-columns: 80px 1fr 16px;
+      gap: 8px;
+      text-align: left;
+      border: 0;
+      border-bottom: 1px solid #ebeee9;
+      padding: 14px 18px;
+      border-radius: 0;
+      font-weight: 400;
+      align-items: center;
+      overflow-wrap: anywhere;
+    }
+    .entry.active {
+      background: #eff7ee;
+      box-shadow: inset 4px 0 #0a7663;
+    }
+    .entry.active time {
+      color: var(--green);
+    }
+    .entry time {
+      font-weight: bold;
+    }
+    .entry small {
+      display: block;
+    }
+    .entry .badge {
+      font-size: 11px;
+      margin-right: 6px;
+      padding: 2px 6px;
+    }
+    .entry strong {
+      display: block;
+      margin-top: 4px;
+    }
+    .detail {
+      padding: 20px;
+      overflow-wrap: anywhere;
+      position: sticky;
+      top: 12px;
+    }
+    .detail h2 {
+      margin: 12px 0 6px;
+      line-height: 1.5;
+    }
+    .detail p {
+      font-size: 13px;
+    }
+    .metric {
+      margin: 15px 0;
+      padding: 15px;
+      background: #f5f7f2;
+      border-radius: 10px;
+    }
+    .bars {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 17px;
+      margin: 12px 0;
+    }
+    .bars b {
+      display: block;
+      font: 600 21px Arial;
+      margin: 3px 0;
+    }
+    .bar {
+      height: 7px;
+      background: #e2e9e3;
+      border-radius: 4px;
+      overflow: hidden;
+      margin: 7px 0;
+    }
+    .bar i {
+      display: block;
+      height: 100%;
+      background: #8faeaa;
+    }
+    .bar.after i {
+      background: #07846e;
+    }
+    .sep {
+      margin-top: 12px;
+      border-top: 1px solid var(--rule);
+      padding-top: 12px;
+    }
+    .related {
+      display: block;
+      font-size: 13px;
+      text-align: left;
+      margin: 6px 0;
+      padding: 5px 9px;
+    }
+    .wallet {
+      padding: 6px 0;
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+    }
+    .wallet a {
+      font-family: monospace;
+    }
+    .mutebtn {
+      border: 0;
+      padding: 5px 8px;
+      font-size: 13px;
+      color: #00705f;
+    }
+    .tip {
+      position: absolute;
+      background: #fff;
+      color: #083b3d;
+      padding: 6px 10px;
+      box-shadow: 0 3px 20px #03181826;
+      border-radius: 6px;
+      pointer-events: none;
+      font-size: 12px;
+    }
+    .empty {
+      padding: 22px;
+    }
+    .note {
+      padding: 16px 20px;
+      border-radius: 12px;
+      background: #e6efe7;
+      margin: 18px 0 26px;
+    }
+    .note b {
+      display: block;
+      margin-bottom: 4px;
+    }
+    .note span {
+      font-size: 13px;
+      color: #415f56;
+    }
+    details {
+      margin: 15px 0;
+    }
+    summary {
+      cursor: pointer;
+      font-weight: bold;
+    }
+    details p {
+      margin: 9px 0;
+      font-size: 13px;
+    }
+    .foot {
+      padding: 10px 0 36px;
+    }
+    dialog {
+      width: min(680px, 94%);
+      padding: 23px;
+      border: 1px solid var(--rule);
+      border-radius: 15px;
+      max-height: 92vh;
+      color: inherit;
+    }
+    dialog::backdrop {
+      background: #001b1d80;
+    }
+    textarea,
+    input:not([type="file"]) {
+      width: 100%;
+      border: 1px solid #c3d4ca;
+      border-radius: 7px;
+      padding: 8px;
+      margin: 4px 0 10px;
+    }
+    textarea {
+      font-size: 12px;
+      line-height: 1.5;
+      resize: vertical;
+    }
+    input[type="file"] {
+      max-width: 100%;
+    }
+    label {
+      font-size: 13px;
+      font-weight: 600;
+    }
+    dialog label {
+      display: block;
+      margin: 8px 0;
+    }
+    #err {
+      color: #a63a13;
+    }
+    #tape {
+      margin-bottom: 6px;
+    }
+    #tape .mini {
+      max-width: 100%;
+    }
+    #tape button {
+      white-space: normal;
+      overflow-wrap: anywhere;
+    }
+    .branch {
+      font-size: 12px;
+      padding: 7px 9px;
+      margin-top: 6px;
+      background: #eef5ed;
+      border-radius: 5px;
+    }
+    .branch button {
+      padding: 2px 6px;
+      font-size: 12px;
+    }
+    .guide {
+      font-weight: 400;
+      color: var(--muted);
+      font-size: 12px;
+    }
+    .axis {
+      font: 11px monospace;
+      fill: #afd1c8;
+    }
+    svg [data-id] {
+      cursor: pointer;
+    }
+    svg [data-id]:focus circle,
+    svg [data-id]:hover circle {
+      stroke: white;
+      stroke-width: 3;
+    }
+    .offline {
+      font-size: 12px;
+      letter-spacing: 0.4px;
+    }
+    .notice {
+      background: #fff6e5;
+      border: 1px solid #f0d9a0;
+      border-left: 5px solid #d49a1a;
+      border-radius: 10px;
+      padding: 11px 16px;
+      margin: 14px 0 4px;
+      font-size: 13px;
+      color: #4d3b0c;
+      line-height: 1.65;
+    }
+    .notice code {
+      background: #f7ecd0;
+      border-radius: 5px;
+      padding: 1px 6px;
+      font-family: "SFMono-Regular", Consolas, monospace;
+      font-size: 12px;
+      word-break: break-all;
+    }
+    .drop {
+      position: relative;
+      display: inline-flex;
+    }
+    .dropmenu {
+      display: none;
+      position: absolute;
+      right: 0;
+      top: calc(100% + 6px);
+      z-index: 50;
+      min-width: 310px;
+      padding: 6px;
+      background: #fff;
+      border: 1px solid var(--rule);
+      border-radius: 11px;
+      box-shadow: 0 10px 28px rgba(6, 63, 64, 0.18);
+    }
+    .drop.open .dropmenu {
+      display: grid;
+      gap: 2px;
+    }
+    .dropmenu a,
+    .dropmenu .current {
+      display: block;
+      padding: 8px 11px;
+      border-radius: 7px;
+      text-decoration: none;
+      color: #142f32;
+      font-size: 13px;
+      line-height: 1.45;
+      white-space: normal;
+      text-align: left;
+    }
+    .dropmenu a:hover {
+      background: #e2eee6;
+    }
+    .dropmenu small {
+      display: block;
+      font-weight: 400;
+    }
+    .dropmenu .current {
+      background: #e6efea;
+    }
+    .dropmenu .current b {
+      color: var(--teal);
+    }
+    .screenreader {
+      position: absolute;
+      left: -9999px;
+    }
+    [hidden] {
+      display: none !important;
+    }
+    @media (max-width: 890px) {
+      .hero,
+      .lower {
+        grid-template-columns: 1fr;
+      }
+      .focus {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        align-items: center;
+      }
+      .focus .info {
+        grid-column: 1/-1;
+      }
+      .track {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+      }
+      .detail {
+        position: static;
+      }
+      .records {
+        max-height: 320px;
+      }
+      .intro {
+        padding-top: 20px;
+      }
+      .track button {
+        padding: 4px 13px;
+      }
+      .entry {
+        grid-template-columns: 63px 1fr 13px;
+        padding: 12px;
+      }
+      .chart {
+        padding: 15px;
+      }
+      .brand small {
+        display: none;
+      }
+    }
+    @media (max-width: 550px) {
+      .focus {
+        display: flex;
+        align-items: stretch;
+      }
+      .actions button,
+      .button {
+        font-size: 12px;
+        padding: 6px 9px;
+      }
+      .brand {
+        font-size: 20px;
+      }
+      .legend {
+        gap: 9px;
+      }
+      .stat b {
+        font-size: 23px;
+      }
+      .intro .row {
+        gap: 8px;
+      }
+      .tabs button {
+        padding: 5px 9px;
+      }
+      .hero,
+      .lower {
+        gap: 10px;
+      }
+      .detail {
+        padding: 14px;
+      }
+      .track {
+        margin-bottom: 14px;
+      }
+      .wrap {
+        width: 94%;
+      }
+      .chart .meta {
+        font-size: 11px;
+      }
+      .plot {
+        height: 190px;
+      }
+      .heading {
+        padding: 14px;
+      }
+      .tip {
+        max-width: 180px;
+      }
+      .stat {
+        padding: 10px;
+      }
+      .bars b {
+        font-size: 18px;
+      }
+    }
+    @media print {
+      .actions,
+      .tabs,
+      #filter,
+      .mutebtn,
+      .tip,
+      dialog {
+        display: none;
+      }
+      .chart {
+        print-color-adjust: exact;
+      }
+      .records {
+        max-height: none;
+      }
+      .detail {
+        position: static;
+      }
+      .hero {
+        display: block;
+      }
+      .lower {
+        display: block;
+      }
+      .entry {
+        break-inside: avoid;
+      }
+      .wrap {
+        width: 100%;
+      }
+    }
+  </style>
+  <header>
+    <nav class="wrap">
+      <div class="brand">
+        <svg width="34" height="34" viewBox="0 0 36 36">
+          <rect width="36" height="36" rx="10" fill="#093f3f" />
+          <path
+            d="M7 15v6m5-11v16m6-20v24m6-19v14m5-10v6"
+            stroke="#c5f78c"
+            stroke-width="2.7"
+            stroke-linecap="round"
+          /></svg
+        >EchoMarket <small>消息溯源</small>
+      </div>
+      <div class="actions">
+        <span class="drop" id="siteMenu"
+          ><button type="button" id="siteMenuBtn" aria-haspopup="true" aria-expanded="false">切换功能 ▾</button
+          ><span class="dropmenu" role="menu"
+            ><span class="current"><b>② EchoMarket · 消息溯源</b><small>当前页面：谁先报价、谁在转引、独立证据、AI 判读</small></span
+            ><a href="/" role="menuitem">① Polymarket Radar · 钱包异常发现 + 取证<small>回到工作台：扫码、告警、案卷</small></a
+            ><a href="/echo#agenda" role="menuitem">EchoMarket 在线调查<small>粘贴 Polymarket 链接、中文主题、24h 异动</small></a
+            ><a href="/api/health" role="menuitem">JSON API · /api/health<small>服务状态、告警数、案卷列表</small></a
+            ></span
+          ></span
+        ><a href="/" hidden id="back">返回 Radar</a><button id="create" hidden>＋ 新调查</button
+        ><label class="button">打开报告<input type="file" hidden id="import" accept=".json" /></label
+        ><button hidden id="snapSave">保存案卷</button
+        ><button class="solid" id="save">导出 JSON ↓</button>
+      </div>
+    </nav>
+  </header>
+  <main class="wrap">
+    <div id="offlineHint" class="notice" hidden>
+      <b>只读模式</b>　当前可以浏览内置与已归档案例（下方页签切换：中本聪真实案卷、合成演示、7 个中文主题搜索快照）。要在线调查新市场、中文主题搜索、发现 24h 异动或做 AI 判读，请在终端按 Ctrl+C 停掉本服务，改用
+      <code>python -X utf8 -m polymarket_radar serve --allow-scan</code> 启动后刷新本页。所有请求只读公开接口，不下单。
+    </div>
+    <section id="agenda" class="panel desk" hidden>
+      <div class="line">
+        <input id="linkInput" aria-label="Polymarket 链接" placeholder="粘贴 Polymarket 事件链接、合约链接或 slug" />
+        <button id="quickGo" class="solid">调查此市场</button>
+        <button id="scan">发现 24h 异动</button>
+      </div>
+      <div class="line" style="margin-top:8px">
+        <input id="topicInput" aria-label="中文主题" placeholder="输入你关心的中文主题：如 英伟达 中国 芯片、美联储 降息、黄金 4000 美元（也能用空格分词）" />
+        <button id="topicGo" class="solid">搜相关市场</button>
+      </div>
+      <p class="mini" id="topicState" role="status">中文主题先按本地词表翻成英文关键词，再查公开活跃市场并做字面筛选（多主题词至少命中两个，且主题里的数字要出现在合约里）；不调用大模型，不猜译词表之外的词。点候选才会读取成交与新闻，所有材料仍需人工核对。新闻检索同时用中文原词与词表英文词，中文索引里查不到的只命中部分主题词、但带查询里月份或泛词的条目会标为「近似命中」放进待核清单。</p>
+      <div id="topicRes"></div>
+      <p class="mini" id="scanState" role="status">自动检索公开新闻与事件评论，FinHOT 财经订阅按关键词匹配。仅向指定服务发送市场标识或公开检索词。</p>
+      <div id="watch" hidden><label><input type="checkbox" checked id="focusNews" /> 新闻优先 · 隐藏常见比赛、天气和短线涨跌合约</label><div id="picks"></div></div>
+    </section>
+    <div class="intro">
+      <div class="row">
+        <span class="meta" id="label"></span>
+        <div class="tabs" id="tabs"></div>
+      </div>
+      <h1 id="title"></h1>
+      <p id="note" style="margin-top: 8px"></p>
+      <p class="mini" id="topicPath" hidden style="margin-top: 8px"></p>
+    </div>
+    <div class="hero">
+      <section class="panel chart">
+        <div class="row">
+          <div>
+            <div class="meta" id="headline"></div>
+            <span class="value" id="latest"></span><span class="mini" id="lasttime"></span>
+          </div>
+          <div class="legend">
+            <span><i style="background: var(--lime)"></i>成交均价</span
+            ><span><i style="background: #50a799"></i>买入额</span
+            ><span><i style="background: #ffab76"></i>来源</span>
+          </div>
+        </div>
+        <svg id="plot" class="plot" aria-label="成交时间线，圆点可切换对应来源"></svg>
+        <div class="tip" id="tip" hidden></div>
+        <div class="mini" id="plotnote"></div>
+      </section>
+      <section class="panel focus">
+        <div>
+          <div id="state"></div>
+          <h2 id="verdict"></h2>
+          <p id="reason"></p>
+        </div>
+        <div class="grid" id="metrics"></div>
+        <div class="info mini" id="counts"></div>
+      </section>
+    </div>
+    <div class="panel track" id="track"></div>
+    <div id="tape"></div>
+    <section class="panel desk" id="desk" hidden>
+      <div class="row"><h2>核查工作区</h2><span class="mini" id="loadState"></span></div>
+      <p id="nextStep"></p><div id="priority"></div>
+      <details open><summary>剥离赔率引用后的证据清单</summary><div id="independence"></div></details>
+      <details open><summary>AI 判读（本机 dfmodel，非人工核实，不计入上方人工口径）</summary><div id="aiReview" class="ai-review"></div><p class="mini" id="aiState" role="status"></p></details>
+      <details><summary id="treeTitle"></summary><div id="branches"></div></details>
+      <details><summary id="spikeTitle"></summary><p class="mini">比较此前连续 12–48 桶的价差和买入额。价格超出历史中位变化至少 3 倍稳健标准差（至少 1 个百分点），买入额达到历史中位数的 1.5 倍。时间为桶末，异动不等于循环。</p><div id="spikeRows"></div></details>
+    </section>
+    <div class="lower">
+      <section class="panel">
+        <div class="heading row">
+          <h2>来源时间线</h2>
+          <select id="filter" aria-label="筛选来源">
+            <option value="all">全部来源</option>
+            <option value="market">直接与间接引用</option>
+            <option value="primary">仅看独立原始材料</option>
+            <option value="unknown">待核来源</option>
+            <option value="near">近似命中</option>
+            <option value="money">大额买入</option>
+          </select>
+        </div>
+        <div class="records" id="records"></div>
+      </section>
+      <section id="detail" class="panel detail" aria-live="polite"></section>
+    </div>
+    <div class="note">
+      <button id="strip" class="mutebtn" style="float: right">仅看原始材料 ↑</button><b id="removed"></b
+      ><span id="removedDetail"></span>
+    </div>
+    <details class="panel heading">
+      <summary>数据覆盖、引用关系与判断规则</summary>
+      <div id="scope"></div>
+      <p>
+        只认所选合约和方向。大额买入按同秒、同钱包、同交易哈希合并，门槛为 1,000
+        USDC。窗口比较按来源前后各 30
+        分钟统计，同秒或来源所标的整分钟留空。买入金额是可见买方成交额，不能解读成入金或主动追涨。首次出现只相对所选方向的可见历史。
+      </p>
+      <p>
+        引用依赖人工核实和时间有序的链接。标题重复、搜索命中、时间相近均无法单独建立引用关系。原始材料按人工标注的来源组去重，平台通知不列为独立支持。所有“最早”都仅限当前档案。
+      </p>
+      <p>
+        循环线索需有前置大额买入和提价、已核实的现时概率、30 分钟内可追踪的转引、同向均价上升至少 5
+        个百分点、买入总额达到前窗 1.5
+        倍，转引后剩余窗口至少五分钟且与发稿前等长窗口相比仍满足这两条强度门槛，随后 30 至 90
+        分钟内再次引用更高报价。可比报价需接近当时的成交均价。这些是筛查规则，不能确定传播动机、因果或事件真伪。
+      </p>
+    </details>
+    <footer class="row foot">
+      <small>POLYMARKET RADAR　 /　 ECHO 01　 ·　 仅使用公开数据，时间均为 UTC</small
+      ><button onclick="window.print()" class="mutebtn">打印报告 ↗</button>
+    </footer>
+  </main>
+  <dialog id="dialog">
+    <div class="row">
+      <h2>建立调查</h2>
+      <button id="close">关闭</button>
+    </div>
+    <p class="mini" id="access"></p>
+    <label
+      >成交来源　<select id="mode">
+        <option value="satoshi">中本聪 · 历史成交</option>
+        <option value="demo">合成示例</option>
+        <option value="snapshot">导入案卷 JSON</option>
+        <option value="live">公开市场查询</option>
+      </select></label
+    >
+    <div id="upload" hidden><input type="file" accept=".json,.gz" id="snapshot" /></div>
+    <div id="live" hidden>
+      <label>Polymarket 链接或子市场 slug<input id="slug" placeholder="will-satoshi-move-any-bitcoin-in-2026" /></label
+      ><label>方向<input id="outcome" value="Yes" /></label>
+      <label><input style="width:auto" type="checkbox" id="auto" checked /> 自动找来源（不勾选且不填关键词时只读成交）</label>
+      <div id="choices"></div>
+    </div>
+    <label id="search"
+      >追加公开检索词（可选）<input id="query" placeholder="如 Polymarket Satoshi"
+    /></label>
+    <label>资料时间上限（可选，UTC）<input id="until" type="datetime-local" step="1" /></label>
+    <label>来源材料　<input type="file" id="sources" accept=".json" multiple /></label>
+    <p class="mini">
+      支持扩展导出的 JSON。粘贴完整数组会替换现有来源。核实过原文、目标市场和发布时间后再设置
+      reviewed。若为当时的报价，可将 quote 设为对应百分数。
+    </p>
+    <textarea
+      rows="9"
+      class="mono"
+      id="docs"
+      placeholder="留空沿用案例资料，或填入来源 JSON 数组"
+    ></textarea>
+    <div id="aiOpt" hidden>
+      <label><input style="width:auto" type="checkbox" id="aiRun" /> 用本机 magpie 网关的 dfmodel 预判读材料（非人工核实，不计入人工计数）</label>
+      <label>AI 本次最多判读条数（留空为全部）<input id="aiLimit" type="number" min="0" step="1" placeholder="全部" /></label>
+    </div>
+    <div class="row">
+      <button id="reuse">载入当前调查的资料</button><button id="submit" class="solid">开始分析 →</button>
+    </div>
+    <p id="err" role="alert"></p>
+  </dialog>
+  <dialog id="reviewer">
+    <div class="row">
+      <h2>核对来源</h2>
+      <button id="dismiss">关闭</button>
+    </div>
+    <p id="checkTitle"></p>
+    <label
+      >证据类型　<select id="classification">
+        <option value="unknown">保留为待核线索</option>
+        <option value="direct">已核实直接报价</option>
+        <option value="reference">已核实报道或转引，未直接报价</option>
+        <option value="ignore">本次调查剔除</option>
+        <option value="support">原始材料 · 支持</option>
+        <option value="counter">原始材料 · 反证</option>
+        <option value="context">原始材料 · 背景</option>
+        <option value="notice">平台规则或澄清</option>
+      </select></label
+    >
+    <label>发布时间 · UTC<input id="when" type="datetime-local" step="1" /></label>
+    <label
+      >时间精度　<select id="precision">
+        <option value="minute">分钟</option>
+        <option value="second">秒</option>
+      </select></label
+    >
+    <label id="qrow"
+      >当时的目标方向报价（百分数，回顾价请留空）<input
+        id="percent"
+        type="number"
+        min="0"
+        max="100"
+        step="any"
+    /></label>
+    <label id="orow">原始证据组（同一出处使用相同标识）<input id="origin" /></label>
+    <label>核实过的引用链接，每行一条<textarea id="refs" rows="3"></textarea></label>
+    <p class="mini">
+      请确认目标市场、方向和发表时间，移除导航等无关链接。核对后将生成一个新版本，原报告保留在本页。保存完整案卷以便重开。
+    </p>
+    <div class="row info"><button id="apply" class="solid">重新分析</button></div>
+  </dialog>
+  <script>
+    const { reports, online, topics: savedTopics } = __ECHO_DATA__;
+    const topicHistory = Array.isArray(savedTopics) ? savedTopics : [];
+    const topicArchive = reports.map(x => x && x.topic).filter(Boolean);
+    const topicSeeded = topicHistory.length ? topicHistory : topicArchive;
+    const $ = (id) => document.getElementById(id),
+      put = (id, v) => ($(id).textContent = v);
+    const esc = (s) =>
+      String(s ?? "").replace(
+        /[&<>"']/g,
+        (x) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[x],
+      );
+    const n = (x) => Number(x).toLocaleString("en-US", { maximumFractionDigits: 2 });
+    const money = (x) => "$" + n(x),
+      short = (w) => (w?.startsWith("0x") ? w.slice(0, 8) + "…" + w.slice(-5) : w);
+    const time = (t) => new Date(t * 1000).toISOString().slice(5, 19).replace("T", " "),
+      hm = (t) => time(t).slice(6, 11);
+    const link = (u, s) =>
+      /^https?:\/\//i.test(u)
+        ? '<a target="_blank" rel="noopener noreferrer" href="' + esc(u) + '">' + esc(s) + " ↗</a>"
+        : esc(s);
+    const tag = (t, c = "") => '<span class="badge ' + c + '">' + esc(t) + "</span>";
+    const labels = { news: "新闻", post: "帖子", notice: "平台通知", primary: "原始材料" };
+    const relation = { support: "支持", counter: "反证", context: "背景", unknown: "未定" };
+    const aiMark = (d) =>
+      String(d?.reviewed_by || "").startsWith("ai:") ? tag("AI 判读·非人工", "purple") + " " : "";
+    function badge(d) {
+      if (!d.reviewed && d.match === "near") return aiMark(d) + tag("近似命中", "plain");
+      return (
+        aiMark(d) +
+        (!d.reviewed
+          ? tag(d.candidate ? "疑似报价" : d.relay_hint ? "疑似转引" : "待核", "plain")
+          : d.direct
+            ? tag("直接引用", "warm")
+            : d.indirect
+              ? tag("间接引用", "purple")
+              : d.kind === "primary"
+                ? tag(relation[d.relation], "cool")
+                : tag(labels[d.kind]))
+      );
+    }
+    let r,
+      idx = 0,
+      selected = 0,
+      snap = null,
+      busy = false;
+    function topicSummary(t) {
+      if (!t) return "";
+      const map = (t.translation || []).map(x => esc(x[0]) + "→" + esc(x[1])).join("、") || "无（原词查询）";
+      const r = t.removed || {};
+      const total = t.candidates_total ?? (t.candidates || []).length;
+      const cands = (t.candidates || []).map((c, k) =>
+        `<button class="pick" data-topic="${k}">${esc(c.title || c.event_slug)}</button>`
+      ).join(" ") || "无候选";
+      return `<p><b>${esc(t.input)}</b> → 英文检索 <b>${esc(t.query)}</b></p>` +
+        `<p class="mini">词表映射：${map}${(t.unmapped || []).length ? " · 未映射：" + esc(t.unmapped.join("、")) : ""}</p>` +
+        `<p class="mini">活跃事件 ${n(t.observed_events || 0)} 个 · 字面筛选保留事件 ${n(total)} 个（展示前 ${n((t.candidates || []).length)} 个）· 排除：已关闭 ${n(r.closed || 0)}、赛事/短线类 ${n(r.excluded || 0)}、字面不符 ${n(r.off_topic || 0)}、无可比合约 ${n(r.no_market || 0)}</p>` +
+        ((t.near_misses || []).length
+          ? `<p class="mini">被字面筛选剔除的近似事件：${t.near_misses.map(m => esc(m.title || m.event_slug) + "（" + esc(m.reason) + "）").join("；")}</p>`
+          : "") +
+        `<div class="line">${cands}</div>` +
+        `<p class="mini">中文主题经由本地词表翻成英文检索词（不调用大模型）；多主题词至少命中两个、数字要出现在合约里；候选只按词面与成交额排序，仍需人工核对合约措辞、方向和时点。</p>`;
+    }
+    function topicLine(t) {
+      const map = (t.translation || []).map(x => esc(x[0]) + "→" + esc(x[1])).join("、") || "无（原词查询）";
+      const r = t.removed || {};
+      const total = t.candidates_total ?? (t.candidates || []).length;
+      return `<b>中文主题路径</b>　${esc(t.input || "")} → 英文检索 ${esc(t.query || "")}` +
+        (t.event_slug ? `　·　${esc(t.event_slug)}` : "") +
+        (t.screening ? `　·　字面筛选 ${esc(t.screening)}` : "") +
+        `<br><small>词表映射：${map}` +
+        ((t.unmapped || []).length ? " · 未映射：" + esc(t.unmapped.join("、")) : "") +
+        ` · 活跃事件 ${n(t.observed_events || 0)} 个 · 字面筛选保留事件 ${n(total)} 个 · 排除：已关闭 ${n(r.closed || 0)}、赛事/短线类 ${n(r.excluded || 0)}、字面不符 ${n(r.off_topic || 0)}、无可比合约 ${n(r.no_market || 0)}</small>` +
+        ((t.near_misses || []).length
+          ? `<br><small>被字面筛选剔除的近似事件：${t.near_misses.map(m => esc(m.title || m.event_slug) + "（" + esc(m.reason) + "）").join("；")}</small>`
+          : "");
+    }
+    function workbench() {
+      $("desk").hidden = !r.review_order;
+      if (!r.review_order) return;
+      const pending = r.review_order.map(i => r.documents[i]).filter(Boolean);
+      const fails = r.channels.filter(c => c.error).length;
+      put("loadState", r.channels.length ? `渠道 ${r.channels.length - fails}/${r.channels.length} 可解析 · ${fails} 失败，详见数据覆盖` : "存档材料 · 未联网检索");
+      put("nextStep", pending.length ? `${pending.length} 条待核，优先核对以下原文。自动摘录与相似标题不算独立证据；下方自动候选同事件簇只缩小复核范围，不计入。` :
+          r.documents.length ? "当前材料均已核对。检查下方引用关系，确认是否有其他解释。" : "没有可核材料。检查渠道状态或补充来源，不能据此认定没有外部消息。");
+      const sourceButton = d => `<button class="pick" data-id="${Number(d.id)}">${esc(d.source)} · ${esc(d.title)}</button>`;
+      $("priority").innerHTML = pending.slice(0, 3).map(d => `<div class="line">${sourceButton(d)}<small>${esc(d.review?.flags[0] || "确认相关性")}</small></div>`).join("");
+      const independent = r.independence;
+      const autoSection = (ind) => {
+        const auto = ind.candidates;
+        if (!auto) return '<p class="mini">旧报告没有自动候选同事件簇，请按当前规则重新计算案卷。</p>';
+        const ac = auto.counts, docs = r.documents;
+        const groupRows = (auto.groups || []).map(g => {
+          const first = docs[g.first];
+          const members = g.documents.map(i => sourceButton(docs[i])).join("");
+          const prim = (g.primary || []).length
+            ? `<small>可能一手/官方候选：${g.primary.map(p => sourceButton(docs[p.id]) + "（" + esc(p.why) + "）").join(" ")}</small>` : "";
+          const up = (g.upstream || []).length
+            ? `<small>组内标题提到：${g.upstream.map(u => esc(u.name) + " ×" + n(u.documents.length) + (u.in_group.length ? "（组内含同名来源 " + u.in_group.map(i => sourceButton(docs[i])).join(" ") + "）" : "")).join("；")}</small>` : "";
+          return `<div class="line"><b>候选簇 ${g.rank}</b> ${tag("待人工核实", "plain")} ${first ? sourceButton(first) : ""}<small>${n(g.size)} 条 · ${n(g.source_count)} 个来源标签 · ${time(g.first_t)} → ${time(g.last_t)} UTC</small>${prim}${up}<div class="cluster-docs">${members}</div></div>`;
+        }).join("");
+        const excludedBy = {comment: "事件评论/帖子", near: "近似命中", odds: "明确疑似报价/预测市场", wording: "疑似概率/赔率措辞"};
+        const exclRows = (auto.excluded || []).map(x => `<div class="line">${tag(excludedBy[x.kind] || x.kind, "plain")} ${sourceButton(docs[x.id])}<small>${esc((x.reasons || []).join("；"))}</small></div>`).join("");
+        return `<details open class="auto-candidates"><summary>自动候选同事件簇（待人工核实，不计入上方证据组）</summary>` +
+          `<p>待核 ${n(ac.uncertain)} 条先单列：事件评论/帖子 ${n(ac.comments)}、近似命中 ${n(ac.near)}、明确疑似报价或预测市场 ${n(ac.odds)}、疑似概率措辞 ${n(ac.wording)}；其余 ${n(ac.pooled)} 条按标题相似度归并出 <b>${n(ac.groups)}</b> 个候选同事件簇（覆盖 ${n(ac.grouped)} 条，其中 ${n(ac.with_primary)} 组含官方/一手候选、${n(ac.with_upstream)} 组内文提到其他媒体），另有 ${n(ac.singletons)} 条未成簇，需逐条查看。这不是独立证据数，也不代表立场。</p>` +
+          `<div class="auto-groups">${groupRows || "<p>没有成簇的候选材料。</p>"}</div>` +
+          (exclRows ? `<details><summary>查看被单列的报价 / 概率 / 近似 / 评论材料（${n(auto.excluded.length)} 条）</summary>${exclRows}</details>` : "") +
+          `<p class="mini">${esc(auto.method)}${esc(auto.caveat)}</p></details>`;
+      };
+      const aiSection = () => {
+        const a = r.ai_review;
+        const actions =
+          online === true
+            ? '<div class="row info"><button id="aiGo" class="mutebtn">让 AI 判读材料</button>' +
+              (r._snap
+                ? '<button id="aiAdopt" class="mutebtn">采纳 AI 判读为草稿标注（非人工）</button>'
+                : "") +
+              "</div>"
+            : "";
+        if (!a) {
+          return (
+            '<p class="mini">本报告还没有 AI 判读。命令行加 <span class="mono">--ai</span>，或在联网工作台（--allow-scan）底部的「新调查」勾选「用本机 magpie 网关的 dfmodel 预判读材料」后重跑。AI 只读标题与摘要，不是人工核实，不计入上方人工计数。</p>' +
+            actions
+          );
+        }
+        const c = a.counts || {}, g = a.group_counts || {}, usage = a.usage || {}, docs = r.documents || [];
+        const rel = { same_event: "同事件", related: "相关背景", other: "无关", unclear: "信息不足" };
+        const st = { support: "支持", counter: "反证", context: "背景", conflict: "同组立场冲突", unknown: "未定" };
+        const kinds = { primary: "一手（程序判）", report: "报道", relay: "转述", comment: "评论", notice: "通知" };
+        const pick = (id) => {
+          const d = docs[id];
+          return d ? '<button class="pick" data-id="' + Number(d.id) + '">' + esc(d.source) + " · " + esc(d.title) + "</button>" : "";
+        };
+        const groups = (a.groups || [])
+          .map((x) => '<div class="line"><b>' + esc(st[x.stance] || x.stance) + "</b> · 同源组 " + esc(x.origin) + " " + x.documents.map(pick).join("") + "</div>")
+          .join("");
+        const rows = (a.documents || [])
+          .map((v) => {
+            const head = [
+              v.failed ? tag("失败", "warm") : tag(rel[v.relevant] || v.relevant, "plain"),
+              v.is_quote ? tag("疑似报价引用", "warm") : "",
+              v.failed ? "" : tag(st[v.stance] || v.stance, "plain"),
+              v.kind ? tag(kinds[v.kind] || v.kind, "plain") : "",
+              v.failed ? "" : v.evidence_verified ? tag("引文已逐字比对", "cool") : tag("引文未逐字比对", "plain"),
+              v.cached ? tag("缓存", "plain") : "",
+            ]
+              .filter(Boolean)
+              .join(" ");
+            if (v.failed) {
+              return '<div class="line">' + head + " " + pick(v.id) + "<small>" + esc(v.error || "判读失败") + "</small></div>";
+            }
+            const extra = [
+              "同源组 " + esc(v.origin || "—"),
+              v.quote_value != null ? "报价 " + n(v.quote_value) + "%" : "",
+              v.confidence != null ? "把握 " + n(v.confidence) : "",
+            ]
+              .filter(Boolean)
+              .join(" · ");
+            return (
+              '<div class="line">' + head + " " + pick(v.id) +
+              "<small>" + extra + (v.reason ? " · " + esc(v.reason) : "") + "</small>" +
+              (v.evidence ? "<small>引文：「" + esc(v.evidence) + "」</small>" : "") +
+              (v.evidence_said ? "<small>模型原句（非逐字或改写）：" + esc(v.evidence_said) + "</small>" : "") +
+              "</div>"
+            );
+          })
+          .join("");
+        const meta =
+          "模型 " + esc(a.model || "") +
+          ((a.returned_models || []).length ? "（实际返回 " + esc(a.returned_models.join("、")) + "）" : "") +
+          " · " + esc(a.generated || "") + " · 用时 " + n(a.elapsed_s) + " 秒 · 提示词 " + esc(a.prompt_version || "") +
+          (usage.prompt_tokens != null
+            ? " · 计费 tokens 输入 " + n(usage.prompt_tokens) + " / 输出 " + n(usage.completion_tokens) + "（缓存命中不计）"
+            : "");
+        return (
+          "<p>AI 判为可计入的来源组：支持 " + n(g.support || 0) + " · 反证 " + n(g.counter || 0) +
+          " · 背景 " + n(g.context || 0) + " · 立场冲突 " + n(g.conflict || 0) +
+          "（仅 AI 口径：同事件、非报价、程序判为一手（发布方即来源组或官方源）、有立场与来源组；不是人工核实，不计入上方人工计数）</p>" +
+          '<p class="mini">选读 ' + n(c.selected || 0) + " · 成功 " + n(c.judged || 0) + " · 失败 " + n(c.failed || 0) +
+          " · 跳过 " + n(c.skipped || 0) + "（其中本地库 " + n(c.skipped_local || 0) + " 条未发送） · 缓存命中 " + n(c.cached || 0) +
+          " · 疑似报价引用 " + n(c.quotes || 0) + " · 同事件 " + n(c.same_event || 0) + " / 相关 " + n(c.related || 0) +
+          " / 无关 " + n(c.other || 0) + " / 信息不足 " + n(c.unclear || 0) +
+          " · 程序判一手 " + n(c.primary || 0) + " · AI 可计入 " + n(c.eligible || 0) + " · 不计入 " + n(c.unclassified || 0) +
+          " · 引文已逐字比对 " + n(c.evidence_verified || 0) + " 条 / 未比对 " + n(c.evidence_unverified || 0) + " 条</p>" +
+          '<p class="mini">' + meta + "</p>" +
+          '<p class="mini">' + esc(a.caveat || "") + "</p>" +
+          actions +
+          (groups ? '<div class="auto-groups">' + groups + "</div>" : "<p>AI 没有给出可计入的来源组。</p>") +
+          "<details" + ((a.documents || []).length <= 12 ? " open" : "") + "><summary>逐条查看 AI 判读（" +
+          n((a.documents || []).length) + " 条）</summary>" + (rows || "<p>没有判读记录。</p>") + "</details>"
+        );
+      };
+      if (independent) {
+        const c = independent.counts, d = independent.document_counts;
+        const stance = {support: "支持", counter: "反证", context: "背景", conflict: "同组立场冲突"};
+        const state = {dependent: "已知依赖", uncertain: "待核", eligible: "候选原始证据", unclassified: "未归类"};
+        const groupRows = independent.groups.map(g => `<div class="line"><b>${esc(stance[g.stance])}</b> · 同源组 ${esc(g.origin)} ${g.documents.map(i => sourceButton(r.documents[i])).join("")}</div>`).join("");
+        const detailRows = independent.documents.map(x => `<div class="line">${tag(state[x.state])} ${sourceButton(r.documents[x.id])}<small>${esc(x.reason)}</small></div>`).join("");
+        $("independence").innerHTML = `<p>可计入的原始来源组：支持 ${n(c.support)} · 反证 ${n(c.counter)} · 背景 ${n(c.context)} · 立场冲突 ${n(c.conflict)}</p><p class="mini">材料：已知依赖 ${n(d.dependent)} · 待核 ${n(d.uncertain)} · 候选原始证据 ${n(d.eligible)} · 未归类 ${n(d.unclassified)}。${esc(independent.caveat)}</p>${groupRows || "<p>目前没有符合条件的原始来源组。</p>"}<details><summary>逐条查看排除和保留原因</summary>${detailRows}</details>${autoSection(independent)}`;
+      } else $("independence").textContent = "旧报告没有该分析，请重新计算案卷。";
+      $("aiReview").innerHTML = aiSection();
+      if ($("aiGo")) $("aiGo").onclick = () => runAi(false);
+      if ($("aiAdopt")) $("aiAdopt").onclick = () => runAi(true);
+      const edges = r.lineage || [];
+      put("treeTitle", `信息族谱 · ${edges.length} 条有时间顺序的链接`);
+      $("branches").innerHTML = '<p>较早材料 → 后续引用。两端已核也不等于因果成立。标题相似不连线。</p>' + edges.map(e =>
+        `<div class="line">${sourceButton(r.documents[e.earlier])}<span>→</span>${sourceButton(r.documents[e.later])}${tag(e.both_reviewed ? "两端已核" : "待核", e.both_reviewed ? "" : "plain")}</div>`).join("");
+      const spikes = r.dynamic || [];
+      put("spikeTitle", `相对历史的量价异动 · ${spikes.length} 次`);
+      $("spikeRows").innerHTML = spikes.map(v => `<div class="line"><time>${time(v.t)} UTC</time> 变化 ${n(v.change)} 个百分点 · 买入额为历史中位数的 ${n(v.buy_ratio)} 倍 · 对照 ${n(v.history)} 桶</div>`).join("");
+    }
+    function render(i) {
+      idx = i;
+      r = reports[i];
+      $("snapSave").hidden = !r._snap;
+      selected = r.first.news ?? r.first.post ?? 0;
+      $("filter").value = "all";
+      $("tabs").innerHTML =
+        reports.length > 1
+          ? reports
+              .map(
+                (x, j) =>
+                  '<button data-case="' +
+                  j +
+                  '" class="' +
+                  (i === j ? "active" : "") +
+                  '">' +
+                  (x._snap
+                    ? "修订 / " + (j + 1)
+                    : x.synthetic
+                      ? "合成演示"
+                      : x.topic
+                        ? "中文搜索 · " + String(x.topic.input || "").slice(0, 14)
+                        : x.slug === "will-satoshi-move-any-bitcoin-in-2026" && j === 0
+                          ? "真实案例"
+                          : "调查 " + (j + 1)) +
+                  "</button>",
+              )
+              .join("")
+          : "";
+      const c = r.counts;
+      put(
+        "label",
+        (r.synthetic
+          ? "合成演示 · 虚构来源"
+          : "调查档案 · " + new Date(r.start * 1000).getUTCFullYear()) +
+          "　 /　" +
+          time(r.start).slice(0, 5) +
+          " — " +
+          time(r.end).slice(0, 5) +
+          " UTC",
+      );
+      put("title", r.title);
+      put("note", r.note || "逐条核对消息与可见成交，区分引用、独立材料与时间上的巧合。");
+      if (r.topic) {
+        $("topicPath").hidden = false;
+        $("topicPath").innerHTML = topicLine(r.topic);
+      } else if ($("topicPath")) $("topicPath").hidden = true;
+      put("headline", r.outcome + "　 /　末秒成交均价");
+      put("latest", n(r.last) + "¢");
+      put("lasttime", time(r.end) + " UTC");
+      const state = {
+        partial: [
+          "引用已核实",
+          "未观察到完整循环",
+          "本次材料里有引用市场报价的内容，仍缺少形成完整传播循环的证据。",
+        ],
+        insufficient: ["待补充", "材料不足", "尚无可核实的直接报价引用。搜索结果需核实后才能纳入。"],
+        trace: [
+          "循环线索",
+          "发现可复核的先后序列",
+          "已观察到报价、转引、成交变化与再次引用。时间关系不能证明因果。",
+        ],
+        mixed: [
+          "存在其他解释",
+          "循环线索伴随外部材料",
+          "同一时段可见外部材料或平台公告，价格变化可能有其他解释。",
+        ],
+      }[r.status];
+      $("state").innerHTML =
+        tag(state[0], r.loops.length ? "warm" : "") +
+        (r.synthetic ? " " + tag("合成数据", "purple") : "");
+      put("verdict", state[1]);
+      put(
+        "reason",
+        r.status === "partial" && !r.documents.some((d) => d.direct && d.quote != null)
+          ? "报价为回顾值，或缺少发稿时的可比报价。无法据此判定循环。"
+          : state[2],
+      );
+      $("metrics").innerHTML = [
+        [c.direct, "直接引用"],
+        [c.indirect, "间接引用"],
+        [c.support, "独立支持来源组"],
+        [c.counter, "独立反证来源组"],
+      ]
+        .map(([v, l]) => '<div class="stat"><b>' + n(v) + "</b><small>" + l + "</small></div>")
+        .join("");
+      put("counts", c.news + " 篇新闻　·　" + c.posts + " 条帖子　·　" + n(c.kept) + " 条目标成交" +
+        (c.near ? "　·　其中近似命中 " + n(c.near) + " 条" : ""));
+      put("plotnote", r.step / 60 + " 分钟分桶 · 无成交处断开 · 点击来源圆点查看买入变化");
+      const items = [
+        ["大额买入", r.large[0]],
+        ["首次帖子引用", r.documents[r.first.post]],
+        ["首次新闻引用", r.documents[r.first.news]],
+        ["首次间接引用", r.documents.find((d) => d.indirect)],
+        ["再报价线索", r.documents[r.loops[0]?.last]],
+      ];
+      $("track").innerHTML = items
+        .map(
+          ([label, d], j) =>
+            "<button " +
+            (!d ? "disabled" : j === 0 ? 'data-cash="0"' : 'data-id="' + Number(d.id) + '"') +
+            "><b><i>0" +
+            (j + 1) +
+            "</i>" +
+            label +
+            '</b><span class="mono">' +
+            (d ? time(d.t).slice(0, 11) : "未观察到") +
+            "</span></button>",
+        )
+        .join("");
+      $("tape").innerHTML = r.loops
+        .map(
+          (l) =>
+            '<div class="branch">时间顺序　' +
+            [l.first, l.relay, l.last]
+              .map(
+                (j) => '<button data-id="' + Number(j) + '">' + esc(r.documents[j].source) + "</button>",
+              )
+              .join(" → ") +
+            "　同期其他解释 " +
+            n(l.alternatives.length) +
+            " 条</div>",
+        )
+        .join("");
+      put("removed", "去掉市场报价和转引，还剩 " + n(c.support) + " 组已核实的独立支持材料。");
+      put(
+        "removedDetail",
+        "另有 " +
+          n(c.counter) +
+          " 组反证、" +
+          n(c.context) +
+          " 组背景材料。未找到支持不代表事件为假，转发同一材料也不会增加独立来源数。",
+      );
+      $("scope").innerHTML =
+        "<p>" +
+        esc(r.coverage) +
+        (r.query ? "　检索词 " + esc(r.query) + " · " + esc(r.collected) : "") +
+        "</p>" +
+        (r.topic
+          ? "<p>中文主题：" + esc(r.topic.input || "") + " → " +
+            ((r.topic.translation || []).map(x => esc(x[0]) + "→" + esc(x[1])).join("、") || "原词") +
+            " → 英文检索 " + esc(r.topic.query || "") +
+            ((r.topic.unmapped || []).length ? "（未映射：" + esc(r.topic.unmapped.join("、")) + "）" : "") +
+            ((r.topic.removed && typeof r.topic.removed === "object")
+              ? "　·　匹配活跃事件 " + n(r.topic.observed_events || 0) +
+                " 个，字面筛选保留事件 " + n(r.topic.candidates_total ?? (r.topic.candidates || []).length) +
+                " 个，排除：已关闭 " + n(r.topic.removed.closed || 0) +
+                "、赛事/短线类 " + n(r.topic.removed.excluded || 0) +
+                "、字面不符 " + n(r.topic.removed.off_topic || 0) +
+                "、无可比合约 " + n(r.topic.removed.no_market || 0)
+              : "") +
+            (r.topic.note ? "<br><small>" + esc(r.topic.note) + "</small>" : "") +
+            "</p>"
+          : "") +
+        (r.topic ? "<p>中文主题检索：先按本地词表把主题翻成英文关键词，查公开活跃事件，再做字面筛选。" +
+          "候选发现只帮助缩小范围，不代表事件真实性、操纵风险或预测准确率。</p>" : "") +
+        "<p>原始记录 " +
+        n(c.observed) +
+        "　·　其他方向或合约 " +
+        n(c.other || 0) +
+        "　·　重复 " +
+        n(c.duplicate || 0) +
+        "　·　重复来源 URL " +
+        n(c.repeated) +
+        "　·　候选报价 " +
+        n(c.candidates) +
+        "</p><p>合约 " +
+        esc(r.condition_id) +
+        (r.cutoff ? "　截断于 " + time(r.cutoff) : "") +
+        "</p>" +
+        r.channels
+          .map(
+            (x) =>
+              "<p>" +
+              esc(x.name) +
+              "　" +
+              (x.error
+                ? esc(x.error)
+                : "解析 " + n(x.total) + " 条，窗口命中 " + n(x.window ?? x.kept) + " 条" +
+                  (x.screened
+                    ? "；字面筛选保留 " + n(x.kept) +
+                      (x.screened.near ? "（其中近似命中 " + n(x.screened.near) + " 条）" : "") +
+                      "，暂不纳入 " + n(x.dropped || 0) +
+                      "（仅泛词 " + n(x.screened.broad || 0) + "，未命中 " + n(x.screened.none || 0) +
+                      (x.screened.missing_number ? "，未出现主题数字 " + n(x.screened.missing_number) : "") +
+                      (x.screened.off_topic ? "，只命中部分主题词 " + n(x.screened.off_topic) : "") +
+                      (x.required ? "；主题词至少命中 " + n(x.required) + " 个" : "") + "）"
+                    : "") +
+                  (x.truncated ? "，超限未收录 " + n(x.truncated) + " 条" : "")) +
+              ((x.examples || []).length
+                ? "<br><small>暂不纳入示例：" + x.examples.map(e => esc(e.title) + "（" + esc(e.reason) + "）").join("；") + "</small>"
+                : "") +
+              "</p>",
+          )
+          .join("");
+      workbench();
+      if (!r.documents.length) $("filter").value = "money";
+      list();
+      draw();
+    }
+    function list() {
+      const mode = $("filter").value;
+      if (mode === "money") {
+        $("records").innerHTML =
+          r.large
+            .map(
+              (v, j) =>
+                '<button class="entry" data-cash="' +
+                j +
+                '"><time>' +
+                hm(v.t) +
+                "<small>" +
+                time(v.t).slice(0, 5) +
+                "</small></time><div>" +
+                tag("买入") +
+                " " +
+                esc(short(v.wallet)) +
+                "<strong>" +
+                money(v.amount) +
+                "</strong></div>↗</button>",
+            )
+            .join("") || '<p class="empty">未观察到达到门槛的买入。</p>';
+        cash(0);
+        return;
+      }
+      const docs = r.documents.filter(
+        (d) =>
+          mode === "all" ||
+          (mode === "market" && d.roots.length) ||
+          (mode === "primary" && d.kind === "primary" && d.reviewed) ||
+          (mode === "unknown" && !d.reviewed) ||
+          (mode === "near" && d.match === "near"),
+      );
+      $("records").innerHTML =
+        docs
+          .map(
+            (d) =>
+              '<button class="entry" data-id="' +
+              Number(d.id) +
+              '"><time>' +
+              hm(d.t) +
+              "<small>" +
+              time(d.t).slice(0, 5) +
+              "</small></time><div>" +
+              badge(d) +
+              '<span class="mini">' +
+              esc(d.source) +
+              "</span><strong>" +
+              esc(d.title) +
+              "</strong></div><span>›</span></button>",
+          )
+          .join("") || '<p class="empty">当前筛选下没有记录。</p>';
+      if (!docs.length) {
+        selected = -1;
+        draw();
+        $("detail").innerHTML = "<p>请切换筛选条件查看其他材料。</p>";
+        return;
+      }
+      if (!docs.some((d) => d.id === selected)) selected = docs[0].id;
+      detail();
+    }
+    function cash(i) {
+      const v = r.large[i];
+      selected = -1;
+      document
+        .querySelectorAll("[data-cash]")
+        .forEach((b) => b.classList.toggle("active", +b.dataset.cash === i));
+      $("detail").innerHTML =
+        "<h2>按时间排列的大额买入</h2><p>单笔至少 " +
+        money(r.threshold) +
+        "，可见 " +
+        n(r.counts.large) +
+        " 笔，最多列出前 50 笔。</p>" +
+        (v
+          ? '<div class="metric"><b>' +
+            time(v.t) +
+            " UTC　" +
+            money(v.amount) +
+            "</b><p>" +
+            esc(v.wallet) +
+            "</p></div>" +
+            (/^0x[0-9a-f]{64}$/i.test(v.tx)
+              ? link("https://polygonscan.com/tx/" + v.tx, "核查交易哈希")
+              : esc(v.tx)) +
+            '<p class="sep">仅凭金额与时间无法认定该地址引发了价格变化。</p>'
+          : "");
+      draw();
+    }
+    function detail() {
+      const d = r.documents[selected];
+      if (!d) return;
+      document
+        .querySelectorAll("button[data-id]")
+        .forEach((b) => b.classList.toggle("active", +b.dataset.id === selected));
+      const max = Math.max(d.before.buy, d.after.buy, 1);
+      const bars = [d.before, d.after]
+        .map(
+          (x, i) =>
+            "<div><small>" +
+            (i ? "发布后" : "发布前") +
+            " 30 分钟</small><b>" +
+            (x.n ? money(x.buy) : "缺成交") +
+            '</b><div class="bar ' +
+            (i ? "after" : "") +
+            '"><i style="display:block;width:' +
+            (100 * x.buy) / max +
+            '%"></i></div><small>' +
+            n(x.buyers) +
+            " 个买方地址<br>均价 " +
+            (x.vwap == null ? "—" : n(x.vwap) + "¢") +
+            "</small></div>",
+        )
+        .join("");
+      const parent = d.parents
+        .map(
+          (j) =>
+            '<button class="related" data-id="' +
+            Number(j) +
+            '">↖ ' +
+            esc(r.documents[j].source) +
+            "　" +
+            esc(r.documents[j].title) +
+            "</button>",
+        )
+        .join("");
+      const children = r.documents
+        .filter((x) => x.parents.includes(selected))
+        .map(
+          (x) =>
+            '<button class="related" data-id="' +
+            Number(x.id) +
+            '">↘ ' +
+            esc(x.source) +
+            "　" +
+            esc(x.title) +
+            "</button>",
+        )
+        .join("");
+      const leaders = d.after.leaders
+        .map(
+          (w) =>
+            '<div class="wallet">' +
+            (/^0x[0-9a-f]{40}$/i.test(w.wallet)
+              ? link("https://polymarket.com/profile/" + w.wallet, short(w.wallet))
+              : esc(w.wallet)) +
+            "<b>" +
+            money(w.amount) +
+            "</b></div>",
+        )
+        .join("");
+      const large = d.large;
+      $("detail").innerHTML =
+        '<div class="row"><div>' +
+        badge(d) +
+        "　" +
+        esc(labels[d.kind]) +
+        '</div><small class="mono">' +
+        time(d.t).slice(0, d.minute ? 11 : 14) +
+        " UTC</small></div><h2>" +
+        esc(d.title) +
+        "</h2><p>" +
+        esc(d.text) +
+        '</p><div class="row info">' +
+        (r.synthetic ? esc(d.source) : link(d.url, d.source)) +
+        (d.quote != null ? tag("核对报价 " + n(d.quote) + "%") : "") +
+        "</div>" +
+        (online !== null && (!idx || r._snap || r.synthetic)
+          ? '<button id="review" class="mutebtn">核对这条来源 →</button>'
+          : "") +
+        (d.reviewed_by ? `<p class="mini">标注来源：${esc(d.reviewed_by)}${String(d.reviewed_by).startsWith("ai:") ? "（AI 草稿，非人工核实）" : ""}</p>` : "") +
+        (d.review ? `<div class="sep"><b>材料摘录</b><p>${esc(d.review.claim)}</p>
+          <small>${esc(d.review.flags.join(" · "))}</small>
+          ${d.review.ancestors.length ? `<p>可追溯上游 ${n(d.review.ancestors.length)} 条（含多层链接）</p>` : ""}</div>` : "") +
+        (() => {
+          const av = ((r.ai_review || {}).documents || []).find((x) => x && x.id === d.id);
+          if (!av) return "";
+          if (av.failed) return `<div class="sep"><b>AI 判读（非人工核实）</b><p class="mini">失败：${esc(av.error || "未知错误")}</p></div>`;
+          const st = { support: "支持", counter: "反证", context: "背景", unknown: "未定" };
+          const rel = { same_event: "同事件", related: "相关背景", other: "无关", unclear: "信息不足" };
+          const kinds = { primary: "一手（程序判）", report: "报道", relay: "转述", comment: "评论", notice: "通知" };
+          return `<div class="sep"><b>AI 判读（非人工核实，不计入人工计数）</b><p class="mini">${esc(rel[av.relevant] || av.relevant)} · ${av.is_quote ? "疑似报价引用 · " : ""}${esc(st[av.stance] || av.stance)} · ${esc(kinds[av.kind] || av.kind || "")} · 同源组 ${esc(av.origin || "—")}${av.quote_value != null ? " · 报价 " + n(av.quote_value) + "%" : ""}${av.confidence != null ? " · 把握 " + n(av.confidence) : ""}</p>` +
+            (av.evidence ? `<p class="mini">引文（已逐字比对）：「${esc(av.evidence)}」</p>` : "") +
+            (av.evidence_said ? `<p class="mini">模型原句（非逐字或改写）：${esc(av.evidence_said)}</p>` : "") +
+            (av.reason ? `<p class="mini">理由：${esc(av.reason)}</p>` : "") + "</div>";
+        })() +
+        (d.checks
+          ? "<details><summary>逐项核对循环条件</summary>" +
+            Object.entries(d.checks)
+              .map(([k, v]) => '<div class="mini">' + (v ? "✓ " : "— ") + esc(k) + "</div>")
+              .join("") +
+            "</details>"
+          : "") +
+        (parent || children
+          ? '<div class="sep"><b>档案中的链接关系</b>' + parent + children + "</div>"
+          : "") +
+        (d.similar != null ? '<div class="mini">有相同标题，不能确认转载方向。</div>' : "") +
+        '<div class="metric"><div class="row"><b>' +
+        esc(r.outcome) +
+        " 买入额 · USDC</b>" +
+        (!d.bounded ? tag("窗口缺失或截断", "warm") : tag("两侧有记录")) +
+        '</div><div class="bars">' +
+        bars +
+        "</div><p>" +
+        (d.bounded
+          ? "买入额比值 " +
+            (d.ratio == null ? "—" : n(d.ratio) + "×") +
+            "　均价变化 " +
+            (d.delta > 0 ? "+" : "") +
+            n(d.delta) +
+            " 个百分点"
+          : "仅列出可见成交，不比较不完整的窗口。") +
+        "</p><small>后窗首次可见的买方 " +
+        n(d.after.fresh) +
+        " 个 · 时间重叠排除 " +
+        n(d.ties) +
+        " 条</small></div>" +
+        (large
+          ? "<p>前窗首笔大额买入　" +
+            hm(large.t) +
+            "　" +
+            money(large.amount) +
+            " " +
+            (/^0x[0-9a-f]{64}$/i.test(large.tx)
+              ? link("https://polygonscan.com/tx/" + large.tx, short(large.wallet))
+              : esc(large.wallet)) +
+            "</p>"
+          : "") +
+        (leaders ? '<div class="sep"><b>后窗买入额前五地址</b>' + leaders + "</div>" : "") +
+        (d.links.length
+          ? "<details><summary>查看所附链接（" +
+            n(d.links.length) +
+            "）</summary>" +
+            d.links.map((x) => "<p>" + link(x, x) + "</p>").join("") +
+            "</details>"
+          : "") +
+        (d.ambiguous_time ? "<p>未纳入 " + n(d.ambiguous_time) + " 条时间顺序不明的链接。</p>" : "");
+      draw();
+    }
+    function choose(i) {
+      $("filter").value = "all";
+      selected = i;
+      list();
+      const button = document.querySelector(".entry.active");
+      if (button)
+        $("records").scrollTop = button.offsetTop - $("records").firstElementChild.offsetTop - 26;
+      if (innerWidth < 891) $("detail").scrollIntoView({ block: "start", behavior: "smooth" });
+    }
+    function draw() {
+      if (!r) return;
+      const svg = $("plot"),
+        w = svg.clientWidth || 650,
+        h = svg.clientHeight || 210,
+        L = 36,
+        R = w - 15,
+        H = h - 62,
+        T = 28;
+      const start = r.start,
+        stop = r.end === start ? start + 1 : r.end,
+        points = r.series;
+      const max = Math.max(10, Math.ceil(Math.max(...points.map((p) => +p[1])) / 10) * 10),
+        size = Math.max(1, ...points.map((p) => +p[2]));
+      const X = (t) => L + ((R - L) * (Math.max(start, Math.min(stop, t)) - start)) / (stop - start),
+        Y = (p) => H - ((H - T) * p) / max;
+      svg.setAttribute("viewBox", "0 0 " + w + " " + h);
+      let s = "";
+      for (let i = 0; i <= 4; i++) {
+        const y = Y((max * i) / 4);
+        s +=
+          '<path d="M' +
+          L +
+          " " +
+          y +
+          "H" +
+          R +
+          '" stroke="#fff" opacity=".13" stroke-dasharray="3 4"/><text class="axis" x="0" y="' +
+          (y + 4) +
+          '">' +
+          n((max * i) / 4) +
+          "¢</text>";
+      }
+      const count = w < 480 ? 3 : 6;
+      for (let i = 0; i <= count; i++) {
+        let t = start + ((stop - start) * i) / count;
+        s +=
+          '<text class="axis" text-anchor="' +
+          (!i ? "start" : i === count ? "end" : "middle") +
+          '" x="' +
+          X(t) +
+          '" y="' +
+          (h - 4) +
+          '">' +
+          (stop - start > 86400 ? time(t).slice(0, 5) : hm(t)) +
+          "</text>";
+      }
+      if (selected >= 0 && r.documents[selected]) {
+        const t = r.documents[selected].t;
+        s +=
+          '<rect x="' +
+          X(t - 1800) +
+          '" y="19" height="' +
+          (H + 20) +
+          '" width="' +
+          (X(t + 1800) - X(t - 1800)) +
+          '" fill="#fcf8da" opacity=".08"/>';
+      }
+      let path = "";
+      points.forEach(([t, p, b], i) => {
+        const x = X(+t + r.step / 2),
+          y = Y(p);
+        path += (i && t - points[i - 1][0] <= r.step ? "L" : "M") + x + " " + y;
+        s +=
+          '<rect x="' +
+          x +
+          '" y="' +
+          (H + 38 - (b / size) * 32) +
+          '" width="' +
+          Math.max(0.9, Math.min(13, (((R - L) * r.step) / (stop - start)) * 0.7)) +
+          '" height="' +
+          (32 * b) / size +
+          '" fill="#50a799"/><circle cx="' +
+          x +
+          '" cy="' +
+          y +
+          '" r="1.1" fill="#c5f78c"/>';
+      });
+      s +=
+        '<path d="' +
+        path +
+        '" stroke="#c5f78c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>';
+      const used = [];
+      for (const d of r.documents
+        .filter((d) => d.t >= start && d.t <= stop)
+        .sort((a, b) => (b.id === selected) - (a.id === selected))) {
+        const x = X(d.t),
+          active = d.id === selected;
+        if (!active && used.some((a) => Math.abs(x - a) < 14)) continue;
+        used.push(x);
+        s +=
+          '<g tabindex="0" role="button" data-id="' +
+          Number(d.id) +
+          '" aria-label="' +
+          esc(d.title) +
+          '"><line x1="' +
+          x +
+          '" x2="' +
+          x +
+          '" y1="20" y2="' +
+          (H + 38) +
+          '" stroke="#ffbc8d" opacity="' +
+          (active ? 1 : 0.42) +
+          '" stroke-dasharray="3 4"/><circle cx="' +
+          x +
+          '" cy="13" r="' +
+          (active ? 8 : 5) +
+          '" fill="' +
+          (active ? "#ffab76" : "#083b3d") +
+          '" stroke="#ffab76" stroke-width="2"/><title>' +
+          esc(d.title) +
+          "</title></g>";
+      }
+      svg.innerHTML = s;
+      svg.onpointermove = (e) => {
+        const t =
+          start + ((e.clientX - svg.getBoundingClientRect().left - L) / (R - L)) * (stop - start);
+        let point = points.find((p) => +p[0] <= t && +p[0] + r.step > t);
+        const tip = $("tip");
+        tip.hidden = !point;
+        if (point) {
+          tip.style.left =
+            Math.min(w - 160, Math.max(4, e.clientX - svg.getBoundingClientRect().left)) + "px";
+          tip.style.top = "65px";
+          tip.textContent = hm(point[0]) + "　" + n(point[1]) + "¢　买入 " + money(point[2]);
+        }
+      };
+      svg.onpointerleave = () => ($("tip").hidden = true);
+    }
+    $("strip").onclick = () => {
+      $("filter").value = "primary";
+      list();
+      $("filter").scrollIntoView({ block: "center" });
+    };
+    document.addEventListener("click", (e) => {
+      if (e.target.id === "review") review();
+      const b = e.target.closest("[data-case],[data-id],[data-cash]");
+      if (!b) return;
+      if (b.dataset.case != null) render(+b.dataset.case);
+      if (b.dataset.id != null) choose(+b.dataset.id);
+      if (b.dataset.cash != null) {
+        $("filter").value = "money";
+        list();
+        cash(+b.dataset.cash);
+        if (innerWidth < 891) $("detail").scrollIntoView({ block: "start" });
+      }
+    });
+    $("plot").onkeydown = (e) => {
+      if (e.key === "Enter" && e.target.dataset.id != null) choose(+e.target.dataset.id);
+    };
+    $("filter").onchange = list;
+    window.addEventListener("resize", draw);
+    function download(data, name) {
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(
+        new Blob([JSON.stringify(data, null, 2)], { type: "application/json" }),
+      );
+      a.download = name;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 1500);
+    }
+    $("save").onclick = () => download(r, "echomarket-report.json");
+    $("import").onchange = async (e) => {
+      try {
+        const doc = JSON.parse(await e.target.files[0].text());
+        if (
+          doc.version !== "echo-1" ||
+          !doc.series?.length ||
+          !Array.isArray(doc.documents) ||
+          doc.documents.length > 500 ||
+          doc.series.length > 500
+        )
+          throw Error();
+        reports.push(doc);
+        render(reports.length - 1);
+      } catch {
+        render(0);
+        alert("请打开 EchoMarket 导出的报告 JSON。原始案卷需要通过本地工作台导入。");
+      }
+      e.target.value = "";
+    };
+    function docRows() {
+      const keys = [
+        "title", "url", "text", "reviewed", "source", "origin", "kind", "quote", "links",
+        "relation", "direct", "reviewed_by", "local", "match",
+      ];
+      return r.documents.map((d) => ({
+        ...Object.fromEntries(keys.map((k) => [k, d[k]]).filter(([, v]) => v !== undefined)),
+        direct: d.reviewed ? d.direct : undefined,
+        ts: new Date(d.t * 1000).toISOString(),
+        precision: d.minute ? "minute" : "second",
+      }));
+    }
+    function review() {
+      const d = r.documents[selected];
+      $("reuse").click();
+      put("checkTitle", d.title);
+      $("classification").value = !d.reviewed
+        ? "unknown"
+        : d.direct
+          ? "direct"
+          : d.kind === "primary"
+            ? d.relation
+            : d.kind === "notice"
+              ? "notice"
+              : "reference";
+      $("classification").onchange();
+      $("percent").value = d.quote ?? "";
+      $("origin").value = d.origin;
+      $("when").value = new Date(d.t * 1000).toISOString().slice(0, 19);
+      $("precision").value = d.minute ? "minute" : "second";
+      $("refs").value = d.links.join("\n");
+      $("reviewer").showModal();
+    }
+    (function siteMenu() {
+      const drop = $("siteMenu"), btn = $("siteMenuBtn");
+      if (!drop || !btn) return;
+      const close = () => { drop.classList.remove("open"); btn.setAttribute("aria-expanded", "false"); };
+      btn.onclick = (e) => {
+        e.stopPropagation();
+        const open = !drop.classList.contains("open");
+        drop.classList.toggle("open", open);
+        btn.setAttribute("aria-expanded", String(open));
+      };
+      document.addEventListener("click", (e) => { if (!drop.contains(e.target)) close(); });
+      document.addEventListener("keydown", (e) => { if (e.key === "Escape") close(); });
+      drop.querySelectorAll("a").forEach((a) => a.addEventListener("click", close));
+    })();
+    if (online !== null && $("offlineHint")) $("offlineHint").hidden = online === true;
+    if (online) {
+      $("agenda").hidden = false;
+      function investigate(value, direction = "Yes") {
+        if (busy) return;
+        $("create").click();
+        $("slug").value = value;
+        $("outcome").value = direction;
+        if (value) $("submit").click();
+      }
+      $("quickGo").onclick = () => investigate($("linkInput").value.trim());
+      $("linkInput").onkeydown = e => {if (e.key === 'Enter') $("quickGo").click();};
+      let markets = [];
+      function picks() {
+        const rows = markets.filter(m => !$("focusNews").checked || m.news_focus).slice(0,5);
+        $("picks").replaceChildren();
+        for (const m of rows) {
+          const row = document.createElement("div"), button = document.createElement("button"), info = document.createElement("span");
+          row.className = "line"; button.className = "pick"; info.className = "mono";
+          button.textContent = m.question;
+          info.textContent = `${m.outcome} ${n(m.price)}¢ · ${m.change_pp > 0 ? "+" : ""}${n(m.change_pp)} pp`;
+          button.onclick = () => investigate(m.url, m.outcome);
+          row.append(button,info); $("picks").append(row);
+        }
+        if (!rows.length) put("picks", "此筛选下没有候选。");
+      }
+      $("focusNews").onchange = picks;
+      let topicCache = null;
+      function renderTopic(t) {
+        topicCache = t;
+        if (!t) { $("topicRes").innerHTML = ""; return; }
+        if (!online) return;
+        $("topicRes").innerHTML = topicSummary(t);
+        $("topicRes").querySelectorAll("button[data-topic]").forEach(b => {
+          b.onclick = () => topicInvestigate(t, +b.dataset.topic);
+        });
+      }
+      function rememberTopic(t) {
+        const at = topicHistory.findIndex(x => x.input === t.input);
+        if (at >= 0) topicHistory.splice(at, 1);
+        topicHistory.unshift(t);
+        if (topicHistory.length > 8) topicHistory.length = 8;
+      }
+      async function topicInvestigate(t, k) {
+        if (busy || !t || !t.candidates || !t.candidates[k]) return;
+        const c = t.candidates[k], o = c.selected, dir = (o.outcomes && o.outcomes[0]) || "Yes";
+        busy = true;
+        put("topicState", `正在读取 ${c.title} 的成交与公开检索…（${dir} ${n(o.price)}¢）`);
+        rememberTopic(t);
+        try {
+          const cutoff = $("until").value ? $("until").value + "Z" : null;
+          const res = await fetch("/api/echo", {method:"POST",headers:{"Content-Type":"application/json"},
+            body:JSON.stringify({mode:"topic", query:t.input, slug:o.slug, outcome:dir, cutoff})});
+          const y = await res.json();
+          if (!res.ok) throw Error(y.error || "读取失败");
+          if (y.choices) { put("topicState", "该事件含多个合约，请从候选下方选择具体合约。"); return; }
+          Object.defineProperty(y.result, "_snap", { value: y.snapshot });
+          reports.push(y.result);
+          render(reports.length - 1);
+          put("topicState", `已生成调查：${c.title} · ${dir}。检索到 ${n(y.result.counts.kept)} 条窗口内材料，其中待核 ${n(y.result.review_order.length)} 条；自动材料不算已核证据。`);
+        } catch (err) {
+          put("topicState", "主题调查失败 · " + err.message);
+        } finally { busy = false; }
+      }
+      $("topicGo").onclick = async () => {
+        const text = $("topicInput").value.trim();
+        if (!text) { put("topicState", "请先输入中文主题词，例如：英伟达 中国 芯片"); return; }
+        put("topicState", "正在把中文主题翻成英文检索词并查公开活跃市场…");
+        $("topicGo").disabled = true;
+        try {
+          const res = await fetch("/api/echo", {method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({mode:"topics", query:text})});
+          const y = await res.json(); if (!res.ok) throw Error(y.error);
+          const t = y.topics;
+          renderTopic(t);
+          put("topicState", t.candidates.length
+            ? `找到 ${t.candidates.length} 个候选事件（匹配活跃事件 ${t.observed_events} 个）。先看候选措辞与合约，再决定是否深入。`
+            : `没有可展示的候选（匹配活跃事件 ${t.observed_events} 个）。${t.unmapped.length ? "未映射词：" + t.unmapped.join("、") + "。" : ""}可换用词表内更具体的说法，或直接粘贴 Polymarket 链接。`);
+        } catch (err) { put("topicState", "主题检索失败 · " + err.message); }
+        finally { $("topicGo").disabled = false; }
+      };
+      $("topicInput").onkeydown = e => { if (e.key === "Enter") $("topicGo").click(); };
+      $("scan").onclick = async () => {
+        $("scan").disabled = true; $("watch").hidden = true; put("scanState", "正在读取公开市场…");
+        try {
+          const response = await fetch("/api/echo", {method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({mode:"scan"})});
+          const data = await response.json(); if (!response.ok) throw Error(data.error);
+          markets = data.markets;
+          put("scanState", `${data.collected.slice(0,16).replace("T"," ")} UTC · ${data.observed} 条活跃合约，${markets.length} 个可比较事件。按 24 小时涨跌幅绝对值列前五，不代表循环风险。点击调查。`);
+          $("watch").hidden = false; picks();
+        } catch (err) {put("scanState", "读取失败 · " + err.message);}
+        finally {$("scan").disabled = false;}
+      };
+    }
+    if (online !== null) {
+      $("back").hidden = $("create").hidden = false;
+      $("snapSave").onclick = () => download(r._snap, "echomarket-snapshot.json");
+      $("dismiss").onclick = () => $("reviewer").close();
+      $("classification").onchange = () => {
+        const k = $("classification").value;
+        $("qrow").hidden = k !== "direct";
+        $("orow").hidden = !["support", "counter", "context"].includes(k);
+      };
+      $("apply").onclick = () => {
+        const when = $("when").value,
+          k = $("classification").value;
+        if (!when) {
+          alert("请填写 UTC 时间");
+          return;
+        }
+        const ds = JSON.parse($("docs").value),
+          d = ds[selected];
+        d.ts = when + "Z";
+        d.precision = $("precision").value;
+        d.reviewed = k !== "unknown";
+        d.direct = k === "direct";
+        d.relation = "unknown";
+        d.origin = "";
+        d.quote = null;
+        if (k === "direct" && $("percent").value !== "") d.quote = Number($("percent").value);
+        d.links = $("refs")
+          .value.split(/\n/)
+          .map((x) => x.trim())
+          .filter(Boolean);
+        d.kind = ["news", "post"].includes(d.kind) ? d.kind : "news";
+        if (k === "notice") d.kind = "notice";
+        if (["support", "counter", "context"].includes(k)) {
+          d.kind = "primary";
+          d.relation = k;
+          d.origin = $("origin").value.trim();
+          if (!d.origin) {
+            alert("请填写原始证据组");
+            return;
+          }
+        }
+        if (k === "ignore") ds.splice(selected, 1);
+        $("docs").value = JSON.stringify(ds, null, 2);
+        $("reviewer").close();
+        $("dialog").showModal();
+        $("submit").click();
+      };
+      $("mode").options[3].disabled = !online;
+      $("search").hidden = !online;
+      $("aiOpt").hidden = !online;
+      put(
+        "access",
+        online
+          ? "公开检索仅向指定数据服务发送市场代码或检索词。"
+          : "离线模式。在线查询需在本机用 --allow-scan 启动。",
+      );
+      $("create").onclick = () => {
+        $("mode").value = online ? "live" : "satoshi";
+        $("auto").checked = true;
+        $("mode").onchange();
+        $("query").value = $("until").value = $("slug").value = "";
+        $("outcome").value = "Yes";
+        put("err", "");
+        $("dialog").showModal();
+      };
+      $("close").onclick = () => $("dialog").close();
+      $("mode").onchange = () => {
+        $("upload").hidden = $("mode").value !== "snapshot";
+        $("live").hidden = $("mode").value !== "live";
+        $("choices").replaceChildren();
+        $("docs").value = "";
+        $("snapshot").value = "";
+        snap = null;
+      };
+      $("snapshot").onchange = async (e) => {
+        try {
+          const f = e.target.files[0];
+          snap = JSON.parse(
+            f.name.endsWith(".gz")
+              ? await new Response(f.stream().pipeThrough(new DecompressionStream("gzip"))).text()
+              : await f.text(),
+          );
+          $("docs").value = JSON.stringify(snap.documents || [], null, 2);
+          put("err", "");
+        } catch {
+          snap = null;
+          put("err", "案卷读取失败");
+        }
+      };
+      $("sources").onchange = async (e) => {
+        try {
+          const a = JSON.parse($("docs").value || "[]");
+          for (const f of e.target.files) {
+            const obj = JSON.parse(await f.text());
+            a.push(...(obj.documents || (Array.isArray(obj) ? obj : [obj])));
+          }
+          $("docs").value = JSON.stringify(a, null, 2);
+          put("err", "");
+        } catch {
+          put("err", "请使用来源 JSON 或 JSON 数组");
+        }
+        e.target.value = "";
+      };
+      $("reuse").onclick = () => {
+        $("query").value = "";
+        $("until").value = r.cutoff ? new Date(r.cutoff * 1000).toISOString().slice(0, 19) : "";
+        if (r._snap) {
+          $("mode").value = "snapshot";
+          snap = r._snap;
+        } else if (r.synthetic) $("mode").value = "demo";
+        else if (r.slug === "will-satoshi-move-any-bitcoin-in-2026" && idx === 0)
+          $("mode").value = "satoshi";
+        else {
+          put("err", "当前报告未携带逐笔成交，请通过原始案卷载入。");
+          return;
+        }
+        $("upload").hidden = $("mode").value !== "snapshot";
+        $("live").hidden = true;
+        $("docs").value = JSON.stringify(docRows(), null, 2);
+      };
+      async function runAi(apply) {
+        if (busy || online !== true) return;
+        if (apply && !r._snap) return;
+        busy = true;
+        put("aiState", apply ? "正在按 AI 判读写入草稿标注并重算…" : "正在调用本机 dfmodel 逐条判读标题与摘要，请稍候…");
+        try {
+          const ai = { use_cache: true };
+          if (apply || r._snap) {
+            const payload = {
+              mode: "ai",
+              snapshot: r._snap,
+              documents: apply ? docRows() : undefined,
+              cutoff: r.cutoff || null,
+              apply: !!apply,
+              ai,
+            };
+            const res = await fetch("/api/echo", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) });
+            const y = await res.json();
+            if (!res.ok) throw Error(y.error || "AI 判读失败");
+            Object.defineProperty(y.result, "_snap", { value: y.snapshot });
+            reports.push(y.result);
+            render(reports.length - 1);
+          } else {
+            const res = await fetch("/api/echo", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ mode: "ai", report: r, ai }) });
+            const y = await res.json();
+            if (!res.ok) throw Error(y.error || "AI 判读失败");
+            r.ai_review = y.ai_review;
+            render(idx);
+          }
+        } catch (err) {
+          put("aiState", "AI 判读失败 · " + err.message);
+        } finally {
+          busy = false;
+        }
+      }
+      $("submit").onclick = async () => {
+        if (busy) return;
+        busy = true;
+        $("submit").disabled = true;
+        put("err", "正在读取资料…");
+        try {
+          let x = {
+            mode: $("mode").value,
+            auto: $("auto").checked,
+            slug: $("slug").value.trim(),
+            outcome: $("outcome").value.trim(),
+            query: $("query").value.trim(),
+            cutoff: $("until").value ? $("until").value + "Z" : null,
+          };
+          if (x.mode === "snapshot") x.snapshot = snap;
+          if ($("docs").value.trim()) x.documents = JSON.parse($("docs").value);
+          if (online && $("aiRun").checked) {
+            x.ai = { use_cache: true };
+            const limit = Number($("aiLimit").value);
+            if (limit > 0) x.ai.limit = Math.floor(limit);
+          }
+          const res = await fetch("/api/echo", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(x),
+          });
+          const y = await res.json();
+          if (!res.ok) throw Error(y.error);
+          $("choices").replaceChildren();
+          if (y.choices) {
+            put("err", "请选择具体合约和方向，不混合不同合约的成交。");
+            for (const option of y.choices) for (const direction of option.outcomes) {
+              const btn = document.createElement("button");
+              btn.textContent = `${option.title} · ${direction}`;
+              btn.onclick = () => {
+                $("slug").value = option.slug; $("outcome").value = direction;
+                $("choices").replaceChildren(); $("submit").click();
+              };
+              $("choices").append(btn);
+            }
+            return;
+          }
+          Object.defineProperty(y.result, "_snap", { value: y.snapshot });
+          reports.push(y.result);
+          render(reports.length - 1);
+          $("dialog").close();
+          put("err", "");
+        } catch (e) {
+          put("err", "无法完成调查 · " + e.message);
+        } finally {
+          busy = false;
+          $("submit").disabled = false;
+        }
+      };
+    }
+    if (online && topicSeeded.length && $("topicRes") && $("topicRes").innerHTML === "") {
+      const first = topicSeeded[0];
+      $("topicRes").innerHTML = topicSummary(
+        first.candidates ? first : Object.assign({}, first, { candidates: [], observed_events: 0, removed: {} })
+      );
+      $("topicRes").querySelectorAll("button[data-topic]").forEach(b => {
+        b.onclick = () => { $("topicInput").value = first.input; $("topicGo").click(); };
+      });
+    }
+    render(0);
+    // Saved reports always show their Chinese-topic path, even in offline archive pages.
+    if (r && r.topic && $("topicPath")) {
+      $("topicPath").hidden = false;
+      $("topicPath").innerHTML = topicLine(r.topic);
+    }
+  </script>
+</html>

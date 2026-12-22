@@ -1,0 +1,3866 @@
+{
+  "version": "echo-1",
+  "title": "Will China GDP growth in Q4 2026 be between 4.3% and 4.6%?",
+  "slug": "will-china-gdp-growth-in-q4-2026-be-between-4pt3-and-4pt6-20261019",
+  "condition_id": "0xf972d088695984d8c9ea0ca83e9af3b092be93439d40a91d550df126669b7095",
+  "outcome": "Yes",
+  "synthetic": false,
+  "note": "",
+  "cutoff": null,
+  "start": 1792478860,
+  "end": 1797774329,
+  "counts": {
+    "observed": 1563,
+    "other": 846,
+    "kept": 717,
+    "posts": 0,
+    "news": 35,
+    "repeated": 0,
+    "direct": 0,
+    "indirect": 0,
+    "candidates": 0,
+    "large": 1,
+    "near": 34,
+    "support": 0,
+    "counter": 0,
+    "context": 0
+  },
+  "first": {
+    "post": null,
+    "news": null
+  },
+  "documents": [
+    {
+      "t": 1792393200,
+      "kind": "news",
+      "title": "Pound To Australian Dollar Week-Ahead Forecast: China GDP May Offer Aussie Relief - Exchange Rates UK",
+      "url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxOMHhwTVlwTDU3VG9zZGkwN0NqV0d2a01NZzluaG1OZTZrbWVwcWQtZDVPTHA0R1k3bU1HaE92R2RUZUlkOFBkaUdxY2pCUTE5ZjNOSDF5b2hibEg1SVlmaTZ3THhpLUJpYXdvbXAzUlNUU3VCb3E0VEZBZ2xqbnExREhZeHBFeWQxd2kyQnhkYWhrU0Fld3hZdGdEQmQ4anpEMFlqOGJNdzRUdEd3UnZmUEJOWV8xUUF2Q3U3d2NWSFg0M1JLY0c0Y21ONUVwcUQ5UFY3MnlQOA?oc=5",
+      "source": "Exchange Rates UK",
+      "text": "Pound To Australian Dollar Week-Ahead Forecast: China GDP May Offer Aussie Relief Exchange Rates UK",
+      "reviewed": false,
+      "direct": false,
+      "quote": null,
+      "candidate": false,
+      "percentages": [],
+      "relation": "unknown",
+      "origin": "",
+      "key": "news.google.com/rss/articles/CBMi1wFBVV95cUxOMHhwTVlwTDU3VG9zZGkwN0NqV0d2a01NZzluaG1OZTZrbWVwcWQtZDVPTHA0R1k3bU1HaE92R2RUZUlkOFBkaUdxY2pCUTE5ZjNOSDF5b2hibEg1SVlmaTZ3THhpLUJpYXdvbXAzUlNUU3VCb3E0VEZBZ2xqbnExREhZeHBFeWQxd2kyQnhkYWhrU0Fld3hZdGdEQmQ4anpEMFlqOGJNdzRUdEd3UnZmUEJOWV8xUUF2Q3U3d2NWSFg0M1JLY0c0Y21ONUVwcUQ5UFY3MnlQOA?oc=5",
+      "minute": false,
+      "links": [],
+      "match": "near",
+      "id": 0,
+      "end": 1792393200,
+      "parents": [],
+      "unresolved": 0,
+      "ambiguous_time": 0,
+      "roots": [],
+      "possible": [],
+      "relay_hint": false,
+      "indirect": false,
+      "similar": null,
+      "before": {
+        "n": 0,
+        "buy": 0.0,
+        "sell": 0.0,
+        "buyers": 0,
+        "fresh": 0,
+        "vwap": null,
+        "leaders": []
+      },
+      "after": {
+        "n": 0,
+        "buy": 0.0,
+        "sell": 0.0,
+        "buyers": 0,
+        "fresh": 0,
+        "vwap": null,
+        "leaders": []
+      },
+      "ties": 0,
+      "bounded": false,
+      "delta": null,
+      "ratio": null,
+      "large": null,
+      "review": {
+        "claim": "Pound To Australian Dollar Week-Ahead Forecast: China GDP May Offer Aussie Relief Exchange Rates UK",
+        "quotes": [],
+        "flags": [
+          "近似命中：只差一个主题词，先确认是否同一话题"
+        ],
+        "tier": "UNKNOWN",
+        "similar": null,
+        "ancestors": []
+      }
+    },
+    {
+      "t": 1792393200,
+      "kind": "news",
+      "title": "China GDP Per Capita 2026: Current & Historical Data - FourWeekMBA",
+      "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE9Td2xHT1NzcmJtR2RPUGZYX08xaklCakw0QmJRTThUdElIMmJOQmEzNVZhVV80aG8xbE5rRDJtTHBNTE92V3IyYk1KWjBqanp1MGMzMEFfaTY?oc=5",
+      "source": "FourWeekMBA",
+      "text": "China GDP Per Capita 2026: Current & Historical Data FourWeekMBA",
+      "reviewed": false,
+      "direct": false,
+      "quote": null,
+      "candidate": false,
+      "percentages": [],
+      "relation": "unknown",
+      "origin": "",
+      "key": "news.google.com/rss/articles/CBMiWEFVX3lxTE9Td2xHT1NzcmJtR2RPUGZYX08xaklCakw0QmJRTThUdElIMmJOQmEzNVZhVV80aG8xbE5rRDJtTHBNTE92V3IyYk1KWjBqanp1MGMzMEFfaTY?oc=5",
+      "minute": false,
+      "links": [],
+      "match": "near",
+      "id": 1,
+      "end": 1792393200,
+      "parents": [],
+      "unresolved": 0,
+      "ambiguous_time": 0,
+      "roots": [],
+      "possible": [],
+      "relay_hint": false,
+      "indirect": false,
+      "similar": null,
+      "before": {
+        "n": 0,
+        "buy": 0.0,
+        "sell": 0.0,
+        "buyers": 0,
+        "fresh": 0,
+        "vwap": null,
+        "leaders": []
+      },
+      "after": {
+        "n": 0,
+        "buy": 0.0,
+        "sell": 0.0,
+        "buyers": 0,
+        "fresh": 0,
+        "vwap": null,
+        "leaders": []
+      },
+      "ties": 0,
+      "bounded": false,
+      "delta": null,
+      "ratio": null,
+      "large": null,
+      "review": {
+        "claim": "China GDP Per Capita 2026: Current & Historical Data FourWeekMBA",
+        "quotes": [],
+        "flags": [
+          "近似命中：只差一个主题词，先确认是否同一话题"
+        ],
+        "tier": "UNKNOWN",
+        "similar": null,
+        "ancestors": []
+      }
+    },
+    {
+      "t": 1792393200,
+      "kind": "news",
+      "title": "中国三季度GDP按年增4.5% 高于预期 - 国际 - 即时国际 - Sin Chew",
+      "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTFAyY1ZTM3lDRlRCeE9LRnpaOTV2WUdqS2FYeV9ENFk0aFp4ckdVZFN5YWk2NXVRVGJBemNWTDhLOEpVLUljS3JORllIRjY2NXlfM0YwOGNoaWtORXp1ZlNVSS1OVlM4ZFJlM2hCSEIwWQ?oc=5",
+      "source": "Sin Chew",
+      "text": "中国三季度GDP按年增4.5% 高于预期 - 国际 - 即时国际 Sin Chew",
+      "reviewed": false,
+      "direct": false,
+      "quote": null,
+      "candidate": false,
+      "percentages": [
+        4.5,
+        4.5
+      ],
+      "relation": "unknown",
+      "origin": "",
+      "key": "news.google.com/rss/articles/CBMib0FVX3lxTFAyY1ZTM3lDRlRCeE9LRnpaOTV2WUdqS2FYeV9ENFk0aFp4ckdVZFN5YWk2NXVRVGJBemNWTDhLOEpVLUljS3JORllIRjY2NXlfM0YwOGNoaWtORXp1ZlNVSS1OVlM4ZFJlM2hCSEIwWQ?oc=5",
+      "minute": false,
+      "links": [],
+      "match": "near",
+      "id": 2,
+      "end": 1792393200,
+      "parents": [],
+      "unresolved": 0,
+      "ambiguous_time": 0,
+      "roots": [],
+      "possible": [],
+      "relay_hint": false,
+      "indirect": false,
+      "similar": null,
+      "before": {
+        "n": 0,
+        "buy": 0.0,
+        "sell": 0.0,
+        "buyers": 0,
+        "fresh": 0,
+        "vwap": null,
+        "leaders": []
+      },
+      "after": {
+        "n": 0,
+        "buy": 0.0,
+        "sell": 0.0,
+        "buyers": 0,
+        "fresh": 0,
+        "vwap": null,
+        "leaders": []
+      },
+      "ties": 0,
+      "bounded": false,
+      "delta": null,
+      "ratio": null,
+      "large": null,
+      "review": {
+        "claim": "中国三季度GDP按年增4.5% 高于预期 - 国际 - 即时国际 Sin Chew",
+        "quotes": [],
+        "flags": [
+          "近似命中：只差一个主题词，先确认是否同一话题"
+        ],
+        "tier": "UNKNOWN",
+        "similar": null,
+        "ancestors": []
+      }
+    },
+    {
+      "t": 1792393200,
+      "kind": "news",
+      "title": "前三季度GDP同比增长4.6%，在三大特点中读懂中国经济 - 京报网",
+      "url": "https://news.google.com/rss/articles/CBMickFVX3lxTFBNRFpfWG9GaFc2bUVpa3o2YUVWazRBeUptYlhXbGs3TW1NLUxTM3AtRHhhR0FJLW4zOHRrZTJzNTRPNHIyMHA2XzFaX3NKQnBnQXRTZ3VnUWxnVVNJY0NrTlU4N0EtRWtmdGtibkx5RngxZw?oc=5",
+      "source": "京报网",
+      "text": "前三季度GDP同比增长4.6%，在三大特点中读懂中国经济 京报网",
+      "reviewed": false,
+      "direct": false,
+      "quote": null,
+      "candidate": false,
+      "percentages": [
+        4.6,
+        4.6
+      ],
+      "relation": "unknown",
+      "origin": "",
+      "key": "news.google.com/rss/articles/CBMickFVX3lxTFBNRFpfWG9GaFc2bUVpa3o2YUVWazRBeUptYlhXbGs3TW1NLUxTM3AtRHhhR0FJLW4zOHRrZTJzNTRPNHIyMHA2XzFaX3NKQnBnQXRTZ3VnUWxnVVNJY0NrTlU4N0EtRWtmdGtibkx5RngxZw?oc=5",
+      "minute": false,
+      "links": [],
+      "match": "near",
+      "id": 3,
+      "end": 1792393200,
+      "parents": [],
+      "unresolved": 0,
+      "ambiguous_time": 0,
+      "roots": [],
+      "possible": [],
+      "relay_hint": false,
+      "indirect": false,
+      "similar": null,
+      "before": {
+        "n": 0,
+        "buy": 0.0,
+        "sell": 0.0,
+        "buyers": 0,
+        "fresh": 0,
+        "vwap": null,
+        "leaders": []
+      },
+      "after": {
+        "n": 0,
+        "buy": 0.0,
+        "sell": 0.0,
+        "buyers": 0,
+        "fresh": 0,
+        "vwap": null,
+        "leaders": []
+      },
+      "ties": 0,
+      "bounded": false,
+      "delta": null,
+      "ratio": null,
+      "large": null,
+      "review": {
+        "claim": "前三季度GDP同比增长4.6%，在三大特点中读懂中国经济 京报网",
+        "quotes": [],
+        "flags": [
+          "近似命中：只差一个主题词，先确认是否同一话题"
+        ],
+        "tier": "UNKNOWN",
+        "similar": null,
+        "ancestors": []
+      }
+    },
+    {
+      "t": 1792393200,
+      "kind": "news",
+      "title": "China records 4.6% GDP growth in first three quarters of 2026 - China Daily",
+      "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE9LMTF2SVVVNWlpYkJUeml1Wm5GMlhidkRXYlpqTUdLZElJMFZ3UDJrU04xRmhKZjRIejYzdjdldmRQd1dONnRsY2dJaVIwTV9pc2RfdmdmR2I2TjVxd3hnLWVzMW1GdEg3RzF6alhNaThuX2VpY1JTRW1tR3VwQQ?oc=5",
+      "source": "China Daily",
+      "text": "China records 4.6% GDP growth in first three quarters of 2026 China Daily",
+      "reviewed": false,
+      "direct": false,
+      "quote": null,
+      "candidate": false,
+      "percentages": [
+        4.6,
+        4.6
+      ],
+      "relation": "unknown",
+      "origin": "",
+      "key": "news.google.com/rss/articles/CBMifkFVX3lxTE9LMTF2SVVVNWlpYkJUeml1Wm5GMlhidkRXYlpqTUdLZElJMFZ3UDJrU04xRmhKZjRIejYzdjdldmRQd1dONnRsY2dJaVIwTV9pc2RfdmdmR2I2TjVxd3hnLWVzMW1GdEg3RzF6alhNaThuX2VpY1JTRW1tR3VwQQ?oc=5",
+      "minute": false,
+      "links": [],
+      "match": "near",
+      "id": 4,
+      "end": 1792393200,
+      "parents": [],
+      "unresolved": 0,
+      "ambiguous_time": 0,
+      "roots": [],
+      "possible": [],
+      "relay_hint": false,
+      "indirect": false,
+      "similar": null,
+      "before": {
+        "n": 0,
+        "buy": 0.0,
+        "sell": 0.0,
+        "buyers": 0,
+        "fresh": 0,
+        "vwap": null,
+        "leaders": []
+      },
+      "after": {
+        "n": 0,
+        "buy": 0.0,
+        "sell": 0.0,
+        "buyers": 0,
+        "fresh": 0,
+        "vwap": null,
+        "leaders": []
+      },
+      "ties": 0,
+      "bounded": false,
+      "delta": null,
+      "ratio": null,
+      "large": null,
+      "review": {
+        "claim": "China records 4.6% GDP growth in first three quarters of 2026 China Daily",
+        "quotes": [],
+        "flags": [
+          "近似命中：只差一个主题词，先确认是否同一话题"
+        ],
+        "tier": "UNKNOWN",
+        "similar": null,
+        "ancestors": []
+      }
+    },
+    {
+      "t": 1792394340,
+      "kind": "news",
+      "title": "下周重磅日程：中国GDP、金融街论坛与APEC财长会、英伟达GTC、特斯拉Meta与宁德时代财报 - 新浪网",
+      "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE5lampCRkRNTlB0S3Z6dWxpSUxCbjVDaUlxV0NFbkF0SEphaU9IcXRyT0x6UWdGMXNDVTZLanNMaHNLbnBXVGs1TmJRN0FRTmRoS2tNS1ZaSFBFQ2JFaHIwSzBIUG1Ma3Vvc0Fxb1Z0OWpaQQ?oc=5",
+      "source": "新浪网",
+      "text": "下周重磅日程：中国GDP、金融街论坛与APEC财长会、英伟达GTC、特斯拉Meta与宁德时代财报 新浪网",
+      "reviewed": false,
+      "direct": false,
+      "quote": null,
+      "candidate": false,
+      "percentages": [],
+      "relation": "unknown",
+      "origin": "",
+      "key": "news.google.com/rss/articles/CBMickFVX3lxTE5lampCRkRNTlB0S3Z6dWxpSUxCbjVDaUlxV0NFbkF0SEphaU9IcXRyT0x6UWdGMXNDVTZLanNMaHNLbnBXVGs1TmJRN0FRTmRoS2tNS1ZaSFBFQ2JFaHIwSzBIUG1Ma3Vvc0Fxb1Z0OWpaQQ?oc=5",
+      "minute": false,
+      "links": [],
+      "match": "near",
+      "id": 5,
+      "end": 1792394340,
+      "parents": [],
+      "unresolved": 0,
+      "ambiguous_time": 0,
+      "roots": [],
+      "possible": [],
+      "relay_hint": false,
+      "indirect": false,
+      "similar": null,
+      "before": {
+        "n": 0,
+        "buy": 0.0,
+        "sell": 0.0,
+        "buyers": 0,
+        "fresh": 0,
+        "vwap": null,
+        "leaders": []
+      },
+      "after": {
+        "n": 0,
+        "buy": 0.0,
+        "sell": 0.0,
+        "buyers": 0,
+        "fresh": 0,
+        "vwap": null,
+        "leaders": []
+      },
+      "ties": 0,
+      "bounded": false,
+      "delta": null,
+      "ratio": null,
+      "large": null,
+      "review": {
+        "claim": "下周重磅日程：中国GDP、金融街论坛与APEC财长会、英伟达GTC、特斯拉Meta与宁德时代财报 新浪网",
+        "quotes": [],
+        "flags": [
+          "近似命中：只差一个主题词，先确认是否同一话题"
+        ],
+        "tier": "UNKNOWN",
+        "similar": null,
+        "ancestors": []
+      }
+    },
+    {
+      "t": 1792459800,
+      "kind": "news",
+      "title": "2026年三季度国内生产总值初步核算结果",
+      "url": "https://www.stats.gov.cn/sj/zxfb/202610/t20261020_1965658.html",
+      "source": "国家统计局·数据发布",
+      "text": "根据有关基础资料和国内生产总值（GDP）核算方法，经初步核算，我国2026年三季度GDP核算结果如下。 表1 2026年三季度GDP初步核算数据 绝对额（亿元）比上年同期增长（%）三季度前三季度三季度前三季度GDP37536710710714.54.6第一产业27472589943.63.7第二产业1333493838223.43.8第三产业2145466282555.25.2 ...",
+      "reviewed": false,
+      "direct": false,
+      "quote": null,
+      "candidate": false,
+      "percentages": [],
+      "relation": "unknown",
+      "origin": "",
+      "key": "stats.gov.cn/sj/zxfb/202610/t20261020_1965658.html",
+      "minute": false,
+      "links": [],
+      "match": "near",
+      "id": 6,
+      "end": 1792459800,
+      "parents": [],
+      "unresolved": 0,
+      "ambiguous_time": 0,
+      "roots": [],
+      "possible": [],
+      "relay_hint": false,
+      "indirect": false,
+      "similar": null,
+      "before": {
+        "n": 0,
+        "buy": 0.0,
+        "sell": 0.0,
+        "buyers": 0,
+        "fresh": 0,
+        "vwap": null,
+        "leaders": []
+      },
+      "after": {
+        "n": 0,
+        "buy": 0.0,
+        "sell": 0.0,
+        "buyers": 0,
+        "fresh": 0,
+        "vwap": null,
+        "leaders": []
+      },
+      "ties": 0,
+      "bounded": false,
+      "delta": null,
+      "ratio": null,
+      "large": null,
+      "review": {
+        "claim": "根据有关基础资料和国内生产总值（GDP）核算方法，经初步核算，我国2026年三季度GDP核算结果如下。",
+        "quotes": [],
+        "flags": [
+          "近似命中：只差一个主题词，先确认是否同一话题",
+          "检查是否为原始文件"
+        ],
+        "tier": "T1",
+        "similar": null,
+        "ancestors": []
+      }
+    },
+    {
+      "t": 1792479600,
+      "kind": "news",
+      "title": "2026年中国人均GDP预计为1.55至1.58万美元，按美元算增速超过11% - Sohu",
+      "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE10ZHZOYVFLdEZuaXd1WjN3R3NtS25Femx5TWtESXhxN3FKQnA4OUh4OUlNZjBvU2N5cFlWdWdCR0FCZlZ6VWFSc0prU25HVmxyMDFr?oc=5",
+      "source": "Sohu",
+      "text": "2026年中国人均GDP预计为1.55至1.58万美元，按美元算增速超过11% Sohu",
+      "reviewed": false,
+      "direct": false,
+      "quote": null,
+      "candidate": false,
+      "percentages": [
+        11.0,
+        11.0
+      ],
+      "relation": "unknown",
+      "origin": "",
+      "key": "news.google.com/rss/articles/CBMiU0FVX3lxTE10ZHZOYVFLdEZuaXd1WjN3R3NtS25Femx5TWtESXhxN3FKQnA4OUh4OUlNZjBvU2N5cFlWdWdCR0FCZlZ6VWFSc0prU25HVmxyMDFr?oc=5",
+      "minute": false,
+      "links": [],
+      "match": "near",
+      "id": 7,
+      "end": 1792479600,
+      "parents": [],
+      "unresolved": 0,
+      "ambiguous_time": 0,
+      "roots": [],
+      "possible": [],
+      "relay_hint": false,
+      "indirect": false,
+      "similar": null,
+      "before": {
+        "n": 3,
+        "buy": 6.5,
+        "sell": 2.7,
+        "buyers": 2,
+        "fresh": 2,
+        "vwap": 32.4504,
+        "leaders": [
+          {
+            "wallet": "0xffb7d24e5521e56ec4aa221927c7b78b3099d3c0",
+            "amount": 3.5
+          },
+          {
+            "wallet": "0xad5353afe30c2da57709e2704ef3ccdcf67eef24",
+            "amount": 3.0
+          }
+        ]
+      },
+      "after": {
+        "n": 1,
+        "buy": 0.99,
+        "sell": 0.0,
+        "buyers": 1,
+        "fresh": 0,
+        "vwap": 29.0,
+        "leaders": [
+          {
+            "wallet": "0xad5353afe30c2da57709e2704ef3ccdcf67eef24",
+            "amount": 0.99
+          }
+        ]
+      },
+      "ties": 0,
+      "bounded": false,
+      "delta": -3.45,
+      "ratio": 0.152,
+      "large": null,
+      "review": {
+        "claim": "2026年中国人均GDP预计为1.55至1.58万美元，按美元算增速超过11% Sohu",
+        "quotes": [],
+        "flags": [
+          "近似命中：只差一个主题词，先确认是否同一话题"
+        ],
+        "tier": "UNKNOWN",
+        "similar": null,
+        "ancestors": []
+      }
+    },
+    {
+      "t": 1792479600,
+      "kind": "news",
+      "title": "前三季度GDP增长4.6% 四季度经济有望延续改善 - 21财经",
+      "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxPUUZRVUF1czZQSGdNZ2E4ZkZBb2JKdnZwajNDUjFOT3hwVW5SRHV5R0FTTVBEd3pqbFBidTRwRDlPaUw4Mnk1YW84b2VFRFNzelhsc3FaT29lV3VnVzJQOWxLUFo0dXVXenIwUlNkdl9fWFVEMGZEN0JyMkdib3FRaUc1VHF3dw?oc=5",
+      "source": "21财经",
+      "text": "前三季度GDP增长4.6% 四季度经济有望延续改善 21财经",
+      "reviewed": false,
+      "direct": false,
+      "quote": null,
+      "candidate": false,
+      "percentages": [
+        4.6,
+        4.6
+      ],
+      "relation": "unknown",
+      "origin": "",
+      "key": "news.google.com/rss/articles/CBMihgFBVV95cUxPUUZRVUF1czZQSGdNZ2E4ZkZBb2JKdnZwajNDUjFOT3hwVW5SRHV5R0FTTVBEd3pqbFBidTRwRDlPaUw4Mnk1YW84b2VFRFNzelhsc3FaT29lV3VnVzJQOWxLUFo0dXVXenIwUlNkdl9fWFVEMGZEN0JyMkdib3FRaUc1VHF3dw?oc=5",
+      "minute": false,
+      "links": [],
+      "id": 8,
+      "end": 1792479600,
+      "parents": [],
+      "unresolved": 0,
+      "ambiguous_time": 0,
+      "roots": [],
+      "possible": [],
+      "relay_hint": false,
+      "indirect": false,
+      "similar": null,
+      "before": {
+        "n": 3,
+        "buy": 6.5,
+        "sell": 2.7,
+        "buyers": 2,
+        "fresh": 2,
+        "vwap": 32.4504,
+        "leaders": [
+          {
+            "wallet": "0xffb7d24e5521e56ec4aa221927c7b78b3099d3c0",
+            "amount": 3.5
+          },
+          {
+            "wallet": "0xad5353afe30c2da57709e2704ef3ccdcf67eef24",
+            "amount": 3.0
+          }
+        ]
+      },
+      "after": {
+        "n": 1,
+        "buy": 0.99,
+        "sell": 0.0,
+        "buyers": 1,
+        "fresh": 0,
+        "vwap": 29.0,
+        "leaders": [
+          {
+            "wallet": "0xad5353afe30c2da57709e2704ef3ccdcf67eef24",
+            "amount": 0.99
+          }
+        ]
+      },
+      "ties": 0,
+      "bounded": false,
+      "delta": -3.45,
+      "ratio": 0.152,
+      "large": null,
+      "review": {
+        "claim": "前三季度GDP增长4.6% 四季度经济有望延续改善 21财经",
+        "quotes": [],
+        "flags": [],
+        "tier": "UNKNOWN",
+        "similar": null,
+        "ancestors": []
+      }
+    },
+    {
+      "t": 1792479600,
+      "kind": "news",
+      "title": "中国第三季度GDP增长4.5%，9月数据显现小幅改善 - 新闻和统计 - IndexBox",
+      "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQVzZaZkdfTS1razk0Vl9oTGVKWjlKaTVPTHVFWDM3NTB4U0hjNjEwUGZmazdSckd3b3RoWkZpSVZfUVMwbHJfWW5YeWhURnBwOXJXN0ZSeU5OSDhtUFpFTGZvNDVHR3lwSS1EZV94SWZvWHhDd0FKbGFLeTNFTzRHZ1dVMVgtVEM0b3pZM1FPWkQyYUZZM3lzaDlEQ28xQ2Z5RWljR19vUU4?oc=5",
+      "source": "IndexBox",
+      "text": "中国第三季度GDP增长4.5%，9月数据显现小幅改善 - 新闻和统计 IndexBox",
+      "reviewed": false,
+      "direct": false,
+      "quote": null,
+      "candidate": false,
+      "percentages": [
+        4.5,
+        4.5
+      ],
+      "relation": "unknown",
+      "origin": "",
+      "key": "news.google.com/rss/articles/CBMiqAFBVV95cUxQVzZaZkdfTS1razk0Vl9oTGVKWjlKaTVPTHVFWDM3NTB4U0hjNjEwUGZmazdSckd3b3RoWkZpSVZfUVMwbHJfWW5YeWhURnBwOXJXN0ZSeU5OSDhtUFpFTGZvNDVHR3lwSS1EZV94SWZvWHhDd0FKbGFLeTNFTzRHZ1dVMVgtVEM0b3pZM1FPWkQyYUZZM3lzaDlEQ28xQ2Z5RWljR19vUU4?oc=5",
+      "minute": false,
+      "links": [],
+      "match": "near",
+      "id": 9,
+      "end": 1792479600,
+      "parents": [],
+      "unresolved": 0,
+      "ambiguous_time": 0,
+      "roots": [],
+      "possible": [],
+      "relay_hint": false,
+      "indirect": false,
+      "similar": null,
+      "before": {
+        "n": 3,
+        "buy": 6.5,
+        "sell": 2.7,
+        "buyers": 2,
+        "fresh": 2,
+        "vwap": 32.4504,
+        "leaders": [
+          {
+            "wallet": "0xffb7d24e5521e56ec4aa221927c7b78b3099d3c0",
+            "amount": 3.5
+          },
+          {
+            "wallet": "0xad5353afe30c2da57709e2704ef3ccdcf67eef24",
+            "amount": 3.0
+          }
+        ]
+      },
+      "after": {
+        "n": 1,
+        "buy": 0.99,
+        "sell": 0.0,
+        "buyers": 1,
+        "fresh": 0,
+        "vwap": 29.0,
+        "leaders": [
+          {
+            "wallet": "0xad5353afe30c2da57709e2704ef3ccdcf67eef24",
+            "amount": 0.99
+          }
+        ]
+      },
+      "ties": 0,
+      "bounded": false,
+      "delta": -3.45,
+      "ratio": 0.152,
+      "large": null,
+      "review": {
+        "claim": "中国第三季度GDP增长4.5%，9月数据显现小幅改善 - 新闻和统计 IndexBox",
+        "quotes": [],
+        "flags": [
+          "近似命中：只差一个主题词，先确认是否同一话题"
+        ],
+        "tier": "UNKNOWN",
+        "similar": null,
+        "ancestors": []
+      }
+    },
+    {
+      "t": 1792566000,
+      "kind": "news",
+      "title": "2026年中国人均GDP预计为1.55至1.58万美元，按美元算增速超过11% - QQ News",
+      "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFBLMGVKMjl4d3BjWkhWRnVWdEpvaEI0bkhEVmdkM091bDIwVE1tZUstcWlBbThjTFBsa19QcndxUWNIalJKVnB1N0RELVk3dlJsZTRLVG9R?oc=5",
+      "source": "QQ News",
+      "text": "2026年中国人均GDP预计为1.55至1.58万美元，按美元算增速超过11% QQ News",
+      "reviewed": false,
+      "direct": false,
+      "quote": null,
+      "candidate": false,
+      "percentages": [
+        11.0,
+        11.0
+      ],
+      "relation": "unknown",
+      "origin": "",
+      "key": "news.google.com/rss/articles/CBMiVkFVX3lxTFBLMGVKMjl4d3BjWkhWRnVWdEpvaEI0bkhEVmdkM091bDIwVE1tZUstcWlBbThjTFBsa19QcndxUWNIalJKVnB1N0RELVk3dlJsZTRLVG9R?oc=5",
+      "minute": false,
+      "links": [],
+      "match": "near",
+      "id": 10,
+      "end": 1792566000,
+      "parents": [],
+      "unresolved": 0,
+      "ambiguous_time": 0,
+      "roots": [],
+      "possible": [],
+      "relay_hint": false,
+      "indirect": false,
+      "similar": null,
+      "before": {
+        "n": 0,
+        "buy": 0.0,
+        "sell": 0.0,
+        "buyers": 0,
+        "fresh": 0,
+        "vwap": null,
+        "leaders": []
+      },
+      "after": {
+        "n": 1,
+        "buy": 5.07,
+        "sell": 0.0,
+        "buyers": 1,
+        "fresh": 1,
+        "vwap": 39.0,
+        "leaders": [
+          {
+            "wallet": "0xcf070b9ed273abd6185a4253713ce8e64c0ec770",
+            "amount": 5.07
+          }
+        ]
+      },
+      "ties": 0,
+      "bounded": false,
+      "delta": null,
+      "ratio": null,
+      "large": null,
+      "review": {
+        "claim": "2026年中国人均GDP预计为1.55至1.58万美元，按美元算增速超过11% QQ News",
+        "quotes": [],
+        "flags": [
+          "近似命中：只差一个主题词，先确认是否同一话题"
+        ],
+        "tier": "UNKNOWN",
+        "similar": null,
+        "ancestors": []
+      }
+    },
+    {
+      "t": 1792566000,
+      "kind": "news",
+      "title": "China Q3 2026 GDP: Industry, Trade, and Business Implications - China Briefing",
+      "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE5yU29tWmpJQkF1bmhGcVBLWjI0NkkzRGkta0lncm5CaUxYQ3FCX0ItbUdVeGVvNkpOSFBfd1Z5SU1ndUhpbUZFRG41YXZoRVNLcGZoa2UzTnJBLWx5SEJ5SEYxODA?oc=5",
+      "source": "China Briefing",
+      "text": "China Q3 2026 GDP: Industry, Trade, and Business Implications China Briefing",
+      "reviewed": false,
+      "direct": false,
+      "quote": null,
+      "candidate": false,
+      "percentages": [],
+      "relation": "unknown",
+      "origin": "",
+      "key": "news.google.com/rss/articles/CBMiZEFVX3lxTE5yU29tWmpJQkF1bmhGcVBLWjI0NkkzRGkta0lncm5CaUxYQ3FCX0ItbUdVeGVvNkpOSFBfd1Z5SU1ndUhpbUZFRG41YXZoRVNLcGZoa2UzTnJBLWx5SEJ5SEYxODA?oc=5",
+      "minute": false,
+      "links": [],
+      "match": "near",
+      "id": 11,
+      "end": 1792566000,
+      "parents": [],
+      "unresolved": 0,
+      "ambiguous_time": 0,
+      "roots": [],
+      "possible": [],
+      "relay_hint": false,
+      "indirect": false,
+      "similar": null,
+      "before": {
+        "n": 0,
+        "buy": 0.0,
+        "sell": 0.0,
+        "buyers": 0,
+        "fresh": 0,
+        "vwap": null,
+        "leaders": []
+      },
+      "after": {
+        "n": 1,
+        "buy": 5.07,
+        "sell": 0.0,
+        "buyers": 1,
+        "fresh": 1,
+        "vwap": 39.0,
+        "leaders": [
+          {
+            "wallet": "0xcf070b9ed273abd6185a4253713ce8e64c0ec770",
+            "amount": 5.07
+          }
+        ]
+      },
+      "ties": 0,
+      "bounded": false,
+      "delta": null,
+      "ratio": null,
+      "large": null,
+      "review": {
+        "claim": "China Q3 2026 GDP: Industry, Trade, and Business Implications China Briefing",
+        "quotes": [],
+        "flags": [
+          "近似命中：只差一个主题词，先确认是否同一话题"
+        ],
+        "tier": "UNKNOWN",
+        "similar": null,
+        "ancestors": []
+      }
+    },
+    {
+      "t": 1792566000,
+      "kind": "news",
+      "title": "中国A50指数——在中国GDP及9月经济数据公布后，再创52周新低 - Moomoo",
+      "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNUEE5Qzd2Mm1KR05hZnNGTS13TFVDVGtCYWMyOGpqZ0xGdkdKYWZwdGsyaTZjWFROSS1JT2ZRVVE4eXBtM3RQZUsyTUQ5LVhQaWdvRWdOUHdKeGFHRFkzZXh5UVZ3Y09DR2Z1dTZtX3piSUs1X2tqbzZ5M1V6SG5POERyNFRyQzRnRk1uTk5hSjdoZ3VVMnQzTWJ6a0paSGFHNi05dGNyTQ?oc=5",
+      "source": "Moomoo",
+      "text": "中国A50指数——在中国GDP及9月经济数据公布后，再创52周新低 Moomoo",
+      "reviewed": false,
+      "direct": false,
+      "quote": null,
+      "candidate": false,
+      "percentages": [],
+      "relation": "unknown",
+      "origin": "",
+      "key": "news.google.com/rss/articles/CBMipwFBVV95cUxNUEE5Qzd2Mm1KR05hZnNGTS13TFVDVGtCYWMyOGpqZ0xGdkdKYWZwdGsyaTZjWFROSS1JT2ZRVVE4eXBtM3RQZUsyTUQ5LVhQaWdvRWdOUHdKeGFHRFkzZXh5UVZ3Y09DR2Z1dTZtX3piSUs1X2tqbzZ5M1V6SG5POERyNFRyQzRnRk1uTk5hSjdoZ3VVMnQzTWJ6a0paSGFHNi05dGNyTQ?oc=5",
+      "minute": false,
+      "links": [],
+      "match": "near",
+      "id": 12,
+      "end": 1792566000,
+      "parents": [],
+      "unresolved": 0,
+      "ambiguous_time": 0,
+      "roots": [],
+      "possible": [],
+      "relay_hint": false,
+      "indirect": false,
+      "similar": null,
+      "before": {
+        "n": 0,
+        "buy": 0.0,
+        "sell": 0.0,
+        "buyers": 0,
+        "fresh": 0,
+        "vwap": null,
+        "leaders": []
+      },
+      "after": {
+        "n": 1,
+        "buy": 5.07,
+        "sell": 0.0,
+        "buyers": 1,
+        "fresh": 1,
+        "vwap": 39.0,
+        "leaders": [
+          {
+            "wallet": "0xcf070b9ed273abd6185a4253713ce8e64c0ec770",
+            "amount": 5.07
+          }
+        ]
+      },
+      "ties": 0,
+      "bounded": false,
+      "delta": null,
+      "ratio": null,
+      "large": null,
+      "review": {
+        "claim": "中国A50指数——在中国GDP及9月经济数据公布后，再创52周新低 Moomoo",
+        "quotes": [],
+        "flags": [
+          "近似命中：只差一个主题词，先确认是否同一话题"
+        ],
+        "tier": "UNKNOWN",
+        "similar": null,
+        "ancestors": []
+      }
+    },
+    {
+      "t": 1792652400,
+      "kind": "news",
+      "title": "2026年前三季度中国GDP同比增长4.6% - TV BRICS",
+      "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxNd18tQk9ORlNaX2Q3cU9JZ2ZQanNHeEVNZmd6NTlEWXpQT3RPZzk3LVpSc0tTV1FtZzVKS0hhaTc4ZHNXQS1hTll5RmctN1dfZGRVR3MxX0xySlFjZUJxeUhLQmNZd1F1dHRLVUhVUjF0QmwzdjV1aGpjLVZjUzNucVh3aGlUMlpQQ0Zn?oc=5",
+      "source": "TV BRICS",
+      "text": "2026年前三季度中国GDP同比增长4.6% TV BRICS",
+      "reviewed": false,
+      "direct": false,
+      "quote": null,
+      "candidate": false,
+      "percentages": [
+        4.6,
+        4.6
+      ],
+      "relation": "unknown",
+      "origin": "",
+      "key": "news.google.com/rss/articles/CBMiiwFBVV95cUxNd18tQk9ORlNaX2Q3cU9JZ2ZQanNHeEVNZmd6NTlEWXpQT3RPZzk3LVpSc0tTV1FtZzVKS0hhaTc4ZHNXQS1hTll5RmctN1dfZGRVR3MxX0xySlFjZUJxeUhLQmNZd1F1dHRLVUhVUjF0QmwzdjV1aGpjLVZjUzNucVh3aGlUMlpQQ0Zn?oc=5",
+      "minute": false,
+      "links": [],
+      "match": "near",
+      "id": 13,
+      "end": 1792652400,
+      "parents": [],
+      "unresolved": 0,
+      "ambiguous_time": 0,
+      "roots": [],
+      "possible": [],
+      "relay_hint": false,
+      "indirect": false,
+      "similar": null,
+      "before": {
+        "n": 0,
+        "buy": 0.0,
+        "sell": 0.0,
+        "buyers": 0,
+        "fresh": 0,
+        "vwap": null,
+        "leaders": []
+      },
+      "after": {
+        "n": 0,
+        "buy": 0.0,
+        "sell": 0.0,
+        "buyers": 0,
+        "fresh": 0,
+        "vwap": null,
+        "leaders": []
+      },
+      "ties": 0,
+      "bounded": false,
+      "delta": null,
+      "ratio": null,
+      "large": null,
+      "review": {
+        "claim": "2026年前三季度中国GDP同比增长4.6% TV BRICS",
+        "quotes": [],
+        "flags": [
+          "近似命中：只差一个主题词，先确认是否同一话题"
+        ],
+        "tier": "UNKNOWN",
+        "similar": null,
+        "ancestors": []
+      }
+    },
+    {
+      "t": 1792738800,
+      "kind": "news",
+      "title": "China's Shenzhen GDP tops 3 trillion yuan in first three quarters, up 6.0% year-on-year, well above national level - BigGo Finance",
+      "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE44enBSaVhWZ0NLT0hYakVsY3lXSnVkb1A0QmF2TjFvN1JPVVEwQlhNb0pJd0Z4bTRmRFlUTVJuamR5ZS1acEdOQzlSbkw2TjFFODFJdldPOHY4ekxiUFJpWDFlVXJYN0gzTWVfUmdRREwyZWJfT0E?oc=5",
+      "source": "BigGo Finance",
+      "text": "China's Shenzhen GDP tops 3 trillion yuan in first three quarters, up 6.0% year-on-year, well above national level BigGo Finance",
+      "reviewed": false,
+      "direct": false,
+      "quote": null,
+      "candidate": false,
+      "percentages": [
+        6.0,
+        6.0
+      ],
+      "relation": "unknown",
+      "origin": "",
+      "key": "news.google.com/rss/articles/CBMidkFVX3lxTE44enBSaVhWZ0NLT0hYakVsY3lXSnVkb1A0QmF2TjFvN1JPVVEwQlhNb0pJd0Z4bTRmRFlUTVJuamR5ZS1acEdOQzlSbkw2TjFFODFJdldPOHY4ekxiUFJpWDFlVXJYN0gzTWVfUmdRREwyZWJfT0E?oc=5",
+      "minute": false,
+      "links": [],
+      "match": "near",
+      "id": 14,
+      "end": 1792738800,
+      "parents": [],
+      "unresolved": 0,
+      "ambiguous_time": 0,
+      "roots": [],
+      "possible": [],
+      "relay_hint": false,
+      "indirect": false,
+      "similar": null,
+      "before": {
+        "n": 0,
+        "buy": 0.0,
+        "sell": 0.0,
+        "buyers": 0,
+        "fresh": 0,
+        "vwap": null,
+        "leaders": []
+      },
+      "after": {
+        "n": 0,
+        "buy": 0.0,
+        "sell": 0.0,
+        "buyers": 0,
+        "fresh": 0,
+        "vwap": null,
+        "leaders": []
+      },
+      "ties": 0,
+      "bounded": false,
+      "delta": null,
+      "ratio": null,
+      "large": null,
+      "review": {
+        "claim": "China's Shenzhen GDP tops 3 trillion yuan in first three quarters, up 6.0% year-on-year, well above national level BigGo Finance",
+        "quotes": [],
+        "flags": [
+          "近似命中：只差一个主题词，先确认是否同一话题"
+        ],
+        "tier": "UNKNOWN",
+        "similar": null,
+        "ancestors": []
+      }
+    },
+    {
+      "t": 1793084400,
+      "kind": "news",
+      "title": "2024年全国GDP十强城市最新排名 中国GDP十大城市榜单揭晓 - 36Kr",
+      "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE1CVEduY3dEdzlIcExOeHFRT1cxbktsN1FPVDd1UkR6bHFHdkdLWkVMaUZIVDBlX0toenFUb1p4RE1WSWJpRnRONGFibkJoNWdSb0lV?oc=5",
+      "source": "36Kr",
+      "text": "2024年全国GDP十强城市最新排名 中国GDP十大城市榜单揭晓 36Kr",
+      "reviewed": false,
+      "direct": false,
+      "quote": null,
+      "candidate": false,
+      "percentages": [],
+      "relation": "unknown",
+      "origin": "",
+      "key": "news.google.com/rss/articles/CBMiU0FVX3lxTE1CVEduY3dEdzlIcExOeHFRT1cxbktsN1FPVDd1UkR6bHFHdkdLWkVMaUZIVDBlX0toenFUb1p4RE1WSWJpRnRONGFibkJoNWdSb0lV?oc=5",
+      "minute": false,
+      "links": [],
+      "match": "near",
+      "id": 15,
+      "end": 1793084400,
+      "parents": [],
+      "unresolved": 0,
+      "ambiguous_time": 0,
+      "roots": [],
+      "possible": [],
+      "relay_hint": false,
+      "indirect": false,
+      "similar": null,
+      "before": {
+        "n": 0,
+        "buy": 0.0,
+        "sell": 0.0,
+        "buyers": 0,
+        "fresh": 0,
+        "vwap": null,
+        "leaders": []
+      },
+      "after": {
+        "n": 0,
+        "buy": 0.0,
+        "sell": 0.0,
+        "buyers": 0,
+        "fresh": 0,
+        "vwap": null,
+        "leaders": []
+      },
+      "ties": 0,
+      "bounded": false,
+      "delta": null,
+      "ratio": null,
+      "large": null,
+      "review": {
+        "claim": "2024年全国GDP十强城市最新排名 中国GDP十大城市榜单揭晓 36Kr",
+        "quotes": [],
+        "flags": [
+          "近似命中：只差一个主题词，先确认是否同一话题"
+        ],
+        "tier": "UNKNOWN",
+        "similar": null,
+        "ancestors": []
+      }
+    },
+    {
+      "t": 1793170800,
+      "kind": "news",
+      "title": "2026年中国前三季度GDP对比：一季度33万亿，第二36万亿，第三37.5万亿 - Sohu",
+      "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE9hM0FNNzRldlBTLTBoNlJ4S19Gd3BwbUNleV9HVHgzc3BKb21mTjhZZGFUSlBsZFhfWlhfdkdhYjA1ZDBSSFpoQjQ0NlE4ZFFnV1Vr?oc=5",
+      "source": "Sohu",
+      "text": "2026年中国前三季度GDP对比：一季度33万亿，第二36万亿，第三37.5万亿 Sohu",
+      "reviewed": false,
+      "direct": false,
+      "quote": null,
+      "candidate": false,
+      "percentages": [],
+      "relation": "unknown",
+      "origin": "",
+      "key": "news.google.com/rss/articles/CBMiU0FVX3lxTE9hM0FNNzRldlBTLTBoNlJ4S19Gd3BwbUNleV9HVHgzc3BKb21mTjhZZGFUSlBsZFhfWlhfdkdhYjA1ZDBSSFpoQjQ0NlE4ZFFnV1Vr?oc=5",
+      "minute": false,
+      "links": [],
+      "match": "near",
+      "id": 16,
+      "end": 1793170800,
+      "parents": [],
+      "unresolved": 0,
+      "ambiguous_time": 0,
+      "roots": [],
+      "possible": [],
+      "relay_hint": false,
+      "indirect": false,
+      "similar": null,
+      "before": {
+        "n": 1,
+        "buy": 14.4,
+        "sell": 0.0,
+        "buyers": 1,
+        "fresh": 0,
+        "vwap": 48.0,
+        "leaders": [
+          {
+            "wallet": "0xad5353afe30c2da57709e2704ef3ccdcf67eef24",
+            "amount": 14.4
+          }
+        ]
+      },
+      "after": {
+        "n": 0,
+        "buy": 0.0,
+        "sell": 0.0,
+        "buyers": 0,
+        "fresh": 0,
+        "vwap": null,
+        "leaders": []
+      },
+      "ties": 0,
+      "bounded": false,
+      "delta": null,
+      "ratio": 0.0,
+      "large": null,
+      "review": {
+        "claim": "2026年中国前三季度GDP对比：一季度33万亿，第二36万亿，第三37.5万亿 Sohu",
+        "quotes": [],
+        "flags": [
+          "近似命中：只差一个主题词，先确认是否同一话题"
+        ],
+        "tier": "UNKNOWN",
+        "similar": null,
+        "ancestors": []
+      }
+    },
+    {
+      "t": 1793343600,
+      "kind": "news",
+      "title": "前三季中国城市GDP排行！福州居第19位 - Sohu",
+      "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTFBKSG5oLU9QZWIzVU9IVDlxa2xlemRLajJWSGFCd2JtYVRtOHpxdkVpeWNDOEl6S3c4TVd0Q01EOUdnX0VIMmdxeFlYQVZxam1VLWc?oc=5",
+      "source": "Sohu",
+      "text": "前三季中国城市GDP排行！福州居第19位 Sohu",
+      "reviewed": false,
+      "direct": false,
+      "quote": null,
+      "candidate": false,
+      "percentages": [],
+      "relation": "unknown",
+      "origin": "",
+      "key": "news.google.com/rss/articles/CBMiUkFVX3lxTFBKSG5oLU9QZWIzVU9IVDlxa2xlemRLajJWSGFCd2JtYVRtOHpxdkVpeWNDOEl6S3c4TVd0Q01EOUdnX0VIMmdxeFlYQVZxam1VLWc?oc=5",
+      "minute": false,
+      "links": [],
+      "match": "near",
+      "id": 17,
+      "end": 1793343600,
+      "parents": [],
+      "unresolved": 0,
+      "ambiguous_time": 0,
+      "roots": [],
+      "possible": [],
+      "relay_hint": false,
+      "indirect": false,
+      "similar": null,
+      "before": {
+        "n": 1,
+        "buy": 1.0,
+        "sell": 0.0,
+        "buyers": 1,
+        "fresh": 1,
+        "vwap": 49.0,
+        "leaders": [
+          {
+            "wallet": "0xbdfe66fdbf23a29837e7eb813aad4e5340351992",
+            "amount": 1.0
+          }
+        ]
+      },
+      "after": {
+        "n": 0,
+        "buy": 0.0,
+        "sell": 0.0,
+        "buyers": 0,
+        "fresh": 0,
+        "vwap": null,
+        "leaders": []
+      },
+      "ties": 0,
+      "bounded": false,
+      "delta": null,
+      "ratio": 0.0,
+      "large": null,
+      "review": {
+        "claim": "前三季中国城市GDP排行！",
+        "quotes": [],
+        "flags": [
+          "近似命中：只差一个主题词，先确认是否同一话题"
+        ],
+        "tier": "UNKNOWN",
+        "similar": null,
+        "ancestors": []
+      }
+    },
+    {
+      "t": 1793516400,
+      "kind": "news",
+      "title": "前三季度我国物流运行稳中有进、质效双升 四季度市场预期向好 - Sohu",
+      "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE5KbWl4QzJIV1lzRlNtUDdQdEtaTFZnaGFzdktlZmgzWksybmtkOWQzSjZGM01NdjNwX0NDOXNOVERCajdWWE1kLTJWQmRlVjVmbUhDRmxR?oc=5",
+      "source": "Sohu",
+      "text": "前三季度我国物流运行稳中有进、质效双升 四季度市场预期向好 Sohu",
+      "reviewed": false,
+      "direct": false,
+      "quote": null,
+      "candidate": false,
+      "percentages": [],
+      "relation": "unknown",
+      "origin": "",
+      "key": "news.google.com/rss/articles/CBMiVkFVX3lxTE5KbWl4QzJIV1lzRlNtUDdQdEtaTFZnaGFzdktlZmgzWksybmtkOWQzSjZGM01NdjNwX0NDOXNOVERCajdWWE1kLTJWQmRlVjVmbUhDRmxR?oc=5",
+      "minute": false,
+      "links": [],
+      "match": "near",
+      "id": 18,
+      "end": 1793516400,
+      "parents": [],
+      "unresolved": 0,
+      "ambiguous_time": 0,
+      "roots": [],
+      "possible": [],
+      "relay_hint": false,
+      "indirect": false,
+      "similar": null,
+      "before": {
+        "n": 0,
+        "buy": 0.0,
+        "sell": 0.0,
+        "buyers": 0,
+        "fresh": 0,
+        "vwap": null,
+        "leaders": []
+      },
+      "after": {
+        "n": 0,
+        "buy": 0.0,
+        "sell": 0.0,
+        "buyers": 0,
+        "fresh": 0,
+        "vwap": null,
+        "leaders": []
+      },
+      "ties": 0,
+      "bounded": false,
+      "delta": null,
+      "ratio": null,
+      "large": null,
+      "review": {
+        "claim": "前三季度我国物流运行稳中有进、质效双升 四季度市场预期向好 Sohu",
+        "quotes": [],
+        "flags": [
+          "近似命中：只差一个主题词，先确认是否同一话题"
+        ],
+        "tier": "UNKNOWN",
+        "similar": null,
+        "ancestors": []
+      }
+    },
+    {
+      "t": 1793779200,
+      "kind": "news",
+      "title": "江苏十三市前三季度GDP出炉！ - 中国日报网 - China Daily",
+      "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE81eldjcWp3SWpkT0JrLU9JUWluWGlXR2h0c3BWVUtkbVpkb1llZ3dvVHdOWXBXYlVnUjBiekltXzF2b1J2RTJEZnY0Qms5cFc5TFRVekIxY0ZjVkhFb00xMGx1ZTJrQWJSU1hTY1hyNUlleFJVbFBWenc0bG0?oc=5",
+      "source": "China Daily",
+      "text": "江苏十三市前三季度GDP出炉！ - 中国日报网 China Daily",
+      "reviewed": false,
+      "direct": false,
+      "quote": null,
+      "candidate": false,
+      "percentages": [],
+      "relation": "unknown",
+      "origin": "",
+      "key": "news.google.com/rss/articles/CBMifEFVX3lxTE81eldjcWp3SWpkT0JrLU9JUWluWGlXR2h0c3BWVUtkbVpkb1llZ3dvVHdOWXBXYlVnUjBiekltXzF2b1J2RTJEZnY0Qms5cFc5TFRVekIxY0ZjVkhFb00xMGx1ZTJrQWJSU1hTY1hyNUlleFJVbFBWenc0bG0?oc=5",
+      "minute": false,
+      "links": [],
+      "match": "near",
+      "id": 19,
+      "end": 1793779200,
+      "parents": [],
+      "unresolved": 0,
+      "ambiguous_time": 0,
+      "roots": [],
+      "possible": [],
+      "relay_hint": false,
+      "indirect": false,
+      "similar": null,
+      "before": {
+        "n": 0,
+        "buy": 0.0,
+        "sell": 0.0,
+        "buyers": 0,
+        "fresh": 0,
+        "vwap": null,
+        "leaders": []
+      },
+      "after": {
+        "n": 0,
+        "buy": 0.0,
+        "sell": 0.0,
+        "buyers": 0,
+        "fresh": 0,
+        "vwap": null,
+        "leaders": []
+      },
+      "ties": 0,
+      "bounded": false,
+      "delta": null,
+      "ratio": null,
+      "large": null,
+      "review": {
+        "claim": "江苏十三市前三季度GDP出炉！",
+        "quotes": [],
+        "flags": [
+          "近似命中：只差一个主题词，先确认是否同一话题"
+        ],
+        "tier": "UNKNOWN",
+        "similar": null,
+        "ancestors": []
+      }
+    },
+    {
+      "t": 1794791580,
+      "kind": "news",
+      "title": "China economy misses expectations in weak start to fourth quarter",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b28015d51c24388b276d780ba1f0949&url=https%3a%2f%2fwww.msn.com%2fen-xl%2fnews%2fother%2fchina-economy-misses-expectations-in-weak-start-to-fourth-quarter%2far-AA2hwnlC&c=13884191380886850545&mkt=en-us",
+      "source": "Bing News · 英文",
+      "text": "October's data release provided little cheer ahead of key economic meeting, with retail sales and industrial production heading a roll-call of disappointments China's October retail sales and ...",
+      "reviewed": false,
+      "direct": false,
+      "quote": null,
+      "candidate": false,
+      "percentages": [],
+      "relation": "unknown",
+      "origin": "",
+      "key": "bing.com/news/apiclick.aspx?aid=&c=13884191380886850545&mkt=en-us&ref=FexRss&tid=6b28015d51c24388b276d780ba1f0949&url=https%3A%2F%2Fwww.msn.com%2Fen-xl%2Fnews%2Fother%2Fchina-economy-misses-expectations-in-weak-start-to-fourth-quarter%2Far-AA2hwnlC",
+      "minute": false,
+      "links": [],
+      "match": "near",
+      "id": 20,
+      "end": 1794791580,
+      "parents": [],
+      "unresolved": 0,
+      "ambiguous_time": 0,
+      "roots": [],
+      "possible": [],
+      "relay_hint": false,
+      "indirect": false,
+      "similar": null,
+      "before": {
+        "n": 2,
+        "buy": 21.2,
+        "sell": 0.0,
+        "buyers": 2,
+        "fresh": 1,
+        "vwap": 42.4,
+        "leaders": [
+          {
+            "wallet": "0xfe4689892521a3b7cdbb25d45c69512936646133",
+            "amount": 12.6
+          },
+          {
+            "wallet": "0x305d3004b37602d3d201cbf3ab455985ae64c253",
+            "amount": 8.6
+          }
+        ]
+      },
+      "after": {
+        "n": 0,
+        "buy": 0.0,
+        "sell": 0.0,
+        "buyers": 0,
+        "fresh": 0,
+        "vwap": null,
+        "leaders": []
+      },
+      "ties": 0,
+      "bounded": false,
+      "delta": null,
+      "ratio": 0.0,
+      "large": null,
+      "review": {
+        "claim": "October's data release provided little cheer ahead of key economic meeting, with retail sales and industrial production heading a roll-call of disappointments China's October retail sales and ...",
+        "quotes": [],
+        "flags": [
+          "近似命中：只差一个主题词，先确认是否同一话题"
+        ],
+        "tier": "UNKNOWN",
+        "similar": null,
+        "ancestors": []
+      }
+    },
+    {
+      "t": 1794816000,
+      "kind": "news",
+      "title": "China: Growth risks build in Q4 – Standard Chartered - FXStreet",
+      "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxObkhsV0JKaGxlai11MDJ5YWl1NmJqb0tERllIRGZ0VmVsU2cwSkZ6dl9XYlVGSTZoOWpUQnBIbHpvTU9aWU9TWUFkN2VNa2l6anJWaGFTU3BjT205UTZvUjJqNjhZN3VtdTFKSHV6RDMxb2JZeG9felFxTnhrU2xSa3haNkJzTnpEQ0JnODY2aThzYWVreFEw?oc=5",
+      "source": "FXStreet",
+      "text": "China: Growth risks build in Q4 – Standard Chartered FXStreet",
+      "reviewed": false,
+      "direct": false,
+      "quote": null,
+      "candidate": false,
+      "percentages": [],
+      "relation": "unknown",
+      "origin": "",
+      "key": "news.google.com/rss/articles/CBMilwFBVV95cUxObkhsV0JKaGxlai11MDJ5YWl1NmJqb0tERllIRGZ0VmVsU2cwSkZ6dl9XYlVGSTZoOWpUQnBIbHpvTU9aWU9TWUFkN2VNa2l6anJWaGFTU3BjT205UTZvUjJqNjhZN3VtdTFKSHV6RDMxb2JZeG9felFxTnhrU2xSa3haNkJzTnpEQ0JnODY2aThzYWVreFEw?oc=5",
+      "minute": false,
+      "links": [],
+      "match": "near",
+      "id": 21,
+      "end": 1794816000,
+      "parents": [],
+      "unresolved": 0,
+      "ambiguous_time": 0,
+      "roots": [],
+      "possible": [],
+      "relay_hint": false,
+      "indirect": false,
+      "similar": null,
+      "before": {
+        "n": 0,
+        "buy": 0.0,
+        "sell": 0.0,
+        "buyers": 0,
+        "fresh": 0,
+        "vwap": null,
+        "leaders": []
+      },
+      "after": {
+        "n": 0,
+        "buy": 0.0,
+        "sell": 0.0,
+        "buyers": 0,
+        "fresh": 0,
+        "vwap": null,
+        "leaders": []
+      },
+      "ties": 0,
+      "bounded": false,
+      "delta": null,
+      "ratio": null,
+      "large": null,
+      "review": {
+        "claim": "China: Growth risks build in Q4 – Standard Chartered FXStreet",
+        "quotes": [],
+        "flags": [
+          "近似命中：只差一个主题词，先确认是否同一话题"
+        ],
+        "tier": "T2",
+        "similar": null,
+        "ancestors": []
+      }
+    },
+    {
+      "t": 1794816000,
+      "kind": "news",
+      "title": "China: Q4 growth faces mounting risks – Standard Chartered - www.tmgm.com",
+      "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPcG9DU0NEWHFLOWYzWmF1T1o1TEdNc1U3NFVHY0hvU191cXRzQXJxRS1McXZnUkdiajVIMlptM3RpV0hLZVVOV3B4ZVVoYlh5V2JzZ0VVWW01WkxSLTVTOGxTT1pOaHpHMGoyVVZJRDdpVlJBNWZoVjNBUHl2c0pnVnJRd0lLa2FxNnd5VEpvS01WQXh6Z3BvVGUzcXlQUnV0QkljRVFORlI4amd2U3hWQ2lWWGM0THVQdHc?oc=5",
+      "source": "www.tmgm.com",
+      "text": "China: Q4 growth faces mounting risks – Standard Chartered www.tmgm.com",
+      "reviewed": false,
+      "direct": false,
+      "quote": null,
+      "candidate": false,
+      "percentages": [],
+      "relation": "unknown",
+      "origin": "",
+      "key": "news.google.com/rss/articles/CBMiugFBVV95cUxPcG9DU0NEWHFLOWYzWmF1T1o1TEdNc1U3NFVHY0hvU191cXRzQXJxRS1McXZnUkdiajVIMlptM3RpV0hLZVVOV3B4ZVVoYlh5V2JzZ0VVWW01WkxSLTVTOGxTT1pOaHpHMGoyVVZJRDdpVlJBNWZoVjNBUHl2c0pnVnJRd0lLa2FxNnd5VEpvS01WQXh6Z3BvVGUzcXlQUnV0QkljRVFORlI4amd2U3hWQ2lWWGM0THVQdHc?oc=5",
+      "minute": false,
+      "links": [],
+      "match": "near",
+      "id": 22,
+      "end": 1794816000,
+      "parents": [],
+      "unresolved": 0,
+      "ambiguous_time": 0,
+      "roots": [],
+      "possible": [],
+      "relay_hint": false,
+      "indirect": false,
+      "similar": null,
+      "before": {
+        "n": 0,
+        "buy": 0.0,
+        "sell": 0.0,
+        "buyers": 0,
+        "fresh": 0,
+        "vwap": null,
+        "leaders": []
+      },
+      "after": {
+        "n": 0,
+        "buy": 0.0,
+        "sell": 0.0,
+        "buyers": 0,
+        "fresh": 0,
+        "vwap": null,
+        "leaders": []
+      },
+      "ties": 0,
+      "bounded": false,
+      "delta": null,
+      "ratio": null,
+      "large": null,
+      "review": {
+        "claim": "China: Q4 growth faces mounting risks – Standard Chartered www.tmgm.com",
+        "quotes": [],
+        "flags": [
+          "近似命中：只差一个主题词，先确认是否同一话题"
+        ],
+        "tier": "UNKNOWN",
+        "similar": null,
+        "ancestors": []
+      }
+    },
+    {
+      "t": 1794816000,
+      "kind": "news",
+      "title": "China: Are growth risks mounting in Q4? – Standard Chartered - www.tmgm.com",
+      "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxQX2ZNRXhGOFdLOE5qaW1Oc1J3X0pUVWVKNmJrTkkzaDZFY0R2MkJXYjI1UVZfbjVSdnVuVnlsSlg5RlR5NTBta3lta3RSUGh5NmswNENvZUpuVTV5QUx4dlVFVFJvWkxLdlpYQmZ3MENHTDlvNjJMYjAzM0QwQzBESWhtdXNNTzU4S3hGYXVXU09EMzEtN3k3eFJTZWhKaVVBUEI4TC1rRjZ0U0NqbUZLTU1ZSk9fZjBKYVE?oc=5",
+      "source": "www.tmgm.com",
+      "text": "China: Are growth risks mounting in Q4? – Standard Chartered www.tmgm.com",
+      "reviewed": false,
+      "direct": false,
+      "quote": null,
+      "candidate": false,
+      "percentages": [],
+      "relation": "unknown",
+      "origin": "",
+      "key": "news.google.com/rss/articles/CBMiugFBVV95cUxQX2ZNRXhGOFdLOE5qaW1Oc1J3X0pUVWVKNmJrTkkzaDZFY0R2MkJXYjI1UVZfbjVSdnVuVnlsSlg5RlR5NTBta3lta3RSUGh5NmswNENvZUpuVTV5QUx4dlVFVFJvWkxLdlpYQmZ3MENHTDlvNjJMYjAzM0QwQzBESWhtdXNNTzU4S3hGYXVXU09EMzEtN3k3eFJTZWhKaVVBUEI4TC1rRjZ0U0NqbUZLTU1ZSk9fZjBKYVE?oc=5",
+      "minute": false,
+      "links": [],
+      "match": "near",
+      "id": 23,
+      "end": 1794816000,
+      "parents": [],
+      "unresolved": 0,
+      "ambiguous_time": 0,
+      "roots": [],
+      "possible": [],
+      "relay_hint": false,
+      "indirect": false,
+      "similar": null,
+      "before": {
+        "n": 0,
+        "buy": 0.0,
+        "sell": 0.0,
+        "buyers": 0,
+        "fresh": 0,
+        "vwap": null,
+        "leaders": []
+      },
+      "after": {
+        "n": 0,
+        "buy": 0.0,
+        "sell": 0.0,
+        "buyers": 0,
+        "fresh": 0,
+        "vwap": null,
+        "leaders": []
+      },
+      "ties": 0,
+      "bounded": false,
+      "delta": null,
+      "ratio": null,
+      "large": null,
+      "review": {
+        "claim": "China: Are growth risks mounting in Q4?",
+        "quotes": [],
+        "flags": [
+          "近似命中：只差一个主题词，先确认是否同一话题"
+        ],
+        "tier": "UNKNOWN",
+        "similar": null,
+        "ancestors": []
+      }
+    },
+    {
+      "t": 1794816000,
+      "kind": "news",
+      "title": "中国：第四季度增长风险上升 – 渣打银行 - www.tmgm.com",
+      "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNbFpzelNEQjdJT29pQXV0T2N3b3VSQ0gtckxRZk1ONjJzMmdFQ2ROajRwRDRUTlQ3WEdzWV9zVnplVzBEN3o2VFA4emhId3poX1dIYkduZWZDLWhqSmlJSWtxeXFGRHJpa3lkYnBjREtlZTMwSVRMQ1NvZlIweTBZcjlqdFl6T1VuWFZrQkFkNmtJbDAwcl82TklHYlVxVUdTNlFnSHJkWDUwNHhOSUVISUdsVExFSmF4SWJFVg?oc=5",
+      "source": "www.tmgm.com",
+      "text": "中国：第四季度增长风险上升 – 渣打银行 www.tmgm.com",
+      "reviewed": false,
+      "direct": false,
+      "quote": null,
+      "candidate": false,
+      "percentages": [],
+      "relation": "unknown",
+      "origin": "",
+      "key": "news.google.com/rss/articles/CBMivAFBVV95cUxNbFpzelNEQjdJT29pQXV0T2N3b3VSQ0gtckxRZk1ONjJzMmdFQ2ROajRwRDRUTlQ3WEdzWV9zVnplVzBEN3o2VFA4emhId3poX1dIYkduZWZDLWhqSmlJSWtxeXFGRHJpa3lkYnBjREtlZTMwSVRMQ1NvZlIweTBZcjlqdFl6T1VuWFZrQkFkNmtJbDAwcl82TklHYlVxVUdTNlFnSHJkWDUwNHhOSUVISUdsVExFSmF4SWJFVg?oc=5",
+      "minute": false,
+      "links": [],
+      "match": "near",
+      "id": 24,
+      "end": 1794816000,
+      "parents": [],
+      "unresolved": 0,
+      "ambiguous_time": 0,
+      "roots": [],
+      "possible": [],
+      "relay_hint": false,
+      "indirect": false,
+      "similar": null,
+      "before": {
+        "n": 0,
+        "buy": 0.0,
+        "sell": 0.0,
+        "buyers": 0,
+        "fresh": 0,
+        "vwap": null,
+        "leaders": []
+      },
+      "after": {
+        "n": 0,
+        "buy": 0.0,
+        "sell": 0.0,
+        "buyers": 0,
+        "fresh": 0,
+        "vwap": null,
+        "leaders": []
+      },
+      "ties": 0,
+      "bounded": false,
+      "delta": null,
+      "ratio": null,
+      "large": null,
+      "review": {
+        "claim": "中国：第四季度增长风险上升 – 渣打银行 www.tmgm.com",
+        "quotes": [],
+        "flags": [
+          "近似命中：只差一个主题词，先确认是否同一话题"
+        ],
+        "tier": "UNKNOWN",
+        "similar": null,
+        "ancestors": []
+      }
+    },
+    {
+      "t": 1794902400,
+      "kind": "news",
+      "title": "出口增长连续超过30%，四季度中国经济有支撑 - Sohu",
+      "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE1URTZCeW5yVHB3VV9IZEt4WWk0bF90WXNhUUxmUWJkbEhKa3QzVHFiUDFXcUVSd0stb0J4YXF4YU1fb3h1S1hKUnNrT09BU2tPN3c?oc=5",
+      "source": "Sohu",
+      "text": "出口增长连续超过30%，四季度中国经济有支撑 Sohu",
+      "reviewed": false,
+      "direct": false,
+      "quote": null,
+      "candidate": false,
+      "percentages": [
+        30.0,
+        30.0
+      ],
+      "relation": "unknown",
+      "origin": "",
+      "key": "news.google.com/rss/articles/CBMiUkFVX3lxTE1URTZCeW5yVHB3VV9IZEt4WWk0bF90WXNhUUxmUWJkbEhKa3QzVHFiUDFXcUVSd0stb0J4YXF4YU1fb3h1S1hKUnNrT09BU2tPN3c?oc=5",
+      "minute": false,
+      "links": [],
+      "match": "near",
+      "id": 25,
+      "end": 1794902400,
+      "parents": [],
+      "unresolved": 0,
+      "ambiguous_time": 0,
+      "roots": [],
+      "possible": [],
+      "relay_hint": false,
+      "indirect": false,
+      "similar": null,
+      "before": {
+        "n": 0,
+        "buy": 0.0,
+        "sell": 0.0,
+        "buyers": 0,
+        "fresh": 0,
+        "vwap": null,
+        "leaders": []
+      },
+      "after": {
+        "n": 0,
+        "buy": 0.0,
+        "sell": 0.0,
+        "buyers": 0,
+        "fresh": 0,
+        "vwap": null,
+        "leaders": []
+      },
+      "ties": 0,
+      "bounded": false,
+      "delta": null,
+      "ratio": null,
+      "large": null,
+      "review": {
+        "claim": "出口增长连续超过30%，四季度中国经济有支撑 Sohu",
+        "quotes": [],
+        "flags": [
+          "近似命中：只差一个主题词，先确认是否同一话题"
+        ],
+        "tier": "UNKNOWN",
+        "similar": null,
+        "ancestors": []
+      }
+    },
+    {
+      "t": 1794902400,
+      "kind": "news",
+      "title": "毕马威发布四季度中国经济观察：增长动能边际企稳，AI产业成关键驱动力 - 腾讯新闻",
+      "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE9MWlduT0xaczJXeG94V2RaeUdROHVsUHNFNUpxNmZkejRXQWFEMGxLZ1gyak1iZTdzS3Y5UXU4ODZmV2dETE53UzExTnlHQWw1Y0wyMUNn?oc=5",
+      "source": "腾讯新闻",
+      "text": "毕马威发布四季度中国经济观察：增长动能边际企稳，AI产业成关键驱动力 腾讯新闻",
+      "reviewed": false,
+      "direct": false,
+      "quote": null,
+      "candidate": false,
+      "percentages": [],
+      "relation": "unknown",
+      "origin": "",
+      "key": "news.google.com/rss/articles/CBMiVkFVX3lxTE9MWlduT0xaczJXeG94V2RaeUdROHVsUHNFNUpxNmZkejRXQWFEMGxLZ1gyak1iZTdzS3Y5UXU4ODZmV2dETE53UzExTnlHQWw1Y0wyMUNn?oc=5",
+      "minute": false,
+      "links": [],
+      "match": "near",
+      "id": 26,
+      "end": 1794902400,
+      "parents": [],
+      "unresolved": 0,
+      "ambiguous_time": 0,
+      "roots": [],
+      "possible": [],
+      "relay_hint": false,
+      "indirect": false,
+      "similar": null,
+      "before": {
+        "n": 0,
+        "buy": 0.0,
+        "sell": 0.0,
+        "buyers": 0,
+        "fresh": 0,
+        "vwap": null,
+        "leaders": []
+      },
+      "after": {
+        "n": 0,
+        "buy": 0.0,
+        "sell": 0.0,
+        "buyers": 0,
+        "fresh": 0,
+        "vwap": null,
+        "leaders": []
+      },
+      "ties": 0,
+      "bounded": false,
+      "delta": null,
+      "ratio": null,
+      "large": null,
+      "review": {
+        "claim": "毕马威发布四季度中国经济观察：增长动能边际企稳，AI产业成关键驱动力 腾讯新闻",
+        "quotes": [],
+        "flags": [
+          "近似命中：只差一个主题词，先确认是否同一话题"
+        ],
+        "tier": "UNKNOWN",
+        "similar": null,
+        "ancestors": []
+      }
+    },
+    {
+      "t": 1794964440,
+      "kind": "news",
+      "title": "毕马威发布2026年第四季度《中国经济观察》报告 - 证券日报",
+      "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE11UGh0c28tbEgwSXVhbk9kbHY3Qk5weDAwaE5iSW5VbTV3Ti11MGRCZVYyV0xBSzVUcXBheUFZVlZ0TFUyVFRCaEFIM2dhQlVpNTl0UHVVLTRiVm8xUDNvdGh0WlBmVTRwam0zYWQ4T0ZERUZaQkpjajEydw?oc=5",
+      "source": "证券日报",
+      "text": "毕马威发布2026年第四季度《中国经济观察》报告 证券日报",
+      "reviewed": false,
+      "direct": false,
+      "quote": null,
+      "candidate": false,
+      "percentages": [],
+      "relation": "unknown",
+      "origin": "",
+      "key": "news.google.com/rss/articles/CBMie0FVX3lxTE11UGh0c28tbEgwSXVhbk9kbHY3Qk5weDAwaE5iSW5VbTV3Ti11MGRCZVYyV0xBSzVUcXBheUFZVlZ0TFUyVFRCaEFIM2dhQlVpNTl0UHVVLTRiVm8xUDNvdGh0WlBmVTRwam0zYWQ4T0ZERUZaQkpjajEydw?oc=5",
+      "minute": false,
+      "links": [],
+      "match": "near",
+      "id": 27,
+      "end": 1794964440,
+      "parents": [],
+      "unresolved": 0,
+      "ambiguous_time": 0,
+      "roots": [],
+      "possible": [],
+      "relay_hint": false,
+      "indirect": false,
+      "similar": null,
+      "before": {
+        "n": 0,
+        "buy": 0.0,
+        "sell": 0.0,
+        "buyers": 0,
+        "fresh": 0,
+        "vwap": null,
+        "leaders": []
+      },
+      "after": {
+        "n": 0,
+        "buy": 0.0,
+        "sell": 0.0,
+        "buyers": 0,
+        "fresh": 0,
+        "vwap": null,
+        "leaders": []
+      },
+      "ties": 0,
+      "bounded": false,
+      "delta": null,
+      "ratio": null,
+      "large": null,
+      "review": {
+        "claim": "毕马威发布2026年第四季度《中国经济观察》报告 证券日报",
+        "quotes": [],
+        "flags": [
+          "近似命中：只差一个主题词，先确认是否同一话题"
+        ],
+        "tier": "UNKNOWN",
+        "similar": null,
+        "ancestors": []
+      }
+    },
+    {
+      "t": 1795680000,
+      "kind": "news",
+      "title": "高盛看涨中国：预计2027中国GDP增速4.5%，人民币汇率升至6.3 - QQ News",
+      "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE93WFU0OGlGZXNJdHVpakN5SzdGM3luU2RlVVN5Y2dQQ1c0cW9kWnl3Y1hLd2xJWEctcUpib2hJT2Z2bExhMFpCc3ZvNERTS0ZzeU9fSEhn?oc=5",
+      "source": "QQ News",
+      "text": "高盛看涨中国：预计2027中国GDP增速4.5%，人民币汇率升至6.3 QQ News",
+      "reviewed": false,
+      "direct": false,
+      "quote": null,
+      "candidate": false,
+      "percentages": [
+        4.5,
+        4.5
+      ],
+      "relation": "unknown",
+      "origin": "",
+      "key": "news.google.com/rss/articles/CBMiVkFVX3lxTE93WFU0OGlGZXNJdHVpakN5SzdGM3luU2RlVVN5Y2dQQ1c0cW9kWnl3Y1hLd2xJWEctcUpib2hJT2Z2bExhMFpCc3ZvNERTS0ZzeU9fSEhn?oc=5",
+      "minute": false,
+      "links": [],
+      "match": "near",
+      "id": 28,
+      "end": 1795680000,
+      "parents": [],
+      "unresolved": 0,
+      "ambiguous_time": 0,
+      "roots": [],
+      "possible": [],
+      "relay_hint": false,
+      "indirect": false,
+      "similar": null,
+      "before": {
+        "n": 0,
+        "buy": 0.0,
+        "sell": 0.0,
+        "buyers": 0,
+        "fresh": 0,
+        "vwap": null,
+        "leaders": []
+      },
+      "after": {
+        "n": 0,
+        "buy": 0.0,
+        "sell": 0.0,
+        "buyers": 0,
+        "fresh": 0,
+        "vwap": null,
+        "leaders": []
+      },
+      "ties": 0,
+      "bounded": false,
+      "delta": null,
+      "ratio": null,
+      "large": null,
+      "review": {
+        "claim": "高盛看涨中国：预计2027中国GDP增速4.5%，人民币汇率升至6.3 QQ News",
+        "quotes": [],
+        "flags": [
+          "近似命中：只差一个主题词，先确认是否同一话题"
+        ],
+        "tier": "UNKNOWN",
+        "similar": null,
+        "ancestors": []
+      }
+    },
+    {
+      "t": 1796025600,
+      "kind": "news",
+      "title": "美国三季度GDP增长4.3%，和中国的差距是拉大还是缩小？ - Sohu",
+      "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE1JWVUzSTBWVXFPTnkxMzdlRFduWmRxY3FkcURGTXBMb3hmWXAzRDFQek13cnUxQkVOdkhFVllKckpoVy1VQTFnN0Z1Vzc5Zi1kWkNV?oc=5",
+      "source": "Sohu",
+      "text": "美国三季度GDP增长4.3%，和中国的差距是拉大还是缩小？ Sohu",
+      "reviewed": false,
+      "direct": false,
+      "quote": null,
+      "candidate": false,
+      "percentages": [
+        4.3,
+        4.3
+      ],
+      "relation": "unknown",
+      "origin": "",
+      "key": "news.google.com/rss/articles/CBMiU0FVX3lxTE1JWVUzSTBWVXFPTnkxMzdlRFduWmRxY3FkcURGTXBMb3hmWXAzRDFQek13cnUxQkVOdkhFVllKckpoVy1VQTFnN0Z1Vzc5Zi1kWkNV?oc=5",
+      "minute": false,
+      "links": [],
+      "match": "near",
+      "id": 29,
+      "end": 1796025600,
+      "parents": [],
+      "unresolved": 0,
+      "ambiguous_time": 0,
+      "roots": [],
+      "possible": [],
+      "relay_hint": false,
+      "indirect": false,
+      "similar": null,
+      "before": {
+        "n": 0,
+        "buy": 0.0,
+        "sell": 0.0,
+        "buyers": 0,
+        "fresh": 0,
+        "vwap": null,
+        "leaders": []
+      },
+      "after": {
+        "n": 0,
+        "buy": 0.0,
+        "sell": 0.0,
+        "buyers": 0,
+        "fresh": 0,
+        "vwap": null,
+        "leaders": []
+      },
+      "ties": 0,
+      "bounded": false,
+      "delta": null,
+      "ratio": null,
+      "large": null,
+      "review": {
+        "claim": "美国三季度GDP增长4.3%，和中国的差距是拉大还是缩小？",
+        "quotes": [],
+        "flags": [
+          "近似命中：只差一个主题词，先确认是否同一话题"
+        ],
+        "tier": "UNKNOWN",
+        "similar": null,
+        "ancestors": []
+      }
+    },
+    {
+      "t": 1796371200,
+      "kind": "news",
+      "title": "今年人民币升值了这么多，中国美元GDP总量可以达到多少呢？ - Sohu",
+      "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE00ZXhTUE1yM0RFM2xMaHhneEhRdnNCWXJzUDl6OW9fREhDUW94X0xBazR0Nk9mMFdScm5GZTE3eFVhdVVRNl9fR01EUWl6RzVMMzVj?oc=5",
+      "source": "Sohu",
+      "text": "今年人民币升值了这么多，中国美元GDP总量可以达到多少呢？ Sohu",
+      "reviewed": false,
+      "direct": false,
+      "quote": null,
+      "candidate": false,
+      "percentages": [],
+      "relation": "unknown",
+      "origin": "",
+      "key": "news.google.com/rss/articles/CBMiU0FVX3lxTE00ZXhTUE1yM0RFM2xMaHhneEhRdnNCWXJzUDl6OW9fREhDUW94X0xBazR0Nk9mMFdScm5GZTE3eFVhdVVRNl9fR01EUWl6RzVMMzVj?oc=5",
+      "minute": false,
+      "links": [],
+      "match": "near",
+      "id": 30,
+      "end": 1796371200,
+      "parents": [],
+      "unresolved": 0,
+      "ambiguous_time": 0,
+      "roots": [],
+      "possible": [],
+      "relay_hint": false,
+      "indirect": false,
+      "similar": null,
+      "before": {
+        "n": 0,
+        "buy": 0.0,
+        "sell": 0.0,
+        "buyers": 0,
+        "fresh": 0,
+        "vwap": null,
+        "leaders": []
+      },
+      "after": {
+        "n": 0,
+        "buy": 0.0,
+        "sell": 0.0,
+        "buyers": 0,
+        "fresh": 0,
+        "vwap": null,
+        "leaders": []
+      },
+      "ties": 0,
+      "bounded": false,
+      "delta": null,
+      "ratio": null,
+      "large": null,
+      "review": {
+        "claim": "今年人民币升值了这么多，中国美元GDP总量可以达到多少呢？",
+        "quotes": [],
+        "flags": [
+          "近似命中：只差一个主题词，先确认是否同一话题"
+        ],
+        "tier": "UNKNOWN",
+        "similar": null,
+        "ancestors": []
+      }
+    },
+    {
+      "t": 1796630400,
+      "kind": "news",
+      "title": "中美差距持续缩小！25年中国GDP超140万亿，已达美国2018年水平 - Sohu",
+      "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE1oekhPS0VUb2JsQzhEallZbEUtTDBfTmozZ1M4STVQYVZyZjh4TllYT25JbzFnbGNVUzV6bEN3S3JtclctSHZBRFdmUnpZQWlhWVJZ?oc=5",
+      "source": "Sohu",
+      "text": "中美差距持续缩小！25年中国GDP超140万亿，已达美国2018年水平 Sohu",
+      "reviewed": false,
+      "direct": false,
+      "quote": null,
+      "candidate": false,
+      "percentages": [],
+      "relation": "unknown",
+      "origin": "",
+      "key": "news.google.com/rss/articles/CBMiU0FVX3lxTE1oekhPS0VUb2JsQzhEallZbEUtTDBfTmozZ1M4STVQYVZyZjh4TllYT25JbzFnbGNVUzV6bEN3S3JtclctSHZBRFdmUnpZQWlhWVJZ?oc=5",
+      "minute": false,
+      "links": [],
+      "match": "near",
+      "id": 31,
+      "end": 1796630400,
+      "parents": [],
+      "unresolved": 0,
+      "ambiguous_time": 0,
+      "roots": [],
+      "possible": [],
+      "relay_hint": false,
+      "indirect": false,
+      "similar": null,
+      "before": {
+        "n": 0,
+        "buy": 0.0,
+        "sell": 0.0,
+        "buyers": 0,
+        "fresh": 0,
+        "vwap": null,
+        "leaders": []
+      },
+      "after": {
+        "n": 0,
+        "buy": 0.0,
+        "sell": 0.0,
+        "buyers": 0,
+        "fresh": 0,
+        "vwap": null,
+        "leaders": []
+      },
+      "ties": 0,
+      "bounded": false,
+      "delta": null,
+      "ratio": null,
+      "large": null,
+      "review": {
+        "claim": "中美差距持续缩小！",
+        "quotes": [],
+        "flags": [
+          "近似命中：只差一个主题词，先确认是否同一话题"
+        ],
+        "tier": "UNKNOWN",
+        "similar": null,
+        "ancestors": []
+      }
+    },
+    {
+      "t": 1796638188,
+      "kind": "news",
+      "title": "中美差距持续缩小！25年中国GDP超140万亿，已达美国2018年水平 - 腾讯新闻",
+      "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE5kX2V1S1o4RHJPWjBwWUNQTDlqRDcyUk1yaG5VUGpON2lqbldFaGNGb0xoRTBkUngzYkYyTHA0UUhuMkg1S05SNmV6NFR2MU5WV3h6Z213?oc=5",
+      "source": "腾讯新闻",
+      "text": "中美差距持续缩小！25年中国GDP超140万亿，已达美国2018年水平 腾讯新闻",
+      "reviewed": false,
+      "direct": false,
+      "quote": null,
+      "candidate": false,
+      "percentages": [],
+      "relation": "unknown",
+      "origin": "",
+      "key": "news.google.com/rss/articles/CBMiVkFVX3lxTE5kX2V1S1o4RHJPWjBwWUNQTDlqRDcyUk1yaG5VUGpON2lqbldFaGNGb0xoRTBkUngzYkYyTHA0UUhuMkg1S05SNmV6NFR2MU5WV3h6Z213?oc=5",
+      "minute": false,
+      "links": [],
+      "match": "near",
+      "id": 32,
+      "end": 1796638188,
+      "parents": [],
+      "unresolved": 0,
+      "ambiguous_time": 0,
+      "roots": [],
+      "possible": [],
+      "relay_hint": false,
+      "indirect": false,
+      "similar": null,
+      "before": {
+        "n": 0,
+        "buy": 0.0,
+        "sell": 0.0,
+        "buyers": 0,
+        "fresh": 0,
+        "vwap": null,
+        "leaders": []
+      },
+      "after": {
+        "n": 0,
+        "buy": 0.0,
+        "sell": 0.0,
+        "buyers": 0,
+        "fresh": 0,
+        "vwap": null,
+        "leaders": []
+      },
+      "ties": 0,
+      "bounded": false,
+      "delta": null,
+      "ratio": null,
+      "large": null,
+      "review": {
+        "claim": "中美差距持续缩小！",
+        "quotes": [],
+        "flags": [
+          "近似命中：只差一个主题词，先确认是否同一话题"
+        ],
+        "tier": "UNKNOWN",
+        "similar": null,
+        "ancestors": []
+      }
+    },
+    {
+      "t": 1796677020,
+      "kind": "news",
+      "title": "China Annual GDP Growth 2026",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b28015d51c24388b276d780ba1f0949&url=https%3a%2f%2fwww.bitcoin.com%2fprediction-markets%2fpolymarket%2fchina-annual-gdp-growth-2026%2f&c=9819394743983203705&mkt=en-us",
+      "source": "Bing News · 英文",
+      "text": "Your gateway to cryptocurrency ...",
+      "reviewed": false,
+      "direct": false,
+      "quote": null,
+      "candidate": false,
+      "percentages": [],
+      "relation": "unknown",
+      "origin": "",
+      "key": "bing.com/news/apiclick.aspx?aid=&c=9819394743983203705&mkt=en-us&ref=FexRss&tid=6b28015d51c24388b276d780ba1f0949&url=https%3A%2F%2Fwww.bitcoin.com%2Fprediction-markets%2Fpolymarket%2Fchina-annual-gdp-growth-2026%2F",
+      "minute": false,
+      "links": [],
+      "match": "near",
+      "id": 33,
+      "end": 1796677020,
+      "parents": [],
+      "unresolved": 0,
+      "ambiguous_time": 0,
+      "roots": [],
+      "possible": [],
+      "relay_hint": false,
+      "indirect": false,
+      "similar": null,
+      "before": {
+        "n": 3,
+        "buy": 9.12,
+        "sell": 9.12,
+        "buyers": 1,
+        "fresh": 0,
+        "vwap": 45.5865,
+        "leaders": [
+          {
+            "wallet": "0xd218e474776403a330142299f7796e8ba32eb5c9",
+            "amount": 9.12
+          }
+        ]
+      },
+      "after": {
+        "n": 0,
+        "buy": 0.0,
+        "sell": 0.0,
+        "buyers": 0,
+        "fresh": 0,
+        "vwap": null,
+        "leaders": []
+      },
+      "ties": 0,
+      "bounded": false,
+      "delta": null,
+      "ratio": 0.0,
+      "large": null,
+      "review": {
+        "claim": "Your gateway to cryptocurrency ...",
+        "quotes": [],
+        "flags": [
+          "近似命中：只差一个主题词，先确认是否同一话题"
+        ],
+        "tier": "UNKNOWN",
+        "similar": null,
+        "ancestors": []
+      }
+    },
+    {
+      "t": 1797763463,
+      "kind": "news",
+      "title": "韩文秀：我国GDP规模和人均水平将迈上新台阶 实现新突破",
+      "url": "https://www.chinanews.com.cn/cj/2026/12-20/10752052.shtml",
+      "source": "中新网·财经",
+      "text": "由中国社会科学院主办、中国国际经济交流中心承办的第18届中国经济年会(2026-2027)今天在北京举办。中央财办分管日常工作的副主任、中央农办主任韩文秀在年会上表示，“十五五”开局之年，我国发展面临的外部冲击挑战接踵而至，国内改革发展稳定任务艰巨而繁重，我国经济稳健前行，动能向新、结构向优态势更趋明显，彰显出强大的韧性和活力。",
+      "reviewed": false,
+      "direct": false,
+      "quote": null,
+      "candidate": false,
+      "percentages": [],
+      "relation": "unknown",
+      "origin": "",
+      "key": "chinanews.com.cn/cj/2026/12-20/10752052.shtml",
+      "minute": false,
+      "links": [],
+      "match": "near",
+      "id": 34,
+      "end": 1797763463,
+      "parents": [],
+      "unresolved": 0,
+      "ambiguous_time": 0,
+      "roots": [],
+      "possible": [],
+      "relay_hint": false,
+      "indirect": false,
+      "similar": null,
+      "before": {
+        "n": 2,
+        "buy": 26.8,
+        "sell": 0.0,
+        "buyers": 2,
+        "fresh": 0,
+        "vwap": 67.0,
+        "leaders": [
+          {
+            "wallet": "0x409632e62ec70363edaf50cd189f7540324b96e5",
+            "amount": 13.4
+          },
+          {
+            "wallet": "0xad5353afe30c2da57709e2704ef3ccdcf67eef24",
+            "amount": 13.4
+          }
+        ]
+      },
+      "after": {
+        "n": 0,
+        "buy": 0.0,
+        "sell": 0.0,
+        "buyers": 0,
+        "fresh": 0,
+        "vwap": null,
+        "leaders": []
+      },
+      "ties": 0,
+      "bounded": false,
+      "delta": null,
+      "ratio": 0.0,
+      "large": null,
+      "review": {
+        "claim": "由中国社会科学院主办、中国国际经济交流中心承办的第18届中国经济年会(2026-2027)今天在北京举办。",
+        "quotes": [],
+        "flags": [
+          "近似命中：只差一个主题词，先确认是否同一话题"
+        ],
+        "tier": "UNKNOWN",
+        "similar": null,
+        "ancestors": []
+      }
+    }
+  ],
+  "large": [
+    {
+      "t": 1795127956,
+      "tx": "0xaa1da00a40bf7278f73da9aeb40dd65bf8ef1564f8227855bf8a66dfcfa94bc4",
+      "wallet": "0xcf070b9ed273abd6185a4253713ce8e64c0ec770",
+      "amount": 1161.18
+    }
+  ],
+  "loops": [],
+  "status": "insufficient",
+  "step": 24120,
+  "series": [
+    [
+      1792477800,
+      32.853,
+      53.95
+    ],
+    [
+      1792501920,
+      38.475,
+      18.78
+    ],
+    [
+      1792526040,
+      40.999,
+      49.2
+    ],
+    [
+      1792550160,
+      43.946,
+      50.64
+    ],
+    [
+      1792574280,
+      47.106,
+      71.13
+    ],
+    [
+      1792598400,
+      50.436,
+      138.7
+    ],
+    [
+      1792622520,
+      48.051,
+      231.53
+    ],
+    [
+      1792670760,
+      46.0,
+      20.24
+    ],
+    [
+      1792694880,
+      46.075,
+      189.04
+    ],
+    [
+      1792719000,
+      46.0,
+      53.27
+    ],
+    [
+      1792743120,
+      46.0,
+      17.74
+    ],
+    [
+      1792767240,
+      46.0,
+      13.16
+    ],
+    [
+      1792887840,
+      47.271,
+      349.58
+    ],
+    [
+      1792911960,
+      48.0,
+      2.51
+    ],
+    [
+      1792984320,
+      48.0,
+      9.84
+    ],
+    [
+      1793104920,
+      48.258,
+      216.19
+    ],
+    [
+      1793153160,
+      46.75,
+      39.73
+    ],
+    [
+      1793273760,
+      46.0,
+      19.32
+    ],
+    [
+      1793322000,
+      49.0,
+      1.0
+    ],
+    [
+      1793418480,
+      48.468,
+      85.53
+    ],
+    [
+      1793466720,
+      46.0,
+      30.84
+    ],
+    [
+      1793490840,
+      45.375,
+      112.99
+    ],
+    [
+      1793563200,
+      41.0,
+      6.4
+    ],
+    [
+      1793587320,
+      44.6,
+      204.96
+    ],
+    [
+      1793683800,
+      44.66,
+      64.9
+    ],
+    [
+      1793780280,
+      43.698,
+      82.59
+    ],
+    [
+      1793804400,
+      44.274,
+      16.28
+    ],
+    [
+      1793925000,
+      44.333,
+      131.09
+    ],
+    [
+      1794117960,
+      45.694,
+      1.9
+    ],
+    [
+      1794166200,
+      47.0,
+      0.0
+    ],
+    [
+      1794359160,
+      43.613,
+      46.43
+    ],
+    [
+      1794431520,
+      34.309,
+      176.92
+    ],
+    [
+      1794455640,
+      44.0,
+      8.61
+    ],
+    [
+      1794503880,
+      44.0,
+      3.96
+    ],
+    [
+      1794576240,
+      42.0,
+      8.4
+    ],
+    [
+      1794600360,
+      37.734,
+      9.77
+    ],
+    [
+      1794672720,
+      39.0,
+      21.06
+    ],
+    [
+      1794745080,
+      36.957,
+      72.79
+    ],
+    [
+      1794769200,
+      38.453,
+      194.88
+    ],
+    [
+      1794817440,
+      44.401,
+      177.26
+    ],
+    [
+      1794865680,
+      47.0,
+      47.0
+    ],
+    [
+      1794889800,
+      45.631,
+      38.22
+    ],
+    [
+      1794962160,
+      47.0,
+      0.0
+    ],
+    [
+      1794986280,
+      46.0,
+      0.69
+    ],
+    [
+      1795010400,
+      46.04,
+      94.85
+    ],
+    [
+      1795034520,
+      45.0,
+      0.82
+    ],
+    [
+      1795058640,
+      47.0,
+      0.0
+    ],
+    [
+      1795082760,
+      46.0,
+      25.56
+    ],
+    [
+      1795106880,
+      48.482,
+      1284.63
+    ],
+    [
+      1795155120,
+      47.647,
+      149.44
+    ],
+    [
+      1795179240,
+      45.25,
+      9.05
+    ],
+    [
+      1795203360,
+      46.6,
+      13.9
+    ],
+    [
+      1795227480,
+      50.0,
+      10.0
+    ],
+    [
+      1795251600,
+      53.132,
+      844.16
+    ],
+    [
+      1795275720,
+      55.0,
+      32.8
+    ],
+    [
+      1795299840,
+      50.17,
+      14.19
+    ],
+    [
+      1795348080,
+      50.59,
+      39.61
+    ],
+    [
+      1795444560,
+      53.714,
+      37.6
+    ],
+    [
+      1795565160,
+      48.525,
+      60.32
+    ],
+    [
+      1795589280,
+      48.0,
+      25.92
+    ],
+    [
+      1795685760,
+      44.0,
+      7.21
+    ],
+    [
+      1795709880,
+      42.958,
+      105.83
+    ],
+    [
+      1795734000,
+      42.0,
+      67.2
+    ],
+    [
+      1795758120,
+      42.0,
+      8.4
+    ],
+    [
+      1795782240,
+      43.0,
+      0.0
+    ],
+    [
+      1795902840,
+      45.983,
+      85.94
+    ],
+    [
+      1795926960,
+      48.0,
+      9.11
+    ],
+    [
+      1795951080,
+      47.404,
+      91.36
+    ],
+    [
+      1795975200,
+      46.764,
+      81.89
+    ],
+    [
+      1795999320,
+      41.969,
+      67.4
+    ],
+    [
+      1796023440,
+      39.0,
+      0.09
+    ],
+    [
+      1796047560,
+      36.812,
+      35.34
+    ],
+    [
+      1796071680,
+      37.639,
+      199.43
+    ],
+    [
+      1796119920,
+      43.0,
+      25.8
+    ],
+    [
+      1796264640,
+      44.0,
+      9.4
+    ],
+    [
+      1796288760,
+      41.641,
+      106.69
+    ],
+    [
+      1796337000,
+      37.245,
+      30.2
+    ],
+    [
+      1796385240,
+      37.0,
+      2.49
+    ],
+    [
+      1796409360,
+      37.0,
+      1.69
+    ],
+    [
+      1796433480,
+      36.0,
+      5.4
+    ],
+    [
+      1796457600,
+      37.378,
+      98.64
+    ],
+    [
+      1796505840,
+      44.0,
+      16.83
+    ],
+    [
+      1796529960,
+      42.0,
+      125.03
+    ],
+    [
+      1796554080,
+      49.228,
+      39.22
+    ],
+    [
+      1796602320,
+      47.0,
+      18.8
+    ],
+    [
+      1796650560,
+      52.569,
+      589.82
+    ],
+    [
+      1796674680,
+      45.419,
+      32.25
+    ],
+    [
+      1796698800,
+      49.0,
+      2.0
+    ],
+    [
+      1796722920,
+      50.476,
+      70.6
+    ],
+    [
+      1796747040,
+      49.245,
+      49.1
+    ],
+    [
+      1796771160,
+      46.34,
+      12.02
+    ],
+    [
+      1796867640,
+      47.333,
+      124.93
+    ],
+    [
+      1796891760,
+      47.327,
+      106.19
+    ],
+    [
+      1796915880,
+      45.0,
+      21.26
+    ],
+    [
+      1796940000,
+      45.151,
+      16.14
+    ],
+    [
+      1796964120,
+      47.797,
+      14.79
+    ],
+    [
+      1797012360,
+      48.0,
+      3.23
+    ],
+    [
+      1797060600,
+      47.0,
+      1.0
+    ],
+    [
+      1797205320,
+      47.225,
+      330.59
+    ],
+    [
+      1797277680,
+      48.547,
+      362.16
+    ],
+    [
+      1797301800,
+      54.213,
+      138.88
+    ],
+    [
+      1797325920,
+      56.999,
+      33.79
+    ],
+    [
+      1797350040,
+      60.0,
+      0.0
+    ],
+    [
+      1797398280,
+      61.5,
+      12.2
+    ],
+    [
+      1797422400,
+      61.0,
+      1.0
+    ],
+    [
+      1797446520,
+      61.064,
+      184.83
+    ],
+    [
+      1797518880,
+      65.0,
+      19.5
+    ],
+    [
+      1797591240,
+      65.0,
+      13.0
+    ],
+    [
+      1797735960,
+      68.908,
+      363.66
+    ],
+    [
+      1797760080,
+      69.1,
+      98.29
+    ]
+  ],
+  "last": 68.0,
+  "window": 1800,
+  "threshold": 1000,
+  "coverage": "Data API v2 • 2 页 • 已翻至接口末页。新闻与帖子来自有限的公开索引，需人工检查市场、引用和时间。",
+  "channels": [
+    {
+      "name": "Polymarket · 事件评论",
+      "total": 0,
+      "window": 0,
+      "kept": 0,
+      "truncated": 0,
+      "screened": {
+        "focused": 0,
+        "near": 0,
+        "broad": 0,
+        "none": 0,
+        "off_topic": 0,
+        "missing_number": 0
+      },
+      "required": 2,
+      "dropped": 0,
+      "examples": []
+    },
+    {
+      "name": "Google News",
+      "total": 54,
+      "window": 54,
+      "kept": 23,
+      "truncated": 0,
+      "screened": {
+        "focused": 1,
+        "near": 22,
+        "broad": 12,
+        "none": 7,
+        "off_topic": 12,
+        "missing_number": 0
+      },
+      "required": 2,
+      "dropped": 31,
+      "examples": [
+        {
+          "title": "透视“十五五”开局之年中国经济三季报 - 新华网",
+          "reason": "只含泛词 中国"
+        },
+        {
+          "title": "中国第三季经济增速升至4.5% 高于预期 - 联合早报",
+          "reason": "只含泛词 中国"
+        },
+        {
+          "title": "前三季度GDP增速4.6%，如何完成全年目标？专家：建议适时推出增量政策 - 36Kr",
+          "reason": "只命中 GDP（1/2 个主题词）"
+        }
+      ]
+    },
+    {
+      "name": "Bing News",
+      "total": 0,
+      "window": 0,
+      "kept": 0,
+      "truncated": 0,
+      "screened": {
+        "focused": 0,
+        "near": 0,
+        "broad": 0,
+        "none": 0,
+        "off_topic": 0,
+        "missing_number": 0
+      },
+      "required": 2,
+      "dropped": 0,
+      "examples": []
+    },
+    {
+      "name": "Hacker News",
+      "total": 0,
+      "window": 0,
+      "kept": 0,
+      "truncated": 0,
+      "screened": {
+        "focused": 0,
+        "near": 0,
+        "broad": 0,
+        "none": 0,
+        "off_topic": 0,
+        "missing_number": 0
+      },
+      "required": 2,
+      "dropped": 0,
+      "examples": []
+    },
+    {
+      "name": "Reddit",
+      "error": "HTTP Error 403: Blocked"
+    },
+    {
+      "name": "FinHOT · 中国证监会·证监会要闻",
+      "total": 20,
+      "window": 20,
+      "kept": 0,
+      "truncated": 0,
+      "screened": {
+        "focused": 0,
+        "near": 0,
+        "broad": 16,
+        "none": 4,
+        "off_topic": 0,
+        "missing_number": 0
+      },
+      "required": 2,
+      "dropped": 20,
+      "examples": [
+        {
+          "title": "中国证监会贯彻中央经济工作会议精神 召开专家企业家座谈会",
+          "reason": "只含泛词 中国"
+        },
+        {
+          "title": "中国证监会严肃查处中昊芯英、天普股份及相关主体重大违法案件",
+          "reason": "只含泛词 中国"
+        },
+        {
+          "title": "中央财办有关负责同志详解2026年中央经济工作会议精神",
+          "reason": "未命中主题词"
+        }
+      ]
+    },
+    {
+      "name": "FinHOT · 国家统计局·数据发布",
+      "total": 60,
+      "window": 35,
+      "kept": 1,
+      "truncated": 0,
+      "screened": {
+        "focused": 0,
+        "near": 1,
+        "broad": 11,
+        "none": 23,
+        "off_topic": 0,
+        "missing_number": 0
+      },
+      "required": 2,
+      "dropped": 34,
+      "examples": [
+        {
+          "title": "11月份经济运行总体平稳 向新向优态势明显",
+          "reason": "未命中主题词"
+        },
+        {
+          "title": "2026年11月份规模以上工业增加值增长4.6%",
+          "reason": "未命中主题词"
+        },
+        {
+          "title": "2026年1—11月份全国固定资产投资基本情况",
+          "reason": "未命中主题词"
+        }
+      ]
+    },
+    {
+      "name": "FinHOT · 国家金融监督管理总局·监管动态",
+      "total": 18,
+      "window": 18,
+      "kept": 0,
+      "truncated": 0,
+      "screened": {
+        "focused": 0,
+        "near": 0,
+        "broad": 0,
+        "none": 18,
+        "off_topic": 0,
+        "missing_number": 0
+      },
+      "required": 2,
+      "dropped": 18,
+      "examples": [
+        {
+          "title": "金融监管总局党委书记、局长丁向群带队赴山东调研",
+          "reason": "未命中主题词"
+        },
+        {
+          "title": "国家金融监督管理总局有关司局负责人就《银行保险机构金融消费投诉处理管理办法》答记者问",
+          "reason": "未命中主题词"
+        },
+        {
+          "title": "国家金融监督管理总局修订发布《银行保险机构金融消费投诉处理管理办法》",
+          "reason": "未命中主题词"
+        }
+      ]
+    },
+    {
+      "name": "FinHOT · 第一财经·金融",
+      "total": 20,
+      "window": 19,
+      "kept": 0,
+      "truncated": 0,
+      "screened": {
+        "focused": 0,
+        "near": 0,
+        "broad": 4,
+        "none": 15,
+        "off_topic": 0,
+        "missing_number": 0
+      },
+      "required": 2,
+      "dropped": 19,
+      "examples": [
+        {
+          "title": "居民部门“多存少贷”持续缩表，稳楼市政策能否扭转预期",
+          "reason": "未命中主题词"
+        },
+        {
+          "title": "今年退市股票数量31只超过去年，“面值退市”年末集中触发",
+          "reason": "未命中主题词"
+        },
+        {
+          "title": "壹快评丨民航拟出充电宝乘机新规，如何兼顾安全与权益？",
+          "reason": "未命中主题词"
+        }
+      ]
+    },
+    {
+      "name": "FinHOT · 华尔街见闻·快讯",
+      "total": 30,
+      "window": 30,
+      "kept": 0,
+      "truncated": 0,
+      "screened": {
+        "focused": 0,
+        "near": 0,
+        "broad": 1,
+        "none": 28,
+        "off_topic": 1,
+        "missing_number": 0
+      },
+      "required": 2,
+      "dropped": 30,
+      "examples": [
+        {
+          "title": "牛津经济研究院最新报告表示，全球主要经济体的消费周期缺乏同步性，各自走出不同曲线。美国高低收入群体的薪资与支出增速差距正在收敛，正从“K型”转向“E型”，乃至显露“C型”苗头；欧元区受高储蓄率拖累仍停留在“U型”底部，英",
+          "reason": "未命中主题词"
+        },
+        {
+          "title": "商务部：加快培育银发经济、体验消费、文旅康养等消费增长点",
+          "reason": "未命中主题词"
+        },
+        {
+          "title": "北京人形中试验证平台实现“机器人造机器人”",
+          "reason": "未命中主题词"
+        }
+      ]
+    },
+    {
+      "name": "FinHOT · 中新网·财经",
+      "total": 30,
+      "window": 30,
+      "kept": 1,
+      "truncated": 0,
+      "screened": {
+        "focused": 0,
+        "near": 1,
+        "broad": 12,
+        "none": 17,
+        "off_topic": 0,
+        "missing_number": 0
+      },
+      "required": 2,
+      "dropped": 29,
+      "examples": [
+        {
+          "title": "全球首条搭载无FMM（ViP）技术第8.6代AMOLED生产线点亮",
+          "reason": "未命中主题词"
+        },
+        {
+          "title": "从“工业牙齿”到“工业味精” 湖南“硬核之链”迈向价值链上游",
+          "reason": "未命中主题词"
+        },
+        {
+          "title": "中国科学院院士叶志镇：长三角半导体集群呈“一超多强”格局",
+          "reason": "只含泛词 中国"
+        }
+      ]
+    },
+    {
+      "name": "FinHOT · CNBC·Finance",
+      "total": 30,
+      "window": 30,
+      "kept": 0,
+      "truncated": 0,
+      "screened": {
+        "focused": 0,
+        "near": 0,
+        "broad": 3,
+        "none": 27,
+        "off_topic": 0,
+        "missing_number": 0
+      },
+      "required": 2,
+      "dropped": 30,
+      "examples": [
+        {
+          "title": "U.S. soldier convicted of wire fraud in Polymarket bets case over Maduro raid",
+          "reason": "未命中主题词"
+        },
+        {
+          "title": "Prediction market odds of Lutnick leaving Commerce fall after Senate hearing",
+          "reason": "未命中主题词"
+        },
+        {
+          "title": "The Fed is rethinking how it signals interest rates. What could replace the ‘dot plot’?",
+          "reason": "未命中主题词"
+        }
+      ]
+    },
+    {
+      "name": "FinHOT · 雪球·今日话题",
+      "error": "不支持含 DTD 的订阅"
+    },
+    {
+      "name": "FinHOT · 同花顺·快讯",
+      "total": 30,
+      "window": 30,
+      "kept": 0,
+      "truncated": 0,
+      "screened": {
+        "focused": 0,
+        "near": 0,
+        "broad": 9,
+        "none": 21,
+        "off_topic": 0,
+        "missing_number": 0
+      },
+      "required": 2,
+      "dropped": 30,
+      "examples": [
+        {
+          "title": "刚果（金）在建楼房坍塌事故已致至少28人死亡",
+          "reason": "未命中主题词"
+        },
+        {
+          "title": "伊拉克附近海域一油轮遭不明物体撞击受损",
+          "reason": "未命中主题词"
+        },
+        {
+          "title": "科德教育：已向中昊芯英发函要求履行1.3亿元回购义务",
+          "reason": "未命中主题词"
+        }
+      ]
+    },
+    {
+      "name": "Google News · 英文",
+      "total": 36,
+      "window": 36,
+      "kept": 8,
+      "truncated": 0,
+      "screened": {
+        "focused": 0,
+        "near": 8,
+        "broad": 11,
+        "none": 9,
+        "off_topic": 8,
+        "missing_number": 0
+      },
+      "required": 2,
+      "dropped": 28,
+      "examples": [
+        {
+          "title": "How Did China’s Economy Perform in October 2026? - China Briefing",
+          "reason": "只含泛词 中国"
+        },
+        {
+          "title": "China’s Growth Rebounds to 4.5%, Puts Annual Target Within Reach - Bloomberg.com",
+          "reason": "只含泛词 中国"
+        },
+        {
+          "title": "COMMENTARY: Why China’s stimulus keeps missing the mark - Reuters",
+          "reason": "只含泛词 中国"
+        }
+      ]
+    },
+    {
+      "name": "Bing News · 英文",
+      "total": 6,
+      "window": 2,
+      "kept": 2,
+      "truncated": 0,
+      "screened": {
+        "focused": 0,
+        "near": 2,
+        "broad": 0,
+        "none": 0,
+        "off_topic": 0,
+        "missing_number": 0
+      },
+      "required": 2,
+      "dropped": 0,
+      "examples": []
+    }
+  ],
+  "query": "中国 GDP 四季度",
+  "collected": "2026-12-20T16:25:04.062527+00:00",
+  "topic": {
+    "input": "中国 GDP 四季度",
+    "query": "china gdp q4",
+    "translation": [
+      [
+        "中国",
+        "china"
+      ],
+      [
+        "GDP",
+        "gdp"
+      ],
+      [
+        "四季度",
+        "q4"
+      ]
+    ],
+    "keywords": [
+      "中国",
+      "GDP",
+      "四季度"
+    ],
+    "unmapped": [],
+    "removed": {
+      "closed": 0,
+      "excluded": 0,
+      "off_topic": 0,
+      "no_market": 0
+    },
+    "observed_events": 1,
+    "candidates_total": 1,
+    "note": "按词表把中文主题翻译为英文关键词后搜索公开活跃市场（标题、slug 与合约问题），再做字面筛选；主题里写明的数字（如 4000、2027）要求事件确实出现。不调用大模型，可能漏掉改写或无词表词；候选排名仅按词面命中权重与 24 小时成交额，不代表事件真实性、操纵风险或预测准确率。",
+    "near_misses": [],
+    "event_slug": "china-gdp-growth-yy-in-q4-2026",
+    "screening": "focused",
+    "selected": {
+      "slug": "will-china-gdp-growth-in-q4-2026-be-between-4pt3-and-4pt6-20261019",
+      "question": "Will China GDP growth in Q4 2026 be between 4.3% and 4.6%?",
+      "outcomes": [
+        "Yes",
+        "No"
+      ],
+      "price": 73.5,
+      "change_pp": 8.0,
+      "volume_24h": 999.86,
+      "url": "https://polymarket.com/event/china-gdp-growth-yy-in-q4-2026/will-china-gdp-growth-in-q4-2026-be-between-4pt3-and-4pt6-20261019",
+      "score": 5,
+      "matched": [
+        "中国",
+        "GDP",
+        "四季度",
+        "china"
+      ]
+    },
+    "candidates": [
+      {
+        "event_slug": "china-gdp-growth-yy-in-q4-2026",
+        "title": "China GDP growth (Y/Y) in Q4 2026?",
+        "screening": "focused",
+        "selected": {
+          "slug": "will-china-gdp-growth-in-q4-2026-be-between-4pt3-and-4pt6-20261019",
+          "question": "Will China GDP growth in Q4 2026 be between 4.3% and 4.6%?",
+          "outcomes": [
+            "Yes",
+            "No"
+          ],
+          "price": 73.5,
+          "change_pp": 8.0,
+          "volume_24h": 999.86,
+          "url": "https://polymarket.com/event/china-gdp-growth-yy-in-q4-2026/will-china-gdp-growth-in-q4-2026-be-between-4pt3-and-4pt6-20261019",
+          "score": 5,
+          "matched": [
+            "中国",
+            "GDP",
+            "四季度",
+            "china"
+          ]
+        }
+      }
+    ]
+  },
+  "review_order": [
+    8,
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34
+  ],
+  "lineage": [],
+  "dynamic": [],
+  "independence": {
+    "version": "independence-1",
+    "document_counts": {
+      "dependent": 0,
+      "uncertain": 35,
+      "eligible": 0,
+      "unclassified": 0
+    },
+    "groups": [],
+    "counts": {
+      "support": 0,
+      "counter": 0,
+      "context": 0,
+      "conflict": 0
+    },
+    "documents": [
+      {
+        "id": 0,
+        "state": "uncertain",
+        "reason": "未核实、疑似引用、上游缺失或时间顺序不明"
+      },
+      {
+        "id": 1,
+        "state": "uncertain",
+        "reason": "未核实、疑似引用、上游缺失或时间顺序不明"
+      },
+      {
+        "id": 2,
+        "state": "uncertain",
+        "reason": "未核实、疑似引用、上游缺失或时间顺序不明"
+      },
+      {
+        "id": 3,
+        "state": "uncertain",
+        "reason": "未核实、疑似引用、上游缺失或时间顺序不明"
+      },
+      {
+        "id": 4,
+        "state": "uncertain",
+        "reason": "未核实、疑似引用、上游缺失或时间顺序不明"
+      },
+      {
+        "id": 5,
+        "state": "uncertain",
+        "reason": "未核实、疑似引用、上游缺失或时间顺序不明"
+      },
+      {
+        "id": 6,
+        "state": "uncertain",
+        "reason": "未核实、疑似引用、上游缺失或时间顺序不明"
+      },
+      {
+        "id": 7,
+        "state": "uncertain",
+        "reason": "未核实、疑似引用、上游缺失或时间顺序不明"
+      },
+      {
+        "id": 8,
+        "state": "uncertain",
+        "reason": "未核实、疑似引用、上游缺失或时间顺序不明"
+      },
+      {
+        "id": 9,
+        "state": "uncertain",
+        "reason": "未核实、疑似引用、上游缺失或时间顺序不明"
+      },
+      {
+        "id": 10,
+        "state": "uncertain",
+        "reason": "未核实、疑似引用、上游缺失或时间顺序不明"
+      },
+      {
+        "id": 11,
+        "state": "uncertain",
+        "reason": "未核实、疑似引用、上游缺失或时间顺序不明"
+      },
+      {
+        "id": 12,
+        "state": "uncertain",
+        "reason": "未核实、疑似引用、上游缺失或时间顺序不明"
+      },
+      {
+        "id": 13,
+        "state": "uncertain",
+        "reason": "未核实、疑似引用、上游缺失或时间顺序不明"
+      },
+      {
+        "id": 14,
+        "state": "uncertain",
+        "reason": "未核实、疑似引用、上游缺失或时间顺序不明"
+      },
+      {
+        "id": 15,
+        "state": "uncertain",
+        "reason": "未核实、疑似引用、上游缺失或时间顺序不明"
+      },
+      {
+        "id": 16,
+        "state": "uncertain",
+        "reason": "未核实、疑似引用、上游缺失或时间顺序不明"
+      },
+      {
+        "id": 17,
+        "state": "uncertain",
+        "reason": "未核实、疑似引用、上游缺失或时间顺序不明"
+      },
+      {
+        "id": 18,
+        "state": "uncertain",
+        "reason": "未核实、疑似引用、上游缺失或时间顺序不明"
+      },
+      {
+        "id": 19,
+        "state": "uncertain",
+        "reason": "未核实、疑似引用、上游缺失或时间顺序不明"
+      },
+      {
+        "id": 20,
+        "state": "uncertain",
+        "reason": "未核实、疑似引用、上游缺失或时间顺序不明"
+      },
+      {
+        "id": 21,
+        "state": "uncertain",
+        "reason": "未核实、疑似引用、上游缺失或时间顺序不明"
+      },
+      {
+        "id": 22,
+        "state": "uncertain",
+        "reason": "未核实、疑似引用、上游缺失或时间顺序不明"
+      },
+      {
+        "id": 23,
+        "state": "uncertain",
+        "reason": "未核实、疑似引用、上游缺失或时间顺序不明"
+      },
+      {
+        "id": 24,
+        "state": "uncertain",
+        "reason": "未核实、疑似引用、上游缺失或时间顺序不明"
+      },
+      {
+        "id": 25,
+        "state": "uncertain",
+        "reason": "未核实、疑似引用、上游缺失或时间顺序不明"
+      },
+      {
+        "id": 26,
+        "state": "uncertain",
+        "reason": "未核实、疑似引用、上游缺失或时间顺序不明"
+      },
+      {
+        "id": 27,
+        "state": "uncertain",
+        "reason": "未核实、疑似引用、上游缺失或时间顺序不明"
+      },
+      {
+        "id": 28,
+        "state": "uncertain",
+        "reason": "未核实、疑似引用、上游缺失或时间顺序不明"
+      },
+      {
+        "id": 29,
+        "state": "uncertain",
+        "reason": "未核实、疑似引用、上游缺失或时间顺序不明"
+      },
+      {
+        "id": 30,
+        "state": "uncertain",
+        "reason": "未核实、疑似引用、上游缺失或时间顺序不明"
+      },
+      {
+        "id": 31,
+        "state": "uncertain",
+        "reason": "未核实、疑似引用、上游缺失或时间顺序不明"
+      },
+      {
+        "id": 32,
+        "state": "uncertain",
+        "reason": "未核实、疑似引用、上游缺失或时间顺序不明"
+      },
+      {
+        "id": 33,
+        "state": "uncertain",
+        "reason": "未核实、疑似引用、上游缺失或时间顺序不明"
+      },
+      {
+        "id": 34,
+        "state": "uncertain",
+        "reason": "未核实、疑似引用、上游缺失或时间顺序不明"
+      }
+    ],
+    "candidates": {
+      "version": "independence-clusters-1",
+      "threshold": 0.3,
+      "method": "只用标题：归一化（去来源后缀/栏目前缀/来源名）、英文词去复数、汉字二元组、数字，Jaccard 相似度，平均连接层次聚类，阈值 0.30。",
+      "counts": {
+        "uncertain": 35,
+        "comments": 0,
+        "near": 34,
+        "odds": 0,
+        "wording": 0,
+        "pooled": 1,
+        "groups": 0,
+        "grouped": 0,
+        "singletons": 1,
+        "with_primary": 0,
+        "with_upstream": 0
+      },
+      "groups": [],
+      "singletons": [
+        8
+      ],
+      "excluded": [
+        {
+          "id": 0,
+          "kind": "near",
+          "reasons": [
+            "近似命中：未满足主题词条件，先确认是否同一话题"
+          ]
+        },
+        {
+          "id": 1,
+          "kind": "near",
+          "reasons": [
+            "近似命中：未满足主题词条件，先确认是否同一话题"
+          ]
+        },
+        {
+          "id": 2,
+          "kind": "near",
+          "reasons": [
+            "近似命中：未满足主题词条件，先确认是否同一话题"
+          ]
+        },
+        {
+          "id": 3,
+          "kind": "near",
+          "reasons": [
+            "近似命中：未满足主题词条件，先确认是否同一话题"
+          ]
+        },
+        {
+          "id": 4,
+          "kind": "near",
+          "reasons": [
+            "近似命中：未满足主题词条件，先确认是否同一话题"
+          ]
+        },
+        {
+          "id": 5,
+          "kind": "near",
+          "reasons": [
+            "近似命中：未满足主题词条件，先确认是否同一话题"
+          ]
+        },
+        {
+          "id": 6,
+          "kind": "near",
+          "reasons": [
+            "近似命中：未满足主题词条件，先确认是否同一话题"
+          ]
+        },
+        {
+          "id": 7,
+          "kind": "near",
+          "reasons": [
+            "近似命中：未满足主题词条件，先确认是否同一话题"
+          ]
+        },
+        {
+          "id": 9,
+          "kind": "near",
+          "reasons": [
+            "近似命中：未满足主题词条件，先确认是否同一话题"
+          ]
+        },
+        {
+          "id": 10,
+          "kind": "near",
+          "reasons": [
+            "近似命中：未满足主题词条件，先确认是否同一话题"
+          ]
+        },
+        {
+          "id": 11,
+          "kind": "near",
+          "reasons": [
+            "近似命中：未满足主题词条件，先确认是否同一话题"
+          ]
+        },
+        {
+          "id": 12,
+          "kind": "near",
+          "reasons": [
+            "近似命中：未满足主题词条件，先确认是否同一话题"
+          ]
+        },
+        {
+          "id": 13,
+          "kind": "near",
+          "reasons": [
+            "近似命中：未满足主题词条件，先确认是否同一话题"
+          ]
+        },
+        {
+          "id": 14,
+          "kind": "near",
+          "reasons": [
+            "近似命中：未满足主题词条件，先确认是否同一话题"
+          ]
+        },
+        {
+          "id": 15,
+          "kind": "near",
+          "reasons": [
+            "近似命中：未满足主题词条件，先确认是否同一话题"
+          ]
+        },
+        {
+          "id": 16,
+          "kind": "near",
+          "reasons": [
+            "近似命中：未满足主题词条件，先确认是否同一话题"
+          ]
+        },
+        {
+          "id": 17,
+          "kind": "near",
+          "reasons": [
+            "近似命中：未满足主题词条件，先确认是否同一话题"
+          ]
+        },
+        {
+          "id": 18,
+          "kind": "near",
+          "reasons": [
+            "近似命中：未满足主题词条件，先确认是否同一话题"
+          ]
+        },
+        {
+          "id": 19,
+          "kind": "near",
+          "reasons": [
+            "近似命中：未满足主题词条件，先确认是否同一话题"
+          ]
+        },
+        {
+          "id": 20,
+          "kind": "near",
+          "reasons": [
+            "近似命中：未满足主题词条件，先确认是否同一话题"
+          ]
+        },
+        {
+          "id": 21,
+          "kind": "near",
+          "reasons": [
+            "近似命中：未满足主题词条件，先确认是否同一话题"
+          ]
+        },
+        {
+          "id": 22,
+          "kind": "near",
+          "reasons": [
+            "近似命中：未满足主题词条件，先确认是否同一话题"
+          ]
+        },
+        {
+          "id": 23,
+          "kind": "near",
+          "reasons": [
+            "近似命中：未满足主题词条件，先确认是否同一话题"
+          ]
+        },
+        {
+          "id": 24,
+          "kind": "near",
+          "reasons": [
+            "近似命中：未满足主题词条件，先确认是否同一话题"
+          ]
+        },
+        {
+          "id": 25,
+          "kind": "near",
+          "reasons": [
+            "近似命中：未满足主题词条件，先确认是否同一话题"
+          ]
+        },
+        {
+          "id": 26,
+          "kind": "near",
+          "reasons": [
+            "近似命中：未满足主题词条件，先确认是否同一话题"
+          ]
+        },
+        {
+          "id": 27,
+          "kind": "near",
+          "reasons": [
+            "近似命中：未满足主题词条件，先确认是否同一话题"
+          ]
+        },
+        {
+          "id": 28,
+          "kind": "near",
+          "reasons": [
+            "近似命中：未满足主题词条件，先确认是否同一话题"
+          ]
+        },
+        {
+          "id": 29,
+          "kind": "near",
+          "reasons": [
+            "近似命中：未满足主题词条件，先确认是否同一话题"
+          ]
+        },
+        {
+          "id": 30,
+          "kind": "near",
+          "reasons": [
+            "近似命中：未满足主题词条件，先确认是否同一话题"
+          ]
+        },
+        {
+          "id": 31,
+          "kind": "near",
+          "reasons": [
+            "近似命中：未满足主题词条件，先确认是否同一话题"
+          ]
+        },
+        {
+          "id": 32,
+          "kind": "near",
+          "reasons": [
+            "近似命中：未满足主题词条件，先确认是否同一话题"
+          ]
+        },
+        {
+          "id": 33,
+          "kind": "near",
+          "reasons": [
+            "近似命中：未满足主题词条件，先确认是否同一话题"
+          ]
+        },
+        {
+          "id": 34,
+          "kind": "near",
+          "reasons": [
+            "近似命中：未满足主题词条件，先确认是否同一话题"
+          ]
+        }
+      ],
+      "caveat": "自动候选同事件簇只是复核辅助：按标题字面相似度归并，不是相关性、立场或独立性判断，不计入上方人工口径。一个簇可能是同一报道的多次改写，核实后最多算 1 个来源组；不同簇也可能共享同一上游。仍须打开原文确认是否同一事件、同一期限、同一方向与立场。"
+    },
+    "caveat": "仅统计案卷中人工核实、已标注立场且未见已知赔率依赖的原始来源组；未发现依赖不等于已证明独立。不同组也可能共享隐含来源。无证据不等于事件不真实；不计算概率。"
+  }
+}

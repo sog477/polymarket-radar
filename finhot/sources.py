@@ -56,6 +56,10 @@ def _first(*values: Any) -> str:
 def _combine_dt(date_value: Any, time_value: Any) -> str:
     date_text = _s(date_value)
     time_text = _s(time_value)
+    # AkShare 1.20.x 的 news_cctv 返回 8 位日期（如 20261218），先规范化成带连字符的日期，
+    # 否则 "20261218 19:00:00" 不会被 parse_dt 识别而静默回退到当前时间。
+    if re.fullmatch(r"\d{8}", date_text):
+        date_text = f"{date_text[:4]}-{date_text[4:6]}-{date_text[6:]}"
     if re.search(r"\d{4}[-/]\d{1,2}[-/]\d{1,2}", time_text):
         candidate = time_text
     elif date_text and time_text:
@@ -227,12 +231,25 @@ def _fetch_cctv(limit: int, date: str) -> list[Document]:
     df = ak.news_cctv(date=date)
     docs: list[Document] = []
     for row in _iter_rows(df):
-        title = _s(row.get("标题"))
-        content = _s(row.get("内容"))
-        published = _combine_dt(_first(row.get("日期"), date), "19:00:00")
+        # AkShare 1.20.x 的列是 date/title/content；旧版/文档示例曾用中文列名，两者都兼容。
+        title = _first(row.get("标题"), row.get("title"))
+        content = _first(row.get("内容"), row.get("content"))
+        if not (title or content):
+            continue
+        published = _combine_dt(_first(row.get("日期"), row.get("date"), date), "19:00:00")
         if not prefilter(title + " " + content, "T1"):
             continue
-        docs.append(_make_doc("新闻联播", "T1", "state", f"新闻联播：{title}", content, published))
+        # 只有正文没有标题时用正文开头兜底，避免生成“新闻联播：”这样的空标题。
+        docs.append(
+            _make_doc(
+                "新闻联播",
+                "T1",
+                "state",
+                f"新闻联播：{title or _title_from_content(content)}",
+                content,
+                published,
+            )
+        )
         if len(docs) >= limit:
             break
     return docs

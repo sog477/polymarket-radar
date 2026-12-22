@@ -144,12 +144,24 @@ class MarketSnapshot:
 
     @property
     def has_market_data(self) -> bool:
+        """是否有可用于关注度/行情确认的真实行情字段。
+
+        “未涨停”（limit_up=False）单独出现不算：它只是“没有被涨停确认”的
+        0 值观察；龙虎榜机构净买为 0（未上榜，或上榜但机构净买为 0）也不单独算。
+        融资余额（margin_change_5d）只是机构态度代理，不进入关注度，也不算行情确认。
+        """
+        if self.limit_up is True:
+            return True
+        if self.lhb_institution_net_ratio is not None and abs(self.lhb_institution_net_ratio) > 0.001:
+            return True
         return any(
             v is not None
             for v in (
                 self.pct_chg,
                 self.turnover_pct,
+                self.turnover_percentile,
                 self.volume_ratio,
+                self.sector_up_ratio,
                 self.hot_rank,
                 self.retail_net_ratio,
                 self.institution_net_ratio,

@@ -4,24 +4,42 @@
 
 **研究结论**　截至本次归档，尚无策略通过每笔等额净收益率稳定超过 40% 的验证。异常分用于排查线索，不能解释为知情概率或胜率。历史模拟无法保证未来收益。
 
+**期末大作业报告**　完整报告见 [docs/course-report.md](docs/course-report.md)，重点讲三件事：① 相信钱包判断的跟单收益实验（短窗退出 182 笔平均 +51.02%、1,979 笔完整口径 +1.74%，但按历史订单簿复核为 −9.86% / −13.87%，尚无稳定盈利）；② Radar 发现的两篇完整异常案例（UMA 新钱包 75,686 USDC 逆向重注、NVIDIA 低赔率集中买入）及其他历史异常；③ EchoMarket 目前能做到什么（中文主题搜索、16 渠道检索、剥离报价后的独立证据清单、候选同事件簇、可选 AI 判读）。现场演示见[网页演示教程](docs/demo-walkthrough.md)。
+
+## EchoMarket：新闻引用了谁的价格？
+
+直接打开[离线网页](reports/echomarket/EchoMarket.html)：包含归档的中本聪真实案卷、虚构的循环示例，以及 7 个中文主题搜索案例（实时快照，全部材料待人工核对）。要在线调查新市场，运行下面的命令，在自己的浏览器打开 http://127.0.0.1:8765/echo ：页签栏内置上述 9 个案例（真实案例、合成演示、7 个「中文搜索 · …」），顶部可粘贴 Polymarket 链接，或在「中文主题」框输入中文主题、点「发现 24h 异动」。多期限事件需选择具体合约。
+
+```bash
+# 同一个本地工作台提供两个页面：Radar 在 /，EchoMarket 在 /echo
+python -X utf8 -m polymarket_radar serve --allow-scan --db data/radar.db
+```
+
+只读启动（`serve --db data/radar.db`）时 `/echo` 顶部会显示「只读模式」提示条：仍可浏览 9 个页签、导入导出 JSON，在线调查区与 AI 按钮隐藏；`/` 也不显示「扫描与自动监控」卡片与取证表单。带 `--allow-scan` 时，`/` 总览统计块正下方的「扫描与自动监控」卡片可点 `触发一次扫描（实时网络）` 扫一轮，或点 `开始自动监控` 让本服务在后台每隔 N 秒（默认 120 秒）自动扫描（页面可随时 `停止自动监控`，不用命令行）。逐步演示见[给老师演示的网页教程](docs/demo-walkthrough.md)。
+
+[调查与复核指南](docs/echomarket.md) · [中文主题搜索：7 个中国用户场景实测](docs/echomarket-cn-cases.md) · [真实案例证据清单实测](docs/echomarket-evidence-test.md) · [真实市场候选表（未标注）](reports/echomarket/sample/review.csv)。自动搜到的新闻、财经订阅和评论只列为待核线索；页面会把剥离报价/评论/近似命中后的待核材料按标题相似度归并成「自动候选同事件簇」帮你决定先看哪几条，并提示可能的一手来源与组内提到的媒体，但它是复核辅助，不计入独立证据；只有人工核实并标注来源组与立场的原始材料才会计数。AI 判读是独立一层，不是人工核实、不计入人工计数。涨跌幅、转引和时间顺序都不能证明因果。
+
 ## 本地快速开始
 
 使用 Python 3.11 或更高版本，在项目根目录执行。Radar 核心功能、随包样本回放和测试均使用标准库。FinHot 为独立的 A 股研究子项目，使用方法见下半部分。
 
 ```bash
-# 将 NVIDIA 与 UMA 两个离线案例写入本地数据库
-python -m polymarket_radar case all --db data/radar.db --quiet
+# （可选）将 NVIDIA 与 UMA 两个离线案例写入本地数据库；data/radar.db 已有 2 案卷时可直接跳过
+python -X utf8 -m polymarket_radar case all --db data/radar.db --quiet
 
-# 打开只读工作台，在浏览器访问终端显示的本地地址
-python -m polymarket_radar serve --db data/radar.db
+# 打开只读工作台，在浏览器访问终端显示的本地地址（/ 为 Radar，/echo 为 EchoMarket）
+python -X utf8 -m polymarket_radar serve --db data/radar.db
 ```
 
-如需在线取证，退出上面的服务后执行 `python -m polymarket_radar serve --allow-scan`。只在本机使用，工作台没有账户鉴权。运行 `python -m polymarket_radar --help` 可以查看所有子命令。
+如需在线扫描、后台自动监控、钱包取证和 EchoMarket 在线调查，退出上面的服务后执行 `python -X utf8 -m polymarket_radar serve --allow-scan --db data/radar.db`。数据库为空时 `serve` 启动会自动生成两篇案例报告；默认端口 8765 被占用时会自动换端口，请以终端打印的 URL 为准。只在本机使用，工作台没有账户鉴权。运行 `python -X utf8 -m polymarket_radar --help` 可以查看所有子命令。分步演示（含终端预期输出与每个按钮的预期结果）见[给老师演示的网页教程](docs/demo-walkthrough.md)。
 
 ## 功能与研究记录
 
 | 用途 | 入口 |
 |---|---|
+| **期末大作业报告（三块重点）** | [课程报告](docs/course-report.md) · [网页演示教程](docs/demo-walkthrough.md) |
+| **现场演示两个网页（Radar + EchoMarket）** | [网页演示教程](docs/demo-walkthrough.md) · 页面：`http://127.0.0.1:8765/` 与 `http://127.0.0.1:8765/echo` |
+| 研究员和调查记者：量化每日排查量、误报边界、相对大额交易的增益及价格先动 | [统计评价与课程验收](docs/statistical-evaluation.md) · [JSON](reports/polymarket-radar/scorecard.json) |
 | 从告警生成案卷，分析任意钱包、共同资金来源和 UMA 争议时间 | [取证与历史回放](docs/research.md) |
 | 复盘 NVIDIA 和 UMA 两个原始案例 | [基线说明](docs/polymarket-radar.md) · [公开快照](data/cases/) · [案卷](reports/polymarket-radar/) |
 | 比较协同建仓、跨候选下注、投票、提案与公告前后的交易 | [模式分析](docs/patterns.md) · [初期跟单实验](docs/signal-study.md) |
@@ -147,7 +165,7 @@ python -m venv .venv
 .venv/Scripts/python.exe -m finhot.cli run --source cls,notice,cctv --limit 40
 ```
 
-实盘模式会尝试读取股票日线、资金流、人气榜、涨停池、龙虎榜、行业板块等行情字段。**每个字段独立容错**：取不到就留空，评分层按可用字段重新归一化，并把警告写进报告，不会把缺失值当成 0。
+实盘模式会尝试读取股票日线、资金流、人气榜、涨停池、龙虎榜、融资余额、行业板块等行情字段。**每个字段独立容错**：取不到就留空，评分层按可用字段重新归一化，并把警告写进报告，不会把缺失值当成 0。未上榜、未涨停、不是两融标的都保持“缺失”而不是写 0，避免造出假的“机构 +0.0%”证据或虚增行情覆盖率。
 
 > AkShare 的上游接口和字段名可能随版本变化。若某个字段缺失，先看报告中的“警告/错误”，再调整 `finhot/sources.py` 或 `finhot/market.py` 的列名映射。
 

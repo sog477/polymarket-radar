@@ -1,0 +1,19 @@
+{
+ "title":"这 50 BTC 是中本聪转出的吗？",
+ "condition_id":"0x3b0107a80edd066fe987784d7ab5963c177888433efbec10689951c17320606c",
+ "outcome":"Yes",
+ "slug":"will-satoshi-move-any-bitcoin-in-2026",
+ "coverage":"Radar 的 Data API v2 存档覆盖部分时段，含买卖双方。仅统计 2026 年合约 Yes。来源由人工选取，无法确认全网首发。",
+ "note":"调查的是这笔转账的归属。合约覆盖全年，两者并不等价。链上转账、地址标签与平台结算规则需分别核实。",
+ "documents":[
+ {"kind":"primary","ts":"2026-12-05T10:53:00Z","precision":"minute","source":"Bitcoin · 978871","title":"一笔早期矿工奖励发生转移","url":"https://mempool.space/tx/31fa458a6a5abf63a74c832ca904f2207a56cfa6fa1c8f73ff486e1f2dd93140","text":"区块确认时间精确到分钟。交易可以核对，签名人的现实身份无法据此认定。","reviewed":true,"origin":"btc-978871","relation":"context"},
+ {"kind":"post","ts":"2026-12-05T11:18:42Z","source":"X · @Crypt0Bizzi","title":"交易者回顾 Yes 一度升至约 40%","text":"帖子自述在 Polymarket 交易并提到约 40% 的盘中价。此处引用的是回顾价，不能充当发帖时的现价。收益未核实。","url":"https://x.com/Crypt0Bizzi/status/2129173615782265035","direct":true,"reviewed":true},
+ {"kind":"primary","ts":"2026-12-05T11:20:50Z","source":"Arkham · X","title":"Arkham 认为转账更可能来自另一名早期矿工","url":"https://x.com/arkham/status/2129174152028307731","text":"Arkham 比较其他同期矿工奖励的转移模式，提出反向解释。按可见编辑版本计时。","reviewed":true,"origin":"arkham-attribution","relation":"counter"},
+ {"kind":"post","ts":"2026-12-05T11:54:14Z","source":"X · @Vlad_Web3","title":"发帖者讨论标签删除与合约措辞","url":"https://x.com/Vlad_Web3/status/2129182557896073290","text":"提及行情和结算争议，未提供可比的当时报价。","reviewed":true,"direct":false},
+ {"kind":"news","ts":"2026-12-05T19:26:00Z","precision":"minute","source":"The Block","title":"报道梳理一批早期比特币转账","url":"https://www.theblock.co/news/ecosystems/2026-12-05-414-million-of-the-earliest-bitcoin-ever-mined-started-moving-for-the-first-time-this-week-450781","text":"报道解释了相似的转账行为，提供了市场价格之外的背景。","reviewed":true,"direct":false},
+ {"kind":"notice","ts":"2026-12-06T00:11:00Z","precision":"minute","source":"Polymarket · RulesWatch","title":"平台预告可能澄清规则","url":"https://ruleswatch.com/change/438674","text":"按公告上链时间记录。平台通知不等于身份认定。","reviewed":true},
+ {"kind":"notice","ts":"2026-12-06T01:30:00Z","precision":"minute","source":"Polymarket · RulesWatch","title":"平台澄清错误标签不满足结算条件","url":"https://ruleswatch.com/change/439510","text":"若 Arkham 认定地址标签有误，该地址的交易不符合本市场的结算条件。按公告上链时间记录。","reviewed":true},
+ {"kind":"news","ts":"2026-12-06T03:52:00Z","precision":"minute","source":"Tape & Odds","title":"报道引用 5% 的报价，并链接原始转账","url":"https://www.tapeandodds.com/satoshi-bitcoin-moved-odds/","links":["https://mempool.space/tx/31fa458a6a5abf63a74c832ca904f2207a56cfa6fa1c8f73ff486e1f2dd93140"],"text":"报道中的 Polymarket 5% 报价截至 03:07 UTC，早于页面发布。它也引用了可独立检查的链上交易。","reviewed":true,"direct":true},
+ {"kind":"post","ts":"2026-12-06T04:54:35Z","source":"X · @zerohedge","title":"帖子回顾概率一度冲至 58%","url":"https://x.com/zerohedge/status/2129439337314165229","links":["https://x.com/arkham/status/2129174152028307731"],"text":"回顾早先的概率峰值，嵌入了 Arkham 的原文。该数值不能视为发帖时价格。","reviewed":true,"direct":true}
+ ]
+}

@@ -1,0 +1,2808 @@
+{
+  "version": "echo-1",
+  "title": "Will Gold (XAUUSD) hit (HIGH) $4,000 in December?",
+  "slug": "will-xauusd-reach-4000-in-december-2026",
+  "condition_id": "0x28ee340b7e4631c2119992f1e4e451f97d30cef4de7c2129a9540cafa8311130",
+  "outcome": "Yes",
+  "synthetic": false,
+  "note": "",
+  "cutoff": null,
+  "start": 1795993201,
+  "end": 1797661159,
+  "counts": {
+    "observed": 407,
+    "other": 233,
+    "kept": 174,
+    "posts": 0,
+    "news": 27,
+    "repeated": 0,
+    "direct": 0,
+    "indirect": 0,
+    "candidates": 0,
+    "large": 0,
+    "support": 0,
+    "counter": 0,
+    "context": 0
+  },
+  "first": {
+    "post": null,
+    "news": null
+  },
+  "documents": [
+    {
+      "t": 1796025600,
+      "kind": "news",
+      "title": "Gold Weekly Forecast: High Rates Complicate the Road Back to $4,000 - FXEmpire",
+      "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNV2VjdU9XQzl2aUxpWmxoSUVDMlhJak9nNWcwOFJDWEJVY21GQmhRWnh2SlZHaElGYzlpckJEa1IwOHJod05kTXFqSlYyS0dpcnBWT0MzSnAyZHZjWjBwNkRGZm9ZM0xJT1hyTlRqZDdKZXYtb3dXdE56Mnlwc2U3Si1Yd1YzdXBQN3pqTzRyZGVzNjVoU3ZWVHJzVThNTGF0dDdPMjcyOWFPMGtzdjdlWmpLSGxNdw?oc=5",
+      "source": "FXEmpire",
+      "text": "Gold Weekly Forecast: High Rates Complicate the Road Back to $4,000 FXEmpire",
+      "reviewed": false,
+      "direct": false,
+      "quote": null,
+      "candidate": false,
+      "percentages": [],
+      "relation": "unknown",
+      "origin": "",
+      "key": "news.google.com/rss/articles/CBMitgFBVV95cUxNV2VjdU9XQzl2aUxpWmxoSUVDMlhJak9nNWcwOFJDWEJVY21GQmhRWnh2SlZHaElGYzlpckJEa1IwOHJod05kTXFqSlYyS0dpcnBWT0MzSnAyZHZjWjBwNkRGZm9ZM0xJT1hyTlRqZDdKZXYtb3dXdE56Mnlwc2U3Si1Yd1YzdXBQN3pqTzRyZGVzNjVoU3ZWVHJzVThNTGF0dDdPMjcyOWFPMGtzdjdlWmpLSGxNdw?oc=5",
+      "minute": false,
+      "links": [],
+      "id": 0,
+      "end": 1796025600,
+      "parents": [],
+      "unresolved": 0,
+      "ambiguous_time": 0,
+      "roots": [],
+      "possible": [],
+      "relay_hint": false,
+      "indirect": false,
+      "similar": null,
+      "before": {
+        "n": 0,
+        "buy": 0.0,
+        "sell": 0.0,
+        "buyers": 0,
+        "fresh": 0,
+        "vwap": null,
+        "leaders": []
+      },
+      "after": {
+        "n": 0,
+        "buy": 0.0,
+        "sell": 0.0,
+        "buyers": 0,
+        "fresh": 0,
+        "vwap": null,
+        "leaders": []
+      },
+      "ties": 0,
+      "bounded": false,
+      "delta": null,
+      "ratio": null,
+      "large": null,
+      "review": {
+        "claim": "Gold Weekly Forecast: High Rates Complicate the Road Back to $4,000 FXEmpire",
+        "quotes": [],
+        "flags": [],
+        "tier": "T2",
+        "similar": null,
+        "ancestors": []
+      }
+    },
+    {
+      "t": 1796025600,
+      "kind": "news",
+      "title": "Gold’s fair value remains above $4,000, with risks skewed to the upside - WisdomTree’s Nitesh Shah - Kitco",
+      "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxPZFN6NXliM3NEZ3hnRC0wQUp1bkxTbjBYQ1J0SWg3cjVUN2hHZ2Q4dHB5Nm5MelA3YjMtQ21fWEFraXdOOHI5NnliS2Jwb0hpMGFHbnlJLW5pbjVhcXUwRllvN2lqTG1VV2lCQnhtZ2tYSGdmdW5GbkU3cGlueldNMjFiRU1MdnBLamJ3SjdhQmtoaXp4N21iYWp4dE9QYUQ2R3MxUHhxWURPLTdlRTV5d2tsQTZLZXZMV1JhMA?oc=5",
+      "source": "Kitco",
+      "text": "Gold’s fair value remains above $4,000, with risks skewed to the upside - WisdomTree’s Nitesh Shah Kitco",
+      "reviewed": false,
+      "direct": false,
+      "quote": null,
+      "candidate": false,
+      "percentages": [],
+      "relation": "unknown",
+      "origin": "",
+      "key": "news.google.com/rss/articles/CBMivAFBVV95cUxPZFN6NXliM3NEZ3hnRC0wQUp1bkxTbjBYQ1J0SWg3cjVUN2hHZ2Q4dHB5Nm5MelA3YjMtQ21fWEFraXdOOHI5NnliS2Jwb0hpMGFHbnlJLW5pbjVhcXUwRllvN2lqTG1VV2lCQnhtZ2tYSGdmdW5GbkU3cGlueldNMjFiRU1MdnBLamJ3SjdhQmtoaXp4N21iYWp4dE9QYUQ2R3MxUHhxWURPLTdlRTV5d2tsQTZLZXZMV1JhMA?oc=5",
+      "minute": false,
+      "links": [],
+      "id": 1,
+      "end": 1796025600,
+      "parents": [],
+      "unresolved": 0,
+      "ambiguous_time": 0,
+      "roots": [],
+      "possible": [],
+      "relay_hint": false,
+      "indirect": false,
+      "similar": null,
+      "before": {
+        "n": 0,
+        "buy": 0.0,
+        "sell": 0.0,
+        "buyers": 0,
+        "fresh": 0,
+        "vwap": null,
+        "leaders": []
+      },
+      "after": {
+        "n": 0,
+        "buy": 0.0,
+        "sell": 0.0,
+        "buyers": 0,
+        "fresh": 0,
+        "vwap": null,
+        "leaders": []
+      },
+      "ties": 0,
+      "bounded": false,
+      "delta": null,
+      "ratio": null,
+      "large": null,
+      "review": {
+        "claim": "Gold’s fair value remains above $4,000, with risks skewed to the upside - WisdomTree’s Nitesh Shah Kitco",
+        "quotes": [],
+        "flags": [],
+        "tier": "UNKNOWN",
+        "similar": null,
+        "ancestors": []
+      }
+    },
+    {
+      "t": 1796112000,
+      "kind": "news",
+      "title": "黄金被严重低估了？WisdomTree：公允价值超4000美元中长期上涨空间或超1000美元_金市直播 - 黄金网",
+      "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE1JWUtWTHgzYkFRV2NwTG5mNlNqVUhudDdoeTRDTXZEWFlVaUg3ekVkRk5ZckFIRHdibjN3bGRLLTB5NGZtaGJqaVU4MkVvTFQzZm9yY05SQW8tOE1uTDVBR2R1S3lEVTVo?oc=5",
+      "source": "黄金网",
+      "text": "黄金被严重低估了？WisdomTree：公允价值超4000美元中长期上涨空间或超1000美元_金市直播 黄金网",
+      "reviewed": false,
+      "direct": false,
+      "quote": null,
+      "candidate": false,
+      "percentages": [],
+      "relation": "unknown",
+      "origin": "",
+      "key": "news.google.com/rss/articles/CBMiaEFVX3lxTE1JWUtWTHgzYkFRV2NwTG5mNlNqVUhudDdoeTRDTXZEWFlVaUg3ekVkRk5ZckFIRHdibjN3bGRLLTB5NGZtaGJqaVU4MkVvTFQzZm9yY05SQW8tOE1uTDVBR2R1S3lEVTVo?oc=5",
+      "minute": false,
+      "links": [],
+      "id": 2,
+      "end": 1796112000,
+      "parents": [],
+      "unresolved": 0,
+      "ambiguous_time": 0,
+      "roots": [],
+      "possible": [],
+      "relay_hint": false,
+      "indirect": false,
+      "similar": null,
+      "before": {
+        "n": 0,
+        "buy": 0.0,
+        "sell": 0.0,
+        "buyers": 0,
+        "fresh": 0,
+        "vwap": null,
+        "leaders": []
+      },
+      "after": {
+        "n": 6,
+        "buy": 77.54,
+        "sell": 0.0,
+        "buyers": 6,
+        "fresh": 5,
+        "vwap": 16.6395,
+        "leaders": [
+          {
+            "wallet": "0xdfa633fc711f49b6ede7d86a23a5322d1822779a",
+            "amount": 49.64
+          },
+          {
+            "wallet": "0xf9edf363ac755fcc48e6254909ce3c64f2557ee9",
+            "amount": 11.1
+          },
+          {
+            "wallet": "0x977ad9e8d79b0bd80c0c9d411bf1ae928cc74b41",
+            "amount": 6.8
+          },
+          {
+            "wallet": "0x305d3004b37602d3d201cbf3ab455985ae64c253",
+            "amount": 3.4
+          },
+          {
+            "wallet": "0xbb155fedeb9c2d35a1461eb2a95d857efb12626c",
+            "amount": 3.4
+          }
+        ]
+      },
+      "ties": 0,
+      "bounded": false,
+      "delta": null,
+      "ratio": null,
+      "large": null,
+      "review": {
+        "claim": "黄金被严重低估了？",
+        "quotes": [],
+        "flags": [],
+        "tier": "UNKNOWN",
+        "similar": null,
+        "ancestors": []
+      }
+    },
+    {
+      "t": 1796185750,
+      "kind": "news",
+      "title": "美银警告黄金短期难站稳4000美元，真正触底还要等三个信号-市场参考 - 金十数据",
+      "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE1TeHR0VXhLc1lLeWV1am5nYlRKMFlnR3dtQk1UdGhhYmsteW5kelJ2ZVVKN29uS3Z6WEYxOUZSMElvS2hLOWJoc3E5b3IxVFU?oc=5",
+      "source": "金十数据",
+      "text": "美银警告黄金短期难站稳4000美元，真正触底还要等三个信号-市场参考 金十数据",
+      "reviewed": false,
+      "direct": false,
+      "quote": null,
+      "candidate": false,
+      "percentages": [],
+      "relation": "unknown",
+      "origin": "",
+      "key": "news.google.com/rss/articles/CBMiT0FVX3lxTE1TeHR0VXhLc1lLeWV1am5nYlRKMFlnR3dtQk1UdGhhYmsteW5kelJ2ZVVKN29uS3Z6WEYxOUZSMElvS2hLOWJoc3E5b3IxVFU?oc=5",
+      "minute": false,
+      "links": [],
+      "id": 3,
+      "end": 1796185750,
+      "parents": [],
+      "unresolved": 0,
+      "ambiguous_time": 0,
+      "roots": [],
+      "possible": [],
+      "relay_hint": false,
+      "indirect": false,
+      "similar": null,
+      "before": {
+        "n": 0,
+        "buy": 0.0,
+        "sell": 0.0,
+        "buyers": 0,
+        "fresh": 0,
+        "vwap": null,
+        "leaders": []
+      },
+      "after": {
+        "n": 0,
+        "buy": 0.0,
+        "sell": 0.0,
+        "buyers": 0,
+        "fresh": 0,
+        "vwap": null,
+        "leaders": []
+      },
+      "ties": 0,
+      "bounded": false,
+      "delta": null,
+      "ratio": null,
+      "large": null,
+      "review": {
+        "claim": "美银警告黄金短期难站稳4000美元，真正触底还要等三个信号-市场参考 金十数据",
+        "quotes": [],
+        "flags": [],
+        "tier": "T1.5",
+        "similar": null,
+        "ancestors": []
+      }
+    },
+    {
+      "t": 1796206232,
+      "kind": "news",
+      "title": "Personal Assets buys back into gold at $4,000 an ounce - QuotedData",
+      "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxPcHE4allrREV5bTVua05pbDNVRnlQb1JDWTlCb3FGaHY5eG1NdkM0UkJOWklCOW4ycnFINFRzVF9rRmFRNTdqVTZVTUxDQW55OHNKY0tZV3NoX19oTm9ZOXlMaVVvenJweUFjV1FUTEpibjA2ZnFjdkxsMEZzTFp6cWxrRzNrRzRGZ1A1cA?oc=5",
+      "source": "QuotedData",
+      "text": "Personal Assets buys back into gold at $4,000 an ounce QuotedData",
+      "reviewed": false,
+      "direct": false,
+      "quote": null,
+      "candidate": false,
+      "percentages": [],
+      "relation": "unknown",
+      "origin": "",
+      "key": "news.google.com/rss/articles/CBMijAFBVV95cUxPcHE4allrREV5bTVua05pbDNVRnlQb1JDWTlCb3FGaHY5eG1NdkM0UkJOWklCOW4ycnFINFRzVF9rRmFRNTdqVTZVTUxDQW55OHNKY0tZV3NoX19oTm9ZOXlMaVVvenJweUFjV1FUTEpibjA2ZnFjdkxsMEZzTFp6cWxrRzNrRzRGZ1A1cA?oc=5",
+      "minute": false,
+      "links": [],
+      "id": 4,
+      "end": 1796206232,
+      "parents": [],
+      "unresolved": 0,
+      "ambiguous_time": 0,
+      "roots": [],
+      "possible": [],
+      "relay_hint": false,
+      "indirect": false,
+      "similar": null,
+      "before": {
+        "n": 0,
+        "buy": 0.0,
+        "sell": 0.0,
+        "buyers": 0,
+        "fresh": 0,
+        "vwap": null,
+        "leaders": []
+      },
+      "after": {
+        "n": 0,
+        "buy": 0.0,
+        "sell": 0.0,
+        "buyers": 0,
+        "fresh": 0,
+        "vwap": null,
+        "leaders": []
+      },
+      "ties": 0,
+      "bounded": false,
+      "delta": null,
+      "ratio": null,
+      "large": null,
+      "review": {
+        "claim": "Personal Assets buys back into gold at $4,000 an ounce QuotedData",
+        "quotes": [],
+        "flags": [],
+        "tier": "UNKNOWN",
+        "similar": null,
+        "ancestors": []
+      }
+    },
+    {
+      "t": 1796544000,
+      "kind": "news",
+      "title": "黄金走势分析：美元升势恐迎逆转？黄金剑指4000美元关口！ - Mitrade",
+      "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE5vVW5yM0xwekRPY0d1bkRrUFlmRUZkTDdMR2JhUjVQOXRIT3F0NlpLbi1ja3Faa09pY2dSd1Z3eGJBNGRwN1NtNGNNa2prN0ozUHlWd0tqTUJ5VHdWRUZCaGJiSkdiWHNrQ1VpRzc1dnktdjdTOXBKcTEyOA?oc=5",
+      "source": "Mitrade",
+      "text": "黄金走势分析：美元升势恐迎逆转？黄金剑指4000美元关口！ Mitrade",
+      "reviewed": false,
+      "direct": false,
+      "quote": null,
+      "candidate": false,
+      "percentages": [],
+      "relation": "unknown",
+      "origin": "",
+      "key": "news.google.com/rss/articles/CBMie0FVX3lxTE5vVW5yM0xwekRPY0d1bkRrUFlmRUZkTDdMR2JhUjVQOXRIT3F0NlpLbi1ja3Faa09pY2dSd1Z3eGJBNGRwN1NtNGNNa2prN0ozUHlWd0tqTUJ5VHdWRUZCaGJiSkdiWHNrQ1VpRzc1dnktdjdTOXBKcTEyOA?oc=5",
+      "minute": false,
+      "links": [],
+      "id": 5,
+      "end": 1796544000,
+      "parents": [],
+      "unresolved": 0,
+      "ambiguous_time": 0,
+      "roots": [],
+      "possible": [],
+      "relay_hint": false,
+      "indirect": false,
+      "similar": null,
+      "before": {
+        "n": 0,
+        "buy": 0.0,
+        "sell": 0.0,
+        "buyers": 0,
+        "fresh": 0,
+        "vwap": null,
+        "leaders": []
+      },
+      "after": {
+        "n": 0,
+        "buy": 0.0,
+        "sell": 0.0,
+        "buyers": 0,
+        "fresh": 0,
+        "vwap": null,
+        "leaders": []
+      },
+      "ties": 0,
+      "bounded": false,
+      "delta": null,
+      "ratio": null,
+      "large": null,
+      "review": {
+        "claim": "黄金走势分析：美元升势恐迎逆转？",
+        "quotes": [],
+        "flags": [],
+        "tier": "UNKNOWN",
+        "similar": null,
+        "ancestors": []
+      }
+    },
+    {
+      "t": 1796640540,
+      "kind": "news",
+      "title": "黄金技术分析：金价是否已做好冲击4000美元的准备？ - 汇通财经",
+      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFBXT2doNWV0dXhRYWhPek9uczZHTTVrbmRsVW5aTDJrTi1nVnhzbFc3SGY3TENqTW9VcENRdDRpbGFOcnpCV011UHJBM1RPQUtEbDdZX3YtdUtiQ2M?oc=5",
+      "source": "汇通财经",
+      "text": "黄金技术分析：金价是否已做好冲击4000美元的准备？ 汇通财经",
+      "reviewed": false,
+      "direct": false,
+      "quote": null,
+      "candidate": false,
+      "percentages": [],
+      "relation": "unknown",
+      "origin": "",
+      "key": "news.google.com/rss/articles/CBMiW0FVX3lxTFBXT2doNWV0dXhRYWhPek9uczZHTTVrbmRsVW5aTDJrTi1nVnhzbFc3SGY3TENqTW9VcENRdDRpbGFOcnpCV011UHJBM1RPQUtEbDdZX3YtdUtiQ2M?oc=5",
+      "minute": false,
+      "links": [],
+      "id": 6,
+      "end": 1796640540,
+      "parents": [],
+      "unresolved": 0,
+      "ambiguous_time": 0,
+      "roots": [],
+      "possible": [],
+      "relay_hint": false,
+      "indirect": false,
+      "similar": null,
+      "before": {
+        "n": 0,
+        "buy": 0.0,
+        "sell": 0.0,
+        "buyers": 0,
+        "fresh": 0,
+        "vwap": null,
+        "leaders": []
+      },
+      "after": {
+        "n": 0,
+        "buy": 0.0,
+        "sell": 0.0,
+        "buyers": 0,
+        "fresh": 0,
+        "vwap": null,
+        "leaders": []
+      },
+      "ties": 0,
+      "bounded": false,
+      "delta": null,
+      "ratio": null,
+      "large": null,
+      "review": {
+        "claim": "黄金技术分析：金价是否已做好冲击4000美元的准备？",
+        "quotes": [],
+        "flags": [],
+        "tier": "UNKNOWN",
+        "similar": null,
+        "ancestors": []
+      }
+    },
+    {
+      "t": 1796640548,
+      "kind": "news",
+      "title": "Gold Technical Analysis: Is Gold Ready to Challenge the $4,000 Mark? - Moomoo",
+      "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxOOFlNUVY3VUlSLXdxdW5PVXoxWnp2OTlvOXdqMUtlcEwzYWJUTUlFTDFaTmJxMXJMcWQwTkE2R0FWcDBieGhCRHozSmplRmV2Z3puYUxOMTZkSnE5MWlvVTJBb2czdkthSlp0bTRERG14WURRUGR5UUlZWks2LVNaOVhMRkI0RGE0LXlaRDQ4UUdlbDNSWVlfODl3dXBaRGVaVzhIRE1R?oc=5",
+      "source": "Moomoo",
+      "text": "Gold Technical Analysis: Is Gold Ready to Challenge the $4,000 Mark? Moomoo",
+      "reviewed": false,
+      "direct": false,
+      "quote": null,
+      "candidate": false,
+      "percentages": [],
+      "relation": "unknown",
+      "origin": "",
+      "key": "news.google.com/rss/articles/CBMipgFBVV95cUxOOFlNUVY3VUlSLXdxdW5PVXoxWnp2OTlvOXdqMUtlcEwzYWJUTUlFTDFaTmJxMXJMcWQwTkE2R0FWcDBieGhCRHozSmplRmV2Z3puYUxOMTZkSnE5MWlvVTJBb2czdkthSlp0bTRERG14WURRUGR5UUlZWks2LVNaOVhMRkI0RGE0LXlaRDQ4UUdlbDNSWVlfODl3dXBaRGVaVzhIRE1R?oc=5",
+      "minute": false,
+      "links": [],
+      "id": 7,
+      "end": 1796640548,
+      "parents": [],
+      "unresolved": 0,
+      "ambiguous_time": 0,
+      "roots": [],
+      "possible": [],
+      "relay_hint": false,
+      "indirect": false,
+      "similar": null,
+      "before": {
+        "n": 0,
+        "buy": 0.0,
+        "sell": 0.0,
+        "buyers": 0,
+        "fresh": 0,
+        "vwap": null,
+        "leaders": []
+      },
+      "after": {
+        "n": 0,
+        "buy": 0.0,
+        "sell": 0.0,
+        "buyers": 0,
+        "fresh": 0,
+        "vwap": null,
+        "leaders": []
+      },
+      "ties": 0,
+      "bounded": false,
+      "delta": null,
+      "ratio": null,
+      "large": null,
+      "review": {
+        "claim": "Gold Technical Analysis: Is Gold Ready to Challenge the $4,000 Mark?",
+        "quotes": [],
+        "flags": [],
+        "tier": "UNKNOWN",
+        "similar": null,
+        "ancestors": []
+      }
+    },
+    {
+      "t": 1796817517,
+      "kind": "news",
+      "title": "Gold Prices $4,000, Silver Prices $50: Can the Fed Unlock the Move? | Metals Minute Phil Streible - Barchart.com",
+      "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxNd2ctcGxkNjZ2bHdab1NKMnFIN0h4Z2Jxb09CcGtEcUN0Q190THlKeVRIS3ZBQXZPdzdUMGFLWkkzRWRuUTgwTmx4eWdoQkdHS1Mzc0Z1MDdtektobXlOalRTV2x2Y052cnVXV1J1RGRZdElxM2lxcmtZSi1YdFBTcXNKVVR4OUlOeWZXMjR0OWpaUGNaS2NCODBBR0hyQzFXbkNrT3ZiSWdoSG9vajV0Q2hLeC1hNWpDb1MxSG45cHlTVUZJanY3YkNBdWgzbG8?oc=5",
+      "source": "Barchart.com",
+      "text": "Gold Prices $4,000, Silver Prices $50: Can the Fed Unlock the Move? | Metals Minute Phil Streible Barchart.com",
+      "reviewed": false,
+      "direct": false,
+      "quote": null,
+      "candidate": false,
+      "percentages": [],
+      "relation": "unknown",
+      "origin": "",
+      "key": "news.google.com/rss/articles/CBMizwFBVV95cUxNd2ctcGxkNjZ2bHdab1NKMnFIN0h4Z2Jxb09CcGtEcUN0Q190THlKeVRIS3ZBQXZPdzdUMGFLWkkzRWRuUTgwTmx4eWdoQkdHS1Mzc0Z1MDdtektobXlOalRTV2x2Y052cnVXV1J1RGRZdElxM2lxcmtZSi1YdFBTcXNKVVR4OUlOeWZXMjR0OWpaUGNaS2NCODBBR0hyQzFXbkNrT3ZiSWdoSG9vajV0Q2hLeC1hNWpDb1MxSG45cHlTVUZJanY3YkNBdWgzbG8?oc=5",
+      "minute": false,
+      "links": [],
+      "id": 8,
+      "end": 1796817517,
+      "parents": [],
+      "unresolved": 0,
+      "ambiguous_time": 0,
+      "roots": [],
+      "possible": [],
+      "relay_hint": false,
+      "indirect": false,
+      "similar": null,
+      "before": {
+        "n": 0,
+        "buy": 0.0,
+        "sell": 0.0,
+        "buyers": 0,
+        "fresh": 0,
+        "vwap": null,
+        "leaders": []
+      },
+      "after": {
+        "n": 0,
+        "buy": 0.0,
+        "sell": 0.0,
+        "buyers": 0,
+        "fresh": 0,
+        "vwap": null,
+        "leaders": []
+      },
+      "ties": 0,
+      "bounded": false,
+      "delta": null,
+      "ratio": null,
+      "large": null,
+      "review": {
+        "claim": "Gold Prices $4,000, Silver Prices $50: Can the Fed Unlock the Move?",
+        "quotes": [],
+        "flags": [],
+        "tier": "UNKNOWN",
+        "similar": null,
+        "ancestors": []
+      }
+    },
+    {
+      "t": 1796861280,
+      "kind": "news",
+      "title": "黄金交易提醒：美联储鹰派加息后金价承压，沃什却让多头反击至三周高位，4000美元真要来了？",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b28016521804d50b125420f12127bd1&url=https%3a%2f%2fwww.sohu.com%2fa%2f1112706501_122014422&c=13173003052327892990&mkt=en-us",
+      "source": "Bing News",
+      "text": "汇通财经APP讯——周三（12月9日），全球黄金市场经历了一个先抑后扬、情绪急剧反转的戏剧性夜晚。美联储如期加息25个基点，将联邦基金利率目标区间上调至4.00%—4.25%，点阵图和经济预测声明整体偏鹰，金价盘中一度下跌1%至3718美元附近；但随后美联储主席沃什在记者会上的表态被市场解读为比点阵图所暗示的更偏鸽派，美国国债收益率应声回落，美元指数冲高后回吐全部涨幅，现货黄金最终大涨约2%，收报 ...",
+      "reviewed": false,
+      "direct": false,
+      "quote": null,
+      "candidate": false,
+      "percentages": [
+        4.0,
+        4.25,
+        1.0,
+        2.0
+      ],
+      "relation": "unknown",
+      "origin": "",
+      "key": "bing.com/news/apiclick.aspx?aid=&c=13173003052327892990&mkt=en-us&ref=FexRss&tid=6b28016521804d50b125420f12127bd1&url=https%3A%2F%2Fwww.sohu.com%2Fa%2F1112706501_122014422",
+      "minute": false,
+      "links": [],
+      "id": 9,
+      "end": 1796861280,
+      "parents": [],
+      "unresolved": 0,
+      "ambiguous_time": 0,
+      "roots": [],
+      "possible": [],
+      "relay_hint": false,
+      "indirect": false,
+      "similar": null,
+      "before": {
+        "n": 1,
+        "buy": 15.21,
+        "sell": 0.0,
+        "buyers": 1,
+        "fresh": 0,
+        "vwap": 48.0,
+        "leaders": [
+          {
+            "wallet": "0x982a77e75498fa134607f598c861b8de9d0c6851",
+            "amount": 15.21
+          }
+        ]
+      },
+      "after": {
+        "n": 1,
+        "buy": 1.0,
+        "sell": 0.0,
+        "buyers": 1,
+        "fresh": 1,
+        "vwap": 51.0,
+        "leaders": [
+          {
+            "wallet": "0xfc436dafe2e24e0db786f538dfa528dbc9aa1c86",
+            "amount": 1.0
+          }
+        ]
+      },
+      "ties": 0,
+      "bounded": true,
+      "delta": 3.0,
+      "ratio": 0.066,
+      "large": null,
+      "review": {
+        "claim": "汇通财经APP讯——周三（12月9日），全球黄金市场经历了一个先抑后扬、情绪急剧反转的戏剧性夜晚。",
+        "quotes": [],
+        "flags": [
+          "疑似回顾价，不宜作现价"
+        ],
+        "tier": "UNKNOWN",
+        "similar": null,
+        "ancestors": []
+      }
+    },
+    {
+      "t": 1796862541,
+      "kind": "news",
+      "title": "黄金交易提醒：美联储鹰派加息后金价承压，沃什却让多头反击至三周高位，4000美元真要来了？ - 黄金网",
+      "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE9yVW1RcEc5T0ZYMEdGVHAxMHJuSGlueVJTcG44bVVEVjFBVWpKVExFTU1qdW9lSF9sZ0N4akxkUWloa0d2aTdLZlBtWUhPWlp2UGtPSTF5VkpMUDFXN0pNdUpSMkhsT0lQ?oc=5",
+      "source": "黄金网",
+      "text": "黄金交易提醒：美联储鹰派加息后金价承压，沃什却让多头反击至三周高位，4000美元真要来了？ 黄金网",
+      "reviewed": false,
+      "direct": false,
+      "quote": null,
+      "candidate": false,
+      "percentages": [],
+      "relation": "unknown",
+      "origin": "",
+      "key": "news.google.com/rss/articles/CBMiaEFVX3lxTE9yVW1RcEc5T0ZYMEdGVHAxMHJuSGlueVJTcG44bVVEVjFBVWpKVExFTU1qdW9lSF9sZ0N4akxkUWloa0d2aTdLZlBtWUhPWlp2UGtPSTF5VkpMUDFXN0pNdUpSMkhsT0lQ?oc=5",
+      "minute": false,
+      "links": [],
+      "id": 10,
+      "end": 1796862541,
+      "parents": [],
+      "unresolved": 0,
+      "ambiguous_time": 0,
+      "roots": [],
+      "possible": [],
+      "relay_hint": false,
+      "indirect": false,
+      "similar": null,
+      "before": {
+        "n": 2,
+        "buy": 16.21,
+        "sell": 0.0,
+        "buyers": 2,
+        "fresh": 1,
+        "vwap": 48.1748,
+        "leaders": [
+          {
+            "wallet": "0x982a77e75498fa134607f598c861b8de9d0c6851",
+            "amount": 15.21
+          },
+          {
+            "wallet": "0xfc436dafe2e24e0db786f538dfa528dbc9aa1c86",
+            "amount": 1.0
+          }
+        ]
+      },
+      "after": {
+        "n": 0,
+        "buy": 0.0,
+        "sell": 0.0,
+        "buyers": 0,
+        "fresh": 0,
+        "vwap": null,
+        "leaders": []
+      },
+      "ties": 0,
+      "bounded": false,
+      "delta": null,
+      "ratio": 0.0,
+      "large": null,
+      "review": {
+        "claim": "黄金交易提醒：美联储鹰派加息后金价承压，沃什却让多头反击至三周高位，4000美元真要来了？",
+        "quotes": [],
+        "flags": [
+          "相似标题，勿重复计证"
+        ],
+        "tier": "UNKNOWN",
+        "similar": 9,
+        "ancestors": []
+      }
+    },
+    {
+      "t": 1796889600,
+      "kind": "news",
+      "title": "BofA sees gold struggling to hold $4,000 as Iran war oil shock keeps Fed hawkish - investingLive",
+      "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxQcWxmVFBNU0ZLZnRlbVNTMVhtWkEwTVJ4TlNRM2xVVERuRFdkN00zeVNwRHpncmJrTzZOdk5fbVlRYm56UWpKQzVqX1BPYTVmQmN4clZmWnB3UFI3dFE2a3RIeEFwWGtxTWh3cmRFLXk5TDNGY3FqelowUERFNFJScU5hYzRScEsyM2JHS2V1LTVxbDVwQjBBbDdVcFlXRV9HNjlJZ080anYxNGEzZmNRdU1tU3E4OEg2dHc?oc=5",
+      "source": "investingLive",
+      "text": "BofA sees gold struggling to hold $4,000 as Iran war oil shock keeps Fed hawkish investingLive",
+      "reviewed": false,
+      "direct": false,
+      "quote": null,
+      "candidate": false,
+      "percentages": [],
+      "relation": "unknown",
+      "origin": "",
+      "key": "news.google.com/rss/articles/CBMiugFBVV95cUxQcWxmVFBNU0ZLZnRlbVNTMVhtWkEwTVJ4TlNRM2xVVERuRFdkN00zeVNwRHpncmJrTzZOdk5fbVlRYm56UWpKQzVqX1BPYTVmQmN4clZmWnB3UFI3dFE2a3RIeEFwWGtxTWh3cmRFLXk5TDNGY3FqelowUERFNFJScU5hYzRScEsyM2JHS2V1LTVxbDVwQjBBbDdVcFlXRV9HNjlJZ080anYxNGEzZmNRdU1tU3E4OEg2dHc?oc=5",
+      "minute": false,
+      "links": [],
+      "id": 11,
+      "end": 1796889600,
+      "parents": [],
+      "unresolved": 0,
+      "ambiguous_time": 0,
+      "roots": [],
+      "possible": [],
+      "relay_hint": false,
+      "indirect": false,
+      "similar": null,
+      "before": {
+        "n": 0,
+        "buy": 0.0,
+        "sell": 0.0,
+        "buyers": 0,
+        "fresh": 0,
+        "vwap": null,
+        "leaders": []
+      },
+      "after": {
+        "n": 0,
+        "buy": 0.0,
+        "sell": 0.0,
+        "buyers": 0,
+        "fresh": 0,
+        "vwap": null,
+        "leaders": []
+      },
+      "ties": 0,
+      "bounded": false,
+      "delta": null,
+      "ratio": null,
+      "large": null,
+      "review": {
+        "claim": "BofA sees gold struggling to hold $4,000 as Iran war oil shock keeps Fed hawkish investingLive",
+        "quotes": [],
+        "flags": [],
+        "tier": "UNKNOWN",
+        "similar": null,
+        "ancestors": []
+      }
+    },
+    {
+      "t": 1796976000,
+      "kind": "news",
+      "title": "Gold price faces a key test as $4,000 breaks and weekly support beckons - investingLive",
+      "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxQOHNXNmFLNHM0dkNtZ0pwdGdBVFJrUExYemMwbjEwdVA5YXdLcGxkRUloR2d0aUJ2aWRzdlpkakhicjB5ZmprRGhGeTFhbkgtU2VQelNqVHJ5NGV3X3o2MDRabXlybjVsMGliOFFud2k2M0ZSb2RlZXUza2VhOGVjZFNoMEliX20xUVBhcGJFU0NMLXdQdzdUVklkLWt2RlNlY0EteC1uZy1lbG51Smc?oc=5",
+      "source": "investingLive",
+      "text": "Gold price faces a key test as $4,000 breaks and weekly support beckons investingLive",
+      "reviewed": false,
+      "direct": false,
+      "quote": null,
+      "candidate": false,
+      "percentages": [],
+      "relation": "unknown",
+      "origin": "",
+      "key": "news.google.com/rss/articles/CBMirgFBVV95cUxQOHNXNmFLNHM0dkNtZ0pwdGdBVFJrUExYemMwbjEwdVA5YXdLcGxkRUloR2d0aUJ2aWRzdlpkakhicjB5ZmprRGhGeTFhbkgtU2VQelNqVHJ5NGV3X3o2MDRabXlybjVsMGliOFFud2k2M0ZSb2RlZXUza2VhOGVjZFNoMEliX20xUVBhcGJFU0NMLXdQdzdUVklkLWt2RlNlY0EteC1uZy1lbG51Smc?oc=5",
+      "minute": false,
+      "links": [],
+      "id": 12,
+      "end": 1796976000,
+      "parents": [],
+      "unresolved": 0,
+      "ambiguous_time": 0,
+      "roots": [],
+      "possible": [],
+      "relay_hint": false,
+      "indirect": false,
+      "similar": null,
+      "before": {
+        "n": 1,
+        "buy": 1.17,
+        "sell": 0.0,
+        "buyers": 1,
+        "fresh": 1,
+        "vwap": 20.0,
+        "leaders": [
+          {
+            "wallet": "0xdc05311686dfc7f63830a0144dd1bcca4c719a76",
+            "amount": 1.17
+          }
+        ]
+      },
+      "after": {
+        "n": 5,
+        "buy": 4.68,
+        "sell": 0.0,
+        "buyers": 2,
+        "fresh": 0,
+        "vwap": 24.0,
+        "leaders": [
+          {
+            "wallet": "0x982a77e75498fa134607f598c861b8de9d0c6851",
+            "amount": 4.14
+          },
+          {
+            "wallet": "0x977ad9e8d79b0bd80c0c9d411bf1ae928cc74b41",
+            "amount": 0.54
+          }
+        ]
+      },
+      "ties": 0,
+      "bounded": true,
+      "delta": 4.0,
+      "ratio": 4.0,
+      "large": null,
+      "review": {
+        "claim": "Gold price faces a key test as $4,000 breaks and weekly support beckons investingLive",
+        "quotes": [],
+        "flags": [],
+        "tier": "UNKNOWN",
+        "similar": null,
+        "ancestors": []
+      }
+    },
+    {
+      "t": 1797203898,
+      "kind": "news",
+      "title": "State Street sees gold at $4,000-$4,750 in 2027 as central banks outweigh Fed hikes - investingLive",
+      "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxPTlJFamtjRURSYkRycGlfVFRsVFh5SkhFZHFjalpDYklGSk9aSE5HSnU5dHhVdVB3QVpucHM0TUUxaHNtTmg3SFZYYmJqaTJxWFk0VE00NzJTNnlyRU1BVTNoU0VVUVJQVWlNQWFmeno2YzJvYk9Qd29od2JXdFpvYy0yeFFnMDJ3UkhfMnhhb3JYM3JPNkV5dDV4dllESDRJS21pcndVR3ZoNE1tVEl5cXc2TVVKTlMyWVFBdA?oc=5",
+      "source": "investingLive",
+      "text": "State Street sees gold at $4,000-$4,750 in 2027 as central banks outweigh Fed hikes investingLive",
+      "reviewed": false,
+      "direct": false,
+      "quote": null,
+      "candidate": false,
+      "percentages": [],
+      "relation": "unknown",
+      "origin": "",
+      "key": "news.google.com/rss/articles/CBMivAFBVV95cUxPTlJFamtjRURSYkRycGlfVFRsVFh5SkhFZHFjalpDYklGSk9aSE5HSnU5dHhVdVB3QVpucHM0TUUxaHNtTmg3SFZYYmJqaTJxWFk0VE00NzJTNnlyRU1BVTNoU0VVUVJQVWlNQWFmeno2YzJvYk9Qd29od2JXdFpvYy0yeFFnMDJ3UkhfMnhhb3JYM3JPNkV5dDV4dllESDRJS21pcndVR3ZoNE1tVEl5cXc2TVVKTlMyWVFBdA?oc=5",
+      "minute": false,
+      "links": [],
+      "id": 13,
+      "end": 1797203898,
+      "parents": [],
+      "unresolved": 0,
+      "ambiguous_time": 0,
+      "roots": [],
+      "possible": [],
+      "relay_hint": false,
+      "indirect": false,
+      "similar": null,
+      "before": {
+        "n": 0,
+        "buy": 0.0,
+        "sell": 0.0,
+        "buyers": 0,
+        "fresh": 0,
+        "vwap": null,
+        "leaders": []
+      },
+      "after": {
+        "n": 0,
+        "buy": 0.0,
+        "sell": 0.0,
+        "buyers": 0,
+        "fresh": 0,
+        "vwap": null,
+        "leaders": []
+      },
+      "ties": 0,
+      "bounded": false,
+      "delta": null,
+      "ratio": null,
+      "large": null,
+      "review": {
+        "claim": "State Street sees gold at $4,000-$4,750 in 2027 as central banks outweigh Fed hikes investingLive",
+        "quotes": [],
+        "flags": [],
+        "tier": "UNKNOWN",
+        "similar": null,
+        "ancestors": []
+      }
+    },
+    {
+      "t": 1797214800,
+      "kind": "news",
+      "title": "机构重磅预测：2027年黄金或重返4000美元上方，央行买盘成关键支撑",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b28016521804d50b125420f12127bd1&url=https%3a%2f%2ffinance.sina.com.cn%2fmoney%2fforex%2fhbfx%2f2026-12-14%2fdoc-inkeaher3105191.shtml&c=1343604989798976844&mkt=en-us",
+      "source": "Bing News",
+      "text": "State Street投资管理公司最新展望显示，尽管美联储加息、实际利率上升和美元 走强带来短期压力，但央行购金和中国零售需求的持续支撑，有望推动黄金在2027年底回到每盎司4000至4750美元区间。基准情景概率达65%，黄金有望稳步回升而非剧烈飙升。",
+      "reviewed": false,
+      "direct": false,
+      "quote": null,
+      "candidate": false,
+      "percentages": [
+        65.0
+      ],
+      "relation": "unknown",
+      "origin": "",
+      "key": "bing.com/news/apiclick.aspx?aid=&c=1343604989798976844&mkt=en-us&ref=FexRss&tid=6b28016521804d50b125420f12127bd1&url=https%3A%2F%2Ffinance.sina.com.cn%2Fmoney%2Fforex%2Fhbfx%2F2026-12-14%2Fdoc-inkeaher3105191.shtml",
+      "minute": false,
+      "links": [],
+      "id": 14,
+      "end": 1797214800,
+      "parents": [],
+      "unresolved": 0,
+      "ambiguous_time": 0,
+      "roots": [],
+      "possible": [],
+      "relay_hint": false,
+      "indirect": false,
+      "similar": null,
+      "before": {
+        "n": 0,
+        "buy": 0.0,
+        "sell": 0.0,
+        "buyers": 0,
+        "fresh": 0,
+        "vwap": null,
+        "leaders": []
+      },
+      "after": {
+        "n": 0,
+        "buy": 0.0,
+        "sell": 0.0,
+        "buyers": 0,
+        "fresh": 0,
+        "vwap": null,
+        "leaders": []
+      },
+      "ties": 0,
+      "bounded": false,
+      "delta": null,
+      "ratio": null,
+      "large": null,
+      "review": {
+        "claim": "State Street投资管理公司最新展望显示，尽管美联储加息、实际利率上升和美元 走强带来短期压力，但央行购金和中国零售需求的持续支撑，有望推动黄金在2027年底回到每盎司4000至4750美元区间。",
+        "quotes": [],
+        "flags": [],
+        "tier": "UNKNOWN",
+        "similar": null,
+        "ancestors": []
+      }
+    },
+    {
+      "t": 1797214860,
+      "kind": "news",
+      "title": "机构重磅预测：2027年黄金或重返4000美元上方，央行买盘成关键支撑 - 汇通财经",
+      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE51eFFJX05vRW9rb25zbVEyaXRkVzJhOHZSVlZpSFpiQ2NKRTVpVUZuMUhoa01vMllPN3I0UXg4TC1oZHRzU1FFRVJBRW8taXJxWjRCSHBzMGlRUVE?oc=5",
+      "source": "汇通财经",
+      "text": "机构重磅预测：2027年黄金或重返4000美元上方，央行买盘成关键支撑 汇通财经",
+      "reviewed": false,
+      "direct": false,
+      "quote": null,
+      "candidate": false,
+      "percentages": [],
+      "relation": "unknown",
+      "origin": "",
+      "key": "news.google.com/rss/articles/CBMiW0FVX3lxTE51eFFJX05vRW9rb25zbVEyaXRkVzJhOHZSVlZpSFpiQ2NKRTVpVUZuMUhoa01vMllPN3I0UXg4TC1oZHRzU1FFRVJBRW8taXJxWjRCSHBzMGlRUVE?oc=5",
+      "minute": false,
+      "links": [],
+      "id": 15,
+      "end": 1797214860,
+      "parents": [],
+      "unresolved": 0,
+      "ambiguous_time": 0,
+      "roots": [],
+      "possible": [],
+      "relay_hint": false,
+      "indirect": false,
+      "similar": null,
+      "before": {
+        "n": 0,
+        "buy": 0.0,
+        "sell": 0.0,
+        "buyers": 0,
+        "fresh": 0,
+        "vwap": null,
+        "leaders": []
+      },
+      "after": {
+        "n": 0,
+        "buy": 0.0,
+        "sell": 0.0,
+        "buyers": 0,
+        "fresh": 0,
+        "vwap": null,
+        "leaders": []
+      },
+      "ties": 0,
+      "bounded": false,
+      "delta": null,
+      "ratio": null,
+      "large": null,
+      "review": {
+        "claim": "机构重磅预测：2027年黄金或重返4000美元上方，央行买盘成关键支撑 汇通财经",
+        "quotes": [],
+        "flags": [
+          "相似标题，勿重复计证"
+        ],
+        "tier": "UNKNOWN",
+        "similar": 14,
+        "ancestors": []
+      }
+    },
+    {
+      "t": 1797258833,
+      "kind": "news",
+      "title": "道富看好黄金2027年重启涨势：站上4000美元的概率达65%-市场参考 - 金十数据",
+      "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTFB5RkNmUWpfLVVvcXNCNXp1Vi11S1FPRmlVTWVtZF9iWVRhOWRDVnRnZUYzcmozQUJxRWxvc0FPVjIxeVJ3S0h0RWJoR0NFTmM?oc=5",
+      "source": "金十数据",
+      "text": "道富看好黄金2027年重启涨势：站上4000美元的概率达65%-市场参考 金十数据",
+      "reviewed": false,
+      "direct": false,
+      "quote": null,
+      "candidate": false,
+      "percentages": [
+        65.0,
+        65.0
+      ],
+      "relation": "unknown",
+      "origin": "",
+      "key": "news.google.com/rss/articles/CBMiT0FVX3lxTFB5RkNmUWpfLVVvcXNCNXp1Vi11S1FPRmlVTWVtZF9iWVRhOWRDVnRnZUYzcmozQUJxRWxvc0FPVjIxeVJ3S0h0RWJoR0NFTmM?oc=5",
+      "minute": false,
+      "links": [],
+      "id": 16,
+      "end": 1797258833,
+      "parents": [],
+      "unresolved": 0,
+      "ambiguous_time": 0,
+      "roots": [],
+      "possible": [],
+      "relay_hint": false,
+      "indirect": false,
+      "similar": null,
+      "before": {
+        "n": 0,
+        "buy": 0.0,
+        "sell": 0.0,
+        "buyers": 0,
+        "fresh": 0,
+        "vwap": null,
+        "leaders": []
+      },
+      "after": {
+        "n": 0,
+        "buy": 0.0,
+        "sell": 0.0,
+        "buyers": 0,
+        "fresh": 0,
+        "vwap": null,
+        "leaders": []
+      },
+      "ties": 0,
+      "bounded": false,
+      "delta": null,
+      "ratio": null,
+      "large": null,
+      "review": {
+        "claim": "道富看好黄金2027年重启涨势：站上4000美元的概率达65%-市场参考 金十数据",
+        "quotes": [],
+        "flags": [],
+        "tier": "T1.5",
+        "similar": null,
+        "ancestors": []
+      }
+    },
+    {
+      "t": 1797311498,
+      "kind": "news",
+      "title": "黄金4000美元关口反复拉锯！瑞银技术面转向看涨，但反弹还差什么？-市场参考 - 金十数据",
+      "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE0zbnFxemNSZU80Nl9PMklPNGxtWnVNWTZuTkdrUmZrelZvQ1N0bWdnVHEyUll0SUlhWVJQRUhmVnR0OXJWeHctSnVKeTVFTW8?oc=5",
+      "source": "金十数据",
+      "text": "黄金4000美元关口反复拉锯！瑞银技术面转向看涨，但反弹还差什么？-市场参考 金十数据",
+      "reviewed": false,
+      "direct": false,
+      "quote": null,
+      "candidate": false,
+      "percentages": [],
+      "relation": "unknown",
+      "origin": "",
+      "key": "news.google.com/rss/articles/CBMiT0FVX3lxTE0zbnFxemNSZU80Nl9PMklPNGxtWnVNWTZuTkdrUmZrelZvQ1N0bWdnVHEyUll0SUlhWVJQRUhmVnR0OXJWeHctSnVKeTVFTW8?oc=5",
+      "minute": false,
+      "links": [],
+      "id": 17,
+      "end": 1797311498,
+      "parents": [],
+      "unresolved": 0,
+      "ambiguous_time": 0,
+      "roots": [],
+      "possible": [],
+      "relay_hint": false,
+      "indirect": false,
+      "similar": null,
+      "before": {
+        "n": 1,
+        "buy": 1.56,
+        "sell": 0.0,
+        "buyers": 1,
+        "fresh": 0,
+        "vwap": 14.0,
+        "leaders": [
+          {
+            "wallet": "0xdc05311686dfc7f63830a0144dd1bcca4c719a76",
+            "amount": 1.56
+          }
+        ]
+      },
+      "after": {
+        "n": 0,
+        "buy": 0.0,
+        "sell": 0.0,
+        "buyers": 0,
+        "fresh": 0,
+        "vwap": null,
+        "leaders": []
+      },
+      "ties": 0,
+      "bounded": false,
+      "delta": null,
+      "ratio": 0.0,
+      "large": null,
+      "review": {
+        "claim": "黄金4000美元关口反复拉锯！",
+        "quotes": [],
+        "flags": [],
+        "tier": "T1.5",
+        "similar": null,
+        "ancestors": []
+      }
+    },
+    {
+      "t": 1797400785,
+      "kind": "news",
+      "title": "黄金暴跌抹去整个夏季涨幅，跌破4000美元关口！走势反常引发猜测-市场参考 - 金十数据",
+      "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE1fX3pWOWM4NExBbDhGMXpkT2NsSmZFN3NLdmdHYXA1bVI5T21VaTlYMS1RR3AwOGtQWnpIT3NpMXFiMjV4Um9VcFdjT3RoWDA?oc=5",
+      "source": "金十数据",
+      "text": "黄金暴跌抹去整个夏季涨幅，跌破4000美元关口！走势反常引发猜测-市场参考 金十数据",
+      "reviewed": false,
+      "direct": false,
+      "quote": null,
+      "candidate": false,
+      "percentages": [],
+      "relation": "unknown",
+      "origin": "",
+      "key": "news.google.com/rss/articles/CBMiT0FVX3lxTE1fX3pWOWM4NExBbDhGMXpkT2NsSmZFN3NLdmdHYXA1bVI5T21VaTlYMS1RR3AwOGtQWnpIT3NpMXFiMjV4Um9VcFdjT3RoWDA?oc=5",
+      "minute": false,
+      "links": [],
+      "id": 18,
+      "end": 1797400785,
+      "parents": [],
+      "unresolved": 0,
+      "ambiguous_time": 0,
+      "roots": [],
+      "possible": [],
+      "relay_hint": false,
+      "indirect": false,
+      "similar": null,
+      "before": {
+        "n": 0,
+        "buy": 0.0,
+        "sell": 0.0,
+        "buyers": 0,
+        "fresh": 0,
+        "vwap": null,
+        "leaders": []
+      },
+      "after": {
+        "n": 0,
+        "buy": 0.0,
+        "sell": 0.0,
+        "buyers": 0,
+        "fresh": 0,
+        "vwap": null,
+        "leaders": []
+      },
+      "ties": 0,
+      "bounded": false,
+      "delta": null,
+      "ratio": null,
+      "large": null,
+      "review": {
+        "claim": "黄金暴跌抹去整个夏季涨幅，跌破4000美元关口！",
+        "quotes": [],
+        "flags": [],
+        "tier": "T1.5",
+        "similar": null,
+        "ancestors": []
+      }
+    },
+    {
+      "t": 1797468852,
+      "kind": "news",
+      "title": "Gold prices rise by Rs 1900; silver also rises by Rs 4000. Know today's latest price",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2801656e8e4998afb381b6ba705c17&url=https%3a%2f%2fwww.msn.com%2fen-in%2fnews%2fother%2fgold-prices-rise-by-rs-1900-silver-also-rises-by-rs-4000-know-todays-latest-price%2far-AA2jLWRd&c=14058335952375370436&mkt=en-us",
+      "source": "Bing News · 英文",
+      "text": "On December 17, gold prices on the MCX rose by nearly ₹1,900 and silver by nearly ₹4,000. Find out the gold prices in major cities, including Delhi, Mumbai, and Chennai. Gold-Silver Price Today: Both ...",
+      "reviewed": false,
+      "direct": false,
+      "quote": null,
+      "candidate": false,
+      "percentages": [],
+      "relation": "unknown",
+      "origin": "",
+      "key": "bing.com/news/apiclick.aspx?aid=&c=14058335952375370436&mkt=en-us&ref=FexRss&tid=6b2801656e8e4998afb381b6ba705c17&url=https%3A%2F%2Fwww.msn.com%2Fen-in%2Fnews%2Fother%2Fgold-prices-rise-by-rs-1900-silver-also-rises-by-rs-4000-know-todays-latest-price%2Far-AA2jLWRd",
+      "minute": false,
+      "links": [],
+      "id": 19,
+      "end": 1797468852,
+      "parents": [],
+      "unresolved": 0,
+      "ambiguous_time": 0,
+      "roots": [],
+      "possible": [],
+      "relay_hint": false,
+      "indirect": false,
+      "similar": null,
+      "before": {
+        "n": 0,
+        "buy": 0.0,
+        "sell": 0.0,
+        "buyers": 0,
+        "fresh": 0,
+        "vwap": null,
+        "leaders": []
+      },
+      "after": {
+        "n": 3,
+        "buy": 27.89,
+        "sell": 17.15,
+        "buyers": 2,
+        "fresh": 2,
+        "vwap": 10.0874,
+        "leaders": [
+          {
+            "wallet": "0xa5a822f64402d2f5c2b30c0dd3651e61de2a8aed",
+            "amount": 25.5
+          },
+          {
+            "wallet": "0x109b3b1a1dabc111e85940e7dceedb66847fc5d1",
+            "amount": 2.39
+          }
+        ]
+      },
+      "ties": 0,
+      "bounded": false,
+      "delta": null,
+      "ratio": null,
+      "large": null,
+      "review": {
+        "claim": "On December 17, gold prices on the MCX rose by nearly ₹1,900 and silver by nearly ₹4,000. Find out the gold prices in major cities, including Delhi, Mumbai, and Chennai. Gold-Silver Price Today: Both ...",
+        "quotes": [],
+        "flags": [],
+        "tier": "UNKNOWN",
+        "similar": null,
+        "ancestors": []
+      }
+    },
+    {
+      "t": 1797523013,
+      "kind": "news",
+      "title": "国际金价持续下跌：4000美元关口失守，黄金牛市遭遇 \"压力\" - 文轩新闻",
+      "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTFA3Tk1MVlh0VXc0R0dMNDROMUtlSm9rZUd2Z3oybWRmaTU3VUtHcjBiaURXTldxS3hZcnFBdFRpUktUcTRNbEVFaUF5V3EwUk5SS2c?oc=5",
+      "source": "文轩新闻",
+      "text": "国际金价持续下跌：4000美元关口失守，黄金牛市遭遇 \"压力\" 文轩新闻",
+      "reviewed": false,
+      "direct": false,
+      "quote": null,
+      "candidate": false,
+      "percentages": [],
+      "relation": "unknown",
+      "origin": "",
+      "key": "news.google.com/rss/articles/CBMiUkFVX3lxTFA3Tk1MVlh0VXc0R0dMNDROMUtlSm9rZUd2Z3oybWRmaTU3VUtHcjBiaURXTldxS3hZcnFBdFRpUktUcTRNbEVFaUF5V3EwUk5SS2c?oc=5",
+      "minute": false,
+      "links": [],
+      "id": 20,
+      "end": 1797523013,
+      "parents": [],
+      "unresolved": 0,
+      "ambiguous_time": 0,
+      "roots": [],
+      "possible": [],
+      "relay_hint": false,
+      "indirect": false,
+      "similar": null,
+      "before": {
+        "n": 0,
+        "buy": 0.0,
+        "sell": 0.0,
+        "buyers": 0,
+        "fresh": 0,
+        "vwap": null,
+        "leaders": []
+      },
+      "after": {
+        "n": 0,
+        "buy": 0.0,
+        "sell": 0.0,
+        "buyers": 0,
+        "fresh": 0,
+        "vwap": null,
+        "leaders": []
+      },
+      "ties": 0,
+      "bounded": false,
+      "delta": null,
+      "ratio": null,
+      "large": null,
+      "review": {
+        "claim": "国际金价持续下跌：4000美元关口失守，黄金牛市遭遇 \"压力\" 文轩新闻",
+        "quotes": [],
+        "flags": [],
+        "tier": "UNKNOWN",
+        "similar": null,
+        "ancestors": []
+      }
+    },
+    {
+      "t": 1797546780,
+      "kind": "news",
+      "title": "Old jewelry may hold cash value with gold near $4,000 an ounce - Cleveland 19 News",
+      "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNQjdrMzJTZTJUdy1vOGJQMFAxaDhIbV9kSnY1TDVvUzFnNkp3UENSUWd1Y1V0NVdnVHQ3Sk9YRm5SSzNINEtpcXdzMGxSUF9nZ3hhSGt5eWl1dTJfdkxjTmJzcHZUS2tncW1yUi1VQ01WTnotZDBjWVJCQ09Xa0NPYWdCY3Bsd25pZUhvT1BwNFpzakdOUGdWX0JjUXU0bGRubHfSAbYBQVVfeXFMTUw1aVptVlgzSjJvaUxrdndqZktYTnRSM0VsUU5jTkZlU0dWU0stMFpQUWJCMV9VTUNjUnNtdUVmNDdTZldmNWhoOVFRdE5oYkxNQUJNdFBNYjBUcENWVEh3bDNoQWdOTlZfTHFuUVIxenM5OTVxbmRNazdXYzl6TUV5WlFHaEF5UTFRc3Bib0l2dnRwZzFzd2IxRXpMS2JEeWs4UjZhcm4zU3RBbEM4Qk40SHRmUnc?oc=5",
+      "source": "Cleveland 19 News",
+      "text": "Old jewelry may hold cash value with gold near $4,000 an ounce Cleveland 19 News",
+      "reviewed": false,
+      "direct": false,
+      "quote": null,
+      "candidate": false,
+      "percentages": [],
+      "relation": "unknown",
+      "origin": "",
+      "key": "news.google.com/rss/articles/CBMiogFBVV95cUxNQjdrMzJTZTJUdy1vOGJQMFAxaDhIbV9kSnY1TDVvUzFnNkp3UENSUWd1Y1V0NVdnVHQ3Sk9YRm5SSzNINEtpcXdzMGxSUF9nZ3hhSGt5eWl1dTJfdkxjTmJzcHZUS2tncW1yUi1VQ01WTnotZDBjWVJCQ09Xa0NPYWdCY3Bsd25pZUhvT1BwNFpzakdOUGdWX0JjUXU0bGRubHfSAbYBQVVfeXFMTUw1aVptVlgzSjJvaUxrdndqZktYTnRSM0VsUU5jTkZlU0dWU0stMFpQUWJCMV9VTUNjUnNtdUVmNDdTZldmNWhoOVFRdE5oYkxNQUJNdFBNYjBUcENWVEh3bDNoQWdOTlZfTHFuUVIxenM5OTVxbmRNazdXYzl6TUV5WlFHaEF5UTFRc3Bib0l2dnRwZzFzd2IxRXpMS2JEeWs4UjZhcm4zU3RBbEM4Qk40SHRmUnc?oc=5",
+      "minute": false,
+      "links": [],
+      "id": 21,
+      "end": 1797546780,
+      "parents": [],
+      "unresolved": 0,
+      "ambiguous_time": 0,
+      "roots": [],
+      "possible": [],
+      "relay_hint": false,
+      "indirect": false,
+      "similar": null,
+      "before": {
+        "n": 0,
+        "buy": 0.0,
+        "sell": 0.0,
+        "buyers": 0,
+        "fresh": 0,
+        "vwap": null,
+        "leaders": []
+      },
+      "after": {
+        "n": 0,
+        "buy": 0.0,
+        "sell": 0.0,
+        "buyers": 0,
+        "fresh": 0,
+        "vwap": null,
+        "leaders": []
+      },
+      "ties": 0,
+      "bounded": false,
+      "delta": null,
+      "ratio": null,
+      "large": null,
+      "review": {
+        "claim": "Old jewelry may hold cash value with gold near $4,000 an ounce Cleveland 19 News",
+        "quotes": [],
+        "flags": [],
+        "tier": "UNKNOWN",
+        "similar": null,
+        "ancestors": []
+      }
+    },
+    {
+      "t": 1797546780,
+      "kind": "news",
+      "title": "Old jewelry may hold cash value with gold near $4,000 an ounce - Cleveland 19 News",
+      "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPbzh2MDhFNTJqNkI4ODZKdXR0QjJwMHRFQ1lLek5yQ0pOT2dRSW83dW9MM2tuaERlX3hLbWl4dnYtV1ZsSV9oN0FMUk1DblJ6TWQ4eFI1eGpOdUk4WUpSWTVvQlp4QzNOekR0b2hxaHJ3X3JFNkVxTkVON3ZmZDZGa2puLTZKVFV5TTJaZ2k4NEkydnktUXhDQUpFYVRiSENZMXNWSFNubHdGZw?oc=5",
+      "source": "Cleveland 19 News",
+      "text": "Old jewelry may hold cash value with gold near $4,000 an ounce Cleveland 19 News",
+      "reviewed": false,
+      "direct": false,
+      "quote": null,
+      "candidate": false,
+      "percentages": [],
+      "relation": "unknown",
+      "origin": "",
+      "key": "news.google.com/rss/articles/CBMiqgFBVV95cUxPbzh2MDhFNTJqNkI4ODZKdXR0QjJwMHRFQ1lLek5yQ0pOT2dRSW83dW9MM2tuaERlX3hLbWl4dnYtV1ZsSV9oN0FMUk1DblJ6TWQ4eFI1eGpOdUk4WUpSWTVvQlp4QzNOekR0b2hxaHJ3X3JFNkVxTkVON3ZmZDZGa2puLTZKVFV5TTJaZ2k4NEkydnktUXhDQUpFYVRiSENZMXNWSFNubHdGZw?oc=5",
+      "minute": false,
+      "links": [],
+      "id": 22,
+      "end": 1797546780,
+      "parents": [],
+      "unresolved": 0,
+      "ambiguous_time": 0,
+      "roots": [],
+      "possible": [],
+      "relay_hint": false,
+      "indirect": false,
+      "similar": 21,
+      "before": {
+        "n": 0,
+        "buy": 0.0,
+        "sell": 0.0,
+        "buyers": 0,
+        "fresh": 0,
+        "vwap": null,
+        "leaders": []
+      },
+      "after": {
+        "n": 0,
+        "buy": 0.0,
+        "sell": 0.0,
+        "buyers": 0,
+        "fresh": 0,
+        "vwap": null,
+        "leaders": []
+      },
+      "ties": 0,
+      "bounded": false,
+      "delta": null,
+      "ratio": null,
+      "large": null,
+      "review": {
+        "claim": "Old jewelry may hold cash value with gold near $4,000 an ounce Cleveland 19 News",
+        "quotes": [],
+        "flags": [
+          "相似标题，勿重复计证"
+        ],
+        "tier": "UNKNOWN",
+        "similar": 21,
+        "ancestors": []
+      }
+    },
+    {
+      "t": 1797567233,
+      "kind": "news",
+      "title": "黄金跌破4000美元/盎司关口后，北京小克重金条出现抢购潮 - TradingView",
+      "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE5MYlNIY01VWGtYc0trSi0yeFR6TTlDZmZvZ09mOUs1T1VWUEo4RzlsU25wcE1VQmxla1F1WkVXdGpVWjhoU1gyaHVWR19iZTA3RklJMWU1dDVqR0dfUG5PRWU3Vmk3dw?oc=5",
+      "source": "TradingView",
+      "text": "黄金跌破4000美元/盎司关口后，北京小克重金条出现抢购潮 TradingView",
+      "reviewed": false,
+      "direct": false,
+      "quote": null,
+      "candidate": false,
+      "percentages": [],
+      "relation": "unknown",
+      "origin": "",
+      "key": "news.google.com/rss/articles/CBMiZkFVX3lxTE5MYlNIY01VWGtYc0trSi0yeFR6TTlDZmZvZ09mOUs1T1VWUEo4RzlsU25wcE1VQmxla1F1WkVXdGpVWjhoU1gyaHVWR19iZTA3RklJMWU1dDVqR0dfUG5PRWU3Vmk3dw?oc=5",
+      "minute": false,
+      "links": [],
+      "id": 23,
+      "end": 1797567233,
+      "parents": [],
+      "unresolved": 0,
+      "ambiguous_time": 0,
+      "roots": [],
+      "possible": [],
+      "relay_hint": false,
+      "indirect": false,
+      "similar": null,
+      "before": {
+        "n": 0,
+        "buy": 0.0,
+        "sell": 0.0,
+        "buyers": 0,
+        "fresh": 0,
+        "vwap": null,
+        "leaders": []
+      },
+      "after": {
+        "n": 0,
+        "buy": 0.0,
+        "sell": 0.0,
+        "buyers": 0,
+        "fresh": 0,
+        "vwap": null,
+        "leaders": []
+      },
+      "ties": 0,
+      "bounded": false,
+      "delta": null,
+      "ratio": null,
+      "large": null,
+      "review": {
+        "claim": "黄金跌破4000美元/盎司关口后，北京小克重金条出现抢购潮 TradingView",
+        "quotes": [],
+        "flags": [],
+        "tier": "UNKNOWN",
+        "similar": null,
+        "ancestors": []
+      }
+    },
+    {
+      "t": 1797576000,
+      "kind": "news",
+      "title": "黄金2027年有望涨至5000美元 牛市根基稳固",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b28016521804d50b125420f12127bd1&url=https%3a%2f%2fnews.china.com%2fsocialgd%2f10000169%2f20261218%2f50059986_all.html&c=5566655243497687473&mkt=en-us",
+      "source": "Bing News",
+      "text": "黄金2027年有望涨至5000美元 牛市根基稳固。全球资管巨头道富投资管理的黄金策略主管阿卡什·多希在接受采访时指出，尽管2026年金价表现令人失望，但黄金仍处于长期牛市之中，支撑其历史性上涨的基本面驱动因素基本保持完好。他预计明年年初的几个月内，金价将在每盎司3500美元至4000美元出头的区间内震荡。道富认为，金价在2027年下半年升至4500美元至5000美元区间的概率为65%。",
+      "reviewed": false,
+      "direct": false,
+      "quote": null,
+      "candidate": false,
+      "percentages": [
+        65.0
+      ],
+      "relation": "unknown",
+      "origin": "",
+      "key": "bing.com/news/apiclick.aspx?aid=&c=5566655243497687473&mkt=en-us&ref=FexRss&tid=6b28016521804d50b125420f12127bd1&url=https%3A%2F%2Fnews.china.com%2Fsocialgd%2F10000169%2F20261218%2F50059986_all.html",
+      "minute": false,
+      "links": [],
+      "id": 24,
+      "end": 1797576000,
+      "parents": [],
+      "unresolved": 0,
+      "ambiguous_time": 0,
+      "roots": [],
+      "possible": [],
+      "relay_hint": false,
+      "indirect": false,
+      "similar": null,
+      "before": {
+        "n": 0,
+        "buy": 0.0,
+        "sell": 0.0,
+        "buyers": 0,
+        "fresh": 0,
+        "vwap": null,
+        "leaders": []
+      },
+      "after": {
+        "n": 0,
+        "buy": 0.0,
+        "sell": 0.0,
+        "buyers": 0,
+        "fresh": 0,
+        "vwap": null,
+        "leaders": []
+      },
+      "ties": 0,
+      "bounded": false,
+      "delta": null,
+      "ratio": null,
+      "large": null,
+      "review": {
+        "claim": "黄金2027年有望涨至5000美元 牛市根基稳固。",
+        "quotes": [],
+        "flags": [],
+        "tier": "UNKNOWN",
+        "similar": null,
+        "ancestors": []
+      }
+    },
+    {
+      "t": 1797679602,
+      "kind": "news",
+      "title": "金价重返4000美元！机构：黄金储备资产吸引力未见消退 - 东方财富",
+      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE4wZkttTko1eGRPNTRPbUtsa2piU0N4cWxRc2JYX2FBazVQcEJVdC01dzVZUWttLThOYUt0ZkFDck8zWmxnVGR6LXZ3d3Q4SHJmOEdTbWV2X0o5Zkdkd19BYw?oc=5",
+      "source": "东方财富",
+      "text": "金价重返4000美元！机构：黄金储备资产吸引力未见消退 东方财富",
+      "reviewed": false,
+      "direct": false,
+      "quote": null,
+      "candidate": false,
+      "percentages": [],
+      "relation": "unknown",
+      "origin": "",
+      "key": "news.google.com/rss/articles/CBMiYEFVX3lxTE4wZkttTko1eGRPNTRPbUtsa2piU0N4cWxRc2JYX2FBazVQcEJVdC01dzVZUWttLThOYUt0ZkFDck8zWmxnVGR6LXZ3d3Q4SHJmOEdTbWV2X0o5Zkdkd19BYw?oc=5",
+      "minute": false,
+      "links": [],
+      "id": 25,
+      "end": 1797679602,
+      "parents": [],
+      "unresolved": 0,
+      "ambiguous_time": 0,
+      "roots": [],
+      "possible": [],
+      "relay_hint": false,
+      "indirect": false,
+      "similar": null,
+      "before": {
+        "n": 0,
+        "buy": 0.0,
+        "sell": 0.0,
+        "buyers": 0,
+        "fresh": 0,
+        "vwap": null,
+        "leaders": []
+      },
+      "after": {
+        "n": 0,
+        "buy": 0.0,
+        "sell": 0.0,
+        "buyers": 0,
+        "fresh": 0,
+        "vwap": null,
+        "leaders": []
+      },
+      "ties": 0,
+      "bounded": false,
+      "delta": null,
+      "ratio": null,
+      "large": null,
+      "review": {
+        "claim": "金价重返4000美元！",
+        "quotes": [],
+        "flags": [],
+        "tier": "UNKNOWN",
+        "similar": null,
+        "ancestors": []
+      }
+    },
+    {
+      "t": 1797709201,
+      "kind": "news",
+      "title": "黄金跌破4200美元：三重压力齐升，空头盯上4000甚至3800-市场参考 - 金十数据",
+      "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE5CaE9uZ1F3S3BpX2pKLW9uSGJvcVE2QW5WZmlfakNOZ1ZQUmU3Y0dHaTRLTFdOTjRyaHdDRnVjRlBiNTB2S2xpUnlVd0VXRmc?oc=5",
+      "source": "金十数据",
+      "text": "黄金跌破4200美元：三重压力齐升，空头盯上4000甚至3800-市场参考 金十数据",
+      "reviewed": false,
+      "direct": false,
+      "quote": null,
+      "candidate": false,
+      "percentages": [],
+      "relation": "unknown",
+      "origin": "",
+      "key": "news.google.com/rss/articles/CBMiT0FVX3lxTE5CaE9uZ1F3S3BpX2pKLW9uSGJvcVE2QW5WZmlfakNOZ1ZQUmU3Y0dHaTRLTFdOTjRyaHdDRnVjRlBiNTB2S2xpUnlVd0VXRmc?oc=5",
+      "minute": false,
+      "links": [],
+      "id": 26,
+      "end": 1797709201,
+      "parents": [],
+      "unresolved": 0,
+      "ambiguous_time": 0,
+      "roots": [],
+      "possible": [],
+      "relay_hint": false,
+      "indirect": false,
+      "similar": null,
+      "before": {
+        "n": 0,
+        "buy": 0.0,
+        "sell": 0.0,
+        "buyers": 0,
+        "fresh": 0,
+        "vwap": null,
+        "leaders": []
+      },
+      "after": {
+        "n": 0,
+        "buy": 0.0,
+        "sell": 0.0,
+        "buyers": 0,
+        "fresh": 0,
+        "vwap": null,
+        "leaders": []
+      },
+      "ties": 0,
+      "bounded": false,
+      "delta": null,
+      "ratio": null,
+      "large": null,
+      "review": {
+        "claim": "黄金跌破4200美元：三重压力齐升，空头盯上4000甚至3800-市场参考 金十数据",
+        "quotes": [],
+        "flags": [],
+        "tier": "T1.5",
+        "similar": null,
+        "ancestors": []
+      }
+    }
+  ],
+  "large": [],
+  "loops": [],
+  "status": "insufficient",
+  "step": 7620,
+  "series": [
+    [
+      1795988280,
+      20.0,
+      4.0
+    ],
+    [
+      1796094960,
+      22.0,
+      1.04
+    ],
+    [
+      1796110200,
+      17.758,
+      104.5
+    ],
+    [
+      1796117820,
+      23.0,
+      4.8
+    ],
+    [
+      1796125440,
+      23.0,
+      5.94
+    ],
+    [
+      1796148300,
+      19.653,
+      41.33
+    ],
+    [
+      1796155920,
+      18.0,
+      2.0
+    ],
+    [
+      1796163540,
+      14.0,
+      49.0
+    ],
+    [
+      1796277840,
+      22.643,
+      0.0
+    ],
+    [
+      1796293080,
+      31.616,
+      13.02
+    ],
+    [
+      1796384520,
+      22.853,
+      28.05
+    ],
+    [
+      1796392140,
+      32.431,
+      9.0
+    ],
+    [
+      1796407380,
+      41.0,
+      8.2
+    ],
+    [
+      1796445480,
+      51.0,
+      10.2
+    ],
+    [
+      1796483580,
+      50.0,
+      5.55
+    ],
+    [
+      1796491200,
+      79.758,
+      400.0
+    ],
+    [
+      1796552160,
+      50.0,
+      10.0
+    ],
+    [
+      1796597880,
+      50.0,
+      73.44
+    ],
+    [
+      1796605500,
+      45.692,
+      8.0
+    ],
+    [
+      1796613120,
+      46.0,
+      0.0
+    ],
+    [
+      1796643600,
+      42.0,
+      7.56
+    ],
+    [
+      1796681700,
+      46.0,
+      4.76
+    ],
+    [
+      1796689320,
+      43.108,
+      14.27
+    ],
+    [
+      1796719800,
+      41.223,
+      73.71
+    ],
+    [
+      1796803620,
+      36.0,
+      0.56
+    ],
+    [
+      1796841720,
+      47.0,
+      3.98
+    ],
+    [
+      1796856960,
+      47.326,
+      153.27
+    ],
+    [
+      1796864580,
+      41.0,
+      164.0
+    ],
+    [
+      1796933160,
+      25.0,
+      1.25
+    ],
+    [
+      1796940780,
+      19.125,
+      2.62
+    ],
+    [
+      1796971260,
+      23.076,
+      5.85
+    ],
+    [
+      1796994120,
+      29.0,
+      63.8
+    ],
+    [
+      1797001740,
+      20.247,
+      12.12
+    ],
+    [
+      1797009360,
+      18.0,
+      0.9
+    ],
+    [
+      1797016980,
+      24.045,
+      7.54
+    ],
+    [
+      1797032220,
+      23.0,
+      7.14
+    ],
+    [
+      1797055080,
+      27.139,
+      12.5
+    ],
+    [
+      1797077940,
+      24.0,
+      1.44
+    ],
+    [
+      1797100800,
+      20.561,
+      26.11
+    ],
+    [
+      1797116040,
+      23.0,
+      1.93
+    ],
+    [
+      1797169380,
+      20.0,
+      20.0
+    ],
+    [
+      1797207480,
+      25.0,
+      1.5
+    ],
+    [
+      1797215100,
+      17.856,
+      2.71
+    ],
+    [
+      1797230340,
+      14.0,
+      3.78
+    ],
+    [
+      1797245580,
+      16.895,
+      11.01
+    ],
+    [
+      1797283680,
+      8.693,
+      5.54
+    ],
+    [
+      1797291300,
+      13.0,
+      2.6
+    ],
+    [
+      1797306540,
+      14.0,
+      1.56
+    ],
+    [
+      1797337020,
+      14.321,
+      6.46
+    ],
+    [
+      1797375120,
+      13.0,
+      1.3
+    ],
+    [
+      1797466560,
+      10.087,
+      27.89
+    ],
+    [
+      1797474180,
+      11.0,
+      0.0
+    ],
+    [
+      1797481800,
+      9.175,
+      24.29
+    ],
+    [
+      1797542760,
+      11.976,
+      25.39
+    ],
+    [
+      1797588480,
+      9.695,
+      19.39
+    ],
+    [
+      1797596100,
+      7.0,
+      2.45
+    ],
+    [
+      1797603720,
+      6.0,
+      0.56
+    ],
+    [
+      1797611340,
+      6.0,
+      1.8
+    ],
+    [
+      1797634200,
+      5.0,
+      0.81
+    ],
+    [
+      1797641820,
+      6.0,
+      58.18
+    ],
+    [
+      1797657060,
+      7.963,
+      6.76
+    ]
+  ],
+  "last": 7.6438,
+  "window": 1800,
+  "threshold": 1000,
+  "coverage": "Data API v2 • 1 页 • 已翻至接口末页。新闻与帖子来自有限的公开索引，需人工检查市场、引用和时间。",
+  "channels": [
+    {
+      "name": "Polymarket · 事件评论",
+      "total": 0,
+      "window": 0,
+      "kept": 0,
+      "truncated": 0,
+      "screened": {
+        "focused": 0,
+        "near": 0,
+        "broad": 0,
+        "none": 0,
+        "off_topic": 0,
+        "missing_number": 0
+      },
+      "required": 1,
+      "dropped": 0,
+      "examples": []
+    },
+    {
+      "name": "Google News",
+      "total": 44,
+      "window": 44,
+      "kept": 13,
+      "truncated": 0,
+      "screened": {
+        "focused": 13,
+        "near": 0,
+        "broad": 1,
+        "none": 1,
+        "off_topic": 0,
+        "missing_number": 29
+      },
+      "required": 1,
+      "dropped": 31,
+      "examples": [
+        {
+          "title": "美联储加息空间几乎耗尽？机构研判：黄金明年有望重返5000美元 - 财联社",
+          "reason": "未出现数字 4000"
+        },
+        {
+          "title": "现货黄金重回3700美元 - 京报网",
+          "reason": "未出现数字 4000"
+        },
+        {
+          "title": "全球央行持续买金！投资者预计金价将在两年内创下新高 - 第一财经",
+          "reason": "未出现数字 4000"
+        }
+      ]
+    },
+    {
+      "name": "Bing News",
+      "total": 11,
+      "window": 5,
+      "kept": 3,
+      "truncated": 0,
+      "screened": {
+        "focused": 3,
+        "near": 0,
+        "broad": 0,
+        "none": 0,
+        "off_topic": 0,
+        "missing_number": 2
+      },
+      "required": 1,
+      "dropped": 2,
+      "examples": [
+        {
+          "title": "机构研判：黄金明年或重返5000美元",
+          "reason": "未出现数字 4000"
+        },
+        {
+          "title": "美联储加息空间几乎耗尽？机构研判：黄金明年有望重返5000美元",
+          "reason": "未出现数字 4000"
+        }
+      ]
+    },
+    {
+      "name": "Hacker News",
+      "total": 0,
+      "window": 0,
+      "kept": 0,
+      "truncated": 0,
+      "screened": {
+        "focused": 0,
+        "near": 0,
+        "broad": 0,
+        "none": 0,
+        "off_topic": 0,
+        "missing_number": 0
+      },
+      "required": 1,
+      "dropped": 0,
+      "examples": []
+    },
+    {
+      "name": "Reddit",
+      "error": "HTTP Error 403: Blocked"
+    },
+    {
+      "name": "FinHOT · 中国证监会·证监会要闻",
+      "total": 20,
+      "window": 9,
+      "kept": 0,
+      "truncated": 0,
+      "screened": {
+        "focused": 0,
+        "near": 0,
+        "broad": 0,
+        "none": 9,
+        "off_topic": 0,
+        "missing_number": 0
+      },
+      "required": 1,
+      "dropped": 9,
+      "examples": [
+        {
+          "title": "中国证监会贯彻中央经济工作会议精神 召开专家企业家座谈会",
+          "reason": "未命中主题词"
+        },
+        {
+          "title": "中国证监会严肃查处中昊芯英、天普股份及相关主体重大违法案件",
+          "reason": "未命中主题词"
+        },
+        {
+          "title": "中央财办有关负责同志详解2026年中央经济工作会议精神",
+          "reason": "未命中主题词"
+        }
+      ]
+    },
+    {
+      "name": "FinHOT · 国家统计局·数据发布",
+      "total": 60,
+      "window": 15,
+      "kept": 0,
+      "truncated": 0,
+      "screened": {
+        "focused": 0,
+        "near": 0,
+        "broad": 0,
+        "none": 15,
+        "off_topic": 0,
+        "missing_number": 0
+      },
+      "required": 1,
+      "dropped": 15,
+      "examples": [
+        {
+          "title": "11月份经济运行总体平稳 向新向优态势明显",
+          "reason": "未命中主题词"
+        },
+        {
+          "title": "2026年11月份规模以上工业增加值增长4.6%",
+          "reason": "未命中主题词"
+        },
+        {
+          "title": "2026年1—11月份全国固定资产投资基本情况",
+          "reason": "未命中主题词"
+        }
+      ]
+    },
+    {
+      "name": "FinHOT · 国家金融监督管理总局·监管动态",
+      "total": 18,
+      "window": 7,
+      "kept": 0,
+      "truncated": 0,
+      "screened": {
+        "focused": 0,
+        "near": 0,
+        "broad": 0,
+        "none": 7,
+        "off_topic": 0,
+        "missing_number": 0
+      },
+      "required": 1,
+      "dropped": 7,
+      "examples": [
+        {
+          "title": "金融监管总局党委书记、局长丁向群带队赴山东调研",
+          "reason": "未命中主题词"
+        },
+        {
+          "title": "国家金融监督管理总局有关司局负责人就《银行保险机构金融消费投诉处理管理办法》答记者问",
+          "reason": "未命中主题词"
+        },
+        {
+          "title": "国家金融监督管理总局修订发布《银行保险机构金融消费投诉处理管理办法》",
+          "reason": "未命中主题词"
+        }
+      ]
+    },
+    {
+      "name": "FinHOT · 第一财经·金融",
+      "total": 20,
+      "window": 8,
+      "kept": 0,
+      "truncated": 0,
+      "screened": {
+        "focused": 0,
+        "near": 0,
+        "broad": 0,
+        "none": 8,
+        "off_topic": 0,
+        "missing_number": 0
+      },
+      "required": 1,
+      "dropped": 8,
+      "examples": [
+        {
+          "title": "居民部门“多存少贷”持续缩表，稳楼市政策能否扭转预期",
+          "reason": "未命中主题词"
+        },
+        {
+          "title": "今年退市股票数量31只超过去年，“面值退市”年末集中触发",
+          "reason": "未命中主题词"
+        },
+        {
+          "title": "壹快评丨民航拟出充电宝乘机新规，如何兼顾安全与权益？",
+          "reason": "未命中主题词"
+        }
+      ]
+    },
+    {
+      "name": "FinHOT · 华尔街见闻·快讯",
+      "total": 30,
+      "window": 0,
+      "kept": 0,
+      "truncated": 0,
+      "screened": {
+        "focused": 0,
+        "near": 0,
+        "broad": 0,
+        "none": 0,
+        "off_topic": 0,
+        "missing_number": 0
+      },
+      "required": 1,
+      "dropped": 0,
+      "examples": []
+    },
+    {
+      "name": "FinHOT · 中新网·财经",
+      "total": 30,
+      "window": 0,
+      "kept": 0,
+      "truncated": 0,
+      "screened": {
+        "focused": 0,
+        "near": 0,
+        "broad": 0,
+        "none": 0,
+        "off_topic": 0,
+        "missing_number": 0
+      },
+      "required": 1,
+      "dropped": 0,
+      "examples": []
+    },
+    {
+      "name": "FinHOT · CNBC·Finance",
+      "total": 30,
+      "window": 30,
+      "kept": 0,
+      "truncated": 0,
+      "screened": {
+        "focused": 0,
+        "near": 0,
+        "broad": 0,
+        "none": 30,
+        "off_topic": 0,
+        "missing_number": 0
+      },
+      "required": 1,
+      "dropped": 30,
+      "examples": [
+        {
+          "title": "U.S. soldier convicted of wire fraud in Polymarket bets case over Maduro raid",
+          "reason": "未命中主题词"
+        },
+        {
+          "title": "Prediction market odds of Lutnick leaving Commerce fall after Senate hearing",
+          "reason": "未命中主题词"
+        },
+        {
+          "title": "The Fed is rethinking how it signals interest rates. What could replace the ‘dot plot’?",
+          "reason": "未命中主题词"
+        }
+      ]
+    },
+    {
+      "name": "FinHOT · 雪球·今日话题",
+      "error": "不支持含 DTD 的订阅"
+    },
+    {
+      "name": "FinHOT · 同花顺·快讯",
+      "total": 30,
+      "window": 0,
+      "kept": 0,
+      "truncated": 0,
+      "screened": {
+        "focused": 0,
+        "near": 0,
+        "broad": 0,
+        "none": 0,
+        "off_topic": 0,
+        "missing_number": 0
+      },
+      "required": 1,
+      "dropped": 0,
+      "examples": []
+    },
+    {
+      "name": "Google News · 英文",
+      "total": 60,
+      "window": 58,
+      "kept": 10,
+      "truncated": 0,
+      "screened": {
+        "focused": 10,
+        "near": 0,
+        "broad": 0,
+        "none": 0,
+        "off_topic": 0,
+        "missing_number": 48
+      },
+      "required": 1,
+      "dropped": 48,
+      "examples": [
+        {
+          "title": "Gold futures reached $3,840 ahead of FOMC rate decision. - CME Group",
+          "reason": "未出现数字 4000"
+        },
+        {
+          "title": "Gold to recover to $4,100 in 2027, silver to outperform and hit $50 – Commerzbank - Kitco",
+          "reason": "未出现数字 4000"
+        },
+        {
+          "title": "Gold price surrenders $3,800 as Fed decision, US CPI lurk - FXStreet",
+          "reason": "未出现数字 4000"
+        }
+      ]
+    },
+    {
+      "name": "Bing News · 英文",
+      "total": 8,
+      "window": 1,
+      "kept": 1,
+      "truncated": 0,
+      "screened": {
+        "focused": 1,
+        "near": 0,
+        "broad": 0,
+        "none": 0,
+        "off_topic": 0,
+        "missing_number": 0
+      },
+      "required": 1,
+      "dropped": 0,
+      "examples": []
+    }
+  ],
+  "query": "黄金 4000 美元",
+  "collected": "2026-12-20T16:25:10.539600+00:00",
+  "topic": {
+    "input": "黄金 4000 美元",
+    "query": "gold dollar 4000",
+    "translation": [
+      [
+        "黄金",
+        "gold"
+      ],
+      [
+        "美元",
+        "dollar"
+      ],
+      [
+        "4000",
+        "4000"
+      ]
+    ],
+    "keywords": [
+      "黄金",
+      "美元",
+      "4000"
+    ],
+    "unmapped": [],
+    "removed": {
+      "closed": 0,
+      "excluded": 16,
+      "off_topic": 2,
+      "no_market": 0
+    },
+    "observed_events": 20,
+    "candidates_total": 2,
+    "note": "按词表把中文主题翻译为英文关键词后搜索公开活跃市场（标题、slug 与合约问题），再做字面筛选；主题里写明的数字（如 4000、2027）要求事件确实出现。不调用大模型，可能漏掉改写或无词表词；候选排名仅按词面命中权重与 24 小时成交额，不代表事件真实性、操纵风险或预测准确率。",
+    "near_misses": [
+      {
+        "event_slug": "what-will-gold-gc-hit-by-end-of-december",
+        "title": "What will Gold (GC) hit__ by end of December?",
+        "reason": "未出现数字 4000"
+      },
+      {
+        "event_slug": "marathon-fusions-high-rate-alchemy-confirmed-byptptpt",
+        "title": "Marathon Fusion's high-rate gold alchemy confirmed by...?",
+        "reason": "未出现数字 4000"
+      }
+    ],
+    "event_slug": "what-price-will-xauusd-hit-in-december-2026",
+    "screening": "focused",
+    "selected": {
+      "slug": "will-xauusd-reach-4000-in-december-2026",
+      "question": "Will Gold (XAUUSD) hit (HIGH) $4,000 in December?",
+      "outcomes": [
+        "Yes",
+        "No"
+      ],
+      "price": 6.5,
+      "change_pp": -1.5,
+      "volume_24h": 58.01,
+      "url": "https://polymarket.com/event/what-price-will-xauusd-hit-in-december-2026/will-xauusd-reach-4000-in-december-2026",
+      "score": 6,
+      "matched": [
+        "黄金",
+        "4000",
+        "gold"
+      ]
+    },
+    "candidates": [
+      {
+        "event_slug": "what-price-will-xauusd-hit-in-december-2026",
+        "title": "What will Gold (XAUUSD) hit in December 2026?",
+        "screening": "focused",
+        "selected": {
+          "slug": "will-xauusd-reach-4000-in-december-2026",
+          "question": "Will Gold (XAUUSD) hit (HIGH) $4,000 in December?",
+          "outcomes": [
+            "Yes",
+            "No"
+          ],
+          "price": 6.5,
+          "change_pp": -1.5,
+          "volume_24h": 58.01,
+          "url": "https://polymarket.com/event/what-price-will-xauusd-hit-in-december-2026/will-xauusd-reach-4000-in-december-2026",
+          "score": 6,
+          "matched": [
+            "黄金",
+            "4000",
+            "gold"
+          ]
+        }
+      },
+      {
+        "event_slug": "will-xauusd-hit-week-of-december-21-2026",
+        "title": "What will Gold (XAUUSD) hit Week of December 21 2026?",
+        "screening": "focused",
+        "selected": {
+          "slug": "will-xauusd-reach-4000-by-december-21-2026",
+          "question": "Will Gold (XAUUSD) hit (HIGH) $4,000 Week of December 21 2026?",
+          "outcomes": [
+            "Yes",
+            "No"
+          ],
+          "price": 8.5,
+          "change_pp": -0.5,
+          "volume_24h": 0.0,
+          "url": "https://polymarket.com/event/will-xauusd-hit-week-of-december-21-2026/will-xauusd-reach-4000-by-december-21-2026",
+          "score": 6,
+          "matched": [
+            "黄金",
+            "4000",
+            "gold"
+          ]
+        }
+      }
+    ]
+  },
+  "review_order": [
+    9,
+    10,
+    15,
+    22,
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    11,
+    12,
+    13,
+    14,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    23,
+    24,
+    25,
+    26
+  ],
+  "lineage": [],
+  "dynamic": [],
+  "independence": {
+    "version": "independence-1",
+    "document_counts": {
+      "dependent": 0,
+      "uncertain": 27,
+      "eligible": 0,
+      "unclassified": 0
+    },
+    "groups": [],
+    "counts": {
+      "support": 0,
+      "counter": 0,
+      "context": 0,
+      "conflict": 0
+    },
+    "documents": [
+      {
+        "id": 0,
+        "state": "uncertain",
+        "reason": "未核实、疑似引用、上游缺失或时间顺序不明"
+      },
+      {
+        "id": 1,
+        "state": "uncertain",
+        "reason": "未核实、疑似引用、上游缺失或时间顺序不明"
+      },
+      {
+        "id": 2,
+        "state": "uncertain",
+        "reason": "未核实、疑似引用、上游缺失或时间顺序不明"
+      },
+      {
+        "id": 3,
+        "state": "uncertain",
+        "reason": "未核实、疑似引用、上游缺失或时间顺序不明"
+      },
+      {
+        "id": 4,
+        "state": "uncertain",
+        "reason": "未核实、疑似引用、上游缺失或时间顺序不明"
+      },
+      {
+        "id": 5,
+        "state": "uncertain",
+        "reason": "未核实、疑似引用、上游缺失或时间顺序不明"
+      },
+      {
+        "id": 6,
+        "state": "uncertain",
+        "reason": "未核实、疑似引用、上游缺失或时间顺序不明"
+      },
+      {
+        "id": 7,
+        "state": "uncertain",
+        "reason": "未核实、疑似引用、上游缺失或时间顺序不明"
+      },
+      {
+        "id": 8,
+        "state": "uncertain",
+        "reason": "未核实、疑似引用、上游缺失或时间顺序不明"
+      },
+      {
+        "id": 9,
+        "state": "uncertain",
+        "reason": "未核实、疑似引用、上游缺失或时间顺序不明"
+      },
+      {
+        "id": 10,
+        "state": "uncertain",
+        "reason": "未核实、疑似引用、上游缺失或时间顺序不明"
+      },
+      {
+        "id": 11,
+        "state": "uncertain",
+        "reason": "未核实、疑似引用、上游缺失或时间顺序不明"
+      },
+      {
+        "id": 12,
+        "state": "uncertain",
+        "reason": "未核实、疑似引用、上游缺失或时间顺序不明"
+      },
+      {
+        "id": 13,
+        "state": "uncertain",
+        "reason": "未核实、疑似引用、上游缺失或时间顺序不明"
+      },
+      {
+        "id": 14,
+        "state": "uncertain",
+        "reason": "未核实、疑似引用、上游缺失或时间顺序不明"
+      },
+      {
+        "id": 15,
+        "state": "uncertain",
+        "reason": "未核实、疑似引用、上游缺失或时间顺序不明"
+      },
+      {
+        "id": 16,
+        "state": "uncertain",
+        "reason": "未核实、疑似引用、上游缺失或时间顺序不明"
+      },
+      {
+        "id": 17,
+        "state": "uncertain",
+        "reason": "未核实、疑似引用、上游缺失或时间顺序不明"
+      },
+      {
+        "id": 18,
+        "state": "uncertain",
+        "reason": "未核实、疑似引用、上游缺失或时间顺序不明"
+      },
+      {
+        "id": 19,
+        "state": "uncertain",
+        "reason": "未核实、疑似引用、上游缺失或时间顺序不明"
+      },
+      {
+        "id": 20,
+        "state": "uncertain",
+        "reason": "未核实、疑似引用、上游缺失或时间顺序不明"
+      },
+      {
+        "id": 21,
+        "state": "uncertain",
+        "reason": "未核实、疑似引用、上游缺失或时间顺序不明"
+      },
+      {
+        "id": 22,
+        "state": "uncertain",
+        "reason": "未核实、疑似引用、上游缺失或时间顺序不明"
+      },
+      {
+        "id": 23,
+        "state": "uncertain",
+        "reason": "未核实、疑似引用、上游缺失或时间顺序不明"
+      },
+      {
+        "id": 24,
+        "state": "uncertain",
+        "reason": "未核实、疑似引用、上游缺失或时间顺序不明"
+      },
+      {
+        "id": 25,
+        "state": "uncertain",
+        "reason": "未核实、疑似引用、上游缺失或时间顺序不明"
+      },
+      {
+        "id": 26,
+        "state": "uncertain",
+        "reason": "未核实、疑似引用、上游缺失或时间顺序不明"
+      }
+    ],
+    "candidates": {
+      "version": "independence-clusters-1",
+      "threshold": 0.3,
+      "method": "只用标题：归一化（去来源后缀/栏目前缀/来源名）、英文词去复数、汉字二元组、数字，Jaccard 相似度，平均连接层次聚类，阈值 0.30。",
+      "counts": {
+        "uncertain": 27,
+        "comments": 0,
+        "near": 0,
+        "odds": 0,
+        "wording": 3,
+        "pooled": 24,
+        "groups": 3,
+        "grouped": 6,
+        "singletons": 18,
+        "with_primary": 0,
+        "with_upstream": 0
+      },
+      "groups": [
+        {
+          "rank": 1,
+          "size": 2,
+          "documents": [
+            8,
+            19
+          ],
+          "sources": [
+            "Barchart.com",
+            "Bing News · 英文"
+          ],
+          "source_count": 2,
+          "first": 8,
+          "first_t": 1796817517,
+          "last_t": 1797468852,
+          "primary": [],
+          "upstream": []
+        },
+        {
+          "rank": 2,
+          "size": 2,
+          "documents": [
+            9,
+            10
+          ],
+          "sources": [
+            "Bing News",
+            "黄金网"
+          ],
+          "source_count": 2,
+          "first": 9,
+          "first_t": 1796861280,
+          "last_t": 1796862541,
+          "primary": [],
+          "upstream": []
+        },
+        {
+          "rank": 3,
+          "size": 2,
+          "documents": [
+            21,
+            22
+          ],
+          "sources": [
+            "Cleveland 19 News"
+          ],
+          "source_count": 1,
+          "first": 21,
+          "first_t": 1797546780,
+          "last_t": 1797546780,
+          "primary": [],
+          "upstream": []
+        }
+      ],
+      "singletons": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        11,
+        12,
+        13,
+        15,
+        17,
+        18,
+        20,
+        23,
+        25,
+        26
+      ],
+      "excluded": [
+        {
+          "id": 14,
+          "kind": "wording",
+          "reasons": [
+            "出现赔率/概率词与百分数，需人工判断是市场报价还是机构预测概率"
+          ]
+        },
+        {
+          "id": 16,
+          "kind": "wording",
+          "reasons": [
+            "出现赔率/概率词与百分数，需人工判断是市场报价还是机构预测概率"
+          ]
+        },
+        {
+          "id": 24,
+          "kind": "wording",
+          "reasons": [
+            "出现赔率/概率词与百分数，需人工判断是市场报价还是机构预测概率"
+          ]
+        }
+      ],
+      "caveat": "自动候选同事件簇只是复核辅助：按标题字面相似度归并，不是相关性、立场或独立性判断，不计入上方人工口径。一个簇可能是同一报道的多次改写，核实后最多算 1 个来源组；不同簇也可能共享同一上游。仍须打开原文确认是否同一事件、同一期限、同一方向与立场。"
+    },
+    "caveat": "仅统计案卷中人工核实、已标注立场且未见已知赔率依赖的原始来源组；未发现依赖不等于已证明独立。不同组也可能共享隐含来源。无证据不等于事件不真实；不计算概率。"
+  }
+}

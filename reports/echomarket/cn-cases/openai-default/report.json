@@ -1,0 +1,3718 @@
+{
+  "version": "echo-1",
+  "title": "Will OpenAI default before 2028?",
+  "slug": "will-openai-default-before-2028-1",
+  "condition_id": "0x01df19ccf630db02ac6a5a1e754d5286e6000000000000000000000000000000",
+  "outcome": "Yes",
+  "synthetic": false,
+  "note": "",
+  "cutoff": null,
+  "start": 1796184566,
+  "end": 1797572650,
+  "counts": {
+    "observed": 344,
+    "other": 188,
+    "kept": 156,
+    "posts": 3,
+    "news": 37,
+    "repeated": 0,
+    "direct": 0,
+    "indirect": 0,
+    "candidates": 1,
+    "large": 0,
+    "near": 22,
+    "support": 0,
+    "counter": 0,
+    "context": 0
+  },
+  "first": {
+    "post": null,
+    "news": null
+  },
+  "documents": [
+    {
+      "t": 1796284800,
+      "kind": "news",
+      "title": "警惕OpenAI，成为AI产业下一个“大雷” - 36Kr",
+      "url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE9IMG9WdERQem1wc2FlTy02VHlGR0U1YmlZTGgxZmFYdXJxSm56dkFKa3ZEUUgwbXZweWR3RTBkMmtuRFUxNk82NXpYb1Q4Zw?oc=5",
+      "source": "36Kr",
+      "text": "警惕OpenAI，成为AI产业下一个“大雷” 36Kr",
+      "reviewed": false,
+      "direct": false,
+      "quote": null,
+      "candidate": false,
+      "percentages": [],
+      "relation": "unknown",
+      "origin": "",
+      "key": "news.google.com/rss/articles/CBMiTkFVX3lxTE9IMG9WdERQem1wc2FlTy02VHlGR0U1YmlZTGgxZmFYdXJxSm56dkFKa3ZEUUgwbXZweWR3RTBkMmtuRFUxNk82NXpYb1Q4Zw?oc=5",
+      "minute": false,
+      "links": [],
+      "match": "near",
+      "id": 0,
+      "end": 1796284800,
+      "parents": [],
+      "unresolved": 0,
+      "ambiguous_time": 0,
+      "roots": [],
+      "possible": [],
+      "relay_hint": false,
+      "indirect": false,
+      "similar": null,
+      "before": {
+        "n": 0,
+        "buy": 0.0,
+        "sell": 0.0,
+        "buyers": 0,
+        "fresh": 0,
+        "vwap": null,
+        "leaders": []
+      },
+      "after": {
+        "n": 0,
+        "buy": 0.0,
+        "sell": 0.0,
+        "buyers": 0,
+        "fresh": 0,
+        "vwap": null,
+        "leaders": []
+      },
+      "ties": 0,
+      "bounded": false,
+      "delta": null,
+      "ratio": null,
+      "large": null,
+      "review": {
+        "claim": "警惕OpenAI，成为AI产业下一个“大雷” 36Kr",
+        "quotes": [],
+        "flags": [
+          "近似命中：只差一个主题词，先确认是否同一话题"
+        ],
+        "tier": "UNKNOWN",
+        "similar": null,
+        "ancestors": []
+      }
+    },
+    {
+      "t": 1796295660,
+      "kind": "news",
+      "title": "警惕OpenAI，成为AI产业下一个“大雷”",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b28016be3a84afb96c6b3f0e5a31c6d&url=https%3a%2f%2fnews.qq.com%2frain%2fa%2f20261203A0DR7K00&c=1481055009908477766&mkt=en-us",
+      "source": "Bing News",
+      "text": "OpenAI，现在可能正在变成AI行业最大的那个“雷”。 你敢信吗？今年3月，OpenAI还是资本市场的绝对顶流，顶着8520亿美元的天价估值，一口气融了1220亿美元，直接把全球私募融资的天花板给捅穿了。 这才过去八个多月，剧本直接反转。即便主动下调估值、缩减融资规模，OpenAI最新一轮200亿美元的融资却迟迟无法完成。 原因很简单，Anthropic的抢先上市，不仅为大模型行业建立了一个公开 ...",
+      "reviewed": false,
+      "direct": false,
+      "quote": null,
+      "candidate": false,
+      "percentages": [],
+      "relation": "unknown",
+      "origin": "",
+      "key": "bing.com/news/apiclick.aspx?aid=&c=1481055009908477766&mkt=en-us&ref=FexRss&tid=6b28016be3a84afb96c6b3f0e5a31c6d&url=https%3A%2F%2Fnews.qq.com%2Frain%2Fa%2F20261203A0DR7K00",
+      "minute": false,
+      "links": [],
+      "match": "near",
+      "id": 1,
+      "end": 1796295660,
+      "parents": [],
+      "unresolved": 0,
+      "ambiguous_time": 0,
+      "roots": [],
+      "possible": [],
+      "relay_hint": false,
+      "indirect": false,
+      "similar": null,
+      "before": {
+        "n": 0,
+        "buy": 0.0,
+        "sell": 0.0,
+        "buyers": 0,
+        "fresh": 0,
+        "vwap": null,
+        "leaders": []
+      },
+      "after": {
+        "n": 0,
+        "buy": 0.0,
+        "sell": 0.0,
+        "buyers": 0,
+        "fresh": 0,
+        "vwap": null,
+        "leaders": []
+      },
+      "ties": 0,
+      "bounded": false,
+      "delta": null,
+      "ratio": null,
+      "large": null,
+      "review": {
+        "claim": "OpenAI，现在可能正在变成AI行业最大的那个“雷”。",
+        "quotes": [],
+        "flags": [
+          "近似命中：只差一个主题词，先确认是否同一话题",
+          "相似标题，勿重复计证"
+        ],
+        "tier": "UNKNOWN",
+        "similar": 0,
+        "ancestors": []
+      }
+    },
+    {
+      "t": 1796306623,
+      "kind": "news",
+      "title": "Beware of OpenAI: Potential Risks That Could Turn It Into the Next \"Big Landmine\" in the AI Industry - 36Kr",
+      "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE53RVFPcGl4VThmQ3dvd3VJRGl2bmdubEM4eHJDanFNSzdPWlZIMlVwUm9Dc1RLOTVTbVFzaGVUSzBOX0xmc2JRbnpQZEtHS2xaVjJR?oc=5",
+      "source": "36Kr",
+      "text": "Beware of OpenAI: Potential Risks That Could Turn It Into the Next \"Big Landmine\" in the AI Industry 36Kr",
+      "reviewed": false,
+      "direct": false,
+      "quote": null,
+      "candidate": false,
+      "percentages": [],
+      "relation": "unknown",
+      "origin": "",
+      "key": "news.google.com/rss/articles/CBMiU0FVX3lxTE53RVFPcGl4VThmQ3dvd3VJRGl2bmdubEM4eHJDanFNSzdPWlZIMlVwUm9Dc1RLOTVTbVFzaGVUSzBOX0xmc2JRbnpQZEtHS2xaVjJR?oc=5",
+      "minute": false,
+      "links": [],
+      "match": "near",
+      "id": 2,
+      "end": 1796306623,
+      "parents": [],
+      "unresolved": 0,
+      "ambiguous_time": 0,
+      "roots": [],
+      "possible": [],
+      "relay_hint": false,
+      "indirect": false,
+      "similar": null,
+      "before": {
+        "n": 0,
+        "buy": 0.0,
+        "sell": 0.0,
+        "buyers": 0,
+        "fresh": 0,
+        "vwap": null,
+        "leaders": []
+      },
+      "after": {
+        "n": 0,
+        "buy": 0.0,
+        "sell": 0.0,
+        "buyers": 0,
+        "fresh": 0,
+        "vwap": null,
+        "leaders": []
+      },
+      "ties": 0,
+      "bounded": false,
+      "delta": null,
+      "ratio": null,
+      "large": null,
+      "review": {
+        "claim": "Beware of OpenAI: Potential Risks That Could Turn It Into the Next \"Big Landmine\" in the AI Industry 36Kr",
+        "quotes": [],
+        "flags": [
+          "近似命中：只差一个主题词，先确认是否同一话题"
+        ],
+        "tier": "UNKNOWN",
+        "similar": null,
+        "ancestors": []
+      }
+    },
+    {
+      "t": 1796371200,
+      "kind": "news",
+      "title": "Oracle (ORCL) Stock Falls 6% as OpenAI Revenue Miss Tests $125B Debt Load - Blockonomi",
+      "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQMzcyRmtZeDRjel92eXRLVWZUeFdtQ01TLTBVNzVSMGxBZDRYNWZQQ3RnYml0d0l4alJDU2pFMHNCRXFhaFoxMUZQLUMxUGFMTEZOcGkxVmZIRlJSaFcxRFk2WlZpa1o5ck8wX1VzNGdFeVdaZFlhZE5YTDBuLVdOOFZaOXZDMFBSYUUtM1hxZExRVHlUWFlkMQ?oc=5",
+      "source": "Blockonomi",
+      "text": "Oracle (ORCL) Stock Falls 6% as OpenAI Revenue Miss Tests $125B Debt Load Blockonomi",
+      "reviewed": false,
+      "direct": false,
+      "quote": null,
+      "candidate": false,
+      "percentages": [
+        6.0,
+        6.0
+      ],
+      "relation": "unknown",
+      "origin": "",
+      "key": "news.google.com/rss/articles/CBMimAFBVV95cUxQMzcyRmtZeDRjel92eXRLVWZUeFdtQ01TLTBVNzVSMGxBZDRYNWZQQ3RnYml0d0l4alJDU2pFMHNCRXFhaFoxMUZQLUMxUGFMTEZOcGkxVmZIRlJSaFcxRFk2WlZpa1o5ck8wX1VzNGdFeVdaZFlhZE5YTDBuLVdOOFZaOXZDMFBSYUUtM1hxZExRVHlUWFlkMQ?oc=5",
+      "minute": false,
+      "links": [],
+      "id": 3,
+      "end": 1796371200,
+      "parents": [],
+      "unresolved": 0,
+      "ambiguous_time": 0,
+      "roots": [],
+      "possible": [],
+      "relay_hint": false,
+      "indirect": false,
+      "similar": null,
+      "before": {
+        "n": 0,
+        "buy": 0.0,
+        "sell": 0.0,
+        "buyers": 0,
+        "fresh": 0,
+        "vwap": null,
+        "leaders": []
+      },
+      "after": {
+        "n": 10,
+        "buy": 56.21,
+        "sell": 0.0,
+        "buyers": 9,
+        "fresh": 6,
+        "vwap": 8.9043,
+        "leaders": [
+          {
+            "wallet": "0xc808e7855e3ff6baebcfe9aec6965d86eafefffe",
+            "amount": 27.0
+          },
+          {
+            "wallet": "0x51ae4fd822503e81be9ea9d5d5e76500c309ce30",
+            "amount": 9.0
+          },
+          {
+            "wallet": "0x807ccea75c5f34b63728794f42fde9cb3ac6f1e3",
+            "amount": 9.0
+          },
+          {
+            "wallet": "0xa58d4f278d7953cd38eeb929f7e242bfc7c0b9b8",
+            "amount": 4.83
+          },
+          {
+            "wallet": "0x5bcd012df905647463ab8e21b4f13a60cf07fa31",
+            "amount": 1.87
+          }
+        ]
+      },
+      "ties": 0,
+      "bounded": false,
+      "delta": null,
+      "ratio": null,
+      "large": null,
+      "review": {
+        "claim": "Oracle (ORCL) Stock Falls 6% as OpenAI Revenue Miss Tests $125B Debt Load Blockonomi",
+        "quotes": [],
+        "flags": [],
+        "tier": "UNKNOWN",
+        "similar": null,
+        "ancestors": []
+      }
+    },
+    {
+      "t": 1796384716,
+      "kind": "news",
+      "title": "OpenAI营收踩煞车 AI股反弹踢铁板 | e南洋 - e南洋",
+      "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE5jdTR2dXhWSDg1TlpWWko2LTh5VzRVSFNLQTN1LWhYWlBfd2h2MGM5QnZXekRsdkNHUE5CUUhvOWdVdDFHX19XMTVpa0E4WjJMX1JXejBmTFF5Y3pUdlYyZTUyOA?oc=5",
+      "source": "e南洋",
+      "text": "OpenAI营收踩煞车 AI股反弹踢铁板 | e南洋 e南洋",
+      "reviewed": false,
+      "direct": false,
+      "quote": null,
+      "candidate": false,
+      "percentages": [],
+      "relation": "unknown",
+      "origin": "",
+      "key": "news.google.com/rss/articles/CBMiY0FVX3lxTE5jdTR2dXhWSDg1TlpWWko2LTh5VzRVSFNLQTN1LWhYWlBfd2h2MGM5QnZXekRsdkNHUE5CUUhvOWdVdDFHX19XMTVpa0E4WjJMX1JXejBmTFF5Y3pUdlYyZTUyOA?oc=5",
+      "minute": false,
+      "links": [],
+      "match": "near",
+      "id": 4,
+      "end": 1796384716,
+      "parents": [],
+      "unresolved": 0,
+      "ambiguous_time": 0,
+      "roots": [],
+      "possible": [],
+      "relay_hint": false,
+      "indirect": false,
+      "similar": null,
+      "before": {
+        "n": 0,
+        "buy": 0.0,
+        "sell": 0.0,
+        "buyers": 0,
+        "fresh": 0,
+        "vwap": null,
+        "leaders": []
+      },
+      "after": {
+        "n": 0,
+        "buy": 0.0,
+        "sell": 0.0,
+        "buyers": 0,
+        "fresh": 0,
+        "vwap": null,
+        "leaders": []
+      },
+      "ties": 0,
+      "bounded": false,
+      "delta": null,
+      "ratio": null,
+      "large": null,
+      "review": {
+        "claim": "OpenAI营收踩煞车 AI股反弹踢铁板 | e南洋 e南洋",
+        "quotes": [],
+        "flags": [
+          "近似命中：只差一个主题词，先确认是否同一话题"
+        ],
+        "tier": "UNKNOWN",
+        "similar": null,
+        "ancestors": []
+      }
+    },
+    {
+      "t": 1796544000,
+      "kind": "news",
+      "title": "ORCL Dips To Over 3-Year Low: Debt Fears Rise Ahead Of Q2 Results As OpenAI Growth Concerns Rattle Investors - Yahoo Finance",
+      "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxQeUtaVVFsdnJsOEJwa2M5NWt5UXpEV0hIeEhiWHlNNkZyVEtfYTB6ZUF2V2MzR3Y5YmFtOUpQMUtESUY5UW5KOU9Qa2x0VkhkM3RlZGd1a3pFbGxmeS12eGgxZWNUVVVPLVl0eHZub05relgxU19PUTF2Ui0tRDFBSmxpSjVJN0J4SVhRcHh3?oc=5",
+      "source": "Yahoo Finance",
+      "text": "ORCL Dips To Over 3-Year Low: Debt Fears Rise Ahead Of Q2 Results As OpenAI Growth Concerns Rattle Investors Yahoo Finance",
+      "reviewed": false,
+      "direct": false,
+      "quote": null,
+      "candidate": false,
+      "percentages": [],
+      "relation": "unknown",
+      "origin": "",
+      "key": "news.google.com/rss/articles/CBMijgFBVV95cUxQeUtaVVFsdnJsOEJwa2M5NWt5UXpEV0hIeEhiWHlNNkZyVEtfYTB6ZUF2V2MzR3Y5YmFtOUpQMUtESUY5UW5KOU9Qa2x0VkhkM3RlZGd1a3pFbGxmeS12eGgxZWNUVVVPLVl0eHZub05relgxU19PUTF2Ui0tRDFBSmxpSjVJN0J4SVhRcHh3?oc=5",
+      "minute": false,
+      "links": [],
+      "id": 5,
+      "end": 1796544000,
+      "parents": [],
+      "unresolved": 0,
+      "ambiguous_time": 0,
+      "roots": [],
+      "possible": [],
+      "relay_hint": false,
+      "indirect": false,
+      "similar": null,
+      "before": {
+        "n": 0,
+        "buy": 0.0,
+        "sell": 0.0,
+        "buyers": 0,
+        "fresh": 0,
+        "vwap": null,
+        "leaders": []
+      },
+      "after": {
+        "n": 0,
+        "buy": 0.0,
+        "sell": 0.0,
+        "buyers": 0,
+        "fresh": 0,
+        "vwap": null,
+        "leaders": []
+      },
+      "ties": 0,
+      "bounded": false,
+      "delta": null,
+      "ratio": null,
+      "large": null,
+      "review": {
+        "claim": "ORCL Dips To Over 3-Year Low: Debt Fears Rise Ahead Of Q2 Results As OpenAI Growth Concerns Rattle Investors Yahoo Finance",
+        "quotes": [],
+        "flags": [],
+        "tier": "UNKNOWN",
+        "similar": null,
+        "ancestors": []
+      }
+    },
+    {
+      "t": 1796572800,
+      "kind": "news",
+      "title": "软银五年期信用违约互换利差升至约585个基点 创17年新高",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b28016be3a84afb96c6b3f0e5a31c6d&url=https%3a%2f%2ffinance.sina.com.cn%2fstock%2festate%2fintegration%2f2026-12-07%2fdoc-inkchqqw3500352.shtml&c=13682735025202974&mkt=en-us",
+      "source": "Bing News",
+      "text": "观点网讯：截至12月5日东京时间早6时30分，软银集团五年期债务违约保险成本（信用违约互换利差）升至约585个基点，为2009年8月以来最高水平。 由于OpenAI营收增速放缓，市场对这家日本科技投资巨头能否收回其在人工智能领域的投资产生担忧。该信用违约互换利差自11月25日突破500个基点后走阔。 软银一直在国内外举债，为其人工智能投资提供资金。OpenAI增长放缓令市场对其未来回报产生担忧。",
+      "reviewed": false,
+      "direct": false,
+      "quote": null,
+      "candidate": false,
+      "percentages": [],
+      "relation": "unknown",
+      "origin": "",
+      "key": "bing.com/news/apiclick.aspx?aid=&c=13682735025202974&mkt=en-us&ref=FexRss&tid=6b28016be3a84afb96c6b3f0e5a31c6d&url=https%3A%2F%2Ffinance.sina.com.cn%2Fstock%2Festate%2Fintegration%2F2026-12-07%2Fdoc-inkchqqw3500352.shtml",
+      "minute": false,
+      "links": [],
+      "id": 6,
+      "end": 1796572800,
+      "parents": [],
+      "unresolved": 0,
+      "ambiguous_time": 0,
+      "roots": [],
+      "possible": [],
+      "relay_hint": false,
+      "indirect": false,
+      "similar": null,
+      "before": {
+        "n": 0,
+        "buy": 0.0,
+        "sell": 0.0,
+        "buyers": 0,
+        "fresh": 0,
+        "vwap": null,
+        "leaders": []
+      },
+      "after": {
+        "n": 0,
+        "buy": 0.0,
+        "sell": 0.0,
+        "buyers": 0,
+        "fresh": 0,
+        "vwap": null,
+        "leaders": []
+      },
+      "ties": 0,
+      "bounded": false,
+      "delta": null,
+      "ratio": null,
+      "large": null,
+      "review": {
+        "claim": "观点网讯：截至12月5日东京时间早6时30分，软银集团五年期债务违约保险成本（信用违约互换利差）升至约585个基点，为2009年8月以来最高水平。",
+        "quotes": [],
+        "flags": [
+          "疑似回顾价，不宜作现价"
+        ],
+        "tier": "UNKNOWN",
+        "similar": null,
+        "ancestors": []
+      }
+    },
+    {
+      "t": 1796581429,
+      "kind": "news",
+      "title": "ORCL dips to over 3-year low: Debt fears rise ahead of Q2 results as OpenAI growth concerns rattle investors",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b28016cda4541fc922b6cc8436b6412&url=https%3a%2f%2fwww.msn.com%2fen-us%2fnews%2fother%2forcl-dips-to-over-3-year-low-debt-fears-rise-ahead-of-q2-results-as-openai-growth-concerns-rattle-investors%2far-AA2iZxQ7&c=11972178499015359807&mkt=en-us",
+      "source": "Bing News · 英文",
+      "text": "Oracle's credit default swaps soared to a record high on Friday; Traders see a 29% chance of default in the next five years and 53% over the next 10 years. ・Last week, a report claiming OpenAI trails ...",
+      "reviewed": false,
+      "direct": false,
+      "quote": null,
+      "candidate": false,
+      "percentages": [
+        29.0,
+        53.0
+      ],
+      "relation": "unknown",
+      "origin": "",
+      "key": "bing.com/news/apiclick.aspx?aid=&c=11972178499015359807&mkt=en-us&ref=FexRss&tid=6b28016cda4541fc922b6cc8436b6412&url=https%3A%2F%2Fwww.msn.com%2Fen-us%2Fnews%2Fother%2Forcl-dips-to-over-3-year-low-debt-fears-rise-ahead-of-q2-results-as-openai-growth-concerns-rattle-investors%2Far-AA2iZxQ7",
+      "minute": false,
+      "links": [],
+      "id": 7,
+      "end": 1796581429,
+      "parents": [],
+      "unresolved": 0,
+      "ambiguous_time": 0,
+      "roots": [],
+      "possible": [],
+      "relay_hint": false,
+      "indirect": false,
+      "similar": null,
+      "before": {
+        "n": 0,
+        "buy": 0.0,
+        "sell": 0.0,
+        "buyers": 0,
+        "fresh": 0,
+        "vwap": null,
+        "leaders": []
+      },
+      "after": {
+        "n": 0,
+        "buy": 0.0,
+        "sell": 0.0,
+        "buyers": 0,
+        "fresh": 0,
+        "vwap": null,
+        "leaders": []
+      },
+      "ties": 0,
+      "bounded": false,
+      "delta": null,
+      "ratio": null,
+      "large": null,
+      "review": {
+        "claim": "Oracle's credit default swaps soared to a record high on Friday;",
+        "quotes": [],
+        "flags": [
+          "相似标题，勿重复计证"
+        ],
+        "tier": "UNKNOWN",
+        "similar": 5,
+        "ancestors": []
+      }
+    },
+    {
+      "t": 1796612760,
+      "kind": "news",
+      "title": "软银信用风险创2009年以来新高，压垮它的是OpenAI",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b28016be3a84afb96c6b3f0e5a31c6d&url=https%3a%2f%2ffinance.ifeng.com%2fc%2f8yeqiUS6y9i&c=9509054166577197291&mkt=en-us",
+      "source": "Bing News",
+      "text": "2026年12月5日，为软银集团债务违约提供五年期保险的成本（CDS）升至约585个基点，创2009年8月以来新高。市场将压力归因于OpenAI截至11月底年化收入约500亿美元、比内部预期低近20%，软银股价较6月高点已跌约60%。",
+      "reviewed": false,
+      "direct": false,
+      "quote": null,
+      "candidate": false,
+      "percentages": [
+        20.0,
+        60.0
+      ],
+      "relation": "unknown",
+      "origin": "",
+      "key": "bing.com/news/apiclick.aspx?aid=&c=9509054166577197291&mkt=en-us&ref=FexRss&tid=6b28016be3a84afb96c6b3f0e5a31c6d&url=https%3A%2F%2Ffinance.ifeng.com%2Fc%2F8yeqiUS6y9i",
+      "minute": false,
+      "links": [],
+      "id": 8,
+      "end": 1796612760,
+      "parents": [],
+      "unresolved": 0,
+      "ambiguous_time": 0,
+      "roots": [],
+      "possible": [],
+      "relay_hint": false,
+      "indirect": false,
+      "similar": null,
+      "before": {
+        "n": 0,
+        "buy": 0.0,
+        "sell": 0.0,
+        "buyers": 0,
+        "fresh": 0,
+        "vwap": null,
+        "leaders": []
+      },
+      "after": {
+        "n": 0,
+        "buy": 0.0,
+        "sell": 0.0,
+        "buyers": 0,
+        "fresh": 0,
+        "vwap": null,
+        "leaders": []
+      },
+      "ties": 0,
+      "bounded": false,
+      "delta": null,
+      "ratio": null,
+      "large": null,
+      "review": {
+        "claim": "2026年12月5日，为软银集团债务违约提供五年期保险的成本（CDS）升至约585个基点，创2009年8月以来新高。",
+        "quotes": [],
+        "flags": [],
+        "tier": "UNKNOWN",
+        "similar": null,
+        "ancestors": []
+      }
+    },
+    {
+      "t": 1796615580,
+      "kind": "news",
+      "title": "甲骨文AI神话遇冷：OpenAI收入停滞，股价年内跌50%，信用风险创纪录",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b28016be3a84afb96c6b3f0e5a31c6d&url=https%3a%2f%2fwww.sohu.com%2fa%2f1111367209_122387568&c=12607234898094521812&mkt=en-us",
+      "source": "Bing News",
+      "text": "近年来，甲骨文(Oracle)一直是科技行业的明星股，尤其是在人工智能(AI)领域的快速发展中更是备受瞩目。然而，最近的市场动荡却让这家科技巨头面临前所未有的挑战，甚至可能迎来自2001年以来的最惨一年。 根据最新消息，甲骨文多只2031年到期的债券收益率已经升至8.55%附近，信用违约保护成本刷新历史纪录。这些指标无疑反映出市场对甲骨文未来偿债能力的深刻担忧。上周五（12月4日），甲骨文的股价大 ...",
+      "reviewed": false,
+      "direct": false,
+      "quote": null,
+      "candidate": false,
+      "percentages": [
+        50.0,
+        8.55
+      ],
+      "relation": "unknown",
+      "origin": "",
+      "key": "bing.com/news/apiclick.aspx?aid=&c=12607234898094521812&mkt=en-us&ref=FexRss&tid=6b28016be3a84afb96c6b3f0e5a31c6d&url=https%3A%2F%2Fwww.sohu.com%2Fa%2F1111367209_122387568",
+      "minute": false,
+      "links": [],
+      "id": 9,
+      "end": 1796615580,
+      "parents": [],
+      "unresolved": 0,
+      "ambiguous_time": 0,
+      "roots": [],
+      "possible": [],
+      "relay_hint": false,
+      "indirect": false,
+      "similar": null,
+      "before": {
+        "n": 0,
+        "buy": 0.0,
+        "sell": 0.0,
+        "buyers": 0,
+        "fresh": 0,
+        "vwap": null,
+        "leaders": []
+      },
+      "after": {
+        "n": 0,
+        "buy": 0.0,
+        "sell": 0.0,
+        "buyers": 0,
+        "fresh": 0,
+        "vwap": null,
+        "leaders": []
+      },
+      "ties": 0,
+      "bounded": false,
+      "delta": null,
+      "ratio": null,
+      "large": null,
+      "review": {
+        "claim": "近年来，甲骨文(Oracle)一直是科技行业的明星股，尤其是在人工智能(AI)领域的快速发展中更是备受瞩目。",
+        "quotes": [],
+        "flags": [],
+        "tier": "UNKNOWN",
+        "similar": null,
+        "ancestors": []
+      }
+    },
+    {
+      "t": 1796625840,
+      "kind": "news",
+      "title": "从AI明星股到信用风险焦点，甲骨文或迎来2001年以来最惨一年",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b28016be3a84afb96c6b3f0e5a31c6d&url=https%3a%2f%2fwww.sohu.com%2fa%2f1111421480_114984&c=11458948305821840895&mkt=en-us",
+      "source": "Bing News",
+      "text": "当地时间上周五（12月4日），甲骨文 (ORCL.N)股价大跌9%， 今年以来累计跌幅达到50%，或创下2001年以来最差年度表现。 其五年期信用违约互换（CDS）利差升至创纪录的388个基点，多只2031年到期债券的收益率也刷新历史高位。",
+      "reviewed": false,
+      "direct": false,
+      "quote": null,
+      "candidate": false,
+      "percentages": [
+        9.0,
+        50.0
+      ],
+      "relation": "unknown",
+      "origin": "",
+      "key": "bing.com/news/apiclick.aspx?aid=&c=11458948305821840895&mkt=en-us&ref=FexRss&tid=6b28016be3a84afb96c6b3f0e5a31c6d&url=https%3A%2F%2Fwww.sohu.com%2Fa%2F1111421480_114984",
+      "minute": false,
+      "links": [],
+      "match": "near",
+      "id": 10,
+      "end": 1796625840,
+      "parents": [],
+      "unresolved": 0,
+      "ambiguous_time": 0,
+      "roots": [],
+      "possible": [],
+      "relay_hint": false,
+      "indirect": false,
+      "similar": null,
+      "before": {
+        "n": 0,
+        "buy": 0.0,
+        "sell": 0.0,
+        "buyers": 0,
+        "fresh": 0,
+        "vwap": null,
+        "leaders": []
+      },
+      "after": {
+        "n": 0,
+        "buy": 0.0,
+        "sell": 0.0,
+        "buyers": 0,
+        "fresh": 0,
+        "vwap": null,
+        "leaders": []
+      },
+      "ties": 0,
+      "bounded": false,
+      "delta": null,
+      "ratio": null,
+      "large": null,
+      "review": {
+        "claim": "当地时间上周五（12月4日），甲骨文 (ORCL.N)股价大跌9%， 今年以来累计跌幅达到50%，或创下2001年以来最差年度表现。",
+        "quotes": [],
+        "flags": [
+          "近似命中：只差一个主题词，先确认是否同一话题"
+        ],
+        "tier": "UNKNOWN",
+        "similar": null,
+        "ancestors": []
+      }
+    },
+    {
+      "t": 1796630400,
+      "kind": "news",
+      "title": "软银AI豪赌告急！OpenAI失速引爆信用危机，软银CDS成本飙至2009年来最高 - 凤凰网",
+      "url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE1ZRTcxR0VXTk5TZUUzczZRUmZfRzd5ckRFem9kR296eHdzTlM3QXp0Ti1EOGZ4WmtKTmZpcGIwd21oeW1lcmQycUh3UEY?oc=5",
+      "source": "凤凰网",
+      "text": "软银AI豪赌告急！OpenAI失速引爆信用危机，软银CDS成本飙至2009年来最高 凤凰网",
+      "reviewed": false,
+      "direct": false,
+      "quote": null,
+      "candidate": false,
+      "percentages": [],
+      "relation": "unknown",
+      "origin": "",
+      "key": "news.google.com/rss/articles/CBMiTEFVX3lxTE1ZRTcxR0VXTk5TZUUzczZRUmZfRzd5ckRFem9kR296eHdzTlM3QXp0Ti1EOGZ4WmtKTmZpcGIwd21oeW1lcmQycUh3UEY?oc=5",
+      "minute": false,
+      "links": [],
+      "match": "near",
+      "id": 11,
+      "end": 1796630400,
+      "parents": [],
+      "unresolved": 0,
+      "ambiguous_time": 0,
+      "roots": [],
+      "possible": [],
+      "relay_hint": false,
+      "indirect": false,
+      "similar": null,
+      "before": {
+        "n": 0,
+        "buy": 0.0,
+        "sell": 0.0,
+        "buyers": 0,
+        "fresh": 0,
+        "vwap": null,
+        "leaders": []
+      },
+      "after": {
+        "n": 0,
+        "buy": 0.0,
+        "sell": 0.0,
+        "buyers": 0,
+        "fresh": 0,
+        "vwap": null,
+        "leaders": []
+      },
+      "ties": 0,
+      "bounded": false,
+      "delta": null,
+      "ratio": null,
+      "large": null,
+      "review": {
+        "claim": "软银AI豪赌告急！",
+        "quotes": [],
+        "flags": [
+          "近似命中：只差一个主题词，先确认是否同一话题",
+          "疑似回顾价，不宜作现价"
+        ],
+        "tier": "UNKNOWN",
+        "similar": null,
+        "ancestors": []
+      }
+    },
+    {
+      "t": 1796630400,
+      "kind": "news",
+      "title": "SoftBank's credit risk hits 16-year high as OpenAI growth slows and concerns mount over massive AI investments - Livemint",
+      "url": "https://news.google.com/rss/articles/CBMi_gFBVV95cUxOZV81SUhtUDIyN3p1RzBLMi04eWRqMDhmZHEzWGNqaW9lcldXRVdQaEU1S1hCWkJHeGxVRTZUanBBRFlYcXpWT1pLTUxqbjE5Nzlaak4zY09sMUFjakhXUkRUUUx6TkVwMlI0RE4zS1JiaFdfQ1FHNURGRUt4MWtiU3hBOE83UUM1NVdEWm1wam14THJlQjY1YXRLSG55aTZWSXFXOVRJZmUyRHdvQ2JfdURabktvVjZwY19QNl9JejhOYkpucUdvY2ljOVJRNkZyVHpPRGpyMEdaLWtZeXBtNzBVV2FzWFFFVzlPSldoa0VNZ0ZNQmVoZDNyY0NCUdIBgwJBVV95cUxNWmZERFFMak1TNnVHOWdmaHJNeTFZSkg5NHhIWklmVXpaZF9RRE1VazJINEJzYUhyUlNDdFNZVS1naG5DYUFTUU1LbmNXRG9wT2hCaTdHSTZucTNUTElTeTMyUlVaSkdjZ3JDanhvM3hZN0ViaEQxRlZKNWJfUU1XbS1EeFhNREdjWmc5Z29jZGVZQXYyR1p6VFNVTjMtZC00Rmo3WW1wZjVHY3NBSThwT1RiQVFuTUg2Y29GTGZQNkFjc0NWWDNtelVMTEo2WWM5REJWemQzUDNHdE9MMDNvZzllNjRHR3VEMk1UcllNWFJjT0xDZWpnaTA3Q1Q5ZGFTV0xB?oc=5",
+      "source": "Livemint",
+      "text": "SoftBank's credit risk hits 16-year high as OpenAI growth slows and concerns mount over massive AI investments Livemint",
+      "reviewed": false,
+      "direct": false,
+      "quote": null,
+      "candidate": false,
+      "percentages": [],
+      "relation": "unknown",
+      "origin": "",
+      "key": "news.google.com/rss/articles/CBMi_gFBVV95cUxOZV81SUhtUDIyN3p1RzBLMi04eWRqMDhmZHEzWGNqaW9lcldXRVdQaEU1S1hCWkJHeGxVRTZUanBBRFlYcXpWT1pLTUxqbjE5Nzlaak4zY09sMUFjakhXUkRUUUx6TkVwMlI0RE4zS1JiaFdfQ1FHNURGRUt4MWtiU3hBOE83UUM1NVdEWm1wam14THJlQjY1YXRLSG55aTZWSXFXOVRJZmUyRHdvQ2JfdURabktvVjZwY19QNl9JejhOYkpucUdvY2ljOVJRNkZyVHpPRGpyMEdaLWtZeXBtNzBVV2FzWFFFVzlPSldoa0VNZ0ZNQmVoZDNyY0NCUdIBgwJBVV95cUxNWmZERFFMak1TNnVHOWdmaHJNeTFZSkg5NHhIWklmVXpaZF9RRE1VazJINEJzYUhyUlNDdFNZVS1naG5DYUFTUU1LbmNXRG9wT2hCaTdHSTZucTNUTElTeTMyUlVaSkdjZ3JDanhvM3hZN0ViaEQxRlZKNWJfUU1XbS1EeFhNREdjWmc5Z29jZGVZQXYyR1p6VFNVTjMtZC00Rmo3WW1wZjVHY3NBSThwT1RiQVFuTUg2Y29GTGZQNkFjc0NWWDNtelVMTEo2WWM5REJWemQzUDNHdE9MMDNvZzllNjRHR3VEMk1UcllNWFJjT0xDZWpnaTA3Q1Q5ZGFTV0xB?oc=5",
+      "minute": false,
+      "links": [],
+      "match": "near",
+      "id": 12,
+      "end": 1796630400,
+      "parents": [],
+      "unresolved": 0,
+      "ambiguous_time": 0,
+      "roots": [],
+      "possible": [],
+      "relay_hint": false,
+      "indirect": false,
+      "similar": null,
+      "before": {
+        "n": 0,
+        "buy": 0.0,
+        "sell": 0.0,
+        "buyers": 0,
+        "fresh": 0,
+        "vwap": null,
+        "leaders": []
+      },
+      "after": {
+        "n": 0,
+        "buy": 0.0,
+        "sell": 0.0,
+        "buyers": 0,
+        "fresh": 0,
+        "vwap": null,
+        "leaders": []
+      },
+      "ties": 0,
+      "bounded": false,
+      "delta": null,
+      "ratio": null,
+      "large": null,
+      "review": {
+        "claim": "SoftBank's credit risk hits 16-year high as OpenAI growth slows and concerns mount over massive AI investments Livemint",
+        "quotes": [],
+        "flags": [
+          "近似命中：只差一个主题词，先确认是否同一话题"
+        ],
+        "tier": "UNKNOWN",
+        "similar": null,
+        "ancestors": []
+      }
+    },
+    {
+      "t": 1796630400,
+      "kind": "news",
+      "title": "SoftBank's default-insurance costs are climbing to a 17-year high on OpenAI woes - Quartz",
+      "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTFBtR0toMGctSHVlMjZVMGZZZGdGOHVjczFnelE4WGw1WDB4N1VWODdwTnR6bnl0RzFyMmtlMGVvcjVaUWg0OG1jVXY1MWxtbUtBVnhKN3BsVGZ4TllEXzBXamY1MWNmRVZjNVY1cVd5czJHNnB6djZYU2V2WG1ldDA?oc=5",
+      "source": "Quartz",
+      "text": "SoftBank's default-insurance costs are climbing to a 17-year high on OpenAI woes Quartz",
+      "reviewed": false,
+      "direct": false,
+      "quote": null,
+      "candidate": false,
+      "percentages": [],
+      "relation": "unknown",
+      "origin": "",
+      "key": "news.google.com/rss/articles/CBMif0FVX3lxTFBtR0toMGctSHVlMjZVMGZZZGdGOHVjczFnelE4WGw1WDB4N1VWODdwTnR6bnl0RzFyMmtlMGVvcjVaUWg0OG1jVXY1MWxtbUtBVnhKN3BsVGZ4TllEXzBXamY1MWNmRVZjNVY1cVd5czJHNnB6djZYU2V2WG1ldDA?oc=5",
+      "minute": false,
+      "links": [],
+      "id": 13,
+      "end": 1796630400,
+      "parents": [],
+      "unresolved": 0,
+      "ambiguous_time": 0,
+      "roots": [],
+      "possible": [],
+      "relay_hint": false,
+      "indirect": false,
+      "similar": null,
+      "before": {
+        "n": 0,
+        "buy": 0.0,
+        "sell": 0.0,
+        "buyers": 0,
+        "fresh": 0,
+        "vwap": null,
+        "leaders": []
+      },
+      "after": {
+        "n": 0,
+        "buy": 0.0,
+        "sell": 0.0,
+        "buyers": 0,
+        "fresh": 0,
+        "vwap": null,
+        "leaders": []
+      },
+      "ties": 0,
+      "bounded": false,
+      "delta": null,
+      "ratio": null,
+      "large": null,
+      "review": {
+        "claim": "SoftBank's default-insurance costs are climbing to a 17-year high on OpenAI woes Quartz",
+        "quotes": [],
+        "flags": [],
+        "tier": "UNKNOWN",
+        "similar": null,
+        "ancestors": []
+      }
+    },
+    {
+      "t": 1796630400,
+      "kind": "news",
+      "title": "SoftBank credit risk surges to highest level since 2009 on OpenAI concerns, Bloomberg reports - MLQ.ai",
+      "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNZjdpd2tTTUQ1cHFQeHdGMUtFMWFJcWdCeUtpWVJBNzJ2cVphU0ZrTFhHMkg4MVNnR1U4T014OWk4YnNUOWo4MTBlZHk5XzhoNUZfN2pXZ0RDWUhhMG1FLTI4UV8tQXhNMjNTMHR0MXMzdzE4cWxJSHppb2owVDNySXJ3WU5NUi00TlJORC1jVS1TLUlwNFpDOUo2UmZEYlE4X1lFR01oUlJselg1NXBoM0RaZw?oc=5",
+      "source": "MLQ.ai",
+      "text": "SoftBank credit risk surges to highest level since 2009 on OpenAI concerns, Bloomberg reports MLQ.ai",
+      "reviewed": false,
+      "direct": false,
+      "quote": null,
+      "candidate": false,
+      "percentages": [],
+      "relation": "unknown",
+      "origin": "",
+      "key": "news.google.com/rss/articles/CBMiswFBVV95cUxNZjdpd2tTTUQ1cHFQeHdGMUtFMWFJcWdCeUtpWVJBNzJ2cVphU0ZrTFhHMkg4MVNnR1U4T014OWk4YnNUOWo4MTBlZHk5XzhoNUZfN2pXZ0RDWUhhMG1FLTI4UV8tQXhNMjNTMHR0MXMzdzE4cWxJSHppb2owVDNySXJ3WU5NUi00TlJORC1jVS1TLUlwNFpDOUo2UmZEYlE4X1lFR01oUlJselg1NXBoM0RaZw?oc=5",
+      "minute": false,
+      "links": [],
+      "match": "near",
+      "id": 14,
+      "end": 1796630400,
+      "parents": [],
+      "unresolved": 0,
+      "ambiguous_time": 0,
+      "roots": [],
+      "possible": [],
+      "relay_hint": false,
+      "indirect": false,
+      "similar": null,
+      "before": {
+        "n": 0,
+        "buy": 0.0,
+        "sell": 0.0,
+        "buyers": 0,
+        "fresh": 0,
+        "vwap": null,
+        "leaders": []
+      },
+      "after": {
+        "n": 0,
+        "buy": 0.0,
+        "sell": 0.0,
+        "buyers": 0,
+        "fresh": 0,
+        "vwap": null,
+        "leaders": []
+      },
+      "ties": 0,
+      "bounded": false,
+      "delta": null,
+      "ratio": null,
+      "large": null,
+      "review": {
+        "claim": "SoftBank credit risk surges to highest level since 2009 on OpenAI concerns, Bloomberg reports MLQ.ai",
+        "quotes": [],
+        "flags": [
+          "近似命中：只差一个主题词，先确认是否同一话题"
+        ],
+        "tier": "UNKNOWN",
+        "similar": null,
+        "ancestors": []
+      }
+    },
+    {
+      "t": 1796654880,
+      "kind": "news",
+      "title": "AI或许没有泡沫，但OpenAI有_CNMO - CNMO",
+      "url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE1RajRQUjFXa25oakk5MmM5dUpmS3hJMWVSc3JZR3FreFZFaFBvZHBTa3hDVkhmT1hFUFpkWEJUZEwteEdOSWhBdWlMVQ?oc=5",
+      "source": "CNMO",
+      "text": "AI或许没有泡沫，但OpenAI有_CNMO CNMO",
+      "reviewed": false,
+      "direct": false,
+      "quote": null,
+      "candidate": false,
+      "percentages": [],
+      "relation": "unknown",
+      "origin": "",
+      "key": "news.google.com/rss/articles/CBMiS0FVX3lxTE1RajRQUjFXa25oakk5MmM5dUpmS3hJMWVSc3JZR3FreFZFaFBvZHBTa3hDVkhmT1hFUFpkWEJUZEwteEdOSWhBdWlMVQ?oc=5",
+      "minute": false,
+      "links": [],
+      "match": "near",
+      "id": 15,
+      "end": 1796654880,
+      "parents": [],
+      "unresolved": 0,
+      "ambiguous_time": 0,
+      "roots": [],
+      "possible": [],
+      "relay_hint": false,
+      "indirect": false,
+      "similar": null,
+      "before": {
+        "n": 0,
+        "buy": 0.0,
+        "sell": 0.0,
+        "buyers": 0,
+        "fresh": 0,
+        "vwap": null,
+        "leaders": []
+      },
+      "after": {
+        "n": 0,
+        "buy": 0.0,
+        "sell": 0.0,
+        "buyers": 0,
+        "fresh": 0,
+        "vwap": null,
+        "leaders": []
+      },
+      "ties": 0,
+      "bounded": false,
+      "delta": null,
+      "ratio": null,
+      "large": null,
+      "review": {
+        "claim": "AI或许没有泡沫，但OpenAI有_CNMO CNMO",
+        "quotes": [],
+        "flags": [
+          "近似命中：只差一个主题词，先确认是否同一话题"
+        ],
+        "tier": "UNKNOWN",
+        "similar": null,
+        "ancestors": []
+      }
+    },
+    {
+      "t": 1796658180,
+      "kind": "news",
+      "title": "Oracle debt insurance hits record 385bp as OpenAI growth stalls - Dealroom",
+      "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxPUG93aG1wQ1p2eDBnSDc5d01Nd1pIZXVUZkU0MVBQQmczUDlUbmNNeGFnZTFBbTEtTGQwS0U1UEFBek13M3QxMUpQMC1BMWk3NlZSbDZOa2w5UlB0aDJzZC1iRmNMY2VJdlhlY2pzLWFmNmZZbF9STUxjWVJBcnQ4dHNBbFhYN05EZ0RTdFZfTFlEQzI0UXR2V2dKaWxqQQ?oc=5",
+      "source": "Dealroom",
+      "text": "Oracle debt insurance hits record 385bp as OpenAI growth stalls Dealroom",
+      "reviewed": false,
+      "direct": false,
+      "quote": null,
+      "candidate": false,
+      "percentages": [],
+      "relation": "unknown",
+      "origin": "",
+      "key": "news.google.com/rss/articles/CBMingFBVV95cUxPUG93aG1wQ1p2eDBnSDc5d01Nd1pIZXVUZkU0MVBQQmczUDlUbmNNeGFnZTFBbTEtTGQwS0U1UEFBek13M3QxMUpQMC1BMWk3NlZSbDZOa2w5UlB0aDJzZC1iRmNMY2VJdlhlY2pzLWFmNmZZbF9STUxjWVJBcnQ4dHNBbFhYN05EZ0RTdFZfTFlEQzI0UXR2V2dKaWxqQQ?oc=5",
+      "minute": false,
+      "links": [],
+      "id": 16,
+      "end": 1796658180,
+      "parents": [],
+      "unresolved": 0,
+      "ambiguous_time": 0,
+      "roots": [],
+      "possible": [],
+      "relay_hint": false,
+      "indirect": false,
+      "similar": null,
+      "before": {
+        "n": 0,
+        "buy": 0.0,
+        "sell": 0.0,
+        "buyers": 0,
+        "fresh": 0,
+        "vwap": null,
+        "leaders": []
+      },
+      "after": {
+        "n": 0,
+        "buy": 0.0,
+        "sell": 0.0,
+        "buyers": 0,
+        "fresh": 0,
+        "vwap": null,
+        "leaders": []
+      },
+      "ties": 0,
+      "bounded": false,
+      "delta": null,
+      "ratio": null,
+      "large": null,
+      "review": {
+        "claim": "Oracle debt insurance hits record 385bp as OpenAI growth stalls Dealroom",
+        "quotes": [],
+        "flags": [],
+        "tier": "UNKNOWN",
+        "similar": null,
+        "ancestors": []
+      }
+    },
+    {
+      "t": 1796716320,
+      "kind": "news",
+      "title": "SoftBank’s OpenAI bet pushes its default insurance to a 2009 high, but bankruptcy isn’t priced in",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b28016cda4541fc922b6cc8436b6412&url=https%3a%2f%2fcryptobriefing.com%2fsoftbank-default-insurance-2009-high%2f&c=12425694561969602433&mkt=en-us",
+      "source": "Bing News · 英文",
+      "text": "SoftBank default insurance hits 2009 highs, reflecting concerns over AI investments, though market assigns lower bankruptcy odds.",
+      "reviewed": false,
+      "direct": false,
+      "quote": null,
+      "candidate": false,
+      "percentages": [],
+      "relation": "unknown",
+      "origin": "",
+      "key": "bing.com/news/apiclick.aspx?aid=&c=12425694561969602433&mkt=en-us&ref=FexRss&tid=6b28016cda4541fc922b6cc8436b6412&url=https%3A%2F%2Fcryptobriefing.com%2Fsoftbank-default-insurance-2009-high%2F",
+      "minute": false,
+      "links": [],
+      "id": 17,
+      "end": 1796716320,
+      "parents": [],
+      "unresolved": 0,
+      "ambiguous_time": 0,
+      "roots": [],
+      "possible": [],
+      "relay_hint": false,
+      "indirect": false,
+      "similar": null,
+      "before": {
+        "n": 0,
+        "buy": 0.0,
+        "sell": 0.0,
+        "buyers": 0,
+        "fresh": 0,
+        "vwap": null,
+        "leaders": []
+      },
+      "after": {
+        "n": 0,
+        "buy": 0.0,
+        "sell": 0.0,
+        "buyers": 0,
+        "fresh": 0,
+        "vwap": null,
+        "leaders": []
+      },
+      "ties": 0,
+      "bounded": false,
+      "delta": null,
+      "ratio": null,
+      "large": null,
+      "review": {
+        "claim": "SoftBank default insurance hits 2009 highs, reflecting concerns over AI investments, though market assigns lower bankruptcy odds.",
+        "quotes": [],
+        "flags": [],
+        "tier": "UNKNOWN",
+        "similar": null,
+        "ancestors": []
+      }
+    },
+    {
+      "t": 1796716800,
+      "kind": "news",
+      "title": "SoftBank's OpenAI bet pushes its default insurance to a 2009 high, but bankruptcy isn't priced in - Crypto Briefing",
+      "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE5sTG1ZeDdQMU43UnV0Nm1oZ0gwa21YMEs5cHZPelpRbld6RWRmNU8ySXJFUDQtUVlDUjBRZU1sb0xOMHJoR2FXNWxuMDlsOFJhU3M5TFNNVl9Ec2NKYVJYX2NqLW56TWpXY0JIaEFVVVQ0Zw?oc=5",
+      "source": "Crypto Briefing",
+      "text": "SoftBank's OpenAI bet pushes its default insurance to a 2009 high, but bankruptcy isn't priced in Crypto Briefing",
+      "reviewed": false,
+      "direct": false,
+      "quote": null,
+      "candidate": false,
+      "percentages": [],
+      "relation": "unknown",
+      "origin": "",
+      "key": "news.google.com/rss/articles/CBMickFVX3lxTE5sTG1ZeDdQMU43UnV0Nm1oZ0gwa21YMEs5cHZPelpRbld6RWRmNU8ySXJFUDQtUVlDUjBRZU1sb0xOMHJoR2FXNWxuMDlsOFJhU3M5TFNNVl9Ec2NKYVJYX2NqLW56TWpXY0JIaEFVVVQ0Zw?oc=5",
+      "minute": false,
+      "links": [],
+      "id": 18,
+      "end": 1796716800,
+      "parents": [],
+      "unresolved": 0,
+      "ambiguous_time": 0,
+      "roots": [],
+      "possible": [],
+      "relay_hint": false,
+      "indirect": false,
+      "similar": null,
+      "before": {
+        "n": 0,
+        "buy": 0.0,
+        "sell": 0.0,
+        "buyers": 0,
+        "fresh": 0,
+        "vwap": null,
+        "leaders": []
+      },
+      "after": {
+        "n": 0,
+        "buy": 0.0,
+        "sell": 0.0,
+        "buyers": 0,
+        "fresh": 0,
+        "vwap": null,
+        "leaders": []
+      },
+      "ties": 0,
+      "bounded": false,
+      "delta": null,
+      "ratio": null,
+      "large": null,
+      "review": {
+        "claim": "SoftBank's OpenAI bet pushes its default insurance to a 2009 high, but bankruptcy isn't priced in Crypto Briefing",
+        "quotes": [],
+        "flags": [
+          "相似标题，勿重复计证"
+        ],
+        "tier": "UNKNOWN",
+        "similar": 17,
+        "ancestors": []
+      }
+    },
+    {
+      "t": 1796803200,
+      "kind": "news",
+      "title": "Debt Fueled AI Buildout Might Change The Case For Investing In Oracle Stock (ORCL) - Simply Wall St",
+      "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxNQXA5aE40YkM1VjZxNDgzVkpFcmZ5N2U5YnpPblNydzlROTBOOEJaMmNTWmMzczllbC0tMHBTenNYS295Zmh2eDk0WUlTV1ZyNVk0a3pfWEx2UEtKTllwd2hjVVJSUGJ5bnhKSUo5NW5ZUlFzd2k1cy10NDJURzVsMHB5Nm93clVjbHB1blQ3MXBRZkZVVU0wTVhHMS1GSkFlWF84WjluWko5Y0hvTlpLVnpGc09DN3N6X2NZUmVQSdIBxAFBVV95cUxOS2d6SjFSbnNBZS1GWGtNVzk5SjlEcHpMaURGYlE3UmpzTFBUcUJwT2tiZUhuTXQzTUVRaURKSTBMdWgtZmpXZzUzYktpNXFMOGhXUWJFVUxubWU1VmkyVjNZOGhkZk1wczlETUJCdjVsSkFCZWdSbXYtRzRWSFNZYUNwOXNkdVVOTDM5bUxOa1dHU3g0WjNKZE54eGhDTU9CZ3hjZ01YUHlJSGhaRVR1QWk5dzdLVVY4ZlE1eHNudWdaX1gy?oc=5",
+      "source": "Simply Wall St",
+      "text": "Debt Fueled AI Buildout Might Change The Case For Investing In Oracle Stock (ORCL) Simply Wall St",
+      "reviewed": false,
+      "direct": false,
+      "quote": null,
+      "candidate": false,
+      "percentages": [],
+      "relation": "unknown",
+      "origin": "",
+      "key": "news.google.com/rss/articles/CBMivwFBVV95cUxNQXA5aE40YkM1VjZxNDgzVkpFcmZ5N2U5YnpPblNydzlROTBOOEJaMmNTWmMzczllbC0tMHBTenNYS295Zmh2eDk0WUlTV1ZyNVk0a3pfWEx2UEtKTllwd2hjVVJSUGJ5bnhKSUo5NW5ZUlFzd2k1cy10NDJURzVsMHB5Nm93clVjbHB1blQ3MXBRZkZVVU0wTVhHMS1GSkFlWF84WjluWko5Y0hvTlpLVnpGc09DN3N6X2NZUmVQSdIBxAFBVV95cUxOS2d6SjFSbnNBZS1GWGtNVzk5SjlEcHpMaURGYlE3UmpzTFBUcUJwT2tiZUhuTXQzTUVRaURKSTBMdWgtZmpXZzUzYktpNXFMOGhXUWJFVUxubWU1VmkyVjNZOGhkZk1wczlETUJCdjVsSkFCZWdSbXYtRzRWSFNZYUNwOXNkdVVOTDM5bUxOa1dHU3g0WjNKZE54eGhDTU9CZ3hjZ01YUHlJSGhaRVR1QWk5dzdLVVY4ZlE1eHNudWdaX1gy?oc=5",
+      "minute": false,
+      "links": [],
+      "match": "near",
+      "id": 19,
+      "end": 1796803200,
+      "parents": [],
+      "unresolved": 0,
+      "ambiguous_time": 0,
+      "roots": [],
+      "possible": [],
+      "relay_hint": false,
+      "indirect": false,
+      "similar": null,
+      "before": {
+        "n": 0,
+        "buy": 0.0,
+        "sell": 0.0,
+        "buyers": 0,
+        "fresh": 0,
+        "vwap": null,
+        "leaders": []
+      },
+      "after": {
+        "n": 0,
+        "buy": 0.0,
+        "sell": 0.0,
+        "buyers": 0,
+        "fresh": 0,
+        "vwap": null,
+        "leaders": []
+      },
+      "ties": 0,
+      "bounded": false,
+      "delta": null,
+      "ratio": null,
+      "large": null,
+      "review": {
+        "claim": "Debt Fueled AI Buildout Might Change The Case For Investing In Oracle Stock (ORCL) Simply Wall St",
+        "quotes": [],
+        "flags": [
+          "近似命中：只差一个主题词，先确认是否同一话题"
+        ],
+        "tier": "UNKNOWN",
+        "similar": null,
+        "ancestors": []
+      }
+    },
+    {
+      "t": 1797000760,
+      "kind": "post",
+      "title": "$6B goes to holders. But Nvidia's $1B stays, debt is $63M, and there's no bond to hold. Default on w",
+      "url": "https://polymarket.com/event/which-ai-companies-default-before-2028?comment=3368961",
+      "source": "Polymarket · 事件评论 #3368961",
+      "text": "$6B goes to holders. But Nvidia's $1B stays, debt is $63M, and there's no bond to hold. Default on what?",
+      "reviewed": false,
+      "direct": false,
+      "quote": null,
+      "candidate": false,
+      "percentages": [],
+      "relation": "unknown",
+      "origin": "",
+      "key": "polymarket.com/event/which-ai-companies-default-before-2028?comment=3368961",
+      "minute": false,
+      "links": [
+        "https://polymarket.com/event/which-ai-companies-default-before-2028?comment=3368921"
+      ],
+      "id": 20,
+      "end": 1797000760,
+      "parents": [],
+      "unresolved": 1,
+      "ambiguous_time": 0,
+      "roots": [],
+      "possible": [],
+      "relay_hint": false,
+      "indirect": false,
+      "similar": null,
+      "before": {
+        "n": 0,
+        "buy": 0.0,
+        "sell": 0.0,
+        "buyers": 0,
+        "fresh": 0,
+        "vwap": null,
+        "leaders": []
+      },
+      "after": {
+        "n": 3,
+        "buy": 78.17,
+        "sell": 59.0,
+        "buyers": 1,
+        "fresh": 0,
+        "vwap": 9.0,
+        "leaders": [
+          {
+            "wallet": "0x277989790d4a8c782d7a4992e13c2dcaa031239a",
+            "amount": 78.17
+          }
+        ]
+      },
+      "ties": 0,
+      "bounded": false,
+      "delta": null,
+      "ratio": null,
+      "large": null,
+      "review": {
+        "claim": "$6B goes to holders. But Nvidia's $1B stays, debt is $63M, and there's no bond to hold. Default on what?",
+        "quotes": [],
+        "flags": [
+          "事件级评论，先核对是否讨论本合约",
+          "引用原文未收录"
+        ],
+        "tier": "UNKNOWN",
+        "similar": null,
+        "ancestors": []
+      }
+    },
+    {
+      "t": 1797001103,
+      "kind": "post",
+      "title": "The data centers under development involve massive contractual payment obligations—essentially debt,",
+      "url": "https://polymarket.com/event/which-ai-companies-default-before-2028?comment=3368971",
+      "source": "Polymarket · 事件评论 #3368971",
+      "text": "The data centers under development involve massive contractual payment obligations—essentially debt, just not in the form of publicly traded standard bonds. Then again, even OpenAI’s debt is considered \"junk\" grade; how could a company like Poolside possibly secure financing through public bond markets?",
+      "reviewed": false,
+      "direct": false,
+      "quote": null,
+      "candidate": false,
+      "percentages": [],
+      "relation": "unknown",
+      "origin": "",
+      "key": "polymarket.com/event/which-ai-companies-default-before-2028?comment=3368971",
+      "minute": false,
+      "links": [
+        "https://polymarket.com/event/which-ai-companies-default-before-2028?comment=3368921"
+      ],
+      "id": 21,
+      "end": 1797001103,
+      "parents": [],
+      "unresolved": 1,
+      "ambiguous_time": 0,
+      "roots": [],
+      "possible": [],
+      "relay_hint": false,
+      "indirect": false,
+      "similar": null,
+      "before": {
+        "n": 0,
+        "buy": 0.0,
+        "sell": 0.0,
+        "buyers": 0,
+        "fresh": 0,
+        "vwap": null,
+        "leaders": []
+      },
+      "after": {
+        "n": 3,
+        "buy": 78.17,
+        "sell": 59.0,
+        "buyers": 1,
+        "fresh": 0,
+        "vwap": 9.0,
+        "leaders": [
+          {
+            "wallet": "0x277989790d4a8c782d7a4992e13c2dcaa031239a",
+            "amount": 78.17
+          }
+        ]
+      },
+      "ties": 0,
+      "bounded": false,
+      "delta": null,
+      "ratio": null,
+      "large": null,
+      "review": {
+        "claim": "The data centers under development involve massive contractual payment obligations—essentially debt, just not in the form of publicly traded standard bonds. Then again, even OpenAI’s debt is considered \"junk\" grade;",
+        "quotes": [],
+        "flags": [
+          "事件级评论，先核对是否讨论本合约",
+          "引用原文未收录"
+        ],
+        "tier": "UNKNOWN",
+        "similar": null,
+        "ancestors": []
+      }
+    },
+    {
+      "t": 1797001989,
+      "kind": "post",
+      "title": "To begin with, Oracle’s bonds—even before reaching \"junk\" status—already carry an 8% coupon. Further",
+      "url": "https://polymarket.com/event/which-ai-companies-default-before-2028?comment=3368983",
+      "source": "Polymarket · 事件评论 #3368983",
+      "text": "To begin with, Oracle’s bonds—even before reaching \"junk\" status—already carry an 8% coupon. Furthermore, while a default on Polymarket would result in the value dropping to zero, a real-world debt liquidation would allow for the recovery of significant residual value from the company. Therefore, a price below 70 for the \"NO\" bond would be reasonable, given that the \"NO\" bond here offers no residual value whatsoever.",
+      "reviewed": false,
+      "direct": false,
+      "quote": null,
+      "candidate": true,
+      "percentages": [
+        8.0,
+        8.0
+      ],
+      "relation": "unknown",
+      "origin": "",
+      "key": "polymarket.com/event/which-ai-companies-default-before-2028?comment=3368983",
+      "minute": false,
+      "links": [
+        "https://polymarket.com/event/which-ai-companies-default-before-2028?comment=3368921"
+      ],
+      "id": 22,
+      "end": 1797001989,
+      "parents": [],
+      "unresolved": 1,
+      "ambiguous_time": 0,
+      "roots": [],
+      "possible": [
+        22
+      ],
+      "relay_hint": false,
+      "indirect": false,
+      "similar": null,
+      "before": {
+        "n": 3,
+        "buy": 78.17,
+        "sell": 59.0,
+        "buyers": 1,
+        "fresh": 0,
+        "vwap": 9.0,
+        "leaders": [
+          {
+            "wallet": "0x277989790d4a8c782d7a4992e13c2dcaa031239a",
+            "amount": 78.17
+          }
+        ]
+      },
+      "after": {
+        "n": 0,
+        "buy": 0.0,
+        "sell": 0.0,
+        "buyers": 0,
+        "fresh": 0,
+        "vwap": null,
+        "leaders": []
+      },
+      "ties": 0,
+      "bounded": false,
+      "delta": null,
+      "ratio": 0.0,
+      "large": null,
+      "review": {
+        "claim": "To begin with, Oracle’s bonds—even before reaching \"junk\" status—already carry an 8% coupon. Furthermore, while a default on Polymarket would result in the value dropping to zero, a real-world debt liquidation would allow for the recovery of significant residual value from the company. Therefore, a ",
+        "quotes": [
+          8.0
+        ],
+        "flags": [
+          "核对报价、方向与时点",
+          "核查是否指向同一预测市场",
+          "事件级评论，先核对是否讨论本合约",
+          "引用原文未收录"
+        ],
+        "tier": "UNKNOWN",
+        "similar": null,
+        "ancestors": []
+      }
+    },
+    {
+      "t": 1797169800,
+      "kind": "news",
+      "title": "OpenAI Stargate Partners SoftBank and Oracle Plunge Over 60% as Debt Risks Rise - Hokanews",
+      "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxQaktHMjZmZER6eFVwcTh3MVJCMEcxdnpnTk5ZenRxa0NNM01sTU45ZTh3Uk9oU01uUXpaYXlOLVFaNTE0Sjl1T1pTRWNvM1l4YTFjZnNlN3h0ZFdQMWVLTDhoR2wxeDY3eENmZkN4Z3RrbjRUZ25iV0ZNcDRFN1E1aQ?oc=5",
+      "source": "Hokanews",
+      "text": "OpenAI Stargate Partners SoftBank and Oracle Plunge Over 60% as Debt Risks Rise Hokanews",
+      "reviewed": false,
+      "direct": false,
+      "quote": null,
+      "candidate": false,
+      "percentages": [
+        60.0,
+        60.0
+      ],
+      "relation": "unknown",
+      "origin": "",
+      "key": "news.google.com/rss/articles/CBMigAFBVV95cUxQaktHMjZmZER6eFVwcTh3MVJCMEcxdnpnTk5ZenRxa0NNM01sTU45ZTh3Uk9oU01uUXpaYXlOLVFaNTE0Sjl1T1pTRWNvM1l4YTFjZnNlN3h0ZFdQMWVLTDhoR2wxeDY3eENmZkN4Z3RrbjRUZ25iV0ZNcDRFN1E1aQ?oc=5",
+      "minute": false,
+      "links": [],
+      "id": 23,
+      "end": 1797169800,
+      "parents": [],
+      "unresolved": 0,
+      "ambiguous_time": 0,
+      "roots": [],
+      "possible": [],
+      "relay_hint": false,
+      "indirect": false,
+      "similar": null,
+      "before": {
+        "n": 0,
+        "buy": 0.0,
+        "sell": 0.0,
+        "buyers": 0,
+        "fresh": 0,
+        "vwap": null,
+        "leaders": []
+      },
+      "after": {
+        "n": 0,
+        "buy": 0.0,
+        "sell": 0.0,
+        "buyers": 0,
+        "fresh": 0,
+        "vwap": null,
+        "leaders": []
+      },
+      "ties": 0,
+      "bounded": false,
+      "delta": null,
+      "ratio": null,
+      "large": null,
+      "review": {
+        "claim": "OpenAI Stargate Partners SoftBank and Oracle Plunge Over 60% as Debt Risks Rise Hokanews",
+        "quotes": [],
+        "flags": [],
+        "tier": "UNKNOWN",
+        "similar": null,
+        "ancestors": []
+      }
+    },
+    {
+      "t": 1797228720,
+      "kind": "news",
+      "title": "‘Oracle’s a White Knuckle Sort of Moment,’ Says Dan Ives. Oracle Stock Has Plunged 49% This Year on Fears Over Its Huge OpenAI Bet",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b28016cda4541fc922b6cc8436b6412&url=https%3a%2f%2f247wallst.com%2finvesting%2f2026%2f12%2f14%2foracles-a-white-knuckle-sort-of-moment-says-dan-ives-oracle-stock-has-plunged-49-this-year-on-fears-over-its-huge-openai-bet%2f&c=15487300488523705861&mkt=en-us",
+      "source": "Bing News · 英文",
+      "text": "Oracle (NYSE:ORCL | ORCL Price Prediction) is the one hyperscaler Wedbush analyst Dan Ives is cautious on heading into its upcoming earnings, and the reason is the debt behind its OpenAI buildout.",
+      "reviewed": false,
+      "direct": false,
+      "quote": null,
+      "candidate": false,
+      "percentages": [
+        49.0
+      ],
+      "relation": "unknown",
+      "origin": "",
+      "key": "bing.com/news/apiclick.aspx?aid=&c=15487300488523705861&mkt=en-us&ref=FexRss&tid=6b28016cda4541fc922b6cc8436b6412&url=https%3A%2F%2F247wallst.com%2Finvesting%2F2026%2F12%2F14%2Foracles-a-white-knuckle-sort-of-moment-says-dan-ives-oracle-stock-has-plunged-49-this-year-on-fears-over-its-huge-openai-bet%2F",
+      "minute": false,
+      "links": [],
+      "id": 24,
+      "end": 1797228720,
+      "parents": [],
+      "unresolved": 0,
+      "ambiguous_time": 0,
+      "roots": [],
+      "possible": [],
+      "relay_hint": false,
+      "indirect": false,
+      "similar": null,
+      "before": {
+        "n": 0,
+        "buy": 0.0,
+        "sell": 0.0,
+        "buyers": 0,
+        "fresh": 0,
+        "vwap": null,
+        "leaders": []
+      },
+      "after": {
+        "n": 0,
+        "buy": 0.0,
+        "sell": 0.0,
+        "buyers": 0,
+        "fresh": 0,
+        "vwap": null,
+        "leaders": []
+      },
+      "ties": 0,
+      "bounded": false,
+      "delta": null,
+      "ratio": null,
+      "large": null,
+      "review": {
+        "claim": "Oracle (NYSE:ORCL | ORCL Price Prediction) is the one hyperscaler Wedbush analyst Dan Ives is cautious on heading into its upcoming earnings, and the reason is the debt behind its OpenAI buildout.",
+        "quotes": [],
+        "flags": [],
+        "tier": "UNKNOWN",
+        "similar": null,
+        "ancestors": []
+      }
+    },
+    {
+      "t": 1797230289,
+      "kind": "news",
+      "title": "AI基建融资链开始松动！英伟达收紧资金支持，数据中心延期、债务违约风险蔓延-市场参考 - 金十数据",
+      "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE96TE50b2FDMWU1cVpkRlpSaS1vMVJqTEI4aDhhZTJxdl9YbXBiXzVpMHVUcy05VFkyV1lGUXNXTlVMd3Vxb0ZJSmZmQUtGZlE?oc=5",
+      "source": "金十数据",
+      "text": "AI基建融资链开始松动！英伟达收紧资金支持，数据中心延期、债务违约风险蔓延-市场参考 金十数据",
+      "reviewed": false,
+      "direct": false,
+      "quote": null,
+      "candidate": false,
+      "percentages": [],
+      "relation": "unknown",
+      "origin": "",
+      "key": "news.google.com/rss/articles/CBMiT0FVX3lxTE96TE50b2FDMWU1cVpkRlpSaS1vMVJqTEI4aDhhZTJxdl9YbXBiXzVpMHVUcy05VFkyV1lGUXNXTlVMd3Vxb0ZJSmZmQUtGZlE?oc=5",
+      "minute": false,
+      "links": [],
+      "id": 25,
+      "end": 1797230289,
+      "parents": [],
+      "unresolved": 0,
+      "ambiguous_time": 0,
+      "roots": [],
+      "possible": [],
+      "relay_hint": false,
+      "indirect": false,
+      "similar": null,
+      "before": {
+        "n": 0,
+        "buy": 0.0,
+        "sell": 0.0,
+        "buyers": 0,
+        "fresh": 0,
+        "vwap": null,
+        "leaders": []
+      },
+      "after": {
+        "n": 0,
+        "buy": 0.0,
+        "sell": 0.0,
+        "buyers": 0,
+        "fresh": 0,
+        "vwap": null,
+        "leaders": []
+      },
+      "ties": 0,
+      "bounded": false,
+      "delta": null,
+      "ratio": null,
+      "large": null,
+      "review": {
+        "claim": "AI基建融资链开始松动！",
+        "quotes": [],
+        "flags": [],
+        "tier": "T1.5",
+        "similar": null,
+        "ancestors": []
+      }
+    },
+    {
+      "t": 1797233820,
+      "kind": "news",
+      "title": "New Risks Emerge As AI Debt Reaches $680 Billion",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b28016cda4541fc922b6cc8436b6412&url=https%3a%2f%2fwww.forbes.com%2fsites%2fpetercohan%2f2026%2f12%2f14%2fnew-risks-emerge-as-ai-debt-reaches-680-billion%2f&c=17809136372418578507&mkt=en-us",
+      "source": "Bing News · 英文",
+      "text": "AI data center debt is soaring as borrowing costs rise. Discover which companies face the greatest financial risks and what investors should watch.",
+      "reviewed": false,
+      "direct": false,
+      "quote": null,
+      "candidate": false,
+      "percentages": [],
+      "relation": "unknown",
+      "origin": "",
+      "key": "bing.com/news/apiclick.aspx?aid=&c=17809136372418578507&mkt=en-us&ref=FexRss&tid=6b28016cda4541fc922b6cc8436b6412&url=https%3A%2F%2Fwww.forbes.com%2Fsites%2Fpetercohan%2F2026%2F12%2F14%2Fnew-risks-emerge-as-ai-debt-reaches-680-billion%2F",
+      "minute": false,
+      "links": [],
+      "match": "near",
+      "id": 26,
+      "end": 1797233820,
+      "parents": [],
+      "unresolved": 0,
+      "ambiguous_time": 0,
+      "roots": [],
+      "possible": [],
+      "relay_hint": false,
+      "indirect": false,
+      "similar": null,
+      "before": {
+        "n": 0,
+        "buy": 0.0,
+        "sell": 0.0,
+        "buyers": 0,
+        "fresh": 0,
+        "vwap": null,
+        "leaders": []
+      },
+      "after": {
+        "n": 0,
+        "buy": 0.0,
+        "sell": 0.0,
+        "buyers": 0,
+        "fresh": 0,
+        "vwap": null,
+        "leaders": []
+      },
+      "ties": 0,
+      "bounded": false,
+      "delta": null,
+      "ratio": null,
+      "large": null,
+      "review": {
+        "claim": "AI data center debt is soaring as borrowing costs rise. Discover which companies face the greatest financial risks and what investors should watch.",
+        "quotes": [],
+        "flags": [
+          "近似命中：只差一个主题词，先确认是否同一话题"
+        ],
+        "tier": "UNKNOWN",
+        "similar": null,
+        "ancestors": []
+      }
+    },
+    {
+      "t": 1797252300,
+      "kind": "news",
+      "title": "甲骨文盘后迎业绩大考：营收料强劲增长，股价或创2001年来最差表现，市场担忧OpenAI订单兑现",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b28016be3a84afb96c6b3f0e5a31c6d&url=https%3a%2f%2ffinance.eastmoney.com%2fa%2f202612143954956576.html&c=14142716080814760609&mkt=en-us",
+      "source": "Bing News",
+      "text": "中新经纬12月14日电 据彭博社14日报道，当地时间周一盘后， 甲骨文 公司将发布财报，市场预计营收增长强劲，但仅凭这一点不太可能提振一只正走向25年来最差年度表现的股票。 据彭博社汇编的分析师平均预期， 甲骨文 截至11月30日的财季第二季度 营收预计增长33%至213亿美元 ，净利润预计萎缩23%至48亿美元。华尔街预计，作为AI需求风向标的 云基础设施收入，按固定汇率计算将增长逾120% 。",
+      "reviewed": false,
+      "direct": false,
+      "quote": null,
+      "candidate": false,
+      "percentages": [
+        33.0,
+        23.0
+      ],
+      "relation": "unknown",
+      "origin": "",
+      "key": "bing.com/news/apiclick.aspx?aid=&c=14142716080814760609&mkt=en-us&ref=FexRss&tid=6b28016be3a84afb96c6b3f0e5a31c6d&url=https%3A%2F%2Ffinance.eastmoney.com%2Fa%2F202612143954956576.html",
+      "minute": false,
+      "links": [],
+      "match": "near",
+      "id": 27,
+      "end": 1797252300,
+      "parents": [],
+      "unresolved": 0,
+      "ambiguous_time": 0,
+      "roots": [],
+      "possible": [],
+      "relay_hint": false,
+      "indirect": false,
+      "similar": null,
+      "before": {
+        "n": 6,
+        "buy": 46.51,
+        "sell": 48.32,
+        "buyers": 4,
+        "fresh": 2,
+        "vwap": 8.9658,
+        "leaders": [
+          {
+            "wallet": "0xfcf2378f20cf408d077c21e731272f21cccea469",
+            "amount": 36.37
+          },
+          {
+            "wallet": "0x39f1d3be2b13a1830af62db5478536331a4815d5",
+            "amount": 9.0
+          },
+          {
+            "wallet": "0x5b9e7fd7b867467b7c16d88f11c24027af1f3423",
+            "amount": 0.61
+          },
+          {
+            "wallet": "0xd9fe6f0f41ca99fefa93c55d8890000e5a84db0d",
+            "amount": 0.52
+          }
+        ]
+      },
+      "after": {
+        "n": 0,
+        "buy": 0.0,
+        "sell": 0.0,
+        "buyers": 0,
+        "fresh": 0,
+        "vwap": null,
+        "leaders": []
+      },
+      "ties": 0,
+      "bounded": false,
+      "delta": null,
+      "ratio": 0.0,
+      "large": null,
+      "review": {
+        "claim": "中新经纬12月14日电 据彭博社14日报道，当地时间周一盘后， 甲骨文 公司将发布财报，市场预计营收增长强劲，但仅凭这一点不太可能提振一只正走向25年来最差年度表现的股票。",
+        "quotes": [],
+        "flags": [
+          "近似命中：只差一个主题词，先确认是否同一话题"
+        ],
+        "tier": "UNKNOWN",
+        "similar": null,
+        "ancestors": []
+      }
+    },
+    {
+      "t": 1797268320,
+      "kind": "news",
+      "title": "Does Record Credit Default Swap Pricing of 384.87 Basis Points Make the Debt of Oracle Corporation (NYSE:ORCL) Junk-Like? - kalkine.ca",
+      "url": "https://news.google.com/rss/articles/CBMi9wFBVV95cUxOcE92cGhWek13ZUlXT2lROEdsRGVpMjEyYzItWUwzNmU5Vk80WjhPSUtkajRKZUdEN0F3eF9GdV85TC00aTFnLV9kTTdqdzYyNGotTTYydDB2Sk4zdkkyZ3QtWHRoUWFHRWZXUWQtbGxqcjVOMXJFV2RmbkNZSWcxOVNrQjFoYWJ6clNpWHdCbGs2VnFrVEhISHJ2dGlOaDlvVjVwUTh4dFlkUVliMnlnLU11M05EMWNoX0FEZEVlQ09hRmxXd2ZpWkJHR0luQTFBZjN5bTQyTi1qdzFudjJLa1o2NGhQMTBMUHBoQmNrVVJxSWY1aVlB?oc=5",
+      "source": "kalkine.ca",
+      "text": "Does Record Credit Default Swap Pricing of 384.87 Basis Points Make the Debt of Oracle Corporation (NYSE:ORCL) Junk-Like? kalkine.ca",
+      "reviewed": false,
+      "direct": false,
+      "quote": null,
+      "candidate": false,
+      "percentages": [],
+      "relation": "unknown",
+      "origin": "",
+      "key": "news.google.com/rss/articles/CBMi9wFBVV95cUxOcE92cGhWek13ZUlXT2lROEdsRGVpMjEyYzItWUwzNmU5Vk80WjhPSUtkajRKZUdEN0F3eF9GdV85TC00aTFnLV9kTTdqdzYyNGotTTYydDB2Sk4zdkkyZ3QtWHRoUWFHRWZXUWQtbGxqcjVOMXJFV2RmbkNZSWcxOVNrQjFoYWJ6clNpWHdCbGs2VnFrVEhISHJ2dGlOaDlvVjVwUTh4dFlkUVliMnlnLU11M05EMWNoX0FEZEVlQ09hRmxXd2ZpWkJHR0luQTFBZjN5bTQyTi1qdzFudjJLa1o2NGhQMTBMUHBoQmNrVVJxSWY1aVlB?oc=5",
+      "minute": false,
+      "links": [],
+      "id": 28,
+      "end": 1797268320,
+      "parents": [],
+      "unresolved": 0,
+      "ambiguous_time": 0,
+      "roots": [],
+      "possible": [],
+      "relay_hint": false,
+      "indirect": false,
+      "similar": null,
+      "before": {
+        "n": 0,
+        "buy": 0.0,
+        "sell": 0.0,
+        "buyers": 0,
+        "fresh": 0,
+        "vwap": null,
+        "leaders": []
+      },
+      "after": {
+        "n": 0,
+        "buy": 0.0,
+        "sell": 0.0,
+        "buyers": 0,
+        "fresh": 0,
+        "vwap": null,
+        "leaders": []
+      },
+      "ties": 0,
+      "bounded": false,
+      "delta": null,
+      "ratio": null,
+      "large": null,
+      "review": {
+        "claim": "Does Record Credit Default Swap Pricing of 384.87 Basis Points Make the Debt of Oracle Corporation (NYSE:ORCL) Junk-Like?",
+        "quotes": [],
+        "flags": [],
+        "tier": "UNKNOWN",
+        "similar": null,
+        "ancestors": []
+      }
+    },
+    {
+      "t": 1797295920,
+      "kind": "news",
+      "title": "甲骨文财报缓解华尔街对AI债务的担忧 - TradingKey",
+      "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxOM1JXckhpZU15N21mUWFlM2tRbEhaeFZneHZfYXNXTGp2NDFTWExUWndwQldwY243QjBleGpCM2xXM29yTW5TV3pmbEdLU2xLcEEzejFHc3JiUnhDbUxENGs5M1AzLWs3MXRhbW9wU05NNG9hb1NYWUFudng3V3htMnRiRHNaODh6MDg5ei1XSUR1aUN4ZlZMV19oRVVjYlVTNkZTb0lSTi00ckhnUDlFdEhEM3ktRkU2eURqOEZR?oc=5",
+      "source": "TradingKey",
+      "text": "甲骨文财报缓解华尔街对AI债务的担忧 TradingKey",
+      "reviewed": false,
+      "direct": false,
+      "quote": null,
+      "candidate": false,
+      "percentages": [],
+      "relation": "unknown",
+      "origin": "",
+      "key": "news.google.com/rss/articles/CBMivgFBVV95cUxOM1JXckhpZU15N21mUWFlM2tRbEhaeFZneHZfYXNXTGp2NDFTWExUWndwQldwY243QjBleGpCM2xXM29yTW5TV3pmbEdLU2xLcEEzejFHc3JiUnhDbUxENGs5M1AzLWs3MXRhbW9wU05NNG9hb1NYWUFudng3V3htMnRiRHNaODh6MDg5ei1XSUR1aUN4ZlZMV19oRVVjYlVTNkZTb0lSTi00ckhnUDlFdEhEM3ktRkU2eURqOEZR?oc=5",
+      "minute": false,
+      "links": [],
+      "match": "near",
+      "id": 29,
+      "end": 1797295920,
+      "parents": [],
+      "unresolved": 0,
+      "ambiguous_time": 0,
+      "roots": [],
+      "possible": [],
+      "relay_hint": false,
+      "indirect": false,
+      "similar": null,
+      "before": {
+        "n": 0,
+        "buy": 0.0,
+        "sell": 0.0,
+        "buyers": 0,
+        "fresh": 0,
+        "vwap": null,
+        "leaders": []
+      },
+      "after": {
+        "n": 0,
+        "buy": 0.0,
+        "sell": 0.0,
+        "buyers": 0,
+        "fresh": 0,
+        "vwap": null,
+        "leaders": []
+      },
+      "ties": 0,
+      "bounded": false,
+      "delta": null,
+      "ratio": null,
+      "large": null,
+      "review": {
+        "claim": "甲骨文财报缓解华尔街对AI债务的担忧 TradingKey",
+        "quotes": [],
+        "flags": [
+          "近似命中：只差一个主题词，先确认是否同一话题"
+        ],
+        "tier": "UNKNOWN",
+        "similar": null,
+        "ancestors": []
+      }
+    },
+    {
+      "t": 1797334585,
+      "kind": "news",
+      "title": "AI's Debt-Funded Boom: Can Big Tech Investments Pay Off? - Forbes Middle East",
+      "url": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxPQWFYZmllWEpGR0xLZDNGMWFIdmlMNDVNLVkyWlRmWU5ESHRySFFUTTFkMkpVbTFPaGV1Njd3cDV2THQtZGNlSUs5ZUpDVkdsNThoTVVkbEUzMHlic3RuVHZOYUhTTUV4MlhBRWxOdmJualpPZ3IxblhRRU42MDJBTFl4VGlPMC1YY3dnY2gxbFd2UzBWWWM1T1hhVGhYdGR5VWh5QlBRMFJJWnlFUGVhM194Mk92TDhWY3VZRzlqSDJ3SUp2NUtPSV9uZ1BMaTlqUVNvZUNqWmhlWVBVZmF3Wg?oc=5",
+      "source": "Forbes Middle East",
+      "text": "AI's Debt-Funded Boom: Can Big Tech Investments Pay Off? Forbes Middle East",
+      "reviewed": false,
+      "direct": false,
+      "quote": null,
+      "candidate": false,
+      "percentages": [],
+      "relation": "unknown",
+      "origin": "",
+      "key": "news.google.com/rss/articles/CBMi4AFBVV95cUxPQWFYZmllWEpGR0xLZDNGMWFIdmlMNDVNLVkyWlRmWU5ESHRySFFUTTFkMkpVbTFPaGV1Njd3cDV2THQtZGNlSUs5ZUpDVkdsNThoTVVkbEUzMHlic3RuVHZOYUhTTUV4MlhBRWxOdmJualpPZ3IxblhRRU42MDJBTFl4VGlPMC1YY3dnY2gxbFd2UzBWWWM1T1hhVGhYdGR5VWh5QlBRMFJJWnlFUGVhM194Mk92TDhWY3VZRzlqSDJ3SUp2NUtPSV9uZ1BMaTlqUVNvZUNqWmhlWVBVZmF3Wg?oc=5",
+      "minute": false,
+      "links": [],
+      "match": "near",
+      "id": 30,
+      "end": 1797334585,
+      "parents": [],
+      "unresolved": 0,
+      "ambiguous_time": 0,
+      "roots": [],
+      "possible": [],
+      "relay_hint": false,
+      "indirect": false,
+      "similar": null,
+      "before": {
+        "n": 0,
+        "buy": 0.0,
+        "sell": 0.0,
+        "buyers": 0,
+        "fresh": 0,
+        "vwap": null,
+        "leaders": []
+      },
+      "after": {
+        "n": 0,
+        "buy": 0.0,
+        "sell": 0.0,
+        "buyers": 0,
+        "fresh": 0,
+        "vwap": null,
+        "leaders": []
+      },
+      "ties": 0,
+      "bounded": false,
+      "delta": null,
+      "ratio": null,
+      "large": null,
+      "review": {
+        "claim": "AI's Debt-Funded Boom: Can Big Tech Investments Pay Off?",
+        "quotes": [],
+        "flags": [
+          "近似命中：只差一个主题词，先确认是否同一话题"
+        ],
+        "tier": "UNKNOWN",
+        "similar": null,
+        "ancestors": []
+      }
+    },
+    {
+      "t": 1797336162,
+      "kind": "news",
+      "title": "SoftBank’s AI Debt: The Risk Behind Its Arm and OpenAI Bets - Disruption Banking",
+      "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPTzJIbmpwSmtUampRa21WN3ZMbXB4QVRSLURReDNwTFlQb0FjUXp5X0JNODVaWTFRMk9DWGswb0E3WFZ6cmZJcmpQSHJmZ2FGVXMwSENiSmtlTTZYNVEwU2pxd3hxUmpVLVVIRFJZYllaMFhBUWYteWR1dVBIdldHcU4zR1hPUEhJWlJKb0xvOXp2Q0xIY0pER3dUNnRzZlYySXRiaWln?oc=5",
+      "source": "Disruption Banking",
+      "text": "SoftBank’s AI Debt: The Risk Behind Its Arm and OpenAI Bets Disruption Banking",
+      "reviewed": false,
+      "direct": false,
+      "quote": null,
+      "candidate": false,
+      "percentages": [],
+      "relation": "unknown",
+      "origin": "",
+      "key": "news.google.com/rss/articles/CBMipgFBVV95cUxPTzJIbmpwSmtUampRa21WN3ZMbXB4QVRSLURReDNwTFlQb0FjUXp5X0JNODVaWTFRMk9DWGswb0E3WFZ6cmZJcmpQSHJmZ2FGVXMwSENiSmtlTTZYNVEwU2pxd3hxUmpVLVVIRFJZYllaMFhBUWYteWR1dVBIdldHcU4zR1hPUEhJWlJKb0xvOXp2Q0xIY0pER3dUNnRzZlYySXRiaWln?oc=5",
+      "minute": false,
+      "links": [],
+      "id": 31,
+      "end": 1797336162,
+      "parents": [],
+      "unresolved": 0,
+      "ambiguous_time": 0,
+      "roots": [],
+      "possible": [],
+      "relay_hint": false,
+      "indirect": false,
+      "similar": null,
+      "before": {
+        "n": 0,
+        "buy": 0.0,
+        "sell": 0.0,
+        "buyers": 0,
+        "fresh": 0,
+        "vwap": null,
+        "leaders": []
+      },
+      "after": {
+        "n": 0,
+        "buy": 0.0,
+        "sell": 0.0,
+        "buyers": 0,
+        "fresh": 0,
+        "vwap": null,
+        "leaders": []
+      },
+      "ties": 0,
+      "bounded": false,
+      "delta": null,
+      "ratio": null,
+      "large": null,
+      "review": {
+        "claim": "SoftBank’s AI Debt: The Risk Behind Its Arm and OpenAI Bets Disruption Banking",
+        "quotes": [],
+        "flags": [],
+        "tier": "UNKNOWN",
+        "similar": null,
+        "ancestors": []
+      }
+    },
+    {
+      "t": 1797348872,
+      "kind": "news",
+      "title": "Oracle's AI buildout and heavy debt drove its stock down about 50% - qz.com",
+      "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxOdFBVUnhUVmI1R0YwU20zV0o0VGpYODRkVlctVE1VTWFuVk9BYnZTRHU3bFFJc1dlSW9OeVU2OF9kTTg4ZHFUdkxzTnFWSjk0dFF5eEVzbzFGMG9CTlJhMDJhU3YxRzR5WEJRam5vVTBoOElDdFcyUEJVZkJ6cWc1OWh3?oc=5",
+      "source": "qz.com",
+      "text": "Oracle's AI buildout and heavy debt drove its stock down about 50% qz.com",
+      "reviewed": false,
+      "direct": false,
+      "quote": null,
+      "candidate": false,
+      "percentages": [
+        50.0,
+        50.0
+      ],
+      "relation": "unknown",
+      "origin": "",
+      "key": "news.google.com/rss/articles/CBMiggFBVV95cUxOdFBVUnhUVmI1R0YwU20zV0o0VGpYODRkVlctVE1VTWFuVk9BYnZTRHU3bFFJc1dlSW9OeVU2OF9kTTg4ZHFUdkxzTnFWSjk0dFF5eEVzbzFGMG9CTlJhMDJhU3YxRzR5WEJRam5vVTBoOElDdFcyUEJVZkJ6cWc1OWh3?oc=5",
+      "minute": false,
+      "links": [],
+      "match": "near",
+      "id": 32,
+      "end": 1797348872,
+      "parents": [],
+      "unresolved": 0,
+      "ambiguous_time": 0,
+      "roots": [],
+      "possible": [],
+      "relay_hint": false,
+      "indirect": false,
+      "similar": null,
+      "before": {
+        "n": 0,
+        "buy": 0.0,
+        "sell": 0.0,
+        "buyers": 0,
+        "fresh": 0,
+        "vwap": null,
+        "leaders": []
+      },
+      "after": {
+        "n": 0,
+        "buy": 0.0,
+        "sell": 0.0,
+        "buyers": 0,
+        "fresh": 0,
+        "vwap": null,
+        "leaders": []
+      },
+      "ties": 0,
+      "bounded": false,
+      "delta": null,
+      "ratio": null,
+      "large": null,
+      "review": {
+        "claim": "Oracle's AI buildout and heavy debt drove its stock down about 50% qz.com",
+        "quotes": [],
+        "flags": [
+          "近似命中：只差一个主题词，先确认是否同一话题"
+        ],
+        "tier": "UNKNOWN",
+        "similar": null,
+        "ancestors": []
+      }
+    },
+    {
+      "t": 1797353965,
+      "kind": "news",
+      "title": "Oracle Earnings Ease Wall Street Concerns Over AI Debt - TradingKey",
+      "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQR1pmTVZWb1BubVZMZFVveEU5d0N1Vk5lckpYdGVYa1BicmI4dVVjVlhHREtPR3NmVWtsbk1oX3NhR2xlSk1YRnZFZWlkUzk2by1VRmRXOUI3RDJycXBFSHBGZ21fUTV5THM2LTJ6MDJUYnhTcExIVzhpb3E2VlJ3NThTSVRaLXhkc2dwNXlvX0cyVnZiWjdNaG9EcTU2b1VYTG5xWkhXUnl2TWs2SGN2RF9HTkY?oc=5",
+      "source": "TradingKey",
+      "text": "Oracle Earnings Ease Wall Street Concerns Over AI Debt TradingKey",
+      "reviewed": false,
+      "direct": false,
+      "quote": null,
+      "candidate": false,
+      "percentages": [],
+      "relation": "unknown",
+      "origin": "",
+      "key": "news.google.com/rss/articles/CBMitAFBVV95cUxQR1pmTVZWb1BubVZMZFVveEU5d0N1Vk5lckpYdGVYa1BicmI4dVVjVlhHREtPR3NmVWtsbk1oX3NhR2xlSk1YRnZFZWlkUzk2by1VRmRXOUI3RDJycXBFSHBGZ21fUTV5THM2LTJ6MDJUYnhTcExIVzhpb3E2VlJ3NThTSVRaLXhkc2dwNXlvX0cyVnZiWjdNaG9EcTU2b1VYTG5xWkhXUnl2TWs2SGN2RF9HTkY?oc=5",
+      "minute": false,
+      "links": [],
+      "match": "near",
+      "id": 33,
+      "end": 1797353965,
+      "parents": [],
+      "unresolved": 0,
+      "ambiguous_time": 0,
+      "roots": [],
+      "possible": [],
+      "relay_hint": false,
+      "indirect": false,
+      "similar": null,
+      "before": {
+        "n": 0,
+        "buy": 0.0,
+        "sell": 0.0,
+        "buyers": 0,
+        "fresh": 0,
+        "vwap": null,
+        "leaders": []
+      },
+      "after": {
+        "n": 0,
+        "buy": 0.0,
+        "sell": 0.0,
+        "buyers": 0,
+        "fresh": 0,
+        "vwap": null,
+        "leaders": []
+      },
+      "ties": 0,
+      "bounded": false,
+      "delta": null,
+      "ratio": null,
+      "large": null,
+      "review": {
+        "claim": "Oracle Earnings Ease Wall Street Concerns Over AI Debt TradingKey",
+        "quotes": [],
+        "flags": [
+          "近似命中：只差一个主题词，先确认是否同一话题"
+        ],
+        "tier": "UNKNOWN",
+        "similar": null,
+        "ancestors": []
+      }
+    },
+    {
+      "t": 1797436260,
+      "kind": "news",
+      "title": "之前银行抢着给OpenAI放贷，现在咋又开始抵制了？",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b28016be3a84afb96c6b3f0e5a31c6d&url=https%3a%2f%2fcj.sina.com.cn%2farticles%2fview%2f8312916113%2f1ef7d089107201qyf6&c=8635872118112563886&mkt=en-us",
+      "source": "Bing News",
+      "text": "几个月前银行还在抢着给OpenAI送额度，现在怎么就开始犹豫了？其实不是银行态度反复，是整个AI融资的底层逻辑在2026年下半年悄悄转了向。先把时间线拉回2026年7月，当时美国银行刚向OpenAI提供了5.2亿美元信贷额度，此前该行还一度拒绝过OpenAI的请求。",
+      "reviewed": false,
+      "direct": false,
+      "quote": null,
+      "candidate": false,
+      "percentages": [],
+      "relation": "unknown",
+      "origin": "",
+      "key": "bing.com/news/apiclick.aspx?aid=&c=8635872118112563886&mkt=en-us&ref=FexRss&tid=6b28016be3a84afb96c6b3f0e5a31c6d&url=https%3A%2F%2Fcj.sina.com.cn%2Farticles%2Fview%2F8312916113%2F1ef7d089107201qyf6",
+      "minute": false,
+      "links": [],
+      "match": "near",
+      "id": 34,
+      "end": 1797436260,
+      "parents": [],
+      "unresolved": 0,
+      "ambiguous_time": 0,
+      "roots": [],
+      "possible": [],
+      "relay_hint": false,
+      "indirect": false,
+      "similar": null,
+      "before": {
+        "n": 0,
+        "buy": 0.0,
+        "sell": 0.0,
+        "buyers": 0,
+        "fresh": 0,
+        "vwap": null,
+        "leaders": []
+      },
+      "after": {
+        "n": 0,
+        "buy": 0.0,
+        "sell": 0.0,
+        "buyers": 0,
+        "fresh": 0,
+        "vwap": null,
+        "leaders": []
+      },
+      "ties": 0,
+      "bounded": false,
+      "delta": null,
+      "ratio": null,
+      "large": null,
+      "review": {
+        "claim": "几个月前银行还在抢着给OpenAI送额度，现在怎么就开始犹豫了？",
+        "quotes": [],
+        "flags": [
+          "近似命中：只差一个主题词，先确认是否同一话题",
+          "疑似回顾价，不宜作现价"
+        ],
+        "tier": "UNKNOWN",
+        "similar": null,
+        "ancestors": []
+      }
+    },
+    {
+      "t": 1797437160,
+      "kind": "news",
+      "title": "消息称OpenAI上市前融资遇阻，部分银行不愿扩大信贷敞口",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b28016be3a84afb96c6b3f0e5a31c6d&url=https%3a%2f%2fnews.qq.com%2frain%2fa%2f20261217A004HC00&c=16041577918286896353&mkt=en-us",
+      "source": "Bing News",
+      "text": "OpenAI正面临来自银行业的阻力。在筹备上市的关键阶段，这家人工智能巨头扩大循环信贷额度的努力受到部分贷款方的冷遇，折射出市场对AI行业盈利前景日趋谨慎的情绪。据路透援引两位知情人士透露，OpenAI近几周已与多家银行接触，寻求扩大其规模达52亿美元的循环信贷额度。然而，部分银行对进一步扩大敞口表示顾虑，原因在于 ...",
+      "reviewed": false,
+      "direct": false,
+      "quote": null,
+      "candidate": false,
+      "percentages": [],
+      "relation": "unknown",
+      "origin": "",
+      "key": "bing.com/news/apiclick.aspx?aid=&c=16041577918286896353&mkt=en-us&ref=FexRss&tid=6b28016be3a84afb96c6b3f0e5a31c6d&url=https%3A%2F%2Fnews.qq.com%2Frain%2Fa%2F20261217A004HC00",
+      "minute": false,
+      "links": [],
+      "match": "near",
+      "id": 35,
+      "end": 1797437160,
+      "parents": [],
+      "unresolved": 0,
+      "ambiguous_time": 0,
+      "roots": [],
+      "possible": [],
+      "relay_hint": false,
+      "indirect": false,
+      "similar": null,
+      "before": {
+        "n": 0,
+        "buy": 0.0,
+        "sell": 0.0,
+        "buyers": 0,
+        "fresh": 0,
+        "vwap": null,
+        "leaders": []
+      },
+      "after": {
+        "n": 0,
+        "buy": 0.0,
+        "sell": 0.0,
+        "buyers": 0,
+        "fresh": 0,
+        "vwap": null,
+        "leaders": []
+      },
+      "ties": 0,
+      "bounded": false,
+      "delta": null,
+      "ratio": null,
+      "large": null,
+      "review": {
+        "claim": "OpenAI正面临来自银行业的阻力。",
+        "quotes": [],
+        "flags": [
+          "近似命中：只差一个主题词，先确认是否同一话题"
+        ],
+        "tier": "UNKNOWN",
+        "similar": null,
+        "ancestors": []
+      }
+    },
+    {
+      "t": 1797448685,
+      "kind": "news",
+      "title": "OpenAI上市前商谈循环信贷额度扩容，部分银行态度谨慎 - Unite.AI",
+      "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxQOWFtemZ6a0xRWG1kOWJSaVc4aXVUSDc5MVV1dmRhZzRfSDNpWkZVN2RnNGkxenpQTHZpZ2xXdDQtVkJpOEV6VlI5ZXRPdE1CZnY0Nm5FT2pZekRWZEp1SDB1ajAyWWNXTTI4bVUxaWZPQTRTOXJ4Y0staFlsNGczSGlNNlRqTDdFd0tzRFJ0blpwNUxfbmExUzcySQ?oc=5",
+      "source": "Unite.AI",
+      "text": "OpenAI上市前商谈循环信贷额度扩容，部分银行态度谨慎 Unite.AI",
+      "reviewed": false,
+      "direct": false,
+      "quote": null,
+      "candidate": false,
+      "percentages": [],
+      "relation": "unknown",
+      "origin": "",
+      "key": "news.google.com/rss/articles/CBMimwFBVV95cUxQOWFtemZ6a0xRWG1kOWJSaVc4aXVUSDc5MVV1dmRhZzRfSDNpWkZVN2RnNGkxenpQTHZpZ2xXdDQtVkJpOEV6VlI5ZXRPdE1CZnY0Nm5FT2pZekRWZEp1SDB1ajAyWWNXTTI4bVUxaWZPQTRTOXJ4Y0staFlsNGczSGlNNlRqTDdFd0tzRFJ0blpwNUxfbmExUzcySQ?oc=5",
+      "minute": false,
+      "links": [],
+      "match": "near",
+      "id": 36,
+      "end": 1797448685,
+      "parents": [],
+      "unresolved": 0,
+      "ambiguous_time": 0,
+      "roots": [],
+      "possible": [],
+      "relay_hint": false,
+      "indirect": false,
+      "similar": null,
+      "before": {
+        "n": 0,
+        "buy": 0.0,
+        "sell": 0.0,
+        "buyers": 0,
+        "fresh": 0,
+        "vwap": null,
+        "leaders": []
+      },
+      "after": {
+        "n": 0,
+        "buy": 0.0,
+        "sell": 0.0,
+        "buyers": 0,
+        "fresh": 0,
+        "vwap": null,
+        "leaders": []
+      },
+      "ties": 0,
+      "bounded": false,
+      "delta": null,
+      "ratio": null,
+      "large": null,
+      "review": {
+        "claim": "OpenAI上市前商谈循环信贷额度扩容，部分银行态度谨慎 Unite.AI",
+        "quotes": [],
+        "flags": [
+          "近似命中：只差一个主题词，先确认是否同一话题"
+        ],
+        "tier": "UNKNOWN",
+        "similar": null,
+        "ancestors": []
+      }
+    },
+    {
+      "t": 1797473160,
+      "kind": "news",
+      "title": "OpenAI faces cautious lenders as AI profitability concerns grow - Chosunbiz",
+      "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxPLTludEVVVmRwZUJSc0huUFpIaFRGRVY5cEpJYXUtTkJmdl92QjhDYXFyZkZzdmJYVmZmMHJpcmVsekt6NlpibmhlZnA4QWdyM3RZYlQ4cEtmZnBMZVc0VkE2ekY0R2NZUHBCWlc4VXN1Vjd2TnZYbkRXYUlYUXcyNWdKYWYyU2VC0gGcAUFVX3lxTE9COW9lYjNKWGdfTUMxVGlXREpsNHpvc2NGSWluWXkwbXZnNVN4cktsLXNCRGFIMng5bURMV3JQUGwxekt6d3ZCR3N6S3hQc1FSMklFN0dTTDQ1MExPamNueXVKSkRvc29vSy1iV3k3UTNVcDQyOUlRZ2p2dFNhZElSZGlOVi1FUEpHUFpsSWllT2kyU2c5S2lKWlJZYw?oc=5",
+      "source": "Chosunbiz",
+      "text": "OpenAI faces cautious lenders as AI profitability concerns grow Chosunbiz",
+      "reviewed": false,
+      "direct": false,
+      "quote": null,
+      "candidate": false,
+      "percentages": [],
+      "relation": "unknown",
+      "origin": "",
+      "key": "news.google.com/rss/articles/CBMiiAFBVV95cUxPLTludEVVVmRwZUJSc0huUFpIaFRGRVY5cEpJYXUtTkJmdl92QjhDYXFyZkZzdmJYVmZmMHJpcmVsekt6NlpibmhlZnA4QWdyM3RZYlQ4cEtmZnBMZVc0VkE2ekY0R2NZUHBCWlc4VXN1Vjd2TnZYbkRXYUlYUXcyNWdKYWYyU2VC0gGcAUFVX3lxTE9COW9lYjNKWGdfTUMxVGlXREpsNHpvc2NGSWluWXkwbXZnNVN4cktsLXNCRGFIMng5bURMV3JQUGwxekt6d3ZCR3N6S3hQc1FSMklFN0dTTDQ1MExPamNueXVKSkRvc29vSy1iV3k3UTNVcDQyOUlRZ2p2dFNhZElSZGlOVi1FUEpHUFpsSWllT2kyU2c5S2lKWlJZYw?oc=5",
+      "minute": false,
+      "links": [],
+      "match": "near",
+      "id": 37,
+      "end": 1797473160,
+      "parents": [],
+      "unresolved": 0,
+      "ambiguous_time": 0,
+      "roots": [],
+      "possible": [],
+      "relay_hint": false,
+      "indirect": false,
+      "similar": null,
+      "before": {
+        "n": 0,
+        "buy": 0.0,
+        "sell": 0.0,
+        "buyers": 0,
+        "fresh": 0,
+        "vwap": null,
+        "leaders": []
+      },
+      "after": {
+        "n": 0,
+        "buy": 0.0,
+        "sell": 0.0,
+        "buyers": 0,
+        "fresh": 0,
+        "vwap": null,
+        "leaders": []
+      },
+      "ties": 0,
+      "bounded": false,
+      "delta": null,
+      "ratio": null,
+      "large": null,
+      "review": {
+        "claim": "OpenAI faces cautious lenders as AI profitability concerns grow Chosunbiz",
+        "quotes": [],
+        "flags": [
+          "近似命中：只差一个主题词，先确认是否同一话题"
+        ],
+        "tier": "UNKNOWN",
+        "similar": null,
+        "ancestors": []
+      }
+    },
+    {
+      "t": 1797476760,
+      "kind": "news",
+      "title": "OpenAI faces cautious lenders as AI profitability concerns grow",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b28016cda4541fc922b6cc8436b6412&url=https%3a%2f%2fbiz.chosun.com%2fen%2fen-international%2f2026%2f12%2f17%2fM2CUOG6A75FLVITOUXN2ENJ3FE%2f&c=6838454714670613062&mkt=en-us",
+      "source": "Bing News · 英文",
+      "text": "OpenAI faces cautious lenders as AI profitability concerns grow OpenAI struggles to expand credit facility ahead of IPO ...",
+      "reviewed": false,
+      "direct": false,
+      "quote": null,
+      "candidate": false,
+      "percentages": [],
+      "relation": "unknown",
+      "origin": "",
+      "key": "bing.com/news/apiclick.aspx?aid=&c=6838454714670613062&mkt=en-us&ref=FexRss&tid=6b28016cda4541fc922b6cc8436b6412&url=https%3A%2F%2Fbiz.chosun.com%2Fen%2Fen-international%2F2026%2F12%2F17%2FM2CUOG6A75FLVITOUXN2ENJ3FE%2F",
+      "minute": false,
+      "links": [],
+      "match": "near",
+      "id": 38,
+      "end": 1797476760,
+      "parents": [],
+      "unresolved": 0,
+      "ambiguous_time": 0,
+      "roots": [],
+      "possible": [],
+      "relay_hint": false,
+      "indirect": false,
+      "similar": null,
+      "before": {
+        "n": 0,
+        "buy": 0.0,
+        "sell": 0.0,
+        "buyers": 0,
+        "fresh": 0,
+        "vwap": null,
+        "leaders": []
+      },
+      "after": {
+        "n": 0,
+        "buy": 0.0,
+        "sell": 0.0,
+        "buyers": 0,
+        "fresh": 0,
+        "vwap": null,
+        "leaders": []
+      },
+      "ties": 0,
+      "bounded": false,
+      "delta": null,
+      "ratio": null,
+      "large": null,
+      "review": {
+        "claim": "OpenAI faces cautious lenders as AI profitability concerns grow OpenAI struggles to expand credit facility ahead of IPO ...",
+        "quotes": [],
+        "flags": [
+          "近似命中：只差一个主题词，先确认是否同一话题",
+          "相似标题，勿重复计证"
+        ],
+        "tier": "UNKNOWN",
+        "similar": 37,
+        "ancestors": []
+      }
+    },
+    {
+      "t": 1797647728,
+      "kind": "news",
+      "title": "OpenAI plans post-midterm policy push on AI speed limits and 'compute campuses' - Digg",
+      "url": "https://news.google.com/rss/articles/CBMiREFVX3lxTFBFNVpwQUxvWE05Y2lYRmtMSzZMUHh2YU4wWGdPcWNEZ0UtNkt2em1RSnFRSkN3Mktkd0xEUEx6c20ydXpz?oc=5",
+      "source": "Digg",
+      "text": "OpenAI plans post-midterm policy push on AI speed limits and 'compute campuses' Digg",
+      "reviewed": false,
+      "direct": false,
+      "quote": null,
+      "candidate": false,
+      "percentages": [],
+      "relation": "unknown",
+      "origin": "",
+      "key": "news.google.com/rss/articles/CBMiREFVX3lxTFBFNVpwQUxvWE05Y2lYRmtMSzZMUHh2YU4wWGdPcWNEZ0UtNkt2em1RSnFRSkN3Mktkd0xEUEx6c20ydXpz?oc=5",
+      "minute": false,
+      "links": [],
+      "match": "near",
+      "id": 39,
+      "end": 1797647728,
+      "parents": [],
+      "unresolved": 0,
+      "ambiguous_time": 0,
+      "roots": [],
+      "possible": [],
+      "relay_hint": false,
+      "indirect": false,
+      "similar": null,
+      "before": {
+        "n": 0,
+        "buy": 0.0,
+        "sell": 0.0,
+        "buyers": 0,
+        "fresh": 0,
+        "vwap": null,
+        "leaders": []
+      },
+      "after": {
+        "n": 0,
+        "buy": 0.0,
+        "sell": 0.0,
+        "buyers": 0,
+        "fresh": 0,
+        "vwap": null,
+        "leaders": []
+      },
+      "ties": 0,
+      "bounded": false,
+      "delta": null,
+      "ratio": null,
+      "large": null,
+      "review": {
+        "claim": "OpenAI plans post-midterm policy push on AI speed limits and 'compute campuses' Digg",
+        "quotes": [],
+        "flags": [
+          "近似命中：只差一个主题词，先确认是否同一话题"
+        ],
+        "tier": "UNKNOWN",
+        "similar": null,
+        "ancestors": []
+      }
+    }
+  ],
+  "large": [],
+  "loops": [],
+  "status": "insufficient",
+  "step": 6360,
+  "series": [
+    [
+      1796178480,
+      10.0,
+      24.03
+    ],
+    [
+      1796184840,
+      9.339,
+      16.64
+    ],
+    [
+      1796203920,
+      10.0,
+      2.2
+    ],
+    [
+      1796229360,
+      8.952,
+      3.76
+    ],
+    [
+      1796286600,
+      10.0,
+      10.0
+    ],
+    [
+      1796312040,
+      10.0,
+      2.0
+    ],
+    [
+      1796369280,
+      8.464,
+      80.21
+    ],
+    [
+      1796375640,
+      8.0,
+      0.4
+    ],
+    [
+      1796388360,
+      9.0,
+      95.64
+    ],
+    [
+      1796445600,
+      7.571,
+      3.2
+    ],
+    [
+      1796661840,
+      8.0,
+      22.32
+    ],
+    [
+      1796871720,
+      8.0,
+      20.0
+    ],
+    [
+      1796954400,
+      8.0,
+      6.4
+    ],
+    [
+      1796960760,
+      9.268,
+      589.71
+    ],
+    [
+      1796967120,
+      11.101,
+      109.0
+    ],
+    [
+      1796979840,
+      8.191,
+      63.0
+    ],
+    [
+      1796986200,
+      9.0,
+      50.0
+    ],
+    [
+      1796998920,
+      9.0,
+      78.17
+    ],
+    [
+      1797119760,
+      10.468,
+      332.22
+    ],
+    [
+      1797145200,
+      10.142,
+      421.05
+    ],
+    [
+      1797151560,
+      9.559,
+      24.21
+    ],
+    [
+      1797157920,
+      10.284,
+      295.17
+    ],
+    [
+      1797177000,
+      9.061,
+      15.27
+    ],
+    [
+      1797246960,
+      8.966,
+      46.51
+    ],
+    [
+      1797253320,
+      8.0,
+      8.06
+    ],
+    [
+      1797329640,
+      8.0,
+      50.0
+    ],
+    [
+      1797336000,
+      7.0,
+      4.56
+    ],
+    [
+      1797342360,
+      8.0,
+      8.08
+    ],
+    [
+      1797355080,
+      6.286,
+      2.42
+    ],
+    [
+      1797361440,
+      7.0,
+      0.0
+    ],
+    [
+      1797386880,
+      7.0,
+      5.89
+    ],
+    [
+      1797495000,
+      7.0,
+      13.0
+    ],
+    [
+      1797514080,
+      6.998,
+      36.63
+    ],
+    [
+      1797571320,
+      7.0,
+      0.0
+    ]
+  ],
+  "last": 7.0,
+  "window": 1800,
+  "threshold": 1000,
+  "coverage": "Data API v2 • 1 页 • 已翻至接口末页。新闻与帖子来自有限的公开索引，需人工检查市场、引用和时间。",
+  "channels": [
+    {
+      "name": "Polymarket · 事件评论",
+      "total": 11,
+      "window": 11,
+      "kept": 3,
+      "truncated": 0,
+      "screened": {
+        "focused": 3,
+        "near": 0,
+        "broad": 0,
+        "none": 6,
+        "off_topic": 2,
+        "missing_number": 0
+      },
+      "required": 2,
+      "dropped": 8,
+      "examples": [
+        {
+          "title": "Poolside will default welcome bond holder hold bond to 2028😀",
+          "reason": "只命中 违约（1/2 个主题词）"
+        },
+        {
+          "title": "Got $7B cash from Nvidia. Only $63M of debt. Unlikely",
+          "reason": "只命中 债务（1/2 个主题词）"
+        },
+        {
+          "title": "Junk bonds guaranteed by Nvidia will end up defaulting—feel free to verify this.",
+          "reason": "未命中主题词"
+        }
+      ]
+    },
+    {
+      "name": "Google News",
+      "total": 26,
+      "window": 26,
+      "kept": 8,
+      "truncated": 0,
+      "screened": {
+        "focused": 1,
+        "near": 7,
+        "broad": 6,
+        "none": 4,
+        "off_topic": 8,
+        "missing_number": 0
+      },
+      "required": 2,
+      "dropped": 18,
+      "examples": [
+        {
+          "title": "AI行业逆风加剧！软银信用风险飙升至2009年来最高水平 - 财联社",
+          "reason": "只含泛词 AI"
+        },
+        {
+          "title": "软银五年期信用违约互换利差升至约585个基点 创17年新高 - 观点网",
+          "reason": "只命中 违约（1/2 个主题词）"
+        },
+        {
+          "title": "从AI明星股到信用风险焦点，甲骨文或迎来2001年以来最惨一年 - Sohu",
+          "reason": "只含泛词 AI"
+        }
+      ]
+    },
+    {
+      "name": "Bing News",
+      "total": 12,
+      "window": 9,
+      "kept": 8,
+      "truncated": 0,
+      "screened": {
+        "focused": 3,
+        "near": 5,
+        "broad": 0,
+        "none": 0,
+        "off_topic": 1,
+        "missing_number": 0
+      },
+      "required": 2,
+      "dropped": 1,
+      "examples": [
+        {
+          "title": "OpenAI上市前商谈循环信贷额度扩容，部分银行态度谨慎",
+          "reason": "只命中 OpenAI（1/2 个主题词）"
+        }
+      ]
+    },
+    {
+      "name": "Hacker News",
+      "total": 0,
+      "window": 0,
+      "kept": 0,
+      "truncated": 0,
+      "screened": {
+        "focused": 0,
+        "near": 0,
+        "broad": 0,
+        "none": 0,
+        "off_topic": 0,
+        "missing_number": 0
+      },
+      "required": 2,
+      "dropped": 0,
+      "examples": []
+    },
+    {
+      "name": "Reddit",
+      "error": "HTTP Error 403: Blocked"
+    },
+    {
+      "name": "FinHOT · 中国证监会·证监会要闻",
+      "total": 20,
+      "window": 9,
+      "kept": 0,
+      "truncated": 0,
+      "screened": {
+        "focused": 0,
+        "near": 0,
+        "broad": 0,
+        "none": 9,
+        "off_topic": 0,
+        "missing_number": 0
+      },
+      "required": 2,
+      "dropped": 9,
+      "examples": [
+        {
+          "title": "中国证监会贯彻中央经济工作会议精神 召开专家企业家座谈会",
+          "reason": "未命中主题词"
+        },
+        {
+          "title": "中国证监会严肃查处中昊芯英、天普股份及相关主体重大违法案件",
+          "reason": "未命中主题词"
+        },
+        {
+          "title": "中央财办有关负责同志详解2026年中央经济工作会议精神",
+          "reason": "未命中主题词"
+        }
+      ]
+    },
+    {
+      "name": "FinHOT · 国家统计局·数据发布",
+      "total": 60,
+      "window": 12,
+      "kept": 0,
+      "truncated": 0,
+      "screened": {
+        "focused": 0,
+        "near": 0,
+        "broad": 0,
+        "none": 12,
+        "off_topic": 0,
+        "missing_number": 0
+      },
+      "required": 2,
+      "dropped": 12,
+      "examples": [
+        {
+          "title": "11月份经济运行总体平稳 向新向优态势明显",
+          "reason": "未命中主题词"
+        },
+        {
+          "title": "2026年11月份规模以上工业增加值增长4.6%",
+          "reason": "未命中主题词"
+        },
+        {
+          "title": "2026年1—11月份全国固定资产投资基本情况",
+          "reason": "未命中主题词"
+        }
+      ]
+    },
+    {
+      "name": "FinHOT · 国家金融监督管理总局·监管动态",
+      "total": 18,
+      "window": 6,
+      "kept": 0,
+      "truncated": 0,
+      "screened": {
+        "focused": 0,
+        "near": 0,
+        "broad": 0,
+        "none": 6,
+        "off_topic": 0,
+        "missing_number": 0
+      },
+      "required": 2,
+      "dropped": 6,
+      "examples": [
+        {
+          "title": "国家金融监督管理总局有关司局负责人就《银行保险机构金融消费投诉处理管理办法》答记者问",
+          "reason": "未命中主题词"
+        },
+        {
+          "title": "国家金融监督管理总局修订发布《银行保险机构金融消费投诉处理管理办法》",
+          "reason": "未命中主题词"
+        },
+        {
+          "title": "金融监管总局党建课题报告获评全国机关党建优秀研究成果",
+          "reason": "未命中主题词"
+        }
+      ]
+    },
+    {
+      "name": "FinHOT · 第一财经·金融",
+      "total": 20,
+      "window": 8,
+      "kept": 0,
+      "truncated": 0,
+      "screened": {
+        "focused": 0,
+        "near": 0,
+        "broad": 2,
+        "none": 6,
+        "off_topic": 0,
+        "missing_number": 0
+      },
+      "required": 2,
+      "dropped": 8,
+      "examples": [
+        {
+          "title": "居民部门“多存少贷”持续缩表，稳楼市政策能否扭转预期",
+          "reason": "未命中主题词"
+        },
+        {
+          "title": "今年退市股票数量31只超过去年，“面值退市”年末集中触发",
+          "reason": "未命中主题词"
+        },
+        {
+          "title": "壹快评丨民航拟出充电宝乘机新规，如何兼顾安全与权益？",
+          "reason": "未命中主题词"
+        }
+      ]
+    },
+    {
+      "name": "FinHOT · 华尔街见闻·快讯",
+      "total": 30,
+      "window": 0,
+      "kept": 0,
+      "truncated": 0,
+      "screened": {
+        "focused": 0,
+        "near": 0,
+        "broad": 0,
+        "none": 0,
+        "off_topic": 0,
+        "missing_number": 0
+      },
+      "required": 2,
+      "dropped": 0,
+      "examples": []
+    },
+    {
+      "name": "FinHOT · 中新网·财经",
+      "total": 30,
+      "window": 0,
+      "kept": 0,
+      "truncated": 0,
+      "screened": {
+        "focused": 0,
+        "near": 0,
+        "broad": 0,
+        "none": 0,
+        "off_topic": 0,
+        "missing_number": 0
+      },
+      "required": 2,
+      "dropped": 0,
+      "examples": []
+    },
+    {
+      "name": "FinHOT · CNBC·Finance",
+      "total": 30,
+      "window": 30,
+      "kept": 0,
+      "truncated": 0,
+      "screened": {
+        "focused": 0,
+        "near": 0,
+        "broad": 9,
+        "none": 21,
+        "off_topic": 0,
+        "missing_number": 0
+      },
+      "required": 2,
+      "dropped": 30,
+      "examples": [
+        {
+          "title": "U.S. soldier convicted of wire fraud in Polymarket bets case over Maduro raid",
+          "reason": "未命中主题词"
+        },
+        {
+          "title": "Prediction market odds of Lutnick leaving Commerce fall after Senate hearing",
+          "reason": "未命中主题词"
+        },
+        {
+          "title": "The Fed is rethinking how it signals interest rates. What could replace the ‘dot plot’?",
+          "reason": "未命中主题词"
+        }
+      ]
+    },
+    {
+      "name": "FinHOT · 雪球·今日话题",
+      "error": "不支持含 DTD 的订阅"
+    },
+    {
+      "name": "FinHOT · 同花顺·快讯",
+      "total": 30,
+      "window": 0,
+      "kept": 0,
+      "truncated": 0,
+      "screened": {
+        "focused": 0,
+        "near": 0,
+        "broad": 0,
+        "none": 0,
+        "off_topic": 0,
+        "missing_number": 0
+      },
+      "required": 2,
+      "dropped": 0,
+      "examples": []
+    },
+    {
+      "name": "Google News · 英文",
+      "total": 50,
+      "window": 50,
+      "kept": 16,
+      "truncated": 0,
+      "screened": {
+        "focused": 8,
+        "near": 8,
+        "broad": 12,
+        "none": 5,
+        "off_topic": 17,
+        "missing_number": 0
+      },
+      "required": 2,
+      "dropped": 34,
+      "examples": [
+        {
+          "title": "EXCLUSIVE: OpenAI faces resistance from banks in bid for additional credit, sources say - Reuters",
+          "reason": "只命中 OpenAI（1/2 个主题词）"
+        },
+        {
+          "title": "$278 Billion in Losses: Why OpenAI Is on Track to Run Out of Money by 2028 - Emerald Book",
+          "reason": "只命中 OpenAI（1/2 个主题词）"
+        },
+        {
+          "title": "SoftBank Credit Risk Hits Highest Since 2009 on OpenAI Concerns - Bloomberg",
+          "reason": "只命中 OpenAI（1/2 个主题词）"
+        }
+      ]
+    },
+    {
+      "name": "Bing News · 英文",
+      "total": 8,
+      "window": 6,
+      "kept": 5,
+      "truncated": 0,
+      "screened": {
+        "focused": 3,
+        "near": 2,
+        "broad": 0,
+        "none": 0,
+        "off_topic": 1,
+        "missing_number": 0
+      },
+      "required": 2,
+      "dropped": 1,
+      "examples": [
+        {
+          "title": "OpenAI Is Missing Its Growth Target. That Could Be Terrible News for Oracle Stock.",
+          "reason": "只命中 OpenAI（1/2 个主题词）"
+        }
+      ]
+    }
+  ],
+  "query": "OpenAI 违约 AI 债务",
+  "collected": "2026-12-20T16:25:16.572756+00:00",
+  "topic": {
+    "input": "OpenAI 违约 AI 债务",
+    "query": "openai default ai debt",
+    "translation": [
+      [
+        "OpenAI",
+        "openai"
+      ],
+      [
+        "违约",
+        "default"
+      ],
+      [
+        "AI",
+        "ai"
+      ],
+      [
+        "债务",
+        "debt"
+      ]
+    ],
+    "keywords": [
+      "OpenAI",
+      "违约",
+      "AI",
+      "债务"
+    ],
+    "unmapped": [],
+    "removed": {
+      "closed": 0,
+      "excluded": 0,
+      "off_topic": 0,
+      "no_market": 0
+    },
+    "observed_events": 1,
+    "candidates_total": 1,
+    "note": "按词表把中文主题翻译为英文关键词后搜索公开活跃市场（标题、slug 与合约问题），再做字面筛选；主题里写明的数字（如 4000、2027）要求事件确实出现。不调用大模型，可能漏掉改写或无词表词；候选排名仅按词面命中权重与 24 小时成交额，不代表事件真实性、操纵风险或预测准确率。",
+    "near_misses": [],
+    "event_slug": "which-ai-companies-default-before-2028",
+    "screening": "focused",
+    "selected": {
+      "slug": "will-openai-default-before-2028-1",
+      "question": "Will OpenAI default before 2028?",
+      "outcomes": [
+        "Yes",
+        "No"
+      ],
+      "price": 6.5,
+      "change_pp": null,
+      "volume_24h": 178.56,
+      "url": "https://polymarket.com/event/which-ai-companies-default-before-2028/will-openai-default-before-2028-1",
+      "score": 9,
+      "matched": [
+        "OpenAI",
+        "违约",
+        "AI",
+        "default"
+      ]
+    },
+    "candidates": [
+      {
+        "event_slug": "which-ai-companies-default-before-2028",
+        "title": "Which AI companies default before 2028?",
+        "screening": "focused",
+        "selected": {
+          "slug": "will-openai-default-before-2028-1",
+          "question": "Will OpenAI default before 2028?",
+          "outcomes": [
+            "Yes",
+            "No"
+          ],
+          "price": 6.5,
+          "change_pp": null,
+          "volume_24h": 178.56,
+          "url": "https://polymarket.com/event/which-ai-companies-default-before-2028/will-openai-default-before-2028-1",
+          "score": 9,
+          "matched": [
+            "OpenAI",
+            "违约",
+            "AI",
+            "default"
+          ]
+        }
+      }
+    ]
+  },
+  "review_order": [
+    22,
+    20,
+    21,
+    6,
+    7,
+    18,
+    3,
+    5,
+    8,
+    9,
+    13,
+    16,
+    17,
+    23,
+    24,
+    25,
+    28,
+    31,
+    0,
+    2,
+    4,
+    10,
+    11,
+    12,
+    14,
+    15,
+    19,
+    26,
+    27,
+    29,
+    30,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    39,
+    1,
+    38
+  ],
+  "lineage": [],
+  "dynamic": [],
+  "independence": {
+    "version": "independence-1",
+    "document_counts": {
+      "dependent": 0,
+      "uncertain": 40,
+      "eligible": 0,
+      "unclassified": 0
+    },
+    "groups": [],
+    "counts": {
+      "support": 0,
+      "counter": 0,
+      "context": 0,
+      "conflict": 0
+    },
+    "documents": [
+      {
+        "id": 0,
+        "state": "uncertain",
+        "reason": "未核实、疑似引用、上游缺失或时间顺序不明"
+      },
+      {
+        "id": 1,
+        "state": "uncertain",
+        "reason": "未核实、疑似引用、上游缺失或时间顺序不明"
+      },
+      {
+        "id": 2,
+        "state": "uncertain",
+        "reason": "未核实、疑似引用、上游缺失或时间顺序不明"
+      },
+      {
+        "id": 3,
+        "state": "uncertain",
+        "reason": "未核实、疑似引用、上游缺失或时间顺序不明"
+      },
+      {
+        "id": 4,
+        "state": "uncertain",
+        "reason": "未核实、疑似引用、上游缺失或时间顺序不明"
+      },
+      {
+        "id": 5,
+        "state": "uncertain",
+        "reason": "未核实、疑似引用、上游缺失或时间顺序不明"
+      },
+      {
+        "id": 6,
+        "state": "uncertain",
+        "reason": "未核实、疑似引用、上游缺失或时间顺序不明"
+      },
+      {
+        "id": 7,
+        "state": "uncertain",
+        "reason": "未核实、疑似引用、上游缺失或时间顺序不明"
+      },
+      {
+        "id": 8,
+        "state": "uncertain",
+        "reason": "未核实、疑似引用、上游缺失或时间顺序不明"
+      },
+      {
+        "id": 9,
+        "state": "uncertain",
+        "reason": "未核实、疑似引用、上游缺失或时间顺序不明"
+      },
+      {
+        "id": 10,
+        "state": "uncertain",
+        "reason": "未核实、疑似引用、上游缺失或时间顺序不明"
+      },
+      {
+        "id": 11,
+        "state": "uncertain",
+        "reason": "未核实、疑似引用、上游缺失或时间顺序不明"
+      },
+      {
+        "id": 12,
+        "state": "uncertain",
+        "reason": "未核实、疑似引用、上游缺失或时间顺序不明"
+      },
+      {
+        "id": 13,
+        "state": "uncertain",
+        "reason": "未核实、疑似引用、上游缺失或时间顺序不明"
+      },
+      {
+        "id": 14,
+        "state": "uncertain",
+        "reason": "未核实、疑似引用、上游缺失或时间顺序不明"
+      },
+      {
+        "id": 15,
+        "state": "uncertain",
+        "reason": "未核实、疑似引用、上游缺失或时间顺序不明"
+      },
+      {
+        "id": 16,
+        "state": "uncertain",
+        "reason": "未核实、疑似引用、上游缺失或时间顺序不明"
+      },
+      {
+        "id": 17,
+        "state": "uncertain",
+        "reason": "未核实、疑似引用、上游缺失或时间顺序不明"
+      },
+      {
+        "id": 18,
+        "state": "uncertain",
+        "reason": "未核实、疑似引用、上游缺失或时间顺序不明"
+      },
+      {
+        "id": 19,
+        "state": "uncertain",
+        "reason": "未核实、疑似引用、上游缺失或时间顺序不明"
+      },
+      {
+        "id": 20,
+        "state": "uncertain",
+        "reason": "未核实、疑似引用、上游缺失或时间顺序不明"
+      },
+      {
+        "id": 21,
+        "state": "uncertain",
+        "reason": "未核实、疑似引用、上游缺失或时间顺序不明"
+      },
+      {
+        "id": 22,
+        "state": "uncertain",
+        "reason": "未核实、疑似引用、上游缺失或时间顺序不明"
+      },
+      {
+        "id": 23,
+        "state": "uncertain",
+        "reason": "未核实、疑似引用、上游缺失或时间顺序不明"
+      },
+      {
+        "id": 24,
+        "state": "uncertain",
+        "reason": "未核实、疑似引用、上游缺失或时间顺序不明"
+      },
+      {
+        "id": 25,
+        "state": "uncertain",
+        "reason": "未核实、疑似引用、上游缺失或时间顺序不明"
+      },
+      {
+        "id": 26,
+        "state": "uncertain",
+        "reason": "未核实、疑似引用、上游缺失或时间顺序不明"
+      },
+      {
+        "id": 27,
+        "state": "uncertain",
+        "reason": "未核实、疑似引用、上游缺失或时间顺序不明"
+      },
+      {
+        "id": 28,
+        "state": "uncertain",
+        "reason": "未核实、疑似引用、上游缺失或时间顺序不明"
+      },
+      {
+        "id": 29,
+        "state": "uncertain",
+        "reason": "未核实、疑似引用、上游缺失或时间顺序不明"
+      },
+      {
+        "id": 30,
+        "state": "uncertain",
+        "reason": "未核实、疑似引用、上游缺失或时间顺序不明"
+      },
+      {
+        "id": 31,
+        "state": "uncertain",
+        "reason": "未核实、疑似引用、上游缺失或时间顺序不明"
+      },
+      {
+        "id": 32,
+        "state": "uncertain",
+        "reason": "未核实、疑似引用、上游缺失或时间顺序不明"
+      },
+      {
+        "id": 33,
+        "state": "uncertain",
+        "reason": "未核实、疑似引用、上游缺失或时间顺序不明"
+      },
+      {
+        "id": 34,
+        "state": "uncertain",
+        "reason": "未核实、疑似引用、上游缺失或时间顺序不明"
+      },
+      {
+        "id": 35,
+        "state": "uncertain",
+        "reason": "未核实、疑似引用、上游缺失或时间顺序不明"
+      },
+      {
+        "id": 36,
+        "state": "uncertain",
+        "reason": "未核实、疑似引用、上游缺失或时间顺序不明"
+      },
+      {
+        "id": 37,
+        "state": "uncertain",
+        "reason": "未核实、疑似引用、上游缺失或时间顺序不明"
+      },
+      {
+        "id": 38,
+        "state": "uncertain",
+        "reason": "未核实、疑似引用、上游缺失或时间顺序不明"
+      },
+      {
+        "id": 39,
+        "state": "uncertain",
+        "reason": "未核实、疑似引用、上游缺失或时间顺序不明"
+      }
+    ],
+    "candidates": {
+      "version": "independence-clusters-1",
+      "threshold": 0.3,
+      "method": "只用标题：归一化（去来源后缀/栏目前缀/来源名）、英文词去复数、汉字二元组、数字，Jaccard 相似度，平均连接层次聚类，阈值 0.30。",
+      "counts": {
+        "uncertain": 40,
+        "comments": 3,
+        "near": 22,
+        "odds": 0,
+        "wording": 1,
+        "pooled": 14,
+        "groups": 1,
+        "grouped": 3,
+        "singletons": 11,
+        "with_primary": 0,
+        "with_upstream": 0
+      },
+      "groups": [
+        {
+          "rank": 1,
+          "size": 3,
+          "documents": [
+            13,
+            17,
+            18
+          ],
+          "sources": [
+            "Bing News · 英文",
+            "Crypto Briefing",
+            "Quartz"
+          ],
+          "source_count": 3,
+          "first": 13,
+          "first_t": 1796630400,
+          "last_t": 1796716800,
+          "primary": [],
+          "upstream": []
+        }
+      ],
+      "singletons": [
+        3,
+        5,
+        6,
+        8,
+        9,
+        16,
+        23,
+        24,
+        25,
+        28,
+        31
+      ],
+      "excluded": [
+        {
+          "id": 0,
+          "kind": "near",
+          "reasons": [
+            "近似命中：未满足主题词条件，先确认是否同一话题"
+          ]
+        },
+        {
+          "id": 1,
+          "kind": "near",
+          "reasons": [
+            "近似命中：未满足主题词条件，先确认是否同一话题"
+          ]
+        },
+        {
+          "id": 2,
+          "kind": "near",
+          "reasons": [
+            "近似命中：未满足主题词条件，先确认是否同一话题"
+          ]
+        },
+        {
+          "id": 4,
+          "kind": "near",
+          "reasons": [
+            "近似命中：未满足主题词条件，先确认是否同一话题"
+          ]
+        },
+        {
+          "id": 7,
+          "kind": "wording",
+          "reasons": [
+            "出现赔率/概率词与百分数，需人工判断是市场报价还是机构预测概率"
+          ]
+        },
+        {
+          "id": 10,
+          "kind": "near",
+          "reasons": [
+            "近似命中：未满足主题词条件，先确认是否同一话题"
+          ]
+        },
+        {
+          "id": 11,
+          "kind": "near",
+          "reasons": [
+            "近似命中：未满足主题词条件，先确认是否同一话题"
+          ]
+        },
+        {
+          "id": 12,
+          "kind": "near",
+          "reasons": [
+            "近似命中：未满足主题词条件，先确认是否同一话题"
+          ]
+        },
+        {
+          "id": 14,
+          "kind": "near",
+          "reasons": [
+            "近似命中：未满足主题词条件，先确认是否同一话题"
+          ]
+        },
+        {
+          "id": 15,
+          "kind": "near",
+          "reasons": [
+            "近似命中：未满足主题词条件，先确认是否同一话题"
+          ]
+        },
+        {
+          "id": 19,
+          "kind": "near",
+          "reasons": [
+            "近似命中：未满足主题词条件，先确认是否同一话题"
+          ]
+        },
+        {
+          "id": 20,
+          "kind": "comment",
+          "reasons": [
+            "事件评论或帖子，不参与自动归并"
+          ]
+        },
+        {
+          "id": 21,
+          "kind": "comment",
+          "reasons": [
+            "事件评论或帖子，不参与自动归并"
+          ]
+        },
+        {
+          "id": 22,
+          "kind": "comment",
+          "reasons": [
+            "事件评论或帖子，不参与自动归并"
+          ]
+        },
+        {
+          "id": 26,
+          "kind": "near",
+          "reasons": [
+            "近似命中：未满足主题词条件，先确认是否同一话题"
+          ]
+        },
+        {
+          "id": 27,
+          "kind": "near",
+          "reasons": [
+            "近似命中：未满足主题词条件，先确认是否同一话题"
+          ]
+        },
+        {
+          "id": 29,
+          "kind": "near",
+          "reasons": [
+            "近似命中：未满足主题词条件，先确认是否同一话题"
+          ]
+        },
+        {
+          "id": 30,
+          "kind": "near",
+          "reasons": [
+            "近似命中：未满足主题词条件，先确认是否同一话题"
+          ]
+        },
+        {
+          "id": 32,
+          "kind": "near",
+          "reasons": [
+            "近似命中：未满足主题词条件，先确认是否同一话题"
+          ]
+        },
+        {
+          "id": 33,
+          "kind": "near",
+          "reasons": [
+            "近似命中：未满足主题词条件，先确认是否同一话题"
+          ]
+        },
+        {
+          "id": 34,
+          "kind": "near",
+          "reasons": [
+            "近似命中：未满足主题词条件，先确认是否同一话题"
+          ]
+        },
+        {
+          "id": 35,
+          "kind": "near",
+          "reasons": [
+            "近似命中：未满足主题词条件，先确认是否同一话题"
+          ]
+        },
+        {
+          "id": 36,
+          "kind": "near",
+          "reasons": [
+            "近似命中：未满足主题词条件，先确认是否同一话题"
+          ]
+        },
+        {
+          "id": 37,
+          "kind": "near",
+          "reasons": [
+            "近似命中：未满足主题词条件，先确认是否同一话题"
+          ]
+        },
+        {
+          "id": 38,
+          "kind": "near",
+          "reasons": [
+            "近似命中：未满足主题词条件，先确认是否同一话题"
+          ]
+        },
+        {
+          "id": 39,
+          "kind": "near",
+          "reasons": [
+            "近似命中：未满足主题词条件，先确认是否同一话题"
+          ]
+        }
+      ],
+      "caveat": "自动候选同事件簇只是复核辅助：按标题字面相似度归并，不是相关性、立场或独立性判断，不计入上方人工口径。一个簇可能是同一报道的多次改写，核实后最多算 1 个来源组；不同簇也可能共享同一上游。仍须打开原文确认是否同一事件、同一期限、同一方向与立场。"
+    },
+    "caveat": "仅统计案卷中人工核实、已标注立场且未见已知赔率依赖的原始来源组；未发现依赖不等于已证明独立。不同组也可能共享隐含来源。无证据不等于事件不真实；不计算概率。"
+  }
+}

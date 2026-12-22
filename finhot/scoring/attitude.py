@@ -215,8 +215,12 @@ def compute_emotion_heat(
         if market.turnover_percentile is not None:
             turnover = clamp(market.turnover_percentile) * 100.0
         hot = _hot_rank_bucket(market.hot_rank)
-        if market.limit_up is not None:
-            limit = min(100.0, 75.0 + 8.0 * max(0, market.limit_up_streak or 1)) if market.limit_up else 0.0
+        if market.limit_up is True:
+            limit = min(100.0, 75.0 + 8.0 * max(0, market.limit_up_streak or 1))
+        elif market.limit_up is False and (turnover is not None or hot is not None):
+            # “未涨停”只有在同一快照已有其它热度字段时才算 0 值观察；
+            # 单独出现（例如只有涨停池查询成功、其它行情全失败）不生成假的 0。
+            limit = 0.0
 
     components = {
         "retail_extremity": retail_heat,

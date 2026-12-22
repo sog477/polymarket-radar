@@ -39,7 +39,7 @@ def check_copy(full):
     # Work on a fresh copy so archived evidence is never overwritten.
     with tempfile.TemporaryDirectory(prefix="radar-") as tmp:
         tree = Path(tmp) / "polymarket-radar"
-        for name in ("study", "data/cases", "polymarket_radar", "finhot", "tests", "examples"):
+        for name in ("study", "data/cases", "polymarket_radar", "finhot", "tests", "examples", "tools"):
             shutil.copytree(ROOT / name, tree / name, ignore=shutil.ignore_patterns(
                 "__pycache__", "*.parquet", "*.tmp", "cache", "part[0-9]*"))
         shutil.copyfile(ROOT / "data/nvidia_wallet_trades.json", tree / "data/nvidia_wallet_trades.json")
@@ -51,6 +51,9 @@ def check_copy(full):
                      "validation/robustness", "validation/prior", "validation/topics",
                      "edge/run_all"):
             run(tree, "study/" + name + ".py")
+        run(tree, "-m", "polymarket_radar", "echo", "--case", "satoshi", "--out", "echo-test")
+        if digest(tree / "echo-test/report.json") != digest(ROOT / "reports/echomarket/report.json"):
+            raise SystemExit("EchoMarket archive mismatch")
         for name in ("previous.py", "replay.py", "check.py"):
             run(tree / NR, name)
         # Compare to the original manifests, even if a script rewrites one.

@@ -6,6 +6,7 @@ Legacy commands (kept stable for tests and existing scripts):
   watch [--interval N] [--once] [--state P]   polling scan with JSON state dedupe
 
 Full system commands:
+  scorecard [--out PATH] [--md PATH] [--json]  offline statistical evaluation
   case <nvidia|uma|all> [--live] [--json|--text|--markdown] [--out PATH] [--db PATH] [--quiet]
   disputed [--run-once] [--json] [--db PATH]  one pass over open disputed UMA markets
   monitor [--kinds disputed,accumulation] [--interval N] [--once] [--db PATH]
@@ -505,11 +506,15 @@ def build_parser() -> argparse.ArgumentParser:
     replay.register(sub)
     from . import depth_cli
     depth_cli.register(sub)
+    from .echo import app as echo
+    echo.register(sub)
     from . import patterns
     patterns.register(sub)
     from . import oracle_evidence
     oracle_evidence.register(sub)
     investigate.register(sub, DEFAULT_DB)
+    from . import scorecard
+    scorecard.register(sub)
     return parser
 
 

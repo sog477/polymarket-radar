@@ -1,0 +1,1999 @@
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="referrer" content="no-referrer" />
+  <meta
+    http-equiv="Content-Security-Policy"
+    content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'self'; img-src data:; base-uri 'none'; form-action 'none'"
+  />
+  <title>EchoMarket · 消息溯源</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      color: #142f32;
+      background: #f5f5ef;
+      font:
+        14px/1.6 "Segoe UI",
+        "PingFang SC",
+        "Microsoft Yahei",
+        system-ui,
+        sans-serif;
+      --green: #006b61;
+      --muted: #5b706d;
+      --rule: #dbe2dd;
+      --teal: #063f40;
+      --orange: #d44c22;
+      --lime: #c5f78c;
+    }
+    button,
+    select,
+    input,
+    textarea {
+      font: inherit;
+      color: inherit;
+    }
+    button,
+    select,
+    .button {
+      cursor: pointer;
+      background: transparent;
+      padding: 8px 13px;
+      border: 1px solid #c7d2cb;
+      border-radius: 8px;
+      font-weight: 600;
+    }
+    button:hover,
+    .button:hover {
+      background: #e2eee6;
+    }
+    button:focus-visible,
+    a:focus-visible {
+      outline: 3px solid #e47738;
+    }
+    button:disabled {
+      opacity: 0.55;
+    }
+    a {
+      color: var(--green);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    b,
+    strong {
+      font-weight: 670;
+    }
+    header {
+      background: #fff;
+      border-bottom: 1px solid var(--rule);
+    }
+    .wrap {
+      width: min(1190px, 93%);
+      margin: auto;
+    }
+    .row,
+    nav,
+    .brand,
+    .actions,
+    .line {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    nav,
+    .row {
+      justify-content: space-between;
+    }
+    nav {
+      min-height: 72px;
+      padding: 10px 0;
+    }
+    .brand {
+      font: bold 23px/1 Arial;
+      letter-spacing: -1.1px;
+      gap: 9px;
+    }
+    .brand small {
+      border-left: 1px solid #cddbd3;
+      padding-left: 12px;
+      font: 600 13px system-ui;
+      letter-spacing: 1px;
+      color: #46675d;
+    }
+    .actions {
+      gap: 8px;
+      font-size: 13px;
+    }
+    .solid {
+      background: var(--teal);
+      color: white;
+      border-color: transparent;
+    }
+    .solid:hover {
+      background: #0a655e;
+    }
+    .tabs {
+      display: flex;
+      gap: 4px;
+      background: #e5ebe3;
+      padding: 4px;
+      border-radius: 9px;
+    }
+    .tabs button {
+      padding: 6px 15px;
+      border: 0;
+      font-size: 13px;
+      color: #536660;
+    }
+    .tabs button.active {
+      background: white;
+      box-shadow: 0 1px 3px #002e2424;
+      color: #133836;
+    }
+    .tabs {flex-wrap:wrap}
+    .desk {padding:16px 20px; margin:16px 0; overflow-wrap:anywhere}
+    .desk summary {color:var(--teal)}
+    .desk details {margin:8px 0}
+    .desk button {font-size:13px}
+    .desk .line {padding:6px 0;gap:8px}
+    .desk .pick {text-align:left;flex:1;min-width:170px}
+    .desk .line + .line {border-top:1px solid var(--rule)}
+    .desk .cluster-docs {display:flex;flex-wrap:wrap;gap:6px;flex-basis:100%}
+    .auto-candidates {border-top:1px solid var(--rule);padding-top:6px}
+    .desk .mono {font-size:12px;color:var(--green)}
+    #agenda input {margin:0;width:auto;flex:1;min-width:155px;background:white}
+    #agenda input[type=checkbox] {min-width:0;flex:none}
+    #choices {max-height:240px;overflow:auto}
+    #choices button {display:block;margin:6px 0;text-align:left}
+    .intro {
+      padding: 32px 0 19px;
+    }
+    h1,
+    h2,
+    h3,
+    p {
+      margin: 0;
+    }
+    h1 {
+      font-size: clamp(25px, 3vw, 37px);
+      letter-spacing: -1.1px;
+      line-height: 1.3;
+      margin-top: 9px;
+    }
+    h2 {
+      font-size: 19px;
+    }
+    h3 {
+      font-size: 16px;
+    }
+    p {
+      color: var(--muted);
+    }
+    .meta,
+    .mini,
+    small {
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .mono,
+    time,
+    .value {
+      font-family: "SFMono-Regular", Consolas, monospace;
+      font-variant-numeric: tabular-nums;
+    }
+    .meta {
+      font: 600 12px/1.6 monospace;
+      letter-spacing: 0.6px;
+    }
+    .status,
+    .badge {
+      border-radius: 6px;
+      padding: 4px 8px;
+      font-size: 12px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: #365b58;
+      background: #e6efea;
+    }
+    .status {
+      font-size: 14px;
+      padding: 7px 12px;
+    }
+    .warm {
+      color: #923309;
+      background: #ffe6d6;
+    }
+    .cool {
+      color: #145597;
+      background: #e9f0fc;
+    }
+    .plain {
+      color: #646861;
+      background: #f1f1ed;
+    }
+    .purple {
+      color: #6b499b;
+      background: #f2eafb;
+    }
+    .panel {
+      background: white;
+      border: 1px solid var(--rule);
+      border-radius: 15px;
+      overflow: hidden;
+    }
+    .hero {
+      display: grid;
+      grid-template-columns: 1.98fr 1fr;
+      gap: 16px;
+    }
+    .chart {
+      background: #083b3d;
+      border: 1px solid #083b3d;
+      padding: 20px 24px 10px;
+      color: white;
+      position: relative;
+    }
+    .chart p,
+    .chart .mini,
+    .chart .meta {
+      color: #abd0c9;
+    }
+    .chart .value {
+      font: 500 30px/1.3 Arial;
+      letter-spacing: -1px;
+      margin-right: 6px;
+    }
+    .plot {
+      display: block;
+      width: 100%;
+      height: 210px;
+      margin: 4px 0;
+    }
+    .legend {
+      display: flex;
+      gap: 18px;
+      font-size: 12px;
+      flex-wrap: wrap;
+      color: #d5e8df;
+    }
+    .legend i {
+      display: inline-block;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      margin-right: 6px;
+    }
+    .focus {
+      padding: 21px 23px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .focus p {
+      font-size: 13px;
+      line-height: 1.75;
+    }
+    .focus h2 {
+      font-size: 21px;
+      margin: 6px 0;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1px;
+      background: var(--rule);
+      border: 1px solid var(--rule);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    .stat {
+      padding: 10px 14px;
+      background: #fbfcf9;
+    }
+    .stat b {
+      display: block;
+      font: 600 25px/1.35 Arial;
+    }
+    .stat small {
+      display: block;
+    }
+    .info {
+      margin-top: 11px;
+    }
+    .track {
+      display: flex;
+      align-items: stretch;
+      gap: 0;
+      padding: 14px 0;
+      margin: 16px 0 24px;
+    }
+    .track button {
+      border: 0;
+      border-radius: 0;
+      flex: 1;
+      min-width: 0;
+      text-align: left;
+      border-right: 1px solid var(--rule);
+      padding: 0 18px;
+      display: grid;
+      gap: 4px;
+      font-weight: 500;
+    }
+    .track button:last-child {
+      border: none;
+    }
+    .track button b {
+      font-size: 13px;
+      line-height: 1.5;
+    }
+    .track button span {
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .track button.active b {
+      color: #067966;
+    }
+    .track button.active {
+      box-shadow: inset 3px 0 var(--green);
+    }
+    .track i {
+      font: 500 11px monospace;
+      background: #d8eee6;
+      color: #066151;
+      padding: 3px 5px;
+      border-radius: 4px;
+      margin-right: 6px;
+    }
+    .lower {
+      display: grid;
+      grid-template-columns: 1.16fr 1fr;
+      gap: 16px;
+      align-items: start;
+    }
+    .heading {
+      padding: 18px 20px;
+      border-bottom: 1px solid var(--rule);
+    }
+    .heading select {
+      font-size: 12px;
+      padding: 6px 9px;
+    }
+    .records {
+      max-height: 650px;
+      overflow: auto;
+    }
+    .entry {
+      display: grid;
+      width: 100%;
+      grid-template-columns: 80px 1fr 16px;
+      gap: 8px;
+      text-align: left;
+      border: 0;
+      border-bottom: 1px solid #ebeee9;
+      padding: 14px 18px;
+      border-radius: 0;
+      font-weight: 400;
+      align-items: center;
+      overflow-wrap: anywhere;
+    }
+    .entry.active {
+      background: #eff7ee;
+      box-shadow: inset 4px 0 #0a7663;
+    }
+    .entry.active time {
+      color: var(--green);
+    }
+    .entry time {
+      font-weight: bold;
+    }
+    .entry small {
+      display: block;
+    }
+    .entry .badge {
+      font-size: 11px;
+      margin-right: 6px;
+      padding: 2px 6px;
+    }
+    .entry strong {
+      display: block;
+      margin-top: 4px;
+    }
+    .detail {
+      padding: 20px;
+      overflow-wrap: anywhere;
+      position: sticky;
+      top: 12px;
+    }
+    .detail h2 {
+      margin: 12px 0 6px;
+      line-height: 1.5;
+    }
+    .detail p {
+      font-size: 13px;
+    }
+    .metric {
+      margin: 15px 0;
+      padding: 15px;
+      background: #f5f7f2;
+      border-radius: 10px;
+    }
+    .bars {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 17px;
+      margin: 12px 0;
+    }
+    .bars b {
+      display: block;
+      font: 600 21px Arial;
+      margin: 3px 0;
+    }
+    .bar {
+      height: 7px;
+      background: #e2e9e3;
+      border-radius: 4px;
+      overflow: hidden;
+      margin: 7px 0;
+    }
+    .bar i {
+      display: block;
+      height: 100%;
+      background: #8faeaa;
+    }
+    .bar.after i {
+      background: #07846e;
+    }
+    .sep {
+      margin-top: 12px;
+      border-top: 1px solid var(--rule);
+      padding-top: 12px;
+    }
+    .related {
+      display: block;
+      font-size: 13px;
+      text-align: left;
+      margin: 6px 0;
+      padding: 5px 9px;
+    }
+    .wallet {
+      padding: 6px 0;
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+    }
+    .wallet a {
+      font-family: monospace;
+    }
+    .mutebtn {
+      border: 0;
+      padding: 5px 8px;
+      font-size: 13px;
+      color: #00705f;
+    }
+    .tip {
+      position: absolute;
+      background: #fff;
+      color: #083b3d;
+      padding: 6px 10px;
+      box-shadow: 0 3px 20px #03181826;
+      border-radius: 6px;
+      pointer-events: none;
+      font-size: 12px;
+    }
+    .empty {
+      padding: 22px;
+    }
+    .note {
+      padding: 16px 20px;
+      border-radius: 12px;
+      background: #e6efe7;
+      margin: 18px 0 26px;
+    }
+    .note b {
+      display: block;
+      margin-bottom: 4px;
+    }
+    .note span {
+      font-size: 13px;
+      color: #415f56;
+    }
+    details {
+      margin: 15px 0;
+    }
+    summary {
+      cursor: pointer;
+      font-weight: bold;
+    }
+    details p {
+      margin: 9px 0;
+      font-size: 13px;
+    }
+    .foot {
+      padding: 10px 0 36px;
+    }
+    dialog {
+      width: min(680px, 94%);
+      padding: 23px;
+      border: 1px solid var(--rule);
+      border-radius: 15px;
+      max-height: 92vh;
+      color: inherit;
+    }
+    dialog::backdrop {
+      background: #001b1d80;
+    }
+    textarea,
+    input:not([type="file"]) {
+      width: 100%;
+      border: 1px solid #c3d4ca;
+      border-radius: 7px;
+      padding: 8px;
+      margin: 4px 0 10px;
+    }
+    textarea {
+      font-size: 12px;
+      line-height: 1.5;
+      resize: vertical;
+    }
+    input[type="file"] {
+      max-width: 100%;
+    }
+    label {
+      font-size: 13px;
+      font-weight: 600;
+    }
+    dialog label {
+      display: block;
+      margin: 8px 0;
+    }
+    #err {
+      color: #a63a13;
+    }
+    #tape {
+      margin-bottom: 6px;
+    }
+    #tape .mini {
+      max-width: 100%;
+    }
+    #tape button {
+      white-space: normal;
+      overflow-wrap: anywhere;
+    }
+    .branch {
+      font-size: 12px;
+      padding: 7px 9px;
+      margin-top: 6px;
+      background: #eef5ed;
+      border-radius: 5px;
+    }
+    .branch button {
+      padding: 2px 6px;
+      font-size: 12px;
+    }
+    .guide {
+      font-weight: 400;
+      color: var(--muted);
+      font-size: 12px;
+    }
+    .axis {
+      font: 11px monospace;
+      fill: #afd1c8;
+    }
+    svg [data-id] {
+      cursor: pointer;
+    }
+    svg [data-id]:focus circle,
+    svg [data-id]:hover circle {
+      stroke: white;
+      stroke-width: 3;
+    }
+    .offline {
+      font-size: 12px;
+      letter-spacing: 0.4px;
+    }
+    .screenreader {
+      position: absolute;
+      left: -9999px;
+    }
+    [hidden] {
+      display: none !important;
+    }
+    @media (max-width: 890px) {
+      .hero,
+      .lower {
+        grid-template-columns: 1fr;
+      }
+      .focus {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        align-items: center;
+      }
+      .focus .info {
+        grid-column: 1/-1;
+      }
+      .track {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+      }
+      .detail {
+        position: static;
+      }
+      .records {
+        max-height: 320px;
+      }
+      .intro {
+        padding-top: 20px;
+      }
+      .track button {
+        padding: 4px 13px;
+      }
+      .entry {
+        grid-template-columns: 63px 1fr 13px;
+        padding: 12px;
+      }
+      .chart {
+        padding: 15px;
+      }
+      .brand small {
+        display: none;
+      }
+    }
+    @media (max-width: 550px) {
+      .focus {
+        display: flex;
+        align-items: stretch;
+      }
+      .actions button,
+      .button {
+        font-size: 12px;
+        padding: 6px 9px;
+      }
+      .brand {
+        font-size: 20px;
+      }
+      .legend {
+        gap: 9px;
+      }
+      .stat b {
+        font-size: 23px;
+      }
+      .intro .row {
+        gap: 8px;
+      }
+      .tabs button {
+        padding: 5px 9px;
+      }
+      .hero,
+      .lower {
+        gap: 10px;
+      }
+      .detail {
+        padding: 14px;
+      }
+      .track {
+        margin-bottom: 14px;
+      }
+      .wrap {
+        width: 94%;
+      }
+      .chart .meta {
+        font-size: 11px;
+      }
+      .plot {
+        height: 190px;
+      }
+      .heading {
+        padding: 14px;
+      }
+      .tip {
+        max-width: 180px;
+      }
+      .stat {
+        padding: 10px;
+      }
+      .bars b {
+        font-size: 18px;
+      }
+    }
+    @media print {
+      .actions,
+      .tabs,
+      #filter,
+      .mutebtn,
+      .tip,
+      dialog {
+        display: none;
+      }
+      .chart {
+        print-color-adjust: exact;
+      }
+      .records {
+        max-height: none;
+      }
+      .detail {
+        position: static;
+      }
+      .hero {
+        display: block;
+      }
+      .lower {
+        display: block;
+      }
+      .entry {
+        break-inside: avoid;
+      }
+      .wrap {
+        width: 100%;
+      }
+    }
+  </style>
+  <header>
+    <nav class="wrap">
+      <div class="brand">
+        <svg width="34" height="34" viewBox="0 0 36 36">
+          <rect width="36" height="36" rx="10" fill="#093f3f" />
+          <path
+            d="M7 15v6m5-11v16m6-20v24m6-19v14m5-10v6"
+            stroke="#c5f78c"
+            stroke-width="2.7"
+            stroke-linecap="round"
+          /></svg
+        >EchoMarket <small>消息溯源</small>
+      </div>
+      <div class="actions">
+        <a href="/" hidden id="back">返回 Radar</a><button id="create" hidden>＋ 新调查</button
+        ><label class="button">打开报告<input type="file" hidden id="import" accept=".json" /></label
+        ><button hidden id="snapSave">保存案卷</button
+        ><button class="solid" id="save">导出 JSON ↓</button>
+      </div>
+    </nav>
+  </header>
+  <main class="wrap">
+    <section id="agenda" class="panel desk" hidden>
+      <div class="line">
+        <input id="linkInput" aria-label="Polymarket 链接" placeholder="粘贴 Polymarket 事件链接、合约链接或 slug" />
+        <button id="quickGo" class="solid">调查此市场</button>
+        <button id="scan">发现 24h 异动</button>
+      </div>
+      <div class="line" style="margin-top:8px">
+        <input id="topicInput" aria-label="中文主题" placeholder="输入你关心的中文主题：如 英伟达 中国 芯片、美联储 降息、黄金 4000 美元（也能用空格分词）" />
+        <button id="topicGo" class="solid">搜相关市场</button>
+      </div>
+      <p class="mini" id="topicState" role="status">中文主题先按本地词表翻成英文关键词，再查公开活跃市场并做字面筛选（多主题词至少命中两个，且主题里的数字要出现在合约里）；不调用大模型，不猜译词表之外的词。点候选才会读取成交与新闻，所有材料仍需人工核对。新闻检索同时用中文原词与词表英文词，中文索引里查不到的只命中部分主题词、但带查询里月份或泛词的条目会标为「近似命中」放进待核清单。</p>
+      <div id="topicRes"></div>
+      <p class="mini" id="scanState" role="status">自动检索公开新闻与事件评论，FinHOT 财经订阅按关键词匹配。仅向指定服务发送市场标识或公开检索词。</p>
+      <div id="watch" hidden><label><input type="checkbox" checked id="focusNews" /> 新闻优先 · 隐藏常见比赛、天气和短线涨跌合约</label><div id="picks"></div></div>
+    </section>
+    <div class="intro">
+      <div class="row">
+        <span class="meta" id="label"></span>
+        <div class="tabs" id="tabs"></div>
+      </div>
+      <h1 id="title"></h1>
+      <p id="note" style="margin-top: 8px"></p>
+      <p class="mini" id="topicPath" hidden style="margin-top: 8px"></p>
+    </div>
+    <div class="hero">
+      <section class="panel chart">
+        <div class="row">
+          <div>
+            <div class="meta" id="headline"></div>
+            <span class="value" id="latest"></span><span class="mini" id="lasttime"></span>
+          </div>
+          <div class="legend">
+            <span><i style="background: var(--lime)"></i>成交均价</span
+            ><span><i style="background: #50a799"></i>买入额</span
+            ><span><i style="background: #ffab76"></i>来源</span>
+          </div>
+        </div>
+        <svg id="plot" class="plot" aria-label="成交时间线，圆点可切换对应来源"></svg>
+        <div class="tip" id="tip" hidden></div>
+        <div class="mini" id="plotnote"></div>
+      </section>
+      <section class="panel focus">
+        <div>
+          <div id="state"></div>
+          <h2 id="verdict"></h2>
+          <p id="reason"></p>
+        </div>
+        <div class="grid" id="metrics"></div>
+        <div class="info mini" id="counts"></div>
+      </section>
+    </div>
+    <div class="panel track" id="track"></div>
+    <div id="tape"></div>
+    <section class="panel desk" id="desk" hidden>
+      <div class="row"><h2>核查工作区</h2><span class="mini" id="loadState"></span></div>
+      <p id="nextStep"></p><div id="priority"></div>
+      <details open><summary>剥离赔率引用后的证据清单</summary><div id="independence"></div></details>
+      <details><summary id="treeTitle"></summary><div id="branches"></div></details>
+      <details><summary id="spikeTitle"></summary><p class="mini">比较此前连续 12–48 桶的价差和买入额。价格超出历史中位变化至少 3 倍稳健标准差（至少 1 个百分点），买入额达到历史中位数的 1.5 倍。时间为桶末，异动不等于循环。</p><div id="spikeRows"></div></details>
+    </section>
+    <div class="lower">
+      <section class="panel">
+        <div class="heading row">
+          <h2>来源时间线</h2>
+          <select id="filter" aria-label="筛选来源">
+            <option value="all">全部来源</option>
+            <option value="market">直接与间接引用</option>
+            <option value="primary">仅看独立原始材料</option>
+            <option value="unknown">待核来源</option>
+            <option value="near">近似命中</option>
+            <option value="money">大额买入</option>
+          </select>
+        </div>
+        <div class="records" id="records"></div>
+      </section>
+      <section id="detail" class="panel detail" aria-live="polite"></section>
+    </div>
+    <div class="note">
+      <button id="strip" class="mutebtn" style="float: right">仅看原始材料 ↑</button><b id="removed"></b
+      ><span id="removedDetail"></span>
+    </div>
+    <details class="panel heading">
+      <summary>数据覆盖、引用关系与判断规则</summary>
+      <div id="scope"></div>
+      <p>
+        只认所选合约和方向。大额买入按同秒、同钱包、同交易哈希合并，门槛为 1,000
+        USDC。窗口比较按来源前后各 30
+        分钟统计，同秒或来源所标的整分钟留空。买入金额是可见买方成交额，不能解读成入金或主动追涨。首次出现只相对所选方向的可见历史。
+      </p>
+      <p>
+        引用依赖人工核实和时间有序的链接。标题重复、搜索命中、时间相近均无法单独建立引用关系。原始材料按人工标注的来源组去重，平台通知不列为独立支持。所有“最早”都仅限当前档案。
+      </p>
+      <p>
+        循环线索需有前置大额买入和提价、已核实的现时概率、30 分钟内可追踪的转引、同向均价上升至少 5
+        个百分点、买入总额达到前窗 1.5
+        倍，转引后剩余窗口至少五分钟且与发稿前等长窗口相比仍满足这两条强度门槛，随后 30 至 90
+        分钟内再次引用更高报价。可比报价需接近当时的成交均价。这些是筛查规则，不能确定传播动机、因果或事件真伪。
+      </p>
+    </details>
+    <footer class="row foot">
+      <small>POLYMARKET RADAR　 /　 ECHO 01　 ·　 仅使用公开数据，时间均为 UTC</small
+      ><button onclick="window.print()" class="mutebtn">打印报告 ↗</button>
+    </footer>
+  </main>
+  <dialog id="dialog">
+    <div class="row">
+      <h2>建立调查</h2>
+      <button id="close">关闭</button>
+    </div>
+    <p class="mini" id="access"></p>
+    <label
+      >成交来源　<select id="mode">
+        <option value="satoshi">中本聪 · 历史成交</option>
+        <option value="demo">合成示例</option>
+        <option value="snapshot">导入案卷 JSON</option>
+        <option value="live">公开市场查询</option>
+      </select></label
+    >
+    <div id="upload" hidden><input type="file" accept=".json,.gz" id="snapshot" /></div>
+    <div id="live" hidden>
+      <label>Polymarket 链接或子市场 slug<input id="slug" placeholder="will-satoshi-move-any-bitcoin-in-2026" /></label
+      ><label>方向<input id="outcome" value="Yes" /></label>
+      <label><input style="width:auto" type="checkbox" id="auto" checked /> 自动找来源（不勾选且不填关键词时只读成交）</label>
+      <div id="choices"></div>
+    </div>
+    <label id="search"
+      >追加公开检索词（可选）<input id="query" placeholder="如 Polymarket Satoshi"
+    /></label>
+    <label>资料时间上限（可选，UTC）<input id="until" type="datetime-local" step="1" /></label>
+    <label>来源材料　<input type="file" id="sources" accept=".json" multiple /></label>
+    <p class="mini">
+      支持扩展导出的 JSON。粘贴完整数组会替换现有来源。核实过原文、目标市场和发布时间后再设置
+      reviewed。若为当时的报价，可将 quote 设为对应百分数。
+    </p>
+    <textarea
+      rows="9"
+      class="mono"
+      id="docs"
+      placeholder="留空沿用案例资料，或填入来源 JSON 数组"
+    ></textarea>
+    <div class="row">
+      <button id="reuse">载入当前调查的资料</button><button id="submit" class="solid">开始分析 →</button>
+    </div>
+    <p id="err" role="alert"></p>
+  </dialog>
+  <dialog id="reviewer">
+    <div class="row">
+      <h2>核对来源</h2>
+      <button id="dismiss">关闭</button>
+    </div>
+    <p id="checkTitle"></p>
+    <label
+      >证据类型　<select id="classification">
+        <option value="unknown">保留为待核线索</option>
+        <option value="direct">已核实直接报价</option>
+        <option value="reference">已核实报道或转引，未直接报价</option>
+        <option value="ignore">本次调查剔除</option>
+        <option value="support">原始材料 · 支持</option>
+        <option value="counter">原始材料 · 反证</option>
+        <option value="context">原始材料 · 背景</option>
+        <option value="notice">平台规则或澄清</option>
+      </select></label
+    >
+    <label>发布时间 · UTC<input id="when" type="datetime-local" step="1" /></label>
+    <label
+      >时间精度　<select id="precision">
+        <option value="minute">分钟</option>
+        <option value="second">秒</option>
+      </select></label
+    >
+    <label id="qrow"
+      >当时的目标方向报价（百分数，回顾价请留空）<input
+        id="percent"
+        type="number"
+        min="0"
+        max="100"
+        step="any"
+    /></label>
+    <label id="orow">原始证据组（同一出处使用相同标识）<input id="origin" /></label>
+    <label>核实过的引用链接，每行一条<textarea id="refs" rows="3"></textarea></label>
+    <p class="mini">
+      请确认目标市场、方向和发表时间，移除导航等无关链接。核对后将生成一个新版本，原报告保留在本页。保存完整案卷以便重开。
+    </p>
+    <div class="row info"><button id="apply" class="solid">重新分析</button></div>
+  </dialog>
+  <script>
+    const { reports, online, topics: savedTopics } = {"reports": [{"version": "echo-1", "title": "Will the Fed increase interest rates by 25 bps after the January 2027 meeting?", "slug": "will-the-fed-increase-interest-rates-by-25-bps-after-the-january-2027-meeting-20260729233815506", "condition_id": "0x50642b28be893e8752649e9ae6d687558fc5dcfeeecd10713cf59ef6ea0edce4", "outcome": "Yes", "synthetic": false, "note": "", "cutoff": null, "start": 1797368394, "end": 1797775874, "counts": {"observed": 2942, "other": 1233, "kept": 1709, "posts": 0, "news": 31, "repeated": 0, "direct": 0, "indirect": 0, "candidates": 2, "large": 124, "support": 0, "counter": 0, "context": 0}, "first": {"post": null, "news": null}, "documents": [{"t": 1797297265, "kind": "news", "title": "Interest Rate Announcement: Fed Raises Rate in December - TAPinto", "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxOVGNCeU5JbTVKRktVWFMyQXBWajZOZF9YU2pRZDlKNFJEeG9FOHRRTzRHb2NWOGw2bmxKU242UWxUbFlVZ1NocFFyZHNGVFY1QUhzTmoxUFk4QThGeXg4OFc5VnVpTDVMQkNHcEhWOXAwRUxNd3l0QU8zV3RqOFV1d3FYWWQ0WUlxa0V2Q2w4eHBYZUxhcFFyZVZmUmNiSGZ1UVFsUFgzV0d0STRpZFl5LWlNWVdIeDdwVmpBWjUxX1BIalNhQW1ocmlJZ3k3QQ?oc=5", "source": "TAPinto", "text": "Interest Rate Announcement: Fed Raises Rate in December TAPinto", "reviewed": false, "direct": false, "quote": null, "candidate": false, "percentages": [], "relation": "unknown", "origin": "", "key": "news.google.com/rss/articles/CBMizgFBVV95cUxOVGNCeU5JbTVKRktVWFMyQXBWajZOZF9YU2pRZDlKNFJEeG9FOHRRTzRHb2NWOGw2bmxKU242UWxUbFlVZ1NocFFyZHNGVFY1QUhzTmoxUFk4QThGeXg4OFc5VnVpTDVMQkNHcEhWOXAwRUxNd3l0QU8zV3RqOFV1d3FYWWQ0WUlxa0V2Q2w4eHBYZUxhcFFyZVZmUmNiSGZ1UVFsUFgzV0d0STRpZFl5LWlNWVdIeDdwVmpBWjUxX1BIalNhQW1ocmlJZ3k3QQ?oc=5", "minute": false, "links": [], "id": 0, "end": 1797297265, "parents": [], "unresolved": 0, "ambiguous_time": 0, "roots": [], "possible": [], "relay_hint": false, "indirect": false, "similar": null, "before": {"n": 0, "buy": 0.0, "sell": 0.0, "buyers": 0, "fresh": 0, "vwap": null, "leaders": []}, "after": {"n": 0, "buy": 0.0, "sell": 0.0, "buyers": 0, "fresh": 0, "vwap": null, "leaders": []}, "ties": 0, "bounded": false, "delta": null, "ratio": null, "large": null, "review": {"claim": "Interest Rate Announcement: Fed Raises Rate in December TAPinto", "quotes": [], "flags": [], "tier": "UNKNOWN", "similar": null, "ancestors": []}}, {"t": 1797313680, "kind": "news", "title": "Fed Funds Rate Today: Latest Decision, History and India Impact - Univest", "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxPZVM0V3BmSUNPSWlRZ2R1emFyT25UM2RKU2p5Ym1XT010NjNGeVNBb3ptR0VxM0t2dHZpQktBZE1yb2VhQURJUHFqZy1VQjJMMWNsLUJFYmRjTXVycWwyaWQxUUI0dXJVWFNlLTNyaVJEalZsR0c2U09Fd3F4RGpPeVhIcGxhR0RpdkE?oc=5", "source": "Univest", "text": "Fed Funds Rate Today: Latest Decision, History and India Impact Univest", "reviewed": false, "direct": false, "quote": null, "candidate": false, "percentages": [], "relation": "unknown", "origin": "", "key": "news.google.com/rss/articles/CBMiigFBVV95cUxPZVM0V3BmSUNPSWlRZ2R1emFyT25UM2RKU2p5Ym1XT010NjNGeVNBb3ptR0VxM0t2dHZpQktBZE1yb2VhQURJUHFqZy1VQjJMMWNsLUJFYmRjTXVycWwyaWQxUUI0dXJVWFNlLTNyaVJEalZsR0c2U09Fd3F4RGpPeVhIcGxhR0RpdkE?oc=5", "minute": false, "links": [], "id": 1, "end": 1797313680, "parents": [], "unresolved": 0, "ambiguous_time": 0, "roots": [], "possible": [], "relay_hint": false, "indirect": false, "similar": null, "before": {"n": 0, "buy": 0.0, "sell": 0.0, "buyers": 0, "fresh": 0, "vwap": null, "leaders": []}, "after": {"n": 0, "buy": 0.0, "sell": 0.0, "buyers": 0, "fresh": 0, "vwap": null, "leaders": []}, "ties": 0, "bounded": false, "delta": null, "ratio": null, "large": null, "review": {"claim": "Fed Funds Rate Today: Latest Decision, History and India Impact Univest", "quotes": [], "flags": [], "tier": "UNKNOWN", "similar": null, "ancestors": []}}, {"t": 1797326474, "kind": "news", "title": "Fed Chair Warsh signals continued interest rate hikes to curb inflation - Crypto Briefing", "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxPOUlRT05GSDc1bkNuaXByNjlOT0ZId2l4ZjhtQTd6R29WSHYya2xWdFRDZHZ2QkZPcUsxQVVsU2FCTWp0Zl9zUWhxbFhtWFc1TVE3RkdDRU5sVWlxVFNNMkI4YkN6OGZnTDBlcG91VDZpRmRQb1NFdVFTeFV5SUVHd0E3NFA3Q0NiSWY5bWtYLVloRHgycFhLWHBOSWR0Q3d2?oc=5", "source": "Crypto Briefing", "text": "Fed Chair Warsh signals continued interest rate hikes to curb inflation Crypto Briefing", "reviewed": false, "direct": false, "quote": null, "candidate": false, "percentages": [], "relation": "unknown", "origin": "", "key": "news.google.com/rss/articles/CBMioAFBVV95cUxPOUlRT05GSDc1bkNuaXByNjlOT0ZId2l4ZjhtQTd6R29WSHYya2xWdFRDZHZ2QkZPcUsxQVVsU2FCTWp0Zl9zUWhxbFhtWFc1TVE3RkdDRU5sVWlxVFNNMkI4YkN6OGZnTDBlcG91VDZpRmRQb1NFdVFTeFV5SUVHd0E3NFA3Q0NiSWY5bWtYLVloRHgycFhLWHBOSWR0Q3d2?oc=5", "minute": false, "links": [], "id": 2, "end": 1797326474, "parents": [], "unresolved": 0, "ambiguous_time": 0, "roots": [], "possible": [], "relay_hint": false, "indirect": false, "similar": null, "before": {"n": 0, "buy": 0.0, "sell": 0.0, "buyers": 0, "fresh": 0, "vwap": null, "leaders": []}, "after": {"n": 0, "buy": 0.0, "sell": 0.0, "buyers": 0, "fresh": 0, "vwap": null, "leaders": []}, "ties": 0, "bounded": false, "delta": null, "ratio": null, "large": null, "review": {"claim": "Fed Chair Warsh signals continued interest rate hikes to curb inflation Crypto Briefing", "quotes": [], "flags": [], "tier": "UNKNOWN", "similar": null, "ancestors": []}}, {"t": 1797392944, "kind": "news", "title": "Indonesian Rupiah moves little ahead of BI interest rate decision - FXStreet", "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxNQV9SNFlmb3NyNFM1MW1YbTVlOVh3TlpvSTB1QklPQ01YYTVJOFVyNl9KN24ta3laV2ZYejdacnlUaFc2bTlMVl83ajVWaUFycWFLVUVvbktQWE9CS1BwM1pfejRCajgyWmk4SzAxOWxIVUoweU9tNjFlR09jS095V1FvU3dkTnZRN1VIdEVXQ0dmQlB4V1dsVVcxVGQ1Qm0zNEZDS2VNZlJ1bDBH?oc=5", "source": "FXStreet", "text": "Indonesian Rupiah moves little ahead of BI interest rate decision FXStreet", "reviewed": false, "direct": false, "quote": null, "candidate": false, "percentages": [], "relation": "unknown", "origin": "", "key": "news.google.com/rss/articles/CBMirAFBVV95cUxNQV9SNFlmb3NyNFM1MW1YbTVlOVh3TlpvSTB1QklPQ01YYTVJOFVyNl9KN24ta3laV2ZYejdacnlUaFc2bTlMVl83ajVWaUFycWFLVUVvbktQWE9CS1BwM1pfejRCajgyWmk4SzAxOWxIVUoweU9tNjFlR09jS095V1FvU3dkTnZRN1VIdEVXQ0dmQlB4V1dsVVcxVGQ1Qm0zNEZDS2VNZlJ1bDBH?oc=5", "minute": false, "links": [], "id": 3, "end": 1797392944, "parents": [], "unresolved": 0, "ambiguous_time": 0, "roots": [], "possible": [], "relay_hint": false, "indirect": false, "similar": null, "before": {"n": 44, "buy": 16144.84, "sell": 15865.05, "buyers": 28, "fresh": 23, "vwap": 77.6294, "leaders": [{"wallet": "0x1058f156b207cafe61d102e97bf6796931d301c1", "amount": 7396.82}, {"wallet": "0x3f02a8b650d4b30449e83616f2165460209ca51c", "amount": 4505.12}, {"wallet": "0x21ffd2b7a212a6f277ed3eca1a9f8efcbca90d71", "amount": 1465.21}, {"wallet": "0x94daa3bf531255d6565e937c7249d3918fa12bf1", "amount": 1159.0}, {"wallet": "0x7c9df67aec7b97d6f6ed1b433dedb9a03093acff", "amount": 390.0}]}, "after": {"n": 2, "buy": 15.0, "sell": 10.62, "buyers": 1, "fresh": 1, "vwap": 78.0, "leaders": [{"wallet": "0x6b01f9b6a04ae965675cde35c8a842fc17e5ce15", "amount": 15.0}]}, "ties": 0, "bounded": true, "delta": 0.371, "ratio": 0.001, "large": {"t": 1797391292, "tx": "0x0199bd535dfb421e556aef7c316f327242c9660628b0689483b5a2898a682b91", "wallet": "0x1058f156b207cafe61d102e97bf6796931d301c1", "amount": 7396.82}, "review": {"claim": "Indonesian Rupiah moves little ahead of BI interest rate decision FXStreet", "quotes": [], "flags": [], "tier": "T2", "similar": null, "ancestors": []}}, {"t": 1797408000, "kind": "news", "title": "FX Market Summary 16 Dec: 80% Odds of a January Fed Hike - FinanceFeeds", "url": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxOVnVkLUxoM2dkZVY2TFZkQ3dYUDRqQzRIV1J1anV2N19VNzg5YWNEM2VJekJrc0pSeTlRamx6U2doTF9XYkdiV2IwZXJkLXZJclpJallFeGdjQW9uSDlvbnNSdkd2aFdaZ3Z4SkJndUhycktENUNyaUFYWGM2SDBlSnN2ajNOaFF1NlZ6eWRxRERpUGktMjRtR3RwQmRueDlpZ0wzSF9ieXk2a3U5Zk1kMF9INTUtemFVQ1JLSlp2M0tHeTBMZVlJUDlJck03ZmNEVmtRQXZ6MGJKMlU?oc=5", "source": "FinanceFeeds", "text": "FX Market Summary 16 Dec: 80% Odds of a January Fed Hike FinanceFeeds", "reviewed": false, "direct": false, "quote": null, "candidate": false, "percentages": [80.0, 80.0], "relation": "unknown", "origin": "", "key": "news.google.com/rss/articles/CBMi2wFBVV95cUxOVnVkLUxoM2dkZVY2TFZkQ3dYUDRqQzRIV1J1anV2N19VNzg5YWNEM2VJekJrc0pSeTlRamx6U2doTF9XYkdiV2IwZXJkLXZJclpJallFeGdjQW9uSDlvbnNSdkd2aFdaZ3Z4SkJndUhycktENUNyaUFYWGM2SDBlSnN2ajNOaFF1NlZ6eWRxRERpUGktMjRtR3RwQmRueDlpZ0wzSF9ieXk2a3U5Zk1kMF9INTUtemFVQ1JLSlp2M0tHeTBMZVlJUDlJck03ZmNEVmtRQXZ6MGJKMlU?oc=5", "minute": false, "links": [], "id": 4, "end": 1797408000, "parents": [], "unresolved": 0, "ambiguous_time": 0, "roots": [], "possible": [], "relay_hint": false, "indirect": false, "similar": null, "before": {"n": 2, "buy": 9.77, "sell": 9.77, "buyers": 1, "fresh": 0, "vwap": 77.0, "leaders": [{"wallet": "0x3c918a8ef8c379304f744592120cbb4d76149af7", "amount": 9.77}]}, "after": {"n": 2, "buy": 30.0, "sell": 0.0, "buyers": 2, "fresh": 2, "vwap": 78.0, "leaders": [{"wallet": "0x799993dbefc3558fd6d48744fc1d8d4528b61d86", "amount": 20.0}, {"wallet": "0x3975792ea2562051283c8029ad44922a999abfe1", "amount": 10.0}]}, "ties": 0, "bounded": true, "delta": 1.0, "ratio": 3.071, "large": null, "review": {"claim": "FX Market Summary 16 Dec: 80% Odds of a January Fed Hike FinanceFeeds", "quotes": [], "flags": [], "tier": "UNKNOWN", "similar": null, "ancestors": []}}, {"t": 1797411301, "kind": "news", "title": "Gold Slides as Fed Rate Hike Odds Hit 82% for January - Daily Beirut", "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxQZWs3dGFvVmVuNnF3WWdwZTBpQ1Y1SFZyM0J1ZXZscTVJd2MycmFsNjYzZ3ZJMkV4eVA4Ylh6ZEZ4RGtSTmk1MzhualY3ZlRJU1JtdktWYzQ4bXE0WVRZdFl4X2VlNnpzZGZtb3R0YWFhckdEWXZJMFVNMFZ1WUU5Z1p2d29ISXJGbTdSYW1UTjlDa1E?oc=5", "source": "Daily Beirut", "text": "Gold Slides as Fed Rate Hike Odds Hit 82% for January Daily Beirut", "reviewed": false, "direct": false, "quote": null, "candidate": false, "percentages": [82.0, 82.0], "relation": "unknown", "origin": "", "key": "news.google.com/rss/articles/CBMikwFBVV95cUxQZWs3dGFvVmVuNnF3WWdwZTBpQ1Y1SFZyM0J1ZXZscTVJd2MycmFsNjYzZ3ZJMkV4eVA4Ylh6ZEZ4RGtSTmk1MzhualY3ZlRJU1JtdktWYzQ4bXE0WVRZdFl4X2VlNnpzZGZtb3R0YWFhckdEWXZJMFVNMFZ1WUU5Z1p2d29ISXJGbTdSYW1UTjlDa1E?oc=5", "minute": false, "links": [], "id": 5, "end": 1797411301, "parents": [], "unresolved": 0, "ambiguous_time": 0, "roots": [], "possible": [], "relay_hint": false, "indirect": false, "similar": null, "before": {"n": 40, "buy": 29388.93, "sell": 1042.17, "buyers": 25, "fresh": 9, "vwap": 76.8128, "leaders": [{"wallet": "0xa52b785a5510117ac3ae03d75d029f89a36c9480", "amount": 18480.0}, {"wallet": "0x3c918a8ef8c379304f744592120cbb4d76149af7", "amount": 4673.76}, {"wallet": "0x9d736920e486176e7df7a76fa218f1ebd853216b", "amount": 1520.0}, {"wallet": "0xd218e474776403a330142299f7796e8ba32eb5c9", "amount": 1520.0}, {"wallet": "0x5cd5c8d7a17c78d7389d8b87b611aed83322ac33", "amount": 978.12}]}, "after": {"n": 32, "buy": 940.68, "sell": 689.18, "buyers": 11, "fresh": 7, "vwap": 76.1995, "leaders": [{"wallet": "0x39d0f1dca6fb7e5514858c1a337724a426764fe8", "amount": 380.0}, {"wallet": "0x5cd5c8d7a17c78d7389d8b87b611aed83322ac33", "amount": 194.5}, {"wallet": "0xd98a51f014315d0130d748b876a5092c38394db0", "amount": 154.0}, {"wallet": "0xe72c4d44ca86121fc243de37abd6758755c09c5f", "amount": 100.0}, {"wallet": "0x0e2cc652e8f987820efc26dc988de884e3069294", "amount": 38.09}]}, "ties": 0, "bounded": true, "delta": -0.613, "ratio": 0.032, "large": {"t": 1797409966, "tx": "0x6a8ac69e8b562b7e86560995b081cff369bd76c2775a2a2a00e9f3aa06492468", "wallet": "0x3c918a8ef8c379304f744592120cbb4d76149af7", "amount": 4673.76}, "review": {"claim": "Gold Slides as Fed Rate Hike Odds Hit 82% for January Daily Beirut", "quotes": [], "flags": [], "tier": "UNKNOWN", "similar": null, "ancestors": []}}, {"t": 1797412453, "kind": "news", "title": "英国央行利率决议：加息会推动GBP/USD走低吗？ - www.tmgm.com", "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNNjJHVk44c1czdnV0RTZ6cjd2NkJZRFBab3lGVnBLVFI5bzhuR3g3RUp2ZkpHNDFmR09UYi1kNTdjc25kQTZUYnFXQzRBQnp0b3RZbDViQlFUYklDZ2hjOFNDZ1FBSDYxRWJ6NkJKRFlSdDZHc05BM0s1OWo3WVpqWXowYTVxYkhUeTJXYnNxdG5NOVpOOW5MdE1LYnAzQkFyQjZxQ2NDRDF3dmQ4c2c?oc=5", "source": "www.tmgm.com", "text": "英国央行利率决议：加息会推动GBP/USD走低吗？ www.tmgm.com", "reviewed": false, "direct": false, "quote": null, "candidate": false, "percentages": [], "relation": "unknown", "origin": "", "key": "news.google.com/rss/articles/CBMirgFBVV95cUxNNjJHVk44c1czdnV0RTZ6cjd2NkJZRFBab3lGVnBLVFI5bzhuR3g3RUp2ZkpHNDFmR09UYi1kNTdjc25kQTZUYnFXQzRBQnp0b3RZbDViQlFUYklDZ2hjOFNDZ1FBSDYxRWJ6NkJKRFlSdDZHc05BM0s1OWo3WVpqWXowYTVxYkhUeTJXYnNxdG5NOVpOOW5MdE1LYnAzQkFyQjZxQ2NDRDF3dmQ4c2c?oc=5", "minute": false, "links": [], "id": 6, "end": 1797412453, "parents": [], "unresolved": 0, "ambiguous_time": 0, "roots": [], "possible": [], "relay_hint": false, "indirect": false, "similar": null, "before": {"n": 30, "buy": 1740.85, "sell": 1711.15, "buyers": 8, "fresh": 4, "vwap": 76.0384, "leaders": [{"wallet": "0x5cd5c8d7a17c78d7389d8b87b611aed83322ac33", "amount": 1170.67}, {"wallet": "0x39d0f1dca6fb7e5514858c1a337724a426764fe8", "amount": 380.0}, {"wallet": "0xe72c4d44ca86121fc243de37abd6758755c09c5f", "amount": 100.0}, {"wallet": "0x0e2cc652e8f987820efc26dc988de884e3069294", "amount": 38.09}, {"wallet": "0xca23111ccc44df5c9196627c875a72746a92f403", "amount": 38.09}]}, "after": {"n": 11, "buy": 1549.35, "sell": 20.2, "buyers": 7, "fresh": 5, "vwap": 76.9954, "leaders": [{"wallet": "0x74e8ca4e8d9502b8740402d902b92dfe129e438f", "amount": 1356.95}, {"wallet": "0xd98a51f014315d0130d748b876a5092c38394db0", "amount": 154.0}, {"wallet": "0xeb87e32f05e4031c55cdb1b1988942128025deca", "amount": 20.02}, {"wallet": "0xb5527654d309c6617addabbb64e47931cf35b70c", "amount": 7.44}, {"wallet": "0x5cd5c8d7a17c78d7389d8b87b611aed83322ac33", "amount": 5.12}]}, "ties": 0, "bounded": true, "delta": 0.957, "ratio": 0.89, "large": null, "review": {"claim": "英国央行利率决议：加息会推动GBP/USD走低吗？", "quotes": [], "flags": [], "tier": "UNKNOWN", "similar": null, "ancestors": []}}, {"t": 1797413423, "kind": "news", "title": "Goldman Sachs: Fed may raise rates in January 2027 after Williams’ comments - Crypto Briefing", "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQZmY1RTBQWm9KUElzQVhmdEFPeHRwc193bHVzTXdkbENFSzF0bFBhNVlKWTBfanZTXzBsZXIwQlM0Z3UtMFZpdGRHMVMyVTNYekV5MVlkWHY4Ymd1eTVlb1VjaXlDaTlTN3R3clRVZ0haa0lhZk1oMEJURjdqMFhaSHlFVU82VkVFZ2hXZnpjLVgtOUdZVjUtV3ZKNVFDS2RtblNr?oc=5", "source": "Crypto Briefing", "text": "Goldman Sachs: Fed may raise rates in January 2027 after Williams’ comments Crypto Briefing", "reviewed": false, "direct": false, "quote": null, "candidate": false, "percentages": [], "relation": "unknown", "origin": "", "key": "news.google.com/rss/articles/CBMiowFBVV95cUxQZmY1RTBQWm9KUElzQVhmdEFPeHRwc193bHVzTXdkbENFSzF0bFBhNVlKWTBfanZTXzBsZXIwQlM0Z3UtMFZpdGRHMVMyVTNYekV5MVlkWHY4Ymd1eTVlb1VjaXlDaTlTN3R3clRVZ0haa0lhZk1oMEJURjdqMFhaSHlFVU82VkVFZ2hXZnpjLVgtOUdZVjUtV3ZKNVFDS2RtblNr?oc=5", "minute": false, "links": [], "id": 7, "end": 1797413423, "parents": [], "unresolved": 0, "ambiguous_time": 0, "roots": [], "possible": [], "relay_hint": false, "indirect": false, "similar": null, "before": {"n": 24, "buy": 294.89, "sell": 43.39, "buyers": 8, "fresh": 7, "vwap": 76.9707, "leaders": [{"wallet": "0xd98a51f014315d0130d748b876a5092c38394db0", "amount": 154.0}, {"wallet": "0xe72c4d44ca86121fc243de37abd6758755c09c5f", "amount": 100.0}, {"wallet": "0xeb87e32f05e4031c55cdb1b1988942128025deca", "amount": 20.02}, {"wallet": "0x407ad177927d4460eda4deefd36a19e05391322c", "amount": 10.0}, {"wallet": "0x5cd5c8d7a17c78d7389d8b87b611aed83322ac33", "amount": 4.89}]}, "after": {"n": 6, "buy": 1423.13, "sell": 51.73, "buyers": 4, "fresh": 2, "vwap": 76.9268, "leaders": [{"wallet": "0x74e8ca4e8d9502b8740402d902b92dfe129e438f", "amount": 1356.95}, {"wallet": "0x5cd5c8d7a17c78d7389d8b87b611aed83322ac33", "amount": 54.9}, {"wallet": "0xb5527654d309c6617addabbb64e47931cf35b70c", "amount": 7.44}, {"wallet": "0x51aa6b8fbd20aed3c4037056c0f3f841d7adb50e", "amount": 3.84}]}, "ties": 0, "bounded": true, "delta": -0.044, "ratio": 4.826, "large": null, "review": {"claim": "Goldman Sachs: Fed may raise rates in January 2027 after Williams’ comments Crypto Briefing", "quotes": [], "flags": [], "tier": "UNKNOWN", "similar": null, "ancestors": []}}, {"t": 1797413928, "kind": "news", "title": "美联储决议全文：加息25个基点，点阵图显示今年还要加一次-市场参考 - 金十数据", "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE9NV3pCaTl5dFJ6N0RBMDhBSVJWaU5YeU5Dc2VRRjR1dWR0cS16N1FRMFZFRUtKcV9seDdOb1V6OGYyX3hYNDJ6bnZMc0NkTEU?oc=5", "source": "金十数据", "text": "美联储决议全文：加息25个基点，点阵图显示今年还要加一次-市场参考 金十数据", "reviewed": false, "direct": false, "quote": null, "candidate": false, "percentages": [], "relation": "unknown", "origin": "", "key": "news.google.com/rss/articles/CBMiT0FVX3lxTE9NV3pCaTl5dFJ6N0RBMDhBSVJWaU5YeU5Dc2VRRjR1dWR0cS16N1FRMFZFRUtKcV9seDdOb1V6OGYyX3hYNDJ6bnZMc0NkTEU?oc=5", "minute": false, "links": [], "id": 8, "end": 1797413928, "parents": [], "unresolved": 0, "ambiguous_time": 0, "roots": [], "possible": [], "relay_hint": false, "indirect": false, "similar": null, "before": {"n": 16, "buy": 1548.47, "sell": 23.16, "buyers": 7, "fresh": 5, "vwap": 76.9929, "leaders": [{"wallet": "0x74e8ca4e8d9502b8740402d902b92dfe129e438f", "amount": 1356.95}, {"wallet": "0xd98a51f014315d0130d748b876a5092c38394db0", "amount": 154.0}, {"wallet": "0xeb87e32f05e4031c55cdb1b1988942128025deca", "amount": 20.02}, {"wallet": "0xb5527654d309c6617addabbb64e47931cf35b70c", "amount": 7.44}, {"wallet": "0x5cd5c8d7a17c78d7389d8b87b611aed83322ac33", "amount": 7.08}]}, "after": {"n": 4, "buy": 60.57, "sell": 51.73, "buyers": 3, "fresh": 1, "vwap": 76.0778, "leaders": [{"wallet": "0x5cd5c8d7a17c78d7389d8b87b611aed83322ac33", "amount": 51.73}, {"wallet": "0x064fc4031be55b065bf988618726347b6d11e396", "amount": 5.0}, {"wallet": "0x51aa6b8fbd20aed3c4037056c0f3f841d7adb50e", "amount": 3.84}]}, "ties": 0, "bounded": true, "delta": -0.915, "ratio": 0.039, "large": {"t": 1797413606, "tx": "0x36c51b4404548f534f23f65b73a270e91df164d626b522bdaabaae283a6c4440", "wallet": "0x74e8ca4e8d9502b8740402d902b92dfe129e438f", "amount": 1356.95}, "review": {"claim": "美联储决议全文：加息25个基点，点阵图显示今年还要加一次-市场参考 金十数据", "quotes": [], "flags": [], "tier": "T1.5", "similar": null, "ancestors": []}}, {"t": 1797425640, "kind": "news", "title": "美联储明年1月加息概率飙升！黄金3700下方窄幅震荡，今日别忘了PMI", "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b28015404af420b8b6704814d1f5f9b&url=https%3a%2f%2fwww.sohu.com%2fa%2f1115769210_114984&c=14542337620854423426&mkt=en-us", "source": "Bing News", "text": "FX168财经报社(欧洲)讯 周三(12月16日)黄金价格下跌，受到美元走强的压力，而通胀依然顽固的迹象使市场对美联储下个月再次加息的预期保持稳固。 截至目前，现货黄金下跌0.9%，至3,671.50美元，日内整体徘徊在3700美元下方。与此同时，美元指数上涨，逼近21个月高点，使得以美元计价的黄金对于持有其他货币的投资者而言更加昂贵。 黄金陷入狭窄区间震荡 本周黄金价格一直在狭窄区间内盘整，缺乏 ...", "reviewed": false, "direct": false, "quote": null, "candidate": false, "percentages": [0.9], "relation": "unknown", "origin": "", "key": "bing.com/news/apiclick.aspx?aid=&c=14542337620854423426&mkt=en-us&ref=FexRss&tid=6b28015404af420b8b6704814d1f5f9b&url=https%3A%2F%2Fwww.sohu.com%2Fa%2F1115769210_114984", "minute": false, "links": [], "id": 9, "end": 1797425640, "parents": [], "unresolved": 0, "ambiguous_time": 0, "roots": [], "possible": [], "relay_hint": false, "indirect": false, "similar": null, "before": {"n": 2, "buy": 55.0, "sell": 0.0, "buyers": 2, "fresh": 2, "vwap": 77.0, "leaders": [{"wallet": "0xcb1650af0c9b1676352342e67e1b2d5ba71d57b0", "amount": 30.0}, {"wallet": "0x33e43902cb1ae1f484fb90046d3d7e4d1d224f98", "amount": 25.0}]}, "after": {"n": 8, "buy": 2358.14, "sell": 4.83, "buyers": 6, "fresh": 5, "vwap": 76.9992, "leaders": [{"wallet": "0xe05655e23c0be00824c119ff0bdb69b5d7ac8120", "amount": 1540.0}, {"wallet": "0x5b9115312cb4fc2b2b57c65045e611092f222709", "amount": 770.0}, {"wallet": "0x4e37411b2af9872ee8f07a8b31bde96f4fc50398", "amount": 30.0}, {"wallet": "0x819d76596094b9634fe4a7b25307a30c1e533145", "amount": 9.46}, {"wallet": "0x661daf6af6d884012dd6db73c09d72e8be224dc6", "amount": 7.7}]}, "ties": 0, "bounded": true, "delta": -0.001, "ratio": 42.875, "large": null, "review": {"claim": "FX168财经报社(欧洲)讯 周三(12月16日)黄金价格下跌，受到美元走强的压力，而通胀依然顽固的迹象使市场对美联储下个月再次加息的预期保持稳固。", "quotes": [], "flags": [], "tier": "UNKNOWN", "similar": null, "ancestors": []}}, {"t": 1797432123, "kind": "news", "title": "Fed Rate Outlook 2027: US Inflation and January Decision - Equiti Global", "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNY1lsOGNvbDRpcVZmaDhmc3dJQm5ZcjVGZ3l5YkFydXJUZHBCRml1R1ZmN0FCMXZkcEl1cFFVTGMwcTJTa0ctaVA5TUNGOHktWUFOdzFOUWdSY0diQVVsMUlja2F1SGRKZWUtUmxBSFdkSFRLOXFxZUxjSFhkSk5TT3FmUGh3MFNiT28wa0c4WlhXOUljWWFEajQtR0Fkcm41?oc=5", "source": "Equiti Global", "text": "Fed Rate Outlook 2027: US Inflation and January Decision Equiti Global", "reviewed": false, "direct": false, "quote": null, "candidate": false, "percentages": [], "relation": "unknown", "origin": "", "key": "news.google.com/rss/articles/CBMioAFBVV95cUxNY1lsOGNvbDRpcVZmaDhmc3dJQm5ZcjVGZ3l5YkFydXJUZHBCRml1R1ZmN0FCMXZkcEl1cFFVTGMwcTJTa0ctaVA5TUNGOHktWUFOdzFOUWdSY0diQVVsMUlja2F1SGRKZWUtUmxBSFdkSFRLOXFxZUxjSFhkSk5TT3FmUGh3MFNiT28wa0c4WlhXOUljWWFEajQtR0Fkcm41?oc=5", "minute": false, "links": [], "id": 10, "end": 1797432123, "parents": [], "unresolved": 0, "ambiguous_time": 0, "roots": [], "possible": [], "relay_hint": false, "indirect": false, "similar": null, "before": {"n": 5, "buy": 49.33, "sell": 0.96, "buyers": 4, "fresh": 3, "vwap": 77.9612, "leaders": [{"wallet": "0xbeb12aabc22a364c05dddcd58e805edddc7cbec3", "amount": 30.0}, {"wallet": "0xe48646e6a1ff9dd8c8f8af1291c0ee1c35787321", "amount": 10.55}, {"wallet": "0x89ea57940c25491a078c1719da06a921bf956063", "amount": 7.82}, {"wallet": "0xadd713ca5a42a8da773d2a4b64f14a1dc56033a1", "amount": 0.96}]}, "after": {"n": 28, "buy": 13187.83, "sell": 2600.37, "buyers": 10, "fresh": 5, "vwap": 77.8525, "leaders": [{"wallet": "0xfbe66593e49c4e7a7180a2582f041158bfb800f8", "amount": 11030.35}, {"wallet": "0x19bb8bf4bd5cc5cdbc43d2745e14e525fafe8070", "amount": 1041.22}, {"wallet": "0xf1f2b3c6c5bea42a6664fe3a8395addc1ab28c8d", "amount": 769.01}, {"wallet": "0x6fefd7d4edcede3079be3e50c1625c738b23ba5d", "amount": 154.0}, {"wallet": "0x2e3fbcd62189880ce657bba24d602d9532326d1b", "amount": 121.66}]}, "ties": 0, "bounded": true, "delta": -0.109, "ratio": 267.339, "large": null, "review": {"claim": "Fed Rate Outlook 2027: US Inflation and January Decision Equiti Global", "quotes": [], "flags": [], "tier": "UNKNOWN", "similar": null, "ancestors": []}}, {"t": 1797469571, "kind": "news", "title": "X posts say markets price high odds of another Fed hike in January; dollar near 21-month high - Digg", "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE1GSWNlamExWmdmU0NVMVJWVjY0N0xER2VjaXRCUEh0SW95N1ZOUFowLXFMRlBIQks3N3pZNm9MYnZsdjJLV0ozaWZoYTJoRi1FTGc?oc=5", "source": "Digg", "text": "X posts say markets price high odds of another Fed hike in January; dollar near 21-month high Digg", "reviewed": false, "direct": false, "quote": null, "candidate": false, "percentages": [], "relation": "unknown", "origin": "", "key": "news.google.com/rss/articles/CBMiUkFVX3lxTE1GSWNlamExWmdmU0NVMVJWVjY0N0xER2VjaXRCUEh0SW95N1ZOUFowLXFMRlBIQks3N3pZNm9MYnZsdjJLV0ozaWZoYTJoRi1FTGc?oc=5", "minute": false, "links": [], "id": 11, "end": 1797469571, "parents": [], "unresolved": 0, "ambiguous_time": 0, "roots": [], "possible": [], "relay_hint": false, "indirect": false, "similar": null, "before": {"n": 3, "buy": 37.0, "sell": 0.0, "buyers": 3, "fresh": 3, "vwap": 79.0, "leaders": [{"wallet": "0xd348598b5b65d5330952a0982fda63137c6db4cf", "amount": 20.0}, {"wallet": "0x203ba82a804d9bf1a1f9dc561d4d6cc402b1d116", "amount": 15.0}, {"wallet": "0xbf7b4a5b7002706e1b7ccd57ebd6bdd740d6e216", "amount": 2.0}]}, "after": {"n": 7, "buy": 131.96, "sell": 2.96, "buyers": 4, "fresh": 2, "vwap": 78.9555, "leaders": [{"wallet": "0xe37f54f4748902827ccbd274f67a5edc019482bd", "amount": 125.0}, {"wallet": "0x4d510ca198038e79f81445b5ca51bc631abe037e", "amount": 3.0}, {"wallet": "0x3c918a8ef8c379304f744592120cbb4d76149af7", "amount": 2.96}, {"wallet": "0xd223177b2f8f47beeae6ddd6081617d6cc368c26", "amount": 1.0}]}, "ties": 0, "bounded": true, "delta": -0.044, "ratio": 3.566, "large": null, "review": {"claim": "X posts say markets price high odds of another Fed hike in January;", "quotes": [], "flags": [], "tier": "UNKNOWN", "similar": null, "ancestors": []}}, {"t": 1797473322, "kind": "news", "title": "欧洲央行利率决议前，欧元在1.0650上方走强 - www.tmgm.com", "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxPTHZuUF9jLTRwa2VhWWhZaXdYWk1hc21OV3FsYW5lMjRZMFVWcVJfRkotMHQyaGdEbEVfTzc1ZllhdEdNS05LcWtRM0RhY0Z5dFNqOGxJRVdxTjVMVGdHVmw1a2lNOEdDaWF5Q2lYeU80U0pyUmlid3JmLWliUXBya2ZabWNXWlhuWmRNeDRNVzh3bm55WlFqOHdBaVE4Q2RsUXRpWEtBR0xhMWdKbUtjdGlUZFdjSW43bVozT0JEVXJLbWl4YmhLQUZWaw?oc=5", "source": "www.tmgm.com", "text": "欧洲央行利率决议前，欧元在1.0650上方走强 www.tmgm.com", "reviewed": false, "direct": false, "quote": null, "candidate": false, "percentages": [], "relation": "unknown", "origin": "", "key": "news.google.com/rss/articles/CBMiywFBVV95cUxPTHZuUF9jLTRwa2VhWWhZaXdYWk1hc21OV3FsYW5lMjRZMFVWcVJfRkotMHQyaGdEbEVfTzc1ZllhdEdNS05LcWtRM0RhY0Z5dFNqOGxJRVdxTjVMVGdHVmw1a2lNOEdDaWF5Q2lYeU80U0pyUmlid3JmLWliUXBya2ZabWNXWlhuWmRNeDRNVzh3bm55WlFqOHdBaVE4Q2RsUXRpWEtBR0xhMWdKbUtjdGlUZFdjSW43bVozT0JEVXJLbWl4YmhLQUZWaw?oc=5", "minute": false, "links": [], "id": 12, "end": 1797473322, "parents": [], "unresolved": 0, "ambiguous_time": 0, "roots": [], "possible": [], "relay_hint": false, "indirect": false, "similar": null, "before": {"n": 2, "buy": 121.88, "sell": 121.88, "buyers": 1, "fresh": 0, "vwap": 78.0, "leaders": [{"wallet": "0x3c918a8ef8c379304f744592120cbb4d76149af7", "amount": 121.88}]}, "after": {"n": 14, "buy": 1496.96, "sell": 296.15, "buyers": 3, "fresh": 2, "vwap": 78.6016, "leaders": [{"wallet": "0x0ceddde3485c8d903ff2066a60eb3c8265a08192", "amount": 1000.0}, {"wallet": "0x3c918a8ef8c379304f744592120cbb4d76149af7", "amount": 495.96}, {"wallet": "0xc0ffe330ad9c46ef1875a06a6be6005eb560e62f", "amount": 1.0}]}, "ties": 0, "bounded": true, "delta": 0.602, "ratio": 12.282, "large": null, "review": {"claim": "欧洲央行利率决议前，欧元在1.0650上方走强 www.tmgm.com", "quotes": [], "flags": [], "tier": "UNKNOWN", "similar": null, "ancestors": []}}, {"t": 1797495046, "kind": "news", "title": "January 2027 Fed Rate Hike: What the 80% Odds Leave Out - MEXC", "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE92ZG1wUG8ydGNIb01zMnVnSVU1b0owV0QtYk1Ld2NyNnplZWRfV1ZmYWMtamk1NXoxc18zd3YzX0E1cFlBNlZNUjBXTEU4UXJVREstUVJBLV93cU5VZzZiQTBTRkIzUTRuZVBwcWQyOXdQazhs?oc=5", "source": "MEXC", "text": "January 2027 Fed Rate Hike: What the 80% Odds Leave Out MEXC", "reviewed": false, "direct": false, "quote": null, "candidate": false, "percentages": [80.0, 80.0], "relation": "unknown", "origin": "", "key": "news.google.com/rss/articles/CBMidEFVX3lxTE92ZG1wUG8ydGNIb01zMnVnSVU1b0owV0QtYk1Ld2NyNnplZWRfV1ZmYWMtamk1NXoxc18zd3YzX0E1cFlBNlZNUjBXTEU4UXJVREstUVJBLV93cU5VZzZiQTBTRkIzUTRuZVBwcWQyOXdQazhs?oc=5", "minute": false, "links": [], "id": 13, "end": 1797495046, "parents": [], "unresolved": 0, "ambiguous_time": 0, "roots": [], "possible": [], "relay_hint": false, "indirect": false, "similar": null, "before": {"n": 4, "buy": 82.48, "sell": 78.0, "buyers": 3, "fresh": 2, "vwap": 78.0276, "leaders": [{"wallet": "0x3c918a8ef8c379304f744592120cbb4d76149af7", "amount": 78.0}, {"wallet": "0x436f5dab6184c43b08e32e3daf0150e528d1c7c2", "amount": 3.0}, {"wallet": "0x750402da1f34544982a65ef8800053827db23f21", "amount": 1.48}]}, "after": {"n": 1, "buy": 1.0, "sell": 0.0, "buyers": 1, "fresh": 1, "vwap": 79.0, "leaders": [{"wallet": "0x90e5388525bb127741947719e3d8d1520399d948", "amount": 1.0}]}, "ties": 0, "bounded": true, "delta": 0.972, "ratio": 0.012, "large": null, "review": {"claim": "January 2027 Fed Rate Hike: What the 80% Odds Leave Out MEXC", "quotes": [], "flags": [], "tier": "T2", "similar": null, "ancestors": []}}, {"t": 1797495300, "kind": "news", "title": "2027全球央行利率决议时间表，各大央行还会继续降息吗？ - EBC Financial Group", "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE1UVW1yZ3ZEN3JIa3JqeDJjOWh4dW5wbHl0ZEJ1TmZCR3VRZUdKZ1lvc2pXYWdFcTdWWDdVSDNWQTRmZzkwUFRGV2trOC1zR1RGdjZiVmo3UTA?oc=5", "source": "EBC Financial Group", "text": "2027全球央行利率决议时间表，各大央行还会继续降息吗？ EBC Financial Group", "reviewed": false, "direct": false, "quote": null, "candidate": false, "percentages": [], "relation": "unknown", "origin": "", "key": "news.google.com/rss/articles/CBMiWEFVX3lxTE1UVW1yZ3ZEN3JIa3JqeDJjOWh4dW5wbHl0ZEJ1TmZCR3VRZUdKZ1lvc2pXYWdFcTdWWDdVSDNWQTRmZzkwUFRGV2trOC1zR1RGdjZiVmo3UTA?oc=5", "minute": false, "links": [], "id": 14, "end": 1797495300, "parents": [], "unresolved": 0, "ambiguous_time": 0, "roots": [], "possible": [], "relay_hint": false, "indirect": false, "similar": null, "before": {"n": 4, "buy": 82.48, "sell": 78.0, "buyers": 3, "fresh": 2, "vwap": 78.0276, "leaders": [{"wallet": "0x3c918a8ef8c379304f744592120cbb4d76149af7", "amount": 78.0}, {"wallet": "0x436f5dab6184c43b08e32e3daf0150e528d1c7c2", "amount": 3.0}, {"wallet": "0x750402da1f34544982a65ef8800053827db23f21", "amount": 1.48}]}, "after": {"n": 4, "buy": 208.95, "sell": 0.0, "buyers": 4, "fresh": 3, "vwap": 79.0, "leaders": [{"wallet": "0x8d151c9ba738286d9f26d27045774f36a7e01045", "amount": 200.0}, {"wallet": "0x6daae04265d65cb2aae7fe6db4210568de7d954a", "amount": 4.95}, {"wallet": "0x11b6a1ed11f7868b1e2c6242bbfc78c9ece1052d", "amount": 3.0}, {"wallet": "0x90e5388525bb127741947719e3d8d1520399d948", "amount": 1.0}]}, "ties": 0, "bounded": true, "delta": 0.972, "ratio": 2.533, "large": null, "review": {"claim": "2027全球央行利率决议时间表，各大央行还会继续降息吗？", "quotes": [], "flags": [], "tier": "UNKNOWN", "similar": null, "ancestors": []}}, {"t": 1797504985, "kind": "news", "title": "Bank of England interest rate decision: Inflation risks collide with a weakening economy - Equiti Global", "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxPOVBVWHhmZDVuaG5sRzVvTFhwT0Y2LVlieHZXSy1Xb3VkczNqY3YtZmZzaE9tYU5OSkJTSVdTN3ZjM1p3Qk1fR0hBbzE0ZE4wMVo0Uzc1WWRWT04xRVZ6SG5tR0s0Y0t3ZERvbFN1NDJ5VVNCak9nUzI5cUpfSnZSMnV4WTMxYjU4UngwTnI0SXZYLVR1bEFCTEdPRWdYUFJ6M2ZV?oc=5", "source": "Equiti Global", "text": "Bank of England interest rate decision: Inflation risks collide with a weakening economy Equiti Global", "reviewed": false, "direct": false, "quote": null, "candidate": false, "percentages": [], "relation": "unknown", "origin": "", "key": "news.google.com/rss/articles/CBMiowFBVV95cUxPOVBVWHhmZDVuaG5sRzVvTFhwT0Y2LVlieHZXSy1Xb3VkczNqY3YtZmZzaE9tYU5OSkJTSVdTN3ZjM1p3Qk1fR0hBbzE0ZE4wMVo0Uzc1WWRWT04xRVZ6SG5tR0s0Y0t3ZERvbFN1NDJ5VVNCak9nUzI5cUpfSnZSMnV4WTMxYjU4UngwTnI0SXZYLVR1bEFCTEdPRWdYUFJ6M2ZV?oc=5", "minute": false, "links": [], "id": 15, "end": 1797504985, "parents": [], "unresolved": 0, "ambiguous_time": 0, "roots": [], "possible": [], "relay_hint": false, "indirect": false, "similar": null, "before": {"n": 13, "buy": 21.44, "sell": 9.66, "buyers": 2, "fresh": 0, "vwap": 78.3121, "leaders": [{"wallet": "0x3c918a8ef8c379304f744592120cbb4d76149af7", "amount": 11.65}, {"wallet": "0x6daae04265d65cb2aae7fe6db4210568de7d954a", "amount": 9.79}]}, "after": {"n": 2, "buy": 5.06, "sell": 5.06, "buyers": 1, "fresh": 0, "vwap": 78.0, "leaders": [{"wallet": "0x3c918a8ef8c379304f744592120cbb4d76149af7", "amount": 5.06}]}, "ties": 0, "bounded": true, "delta": -0.312, "ratio": 0.236, "large": null, "review": {"claim": "Bank of England interest rate decision: Inflation risks collide with a weakening economy Equiti Global", "quotes": [], "flags": [], "tier": "UNKNOWN", "similar": null, "ancestors": []}}, {"t": 1797514213, "kind": "news", "title": "FOMC Minutes Preview 30 December 2026: January Hike Next? - Admirals", "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxOZzhhdEJOTmRidnZEajBIOHNqZXlzSVcwSnRYNXV2RjBRZzd5UUJLTTIzLWMzU0g4SFN2UloyMjZQVkpjRUtwT1hOTFNyNXVsTElNTlM3MzZBTkhwaDhiQVZaZVlGU0lOUU8yWjJBLUFJNmhxenJGTVpfZFRGMmZ3b1BUdHZQcWF5TE5KSi1UaEo?oc=5", "source": "Admirals", "text": "FOMC Minutes Preview 30 December 2026: January Hike Next? Admirals", "reviewed": false, "direct": false, "quote": null, "candidate": false, "percentages": [], "relation": "unknown", "origin": "", "key": "news.google.com/rss/articles/CBMikAFBVV95cUxOZzhhdEJOTmRidnZEajBIOHNqZXlzSVcwSnRYNXV2RjBRZzd5UUJLTTIzLWMzU0g4SFN2UloyMjZQVkpjRUtwT1hOTFNyNXVsTElNTlM3MzZBTkhwaDhiQVZaZVlGU0lOUU8yWjJBLUFJNmhxenJGTVpfZFRGMmZ3b1BUdHZQcWF5TE5KSi1UaEo?oc=5", "minute": false, "links": [], "id": 16, "end": 1797514213, "parents": [], "unresolved": 0, "ambiguous_time": 0, "roots": [], "possible": [], "relay_hint": false, "indirect": false, "similar": null, "before": {"n": 24, "buy": 44898.73, "sell": 14584.41, "buyers": 10, "fresh": 5, "vwap": 78.9999, "leaders": [{"wallet": "0x7cf93583951552553bc0d243a8582a3410ed2798", "amount": 39500.0}, {"wallet": "0x7ad3d7e5cda50dbe1fc5c29a1ffc2f61a9232e30", "amount": 5008.6}, {"wallet": "0xadd713ca5a42a8da773d2a4b64f14a1dc56033a1", "amount": 177.01}, {"wallet": "0xf938dcb75ad6efd66e90328f792bb215639b57b8", "amount": 100.0}, {"wallet": "0x977d440650da7d6fd590c95b18f7152528a05d9d", "amount": 47.4}]}, "after": {"n": 7, "buy": 8115.39, "sell": 0.0, "buyers": 6, "fresh": 4, "vwap": 79.9877, "leaders": [{"wallet": "0xc757635b67bd79745a73ed69e98b5f1e54323619", "amount": 8000.0}, {"wallet": "0xadd713ca5a42a8da773d2a4b64f14a1dc56033a1", "amount": 59.99}, {"wallet": "0x4c9affa3a4f5ba6b9ab3dd272c20e47ea47e0cd4", "amount": 22.2}, {"wallet": "0x17ccce380d8f79125a9ac9d548b10c833210a3dc", "amount": 17.0}, {"wallet": "0xc2d7fef7f24d389cd28d52b48e6ecb172490deb5", "amount": 11.85}]}, "ties": 0, "bounded": true, "delta": 0.988, "ratio": 0.181, "large": {"t": 1797513141, "tx": "0x0db52b845302d77f419514a50a8747e89a61e6b8a41ad0a8439883098cb52b6a", "wallet": "0x7ad3d7e5cda50dbe1fc5c29a1ffc2f61a9232e30", "amount": 5008.6}, "review": {"claim": "FOMC Minutes Preview 30 December 2026: January Hike Next?", "quotes": [], "flags": [], "tier": "UNKNOWN", "similar": null, "ancestors": []}}, {"t": 1797557040, "kind": "news", "title": "Fed Hike in January? Polymarket Bettors Put the Probability at 82.5%", "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b280155765f4c168c850b30a0e23f22&url=https%3a%2f%2ffinancefeeds.com%2ffed-hike-in-january-polymarket-bettors-put-the-probability-at-82-5%2f&c=381744393334698358&mkt=en-us", "source": "Bing News · 英文", "text": "Traders on decentralized prediction market platform Polymarket assigned an 82.5% probability to the Federal Reserve raising interest rates by 25 basis points ...", "reviewed": false, "direct": false, "quote": null, "candidate": true, "percentages": [82.5, 82.5], "relation": "unknown", "origin": "", "key": "bing.com/news/apiclick.aspx?aid=&c=381744393334698358&mkt=en-us&ref=FexRss&tid=6b280155765f4c168c850b30a0e23f22&url=https%3A%2F%2Ffinancefeeds.com%2Ffed-hike-in-january-polymarket-bettors-put-the-probability-at-82-5%2F", "minute": false, "links": [], "id": 17, "end": 1797557040, "parents": [], "unresolved": 0, "ambiguous_time": 0, "roots": [], "possible": [17], "relay_hint": false, "indirect": false, "similar": null, "before": {"n": 4, "buy": 4692.47, "sell": 2.97, "buyers": 3, "fresh": 0, "vwap": 82.9987, "leaders": [{"wallet": "0x2bace940278da373e37fcf5c5576ecb41290f238", "amount": 4357.5}, {"wallet": "0xa5d833a23bc19b7d38adcbee7c117a8f421eff3a", "amount": 332.0}, {"wallet": "0xb7b8e9681f5c863dfbd3ac7ec66bac69fa0edb31", "amount": 2.97}]}, "after": {"n": 1, "buy": 1.0, "sell": 0.0, "buyers": 1, "fresh": 1, "vwap": 83.0, "leaders": [{"wallet": "0xb7e64bf8c26ac12492baa0bf422e36e49366f90a", "amount": 1.0}]}, "ties": 0, "bounded": true, "delta": 0.001, "ratio": 0.0, "large": {"t": 1797556441, "tx": "0xfc9fc06a753bc66940502dd7603e79b9a11fa105937f12ac9ca92e819cc64fb1", "wallet": "0x2bace940278da373e37fcf5c5576ecb41290f238", "amount": 4357.5}, "review": {"claim": "Traders on decentralized prediction market platform Polymarket assigned an 82.5% probability to the Federal Reserve raising interest rates by 25 basis points ...", "quotes": [82.5], "flags": ["核对报价、方向与时点", "核查是否指向同一预测市场"], "tier": "UNKNOWN", "similar": null, "ancestors": []}}, {"t": 1797560979, "kind": "news", "title": "沃什：美联储将减少议息会议，2028年仅6次利率决议 - TradingView", "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE81b29ZRnRtclIwbzJPZzMtU3Z3eFdMWHBUQzZzXzBXdHpxZ0JlV1lPbzl5cy1YSlhrdlF1ck5aYzFLcmpVVmFIQ29WdEhUTTlQMmhMSFllNHB4akZTYjdZRmFWNVlrZw?oc=5", "source": "TradingView", "text": "沃什：美联储将减少议息会议，2028年仅6次利率决议 TradingView", "reviewed": false, "direct": false, "quote": null, "candidate": false, "percentages": [], "relation": "unknown", "origin": "", "key": "news.google.com/rss/articles/CBMiZkFVX3lxTE81b29ZRnRtclIwbzJPZzMtU3Z3eFdMWHBUQzZzXzBXdHpxZ0JlV1lPbzl5cy1YSlhrdlF1ck5aYzFLcmpVVmFIQ29WdEhUTTlQMmhMSFllNHB4akZTYjdZRmFWNVlrZw?oc=5", "minute": false, "links": [], "id": 18, "end": 1797560979, "parents": [], "unresolved": 0, "ambiguous_time": 0, "roots": [], "possible": [], "relay_hint": false, "indirect": false, "similar": null, "before": {"n": 7, "buy": 229.02, "sell": 197.51, "buyers": 4, "fresh": 1, "vwap": 82.073, "leaders": [{"wallet": "0x2e3fbcd62189880ce657bba24d602d9532326d1b", "amount": 144.04}, {"wallet": "0xb7b8e9681f5c863dfbd3ac7ec66bac69fa0edb31", "amount": 53.48}, {"wallet": "0x62d90afdd7ea6dbf828e2a3235022ef9c90319e1", "amount": 20.75}, {"wallet": "0x1b829a2bf0621caf25dfda82b310ca97d86a14da", "amount": 10.76}]}, "after": {"n": 6, "buy": 292.98, "sell": 42.48, "buyers": 3, "fresh": 2, "vwap": 82.7445, "leaders": [{"wallet": "0x11ace747ef7a5b838fa85209dea41e9c232c8256", "amount": 249.0}, {"wallet": "0x2e3fbcd62189880ce657bba24d602d9532326d1b", "amount": 42.48}, {"wallet": "0x0dd6f96615457aee3c3abe39e13db66f37ea06f3", "amount": 1.5}]}, "ties": 0, "bounded": true, "delta": 0.672, "ratio": 1.279, "large": null, "review": {"claim": "沃什：美联储将减少议息会议，2028年仅6次利率决议 TradingView", "quotes": [], "flags": [], "tier": "UNKNOWN", "similar": null, "ancestors": []}}, {"t": 1797563040, "kind": "news", "title": "PCE and GDP data to guide the Fed’s January rate hike decision; can gold stage a comeback during Christmas week? - 富途牛牛", "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxPNHVNcmowQTFSdGpMU3pDMkNMQTBWVldqWEhNZVFDS21NX2NySlNydmFsNngybmZqcVVDeFF5SWh5RHVIQjYweDR2TlQ1TzFfX2RtREMtczM1STFmVzM2dWRtRUdrdUlpaWpBclRyanlXdkQ5dVpncDhzS3VtenVrWnpJX3RIV18xdWZwMWpUdldMQzQ2TWc?oc=5", "source": "富途牛牛", "text": "PCE and GDP data to guide the Fed’s January rate hike decision; can gold stage a comeback during Christmas week? 富途牛牛", "reviewed": false, "direct": false, "quote": null, "candidate": false, "percentages": [], "relation": "unknown", "origin": "", "key": "news.google.com/rss/articles/CBMilgFBVV95cUxPNHVNcmowQTFSdGpMU3pDMkNMQTBWVldqWEhNZVFDS21NX2NySlNydmFsNngybmZqcVVDeFF5SWh5RHVIQjYweDR2TlQ1TzFfX2RtREMtczM1STFmVzM2dWRtRUdrdUlpaWpBclRyanlXdkQ5dVpncDhzS3VtenVrWnpJX3RIV18xdWZwMWpUdldMQzQ2TWc?oc=5", "minute": false, "links": [], "id": 19, "end": 1797563040, "parents": [], "unresolved": 0, "ambiguous_time": 0, "roots": [], "possible": [], "relay_hint": false, "indirect": false, "similar": null, "before": {"n": 4, "buy": 251.98, "sell": 1.48, "buyers": 3, "fresh": 2, "vwap": 82.9882, "leaders": [{"wallet": "0x11ace747ef7a5b838fa85209dea41e9c232c8256", "amount": 249.0}, {"wallet": "0x0dd6f96615457aee3c3abe39e13db66f37ea06f3", "amount": 1.5}, {"wallet": "0x2e3fbcd62189880ce657bba24d602d9532326d1b", "amount": 1.48}]}, "after": {"n": 8, "buy": 16.94, "sell": 3.03, "buyers": 4, "fresh": 2, "vwap": 82.2019, "leaders": [{"wallet": "0x2e3fbcd62189880ce657bba24d602d9532326d1b", "amount": 12.87}, {"wallet": "0x866a0e9a69a1003e0b3e35255295a14ff9f5a4eb", "amount": 1.97}, {"wallet": "0x8b711b23420293a2f2d12ac1b093501bf7669e0b", "amount": 1.1}, {"wallet": "0x0e0355c3c0b895a69b2a353ebf565f99b071ce73", "amount": 1.0}]}, "ties": 0, "bounded": true, "delta": -0.786, "ratio": 0.067, "large": null, "review": {"claim": "PCE and GDP data to guide the Fed’s January rate hike decision;", "quotes": [], "flags": [], "tier": "UNKNOWN", "similar": null, "ancestors": []}}, {"t": 1797565710, "kind": "news", "title": "Fed holds interest rates steady in 1st move since Iran war spiked oil prices - ABC News - Breaking News, Latest News and Videos", "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxOWVgwU0l2bjYwREJ2NE9WVC1ObnpJa3Qxa2syS0lmUXphVm8zTWpnYVJ5NXpFZmxWYUZlVXpmc3ZFQzk2ZnZlYjNSUHRPb3F1emZhVDdPNEMxak1mM2wzOEZtYnA5dklfUFlfOUdVRU5lSXNmTlhqMy1pUElaMjNBTEFJbV9IRHNkRGt1NHJKVDVFd1Za0gGaAUFVX3lxTE9IOWFDX2MzMVhjUXl2VE1oTGNTTlowMmxkMUZnNEQ1TzhKemJ3TmlSTElmdzVPQ3VmR2E3OGdNLXN2dVBHQ2xiLXl0WWJfdjBUQktuSnNwbTNQV3puQzBJTUVZS295S2lHYU9iQVpFd05FQkw4WmhmZ2EyU3dCUWt0bHNCUy1xX0pHME5ZbVBlZ1RXSkxnSVZ1TWc?oc=5", "source": "ABC News - Breaking News, Latest News and Videos", "text": "Fed holds interest rates steady in 1st move since Iran war spiked oil prices ABC News - Breaking News, Latest News and Videos", "reviewed": false, "direct": false, "quote": null, "candidate": false, "percentages": [], "relation": "unknown", "origin": "", "key": "news.google.com/rss/articles/CBMilAFBVV95cUxOWVgwU0l2bjYwREJ2NE9WVC1ObnpJa3Qxa2syS0lmUXphVm8zTWpnYVJ5NXpFZmxWYUZlVXpmc3ZFQzk2ZnZlYjNSUHRPb3F1emZhVDdPNEMxak1mM2wzOEZtYnA5dklfUFlfOUdVRU5lSXNmTlhqMy1pUElaMjNBTEFJbV9IRHNkRGt1NHJKVDVFd1Za0gGaAUFVX3lxTE9IOWFDX2MzMVhjUXl2VE1oTGNTTlowMmxkMUZnNEQ1TzhKemJ3TmlSTElmdzVPQ3VmR2E3OGdNLXN2dVBHQ2xiLXl0WWJfdjBUQktuSnNwbTNQV3puQzBJTUVZS295S2lHYU9iQVpFd05FQkw4WmhmZ2EyU3dCUWt0bHNCUy1xX0pHME5ZbVBlZ1RXSkxnSVZ1TWc?oc=5", "minute": false, "links": [], "id": 20, "end": 1797565710, "parents": [], "unresolved": 0, "ambiguous_time": 0, "roots": [], "possible": [], "relay_hint": false, "indirect": false, "similar": null, "before": {"n": 13, "buy": 356.38, "sell": 24.78, "buyers": 4, "fresh": 2, "vwap": 82.0093, "leaders": [{"wallet": "0x2e3fbcd62189880ce657bba24d602d9532326d1b", "amount": 352.78}, {"wallet": "0x0dd6f96615457aee3c3abe39e13db66f37ea06f3", "amount": 1.5}, {"wallet": "0x8b711b23420293a2f2d12ac1b093501bf7669e0b", "amount": 1.1}, {"wallet": "0x0e0355c3c0b895a69b2a353ebf565f99b071ce73", "amount": 1.0}]}, "after": {"n": 7, "buy": 520.08, "sell": 3.3, "buyers": 1, "fresh": 0, "vwap": 82.0, "leaders": [{"wallet": "0x2e3fbcd62189880ce657bba24d602d9532326d1b", "amount": 520.08}]}, "ties": 0, "bounded": true, "delta": -0.009, "ratio": 1.459, "large": null, "review": {"claim": "Fed holds interest rates steady in 1st move since Iran war spiked oil prices ABC News - Breaking News, Latest News and Videos", "quotes": [], "flags": [], "tier": "UNKNOWN", "similar": null, "ancestors": []}}, {"t": 1797580800, "kind": "news", "title": "Will the Fed Raise Interest Rates Again in January 2027? - CryptoRank", "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxNcXdmbjV3UXFwbFB6WlA5TnV3b0dBcllhZTdOQUk1NWdHdW5wSlczdVFTUWxIZVdkamloRDFXZmVIWEtDNTNPdENveFh1dUotZWV4SXJmQjVsNFQ5RWZFM21MTnlhSDJYU1VBanI2R0V3MGd1X09TNjJOc0ZNT1VWejJMUWJPMDJ3Z2ZLNnBnMTRCaF9nTzJ2RA?oc=5", "source": "CryptoRank", "text": "Will the Fed Raise Interest Rates Again in January 2027? CryptoRank", "reviewed": false, "direct": false, "quote": null, "candidate": false, "percentages": [], "relation": "unknown", "origin": "", "key": "news.google.com/rss/articles/CBMimAFBVV95cUxNcXdmbjV3UXFwbFB6WlA5TnV3b0dBcllhZTdOQUk1NWdHdW5wSlczdVFTUWxIZVdkamloRDFXZmVIWEtDNTNPdENveFh1dUotZWV4SXJmQjVsNFQ5RWZFM21MTnlhSDJYU1VBanI2R0V3MGd1X09TNjJOc0ZNT1VWejJMUWJPMDJ3Z2ZLNnBnMTRCaF9nTzJ2RA?oc=5", "minute": false, "links": [], "id": 21, "end": 1797580800, "parents": [], "unresolved": 0, "ambiguous_time": 0, "roots": [], "possible": [], "relay_hint": false, "indirect": false, "similar": null, "before": {"n": 7, "buy": 2073.07, "sell": 1758.41, "buyers": 2, "fresh": 0, "vwap": 82.0309, "leaders": [{"wallet": "0x2e3fbcd62189880ce657bba24d602d9532326d1b", "amount": 1953.21}, {"wallet": "0xb5527654d309c6617addabbb64e47931cf35b70c", "amount": 119.86}]}, "after": {"n": 1, "buy": 99.0, "sell": 0.0, "buyers": 1, "fresh": 0, "vwap": 83.0, "leaders": [{"wallet": "0x6daae04265d65cb2aae7fe6db4210568de7d954a", "amount": 99.0}]}, "ties": 0, "bounded": true, "delta": 0.969, "ratio": 0.048, "large": {"t": 1797579223, "tx": "0xa0265475337b1eed216c4a2aa63f2834d8983a9dcb1c8e575aed18bc64ab24a7", "wallet": "0x2e3fbcd62189880ce657bba24d602d9532326d1b", "amount": 1640.0}, "review": {"claim": "Will the Fed Raise Interest Rates Again in January 2027?", "quotes": [], "flags": [], "tier": "UNKNOWN", "similar": null, "ancestors": []}}, {"t": 1797585811, "kind": "news", "title": "Polymarket Puts 82.5% Odds on a January Fed Rate Hike - FinanceFeeds", "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQZ19EZDJOM3JGOTVNQU9OQVJuVnhIS2thMG40Q0pUV0FPOGFMUGpTQ0g5V1Qya1JIWDFJbXhpZEdfb0Q2b0hpTzJZVDlCQ2xQRTdEV1p5MlFzbEFPSEJSWldUUkFvaHRDVUpwTEFIa1VLcjZzNGxlQXl5QzhoUVo4czN2cUNyNW9HREpXSEEzbnlBTmtIVm1Z?oc=5", "source": "FinanceFeeds", "text": "Polymarket Puts 82.5% Odds on a January Fed Rate Hike FinanceFeeds", "reviewed": false, "direct": false, "quote": null, "candidate": true, "percentages": [82.5, 82.5], "relation": "unknown", "origin": "", "key": "news.google.com/rss/articles/CBMilwFBVV95cUxQZ19EZDJOM3JGOTVNQU9OQVJuVnhIS2thMG40Q0pUV0FPOGFMUGpTQ0g5V1Qya1JIWDFJbXhpZEdfb0Q2b0hpTzJZVDlCQ2xQRTdEV1p5MlFzbEFPSEJSWldUUkFvaHRDVUpwTEFIa1VLcjZzNGxlQXl5QzhoUVo4czN2cUNyNW9HREpXSEEzbnlBTmtIVm1Z?oc=5", "minute": false, "links": [], "id": 22, "end": 1797585811, "parents": [], "unresolved": 0, "ambiguous_time": 0, "roots": [], "possible": [22], "relay_hint": false, "indirect": false, "similar": null, "before": {"n": 2, "buy": 43.63, "sell": 0.0, "buyers": 2, "fresh": 1, "vwap": 81.0226, "leaders": [{"wallet": "0x71ca04d689bc38c5e4dcda8a4d743f279c5a3501", "amount": 42.63}, {"wallet": "0xb35d2f432a45b5a7235eb0b0d41784e9a88f2183", "amount": 1.0}]}, "after": {"n": 1, "buy": 15.0, "sell": 0.0, "buyers": 1, "fresh": 1, "vwap": 82.0, "leaders": [{"wallet": "0xe22a5cda90ab66d26e9f0c121b7f06aeee0c4b42", "amount": 15.0}]}, "ties": 0, "bounded": true, "delta": 0.977, "ratio": 0.344, "large": null, "review": {"claim": "Polymarket Puts 82.5% Odds on a January Fed Rate Hike FinanceFeeds", "quotes": [82.5], "flags": ["核对报价、方向与时点", "核查是否指向同一预测市场"], "tier": "UNKNOWN", "similar": null, "ancestors": []}}, {"t": 1797601342, "kind": "news", "title": "Fed’s Williams says current outlook suggests higher interest rates - Crypto Briefing", "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxOWXhaaXc5NnIzWmkwMk0tLXZ0N3dqbkJubExOZGNXbFdiZk5STjIzZWFiNi13N253eHV1NmZSTGFPbHQtVFk0S0ZRTzJBTS10ZnBFX3o4MGFqYkpmeWhIdEpzNWZBM1VIUk54UnZrejRYc1VmTVR0OE1nUWJuV2hjU2VzNWFFSnFDaDY3S25iT1VzTHMyamNDTQ?oc=5", "source": "Crypto Briefing", "text": "Fed’s Williams says current outlook suggests higher interest rates Crypto Briefing", "reviewed": false, "direct": false, "quote": null, "candidate": false, "percentages": [], "relation": "unknown", "origin": "", "key": "news.google.com/rss/articles/CBMimAFBVV95cUxOWXhaaXc5NnIzWmkwMk0tLXZ0N3dqbkJubExOZGNXbFdiZk5STjIzZWFiNi13N253eHV1NmZSTGFPbHQtVFk0S0ZRTzJBTS10ZnBFX3o4MGFqYkpmeWhIdEpzNWZBM1VIUk54UnZrejRYc1VmTVR0OE1nUWJuV2hjU2VzNWFFSnFDaDY3S25iT1VzTHMyamNDTQ?oc=5", "minute": false, "links": [], "id": 23, "end": 1797601342, "parents": [], "unresolved": 0, "ambiguous_time": 0, "roots": [], "possible": [], "relay_hint": false, "indirect": false, "similar": null, "before": {"n": 6, "buy": 7.0, "sell": 7.0, "buyers": 3, "fresh": 2, "vwap": 82.0, "leaders": [{"wallet": "0xe5668c76b0ce1dd8c099855f09804cdf4b0b1869", "amount": 5.0}, {"wallet": "0x08dcc399ffb53099c4020f78d25c0ad3ad4bea42", "amount": 1.0}, {"wallet": "0xb7e64bf8c26ac12492baa0bf422e36e49366f90a", "amount": 1.0}]}, "after": {"n": 27, "buy": 33162.75, "sell": 3061.24, "buyers": 6, "fresh": 2, "vwap": 81.999, "leaders": [{"wallet": "0x7cf93583951552553bc0d243a8582a3410ed2798", "amount": 32108.25}, {"wallet": "0x122cb94c437ea5e6f088c6c0c143c592ab8efbed", "amount": 595.69}, {"wallet": "0xf1f2b3c6c5bea42a6664fe3a8395addc1ab28c8d", "amount": 227.96}, {"wallet": "0x977d440650da7d6fd590c95b18f7152528a05d9d", "amount": 134.43}, {"wallet": "0x4959175440b8f38229b32f2f036057f6893ea6f5", "amount": 75.53}]}, "ties": 0, "bounded": true, "delta": -0.001, "ratio": 4737.536, "large": null, "review": {"claim": "Fed’s Williams says current outlook suggests higher interest rates Crypto Briefing", "quotes": [], "flags": [], "tier": "UNKNOWN", "similar": null, "ancestors": []}}, {"t": 1797604951, "kind": "news", "title": "NY Fed’s Williams: AI-driven inflation may require higher interest rates - Crypto Briefing", "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxOWFAtbjI1aWNkMXNVLTdQSVVxbGJHLWp3dFlqV2ZCN2x4d29LM2xiRmJuZ0dpM3JyOWVfY2Rfai1ycGhRNmVjZXJ3NmpRRF93MVpDSzNjOEFsa2dmSW45aE10aWQ5NG5KVWVDZUhHek04bzM1NVdXcnNOdXZNMmdydWhiMjdwRkNaNDMtQ19YWUpXbVZ3aF9HZlFaSHRtRmc?oc=5", "source": "Crypto Briefing", "text": "NY Fed’s Williams: AI-driven inflation may require higher interest rates Crypto Briefing", "reviewed": false, "direct": false, "quote": null, "candidate": false, "percentages": [], "relation": "unknown", "origin": "", "key": "news.google.com/rss/articles/CBMinwFBVV95cUxOWFAtbjI1aWNkMXNVLTdQSVVxbGJHLWp3dFlqV2ZCN2x4d29LM2xiRmJuZ0dpM3JyOWVfY2Rfai1ycGhRNmVjZXJ3NmpRRF93MVpDSzNjOEFsa2dmSW45aE10aWQ5NG5KVWVDZUhHek04bzM1NVdXcnNOdXZNMmdydWhiMjdwRkNaNDMtQ19YWUpXbVZ3aF9HZlFaSHRtRmc?oc=5", "minute": false, "links": [], "id": 24, "end": 1797604951, "parents": [], "unresolved": 0, "ambiguous_time": 0, "roots": [], "possible": [], "relay_hint": false, "indirect": false, "similar": null, "before": {"n": 11, "buy": 1317.9, "sell": 595.69, "buyers": 6, "fresh": 0, "vwap": 82.0, "leaders": [{"wallet": "0x7cf93583951552553bc0d243a8582a3410ed2798", "amount": 701.26}, {"wallet": "0xadd713ca5a42a8da773d2a4b64f14a1dc56033a1", "amount": 246.0}, {"wallet": "0xf1f2b3c6c5bea42a6664fe3a8395addc1ab28c8d", "amount": 182.04}, {"wallet": "0x6fefd7d4edcede3079be3e50c1625c738b23ba5d", "amount": 164.0}, {"wallet": "0xc6ccfa4d920a1e71a4947258a4d07c97e4c6c48a", "amount": 12.3}]}, "after": {"n": 6, "buy": 1161.62, "sell": 0.98, "buyers": 3, "fresh": 2, "vwap": 82.0093, "leaders": [{"wallet": "0x7cf93583951552553bc0d243a8582a3410ed2798", "amount": 1150.62}, {"wallet": "0x3b3a2907d82f06a23ca4ffe569287a8762218644", "amount": 10.0}, {"wallet": "0x1c960ac10215f1113d0bfaedfed15b5e32a63dd3", "amount": 1.0}]}, "ties": 0, "bounded": true, "delta": 0.009, "ratio": 0.881, "large": null, "review": {"claim": "NY Fed’s Williams: AI-driven inflation may require higher interest rates Crypto Briefing", "quotes": [], "flags": [], "tier": "UNKNOWN", "similar": null, "ancestors": []}}, {"t": 1797610497, "kind": "news", "title": "Fed Decision Odds: Jan. 27 Rate Hike Likely at 85% Odds - DeFi Rate", "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE4zNDBSUXRBcXNVV29wd3FvZGFkUXdlQW5Hck1LX045aENFbktiV3B0WWVqMVFzY1U0QWhDWEZDMlFjN2tRYmdOTERtODNQUUdR?oc=5", "source": "DeFi Rate", "text": "Fed Decision Odds: Jan. 27 Rate Hike Likely at 85% Odds DeFi Rate", "reviewed": false, "direct": false, "quote": null, "candidate": false, "percentages": [85.0, 85.0], "relation": "unknown", "origin": "", "key": "news.google.com/rss/articles/CBMiUEFVX3lxTE4zNDBSUXRBcXNVV29wd3FvZGFkUXdlQW5Hck1LX045aENFbktiV3B0WWVqMVFzY1U0QWhDWEZDMlFjN2tRYmdOTERtODNQUUdR?oc=5", "minute": false, "links": [], "id": 25, "end": 1797610497, "parents": [], "unresolved": 0, "ambiguous_time": 0, "roots": [], "possible": [], "relay_hint": false, "indirect": false, "similar": null, "before": {"n": 4, "buy": 7.28, "sell": 2.39, "buyers": 2, "fresh": 1, "vwap": 82.5022, "leaders": [{"wallet": "0xcb39d6f16f6a2da220a1910a7760f54fa7241d84", "amount": 4.89}, {"wallet": "0x7cf93583951552553bc0d243a8582a3410ed2798", "amount": 2.39}]}, "after": {"n": 4, "buy": 37.37, "sell": 2.43, "buyers": 3, "fresh": 2, "vwap": 82.8767, "leaders": [{"wallet": "0xfd47e2f30ac97571e6e68f51bf4531b108af805a", "amount": 20.0}, {"wallet": "0x1ac4912c37d79b2ccebb055f7a2e2da410d20d80", "amount": 14.94}, {"wallet": "0x7cf93583951552553bc0d243a8582a3410ed2798", "amount": 2.43}]}, "ties": 0, "bounded": true, "delta": 0.374, "ratio": 5.133, "large": null, "review": {"claim": "Fed Decision Odds: Jan. 27 Rate Hike Likely at 85% Odds DeFi Rate", "quotes": [], "flags": [], "tier": "UNKNOWN", "similar": null, "ancestors": []}}, {"t": 1797613862, "kind": "news", "title": "The Fed is rethinking how it signals interest rates. What could replace the ‘dot plot’?", "url": "https://www.cnbc.com/2026/12/18/fed-dot-plot-interest-rate-projections-2027.html", "source": "CNBC·Finance", "text": "The central bank's famous \"dot plot\" faces an uncertain future.", "reviewed": false, "direct": false, "quote": null, "candidate": false, "percentages": [], "relation": "unknown", "origin": "", "key": "cnbc.com/2026/12/18/fed-dot-plot-interest-rate-projections-2027.html", "minute": false, "links": [], "id": 26, "end": 1797613862, "parents": [], "unresolved": 0, "ambiguous_time": 0, "roots": [], "possible": [], "relay_hint": false, "indirect": false, "similar": null, "before": {"n": 1, "buy": 14.94, "sell": 0.0, "buyers": 1, "fresh": 1, "vwap": 83.0, "leaders": [{"wallet": "0x1ac4912c37d79b2ccebb055f7a2e2da410d20d80", "amount": 14.94}]}, "after": {"n": 10, "buy": 2099.58, "sell": 21.61, "buyers": 5, "fresh": 4, "vwap": 82.9794, "leaders": [{"wallet": "0xd825669ebc41be9592ea7959c20989e76d60a76e", "amount": 1660.0}, {"wallet": "0x2bc416eed5905b6209abc6d3f17d1fbbdad1857d", "amount": 415.71}, {"wallet": "0x7cf93583951552553bc0d243a8582a3410ed2798", "amount": 21.61}, {"wallet": "0xc5dc091844ad9c9a880f8ef62260761415d90a78", "amount": 1.27}, {"wallet": "0xea4250afda04bb73c17002b803480aad35fa38f0", "amount": 1.0}]}, "ties": 0, "bounded": true, "delta": -0.021, "ratio": 140.534, "large": null, "review": {"claim": "The central bank's famous \"dot plot\" faces an uncertain future.", "quotes": [], "flags": [], "tier": "UNKNOWN", "similar": null, "ancestors": []}}, {"t": 1797623660, "kind": "news", "title": "New York Fed President Williams says AI-driven inflation likely will require higher interest rates", "url": "https://www.cnbc.com/2026/12/18/fed-williams-ai-inflation-interest-rates.html", "source": "CNBC·Finance", "text": "Williams told CNBC in a live interview that AI is creating demand in the economy that is driving up prices.", "reviewed": false, "direct": false, "quote": null, "candidate": false, "percentages": [], "relation": "unknown", "origin": "", "key": "cnbc.com/2026/12/18/fed-williams-ai-inflation-interest-rates.html", "minute": false, "links": [], "id": 27, "end": 1797623660, "parents": [], "unresolved": 0, "ambiguous_time": 0, "roots": [], "possible": [], "relay_hint": false, "indirect": false, "similar": null, "before": {"n": 2, "buy": 4.99, "sell": 4.99, "buyers": 1, "fresh": 0, "vwap": 82.0, "leaders": [{"wallet": "0x2e3fbcd62189880ce657bba24d602d9532326d1b", "amount": 4.99}]}, "after": {"n": 11, "buy": 35068.94, "sell": 36900.0, "buyers": 10, "fresh": 1, "vwap": 82.0, "leaders": [{"wallet": "0x2e3fbcd62189880ce657bba24d602d9532326d1b", "amount": 14579.17}, {"wallet": "0xa52b785a5510117ac3ae03d75d029f89a36c9480", "amount": 10988.0}, {"wallet": "0x3c918a8ef8c379304f744592120cbb4d76149af7", "amount": 7992.97}, {"wallet": "0xb7b8e9681f5c863dfbd3ac7ec66bac69fa0edb31", "amount": 820.0}, {"wallet": "0xf1f2b3c6c5bea42a6664fe3a8395addc1ab28c8d", "amount": 410.0}]}, "ties": 0, "bounded": true, "delta": 0.0, "ratio": 7027.844, "large": null, "review": {"claim": "Williams told CNBC in a live interview that AI is creating demand in the economy that is driving up prices.", "quotes": [], "flags": [], "tier": "UNKNOWN", "similar": null, "ancestors": []}}, {"t": 1797648807, "kind": "news", "title": "Crypto Market Faces Volatility as Fed Official Hints at January Rate Hike - CryptoRank", "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOaUpYd21OMEx1c2JUZjlBQTFKTVhSRV9icEM2UV9rWWQ0T29aVzFTUU9ROVR0Vy1sTTZ1YkFKWElHUU9hcjBmeThKN1dKSHdZNUlLbUlWQVdkSjBJMENwdzI2dWtiY2VoWGlhanZncG40Ujd5X20yVDdyVlR5bUo3S1FfYWxrU0RkT2dOUmJ2cGJHT25fWHJidTBvQkJyVTF6MXlXMVFNUk9La0tSbDZVaA?oc=5", "source": "CryptoRank", "text": "Crypto Market Faces Volatility as Fed Official Hints at January Rate Hike CryptoRank", "reviewed": false, "direct": false, "quote": null, "candidate": false, "percentages": [], "relation": "unknown", "origin": "", "key": "news.google.com/rss/articles/CBMisAFBVV95cUxOaUpYd21OMEx1c2JUZjlBQTFKTVhSRV9icEM2UV9rWWQ0T29aVzFTUU9ROVR0Vy1sTTZ1YkFKWElHUU9hcjBmeThKN1dKSHdZNUlLbUlWQVdkSjBJMENwdzI2dWtiY2VoWGlhanZncG40Ujd5X20yVDdyVlR5bUo3S1FfYWxrU0RkT2dOUmJ2cGJHT25fWHJidTBvQkJyVTF6MXlXMVFNUk9La0tSbDZVaA?oc=5", "minute": false, "links": [], "id": 28, "end": 1797648807, "parents": [], "unresolved": 0, "ambiguous_time": 0, "roots": [], "possible": [], "relay_hint": false, "indirect": false, "similar": null, "before": {"n": 0, "buy": 0.0, "sell": 0.0, "buyers": 0, "fresh": 0, "vwap": null, "leaders": []}, "after": {"n": 7, "buy": 140.37, "sell": 16.55, "buyers": 3, "fresh": 1, "vwap": 82.1571, "leaders": [{"wallet": "0xbe89905ca9a689f5129621b62fcf715b5a45b88c", "amount": 127.92}, {"wallet": "0x6235705ee6067430e7bdc3a8e748760fa62b7a5e", "amount": 8.3}, {"wallet": "0x6b5ada704e0ec797a63242d52c77036589858546", "amount": 4.15}]}, "ties": 0, "bounded": false, "delta": null, "ratio": null, "large": null, "review": {"claim": "Crypto Market Faces Volatility as Fed Official Hints at January Rate Hike CryptoRank", "quotes": [], "flags": [], "tier": "UNKNOWN", "similar": null, "ancestors": []}}, {"t": 1797704465, "kind": "news", "title": "一周展望：PCE携GDP数据把脉美联储1月加息，黄金能否在圣诞周“逆袭”？-市场参考 - 金十数据", "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE9pRUxxcTh2WGhDTzd0alVQODlQTG01dWZSUjNMMVZrbGFBR3RRVnZRbXprUEJZQk9YX3U3VHRNcGFjakZNQTJERjhZeXNTOGs?oc=5", "source": "金十数据", "text": "一周展望：PCE携GDP数据把脉美联储1月加息，黄金能否在圣诞周“逆袭”？-市场参考 金十数据", "reviewed": false, "direct": false, "quote": null, "candidate": false, "percentages": [], "relation": "unknown", "origin": "", "key": "news.google.com/rss/articles/CBMiT0FVX3lxTE9pRUxxcTh2WGhDTzd0alVQODlQTG01dWZSUjNMMVZrbGFBR3RRVnZRbXprUEJZQk9YX3U3VHRNcGFjakZNQTJERjhZeXNTOGs?oc=5", "minute": false, "links": [], "id": 29, "end": 1797704465, "parents": [], "unresolved": 0, "ambiguous_time": 0, "roots": [], "possible": [], "relay_hint": false, "indirect": false, "similar": null, "before": {"n": 39, "buy": 69639.86, "sell": 218.3, "buyers": 30, "fresh": 10, "vwap": 81.9208, "leaders": [{"wallet": "0x3c918a8ef8c379304f744592120cbb4d76149af7", "amount": 17137.36}, {"wallet": "0x96489abcb9f583d6835c8ef95ffc923d05a86825", "amount": 9998.26}, {"wallet": "0x43405b1b3dee23baf8284b3bcfd79930600b64c4", "amount": 9840.0}, {"wallet": "0x25f0e050a65e324ae52e35f9ab0e795fea141db6", "amount": 9111.01}, {"wallet": "0xc8ab97a9089a9ff7e6ef0688e6e591a066946418", "amount": 8200.0}]}, "after": {"n": 6, "buy": 1145.2, "sell": 132.55, "buyers": 3, "fresh": 2, "vwap": 82.0077, "leaders": [{"wallet": "0x2e3fbcd62189880ce657bba24d602d9532326d1b", "amount": 1040.2}, {"wallet": "0x62c002dc18e530979b5d35348cf52a8c81e4eba1", "amount": 100.0}, {"wallet": "0x5e12374d9885dbb0acf2417c98e34ab7ac5cf907", "amount": 5.0}]}, "ties": 0, "bounded": true, "delta": 0.087, "ratio": 0.016, "large": {"t": 1797703329, "tx": "0x5ca06b51e9193e63c47762ffeb895de6d72daeab3820249256618ad417c12424", "wallet": "0x3c918a8ef8c379304f744592120cbb4d76149af7", "amount": 16400.0}, "review": {"claim": "一周展望：PCE携GDP数据把脉美联储1月加息，黄金能否在圣诞周“逆袭”？", "quotes": [], "flags": [], "tier": "T1.5", "similar": null, "ancestors": []}}, {"t": 1797711780, "kind": "news", "title": "一周展望：PCE携GDP数据把脉美联储1月加息，黄金能否在圣诞周“逆袭”？", "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b28015404af420b8b6704814d1f5f9b&url=https%3a%2f%2fnews.qq.com%2frain%2fa%2f20261220A0CCYJ00&c=10032060157982755898&mkt=en-us", "source": "Bing News", "text": "美国PCE携手GDP重磅登场，美联储1月加息会否就此拍板定案？美以首脑即将会晤；纳指调仓与假期低流动性叠加，下周市场难言平静……在美联储加息后的第一周，美元延续强势，美股在周初调整后强势反弹，贵金属则连续第二周走低。美元指数本周延续强势，周中突破106关口并刷新21个月高位，随后受获利回吐影响小幅回落，周五收于 ...", "reviewed": false, "direct": false, "quote": null, "candidate": false, "percentages": [], "relation": "unknown", "origin": "", "key": "bing.com/news/apiclick.aspx?aid=&c=10032060157982755898&mkt=en-us&ref=FexRss&tid=6b28015404af420b8b6704814d1f5f9b&url=https%3A%2F%2Fnews.qq.com%2Frain%2Fa%2F20261220A0CCYJ00", "minute": false, "links": [], "id": 30, "end": 1797711780, "parents": [], "unresolved": 0, "ambiguous_time": 0, "roots": [], "possible": [], "relay_hint": false, "indirect": false, "similar": null, "before": {"n": 0, "buy": 0.0, "sell": 0.0, "buyers": 0, "fresh": 0, "vwap": null, "leaders": []}, "after": {"n": 0, "buy": 0.0, "sell": 0.0, "buyers": 0, "fresh": 0, "vwap": null, "leaders": []}, "ties": 0, "bounded": false, "delta": null, "ratio": null, "large": null, "review": {"claim": "美国PCE携手GDP重磅登场，美联储1月加息会否就此拍板定案？", "quotes": [], "flags": ["相似标题，勿重复计证"], "tier": "UNKNOWN", "similar": 29, "ancestors": []}}], "large": [{"t": 1797369293, "tx": "0xb7d192328215e5590f2c8851cfd41b939cf56d19b6fe1b2fb9c54b30484c37a3", "wallet": "0x7cf93583951552553bc0d243a8582a3410ed2798", "amount": 1975.0}, {"t": 1797372771, "tx": "0x9c6657569f2aed53cf3ed6011dde973aa5895d2e51fe9d3f42766f24a0479f2a", "wallet": "0xbe89905ca9a689f5129621b62fcf715b5a45b88c", "amount": 5000.0}, {"t": 1797391292, "tx": "0x0199bd535dfb421e556aef7c316f327242c9660628b0689483b5a2898a682b91", "wallet": "0x1058f156b207cafe61d102e97bf6796931d301c1", "amount": 7396.82}, {"t": 1797391292, "tx": "0x0199bd535dfb421e556aef7c316f327242c9660628b0689483b5a2898a682b91", "wallet": "0x21ffd2b7a212a6f277ed3eca1a9f8efcbca90d71", "amount": 1465.21}, {"t": 1797391409, "tx": "0xa69cb303c523fc4fa1f7672ce5f2f993a00e846fb4c001acfca2bc512e0b3675", "wallet": "0x3f02a8b650d4b30449e83616f2165460209ca51c", "amount": 4091.63}, {"t": 1797401966, "tx": "0xaa14e45261b34e66cf9d3d14c474252363b88adb1f87da8ddc0624abdcb90503", "wallet": "0x74b4f9447b14b12308963fc048ae363eb0756bea", "amount": 2117.7}, {"t": 1797402275, "tx": "0x58d787e758c272fe618e35e38e695e0bbd47866daf65d74f8e0bbe625feff7ca", "wallet": "0x3c918a8ef8c379304f744592120cbb4d76149af7", "amount": 2090.55}, {"t": 1797409966, "tx": "0x6a8ac69e8b562b7e86560995b081cff369bd76c2775a2a2a00e9f3aa06492468", "wallet": "0x3c918a8ef8c379304f744592120cbb4d76149af7", "amount": 4673.76}, {"t": 1797409966, "tx": "0x6a8ac69e8b562b7e86560995b081cff369bd76c2775a2a2a00e9f3aa06492468", "wallet": "0xa52b785a5510117ac3ae03d75d029f89a36c9480", "amount": 3026.24}, {"t": 1797410006, "tx": "0x42a0cb46f7ee889ae91b23338b7c97ad5c6a4af5d50bd59db25ad4a615fc10d0", "wallet": "0xa52b785a5510117ac3ae03d75d029f89a36c9480", "amount": 15453.76}, {"t": 1797410558, "tx": "0xf75b4091dd21b9d38027f838021947079f4a834fb4a6f50b032448075b770af6", "wallet": "0x9d736920e486176e7df7a76fa218f1ebd853216b", "amount": 1520.0}, {"t": 1797410558, "tx": "0xf75b4091dd21b9d38027f838021947079f4a834fb4a6f50b032448075b770af6", "wallet": "0xd218e474776403a330142299f7796e8ba32eb5c9", "amount": 1520.0}, {"t": 1797413606, "tx": "0x36c51b4404548f534f23f65b73a270e91df164d626b522bdaabaae283a6c4440", "wallet": "0x74e8ca4e8d9502b8740402d902b92dfe129e438f", "amount": 1356.95}, {"t": 1797426666, "tx": "0x8d3393726e458f6b2b2896233d9266aebdc7a29e45331309d79a820592846997", "wallet": "0xe05655e23c0be00824c119ff0bdb69b5d7ac8120", "amount": 1540.0}, {"t": 1797429420, "tx": "0x37d2dd5c75838dc7dbeca24ebd1415d3dd7ad16655ece50b63a1bbef70c8679f", "wallet": "0x3a8aa345d5db7ec5138298c8c4f4540259be7699", "amount": 40783.18}, {"t": 1797429420, "tx": "0x33f8bba37cccde4320ef75d825d2b7f4e99f72a207b58557194cd94ca745a7fb", "wallet": "0xfe41328c99802a1103d74514f71a16b0eee19f23", "amount": 1950.0}, {"t": 1797432853, "tx": "0x6da117ba4cdc744f48310ea3a7868a137377489a6d8073f8a08eb53e86dcb5b5", "wallet": "0xfbe66593e49c4e7a7180a2582f041158bfb800f8", "amount": 5199.48}, {"t": 1797432874, "tx": "0x5da947b487cf85c7d8cde48fb4f3997e65c08ba985bad8d28d933e58d54848d6", "wallet": "0xfbe66593e49c4e7a7180a2582f041158bfb800f8", "amount": 4589.22}, {"t": 1797432937, "tx": "0x61e2f0bbabd0616e209291a0e9eab796d3dabc2129f50bde58bb48ce4a25f0dd", "wallet": "0xfbe66593e49c4e7a7180a2582f041158bfb800f8", "amount": 1241.65}, {"t": 1797436354, "tx": "0xbd19f69e21bb8253ce35761403b0682d63640b04a0c0a72859e23485a21fa2eb", "wallet": "0x3c918a8ef8c379304f744592120cbb4d76149af7", "amount": 3636.75}, {"t": 1797436368, "tx": "0x39839c607300c434fa0ec79cfdb735c85a7e886d9ee235e6edbd924b9e69f5d7", "wallet": "0x3c918a8ef8c379304f744592120cbb4d76149af7", "amount": 2849.0}, {"t": 1797437215, "tx": "0xf80ce101433c62b9dc3d91fc3a049db5580ded372fd3adb5d1c5117377e1140e", "wallet": "0x3c918a8ef8c379304f744592120cbb4d76149af7", "amount": 6930.0}, {"t": 1797437371, "tx": "0xb53a0e4aed014f5e82a9a81e8b76e0eb3c1e60480fe24a14701a6ea8cfa7c961", "wallet": "0xbe89905ca9a689f5129621b62fcf715b5a45b88c", "amount": 3850.0}, {"t": 1797437373, "tx": "0x8eca77db7dddd4e31e75c7a31a3cba375615bcf45e58ff95571f2c4d8b667ee8", "wallet": "0xf907e0e6545034083906956282d4fce84af2c9c2", "amount": 1249.56}, {"t": 1797437374, "tx": "0x2f27ca3477e62256051d6a6d3cd0baf56514665526a225adc19223e8703898a5", "wallet": "0xe8dc200c0e3c71d0d96957d5488d2426e0cc3e53", "amount": 1249.56}, {"t": 1797438865, "tx": "0x69ba1dbe595860d1a7a542ce8a08f88bd365df7bced3b33ec8f0a8b4d313e72d", "wallet": "0x3c918a8ef8c379304f744592120cbb4d76149af7", "amount": 3850.0}, {"t": 1797438876, "tx": "0x280e6f52908b6d85a52c04f945f8fbe559516442da15cfe4e97976cf27353cdd", "wallet": "0x3c918a8ef8c379304f744592120cbb4d76149af7", "amount": 7700.0}, {"t": 1797446844, "tx": "0xe3507f02ad0de6b9bdda9b96ed3a019b65de98afb7cd15206370543d887b2326", "wallet": "0x3c918a8ef8c379304f744592120cbb4d76149af7", "amount": 8546.97}, {"t": 1797447055, "tx": "0xef2aa2cf0baa807f5e4d4dcdb6b689bfe15a78f0a248ccb5601a70e8f9bb032c", "wallet": "0x3c918a8ef8c379304f744592120cbb4d76149af7", "amount": 4836.0}, {"t": 1797447370, "tx": "0x33227daf8380af0afbdc4f470742f478a772642808ebd2f2daf96dd6b5927da3", "wallet": "0x3c918a8ef8c379304f744592120cbb4d76149af7", "amount": 1248.0}, {"t": 1797465854, "tx": "0x4cd2f6e78ba5b82d62e3042f75a31bb45ba5d1cec66cdf35fb507e5277031971", "wallet": "0x3c918a8ef8c379304f744592120cbb4d76149af7", "amount": 3533.53}, {"t": 1797481613, "tx": "0x3b1bc5df3ae514ad38928784f8b59613d2cf6bd9baa325750f33609ba6dcc854", "wallet": "0xe407818a5ee41236abadce43358bb9282f97d090", "amount": 1193.67}, {"t": 1797488031, "tx": "0x37f1a0112d6f9560757854888f2b0ecdd2d7d4d4b9eb42adad810c45fcbc1494", "wallet": "0x0ceddde3485c8d903ff2066a60eb3c8265a08192", "amount": 1000.0}, {"t": 1797513141, "tx": "0x0db52b845302d77f419514a50a8747e89a61e6b8a41ad0a8439883098cb52b6a", "wallet": "0x7ad3d7e5cda50dbe1fc5c29a1ffc2f61a9232e30", "amount": 5008.6}, {"t": 1797513147, "tx": "0xa08862dbc896ad1f873222c6a2bc64b017bf0e4c84bafa8196ded12c296e1251", "wallet": "0x7cf93583951552553bc0d243a8582a3410ed2798", "amount": 39500.0}, {"t": 1797515897, "tx": "0xf023273b07bf98f54d09c1ddba1d1b995b795c15e0df2dd703f47c3584cd7874", "wallet": "0xc757635b67bd79745a73ed69e98b5f1e54323619", "amount": 8000.0}, {"t": 1797517854, "tx": "0xe3497e3b541cd3dbbb6b011674621f774eb2fd339486bc31b90dfa090bf14aab", "wallet": "0x3a8aa345d5db7ec5138298c8c4f4540259be7699", "amount": 3412.0}, {"t": 1797517856, "tx": "0x732349c68fe6b7f2ba89ac45bc1a16ea3eb8d5f8fd22e38f905eab05bca28af0", "wallet": "0x3a8aa345d5db7ec5138298c8c4f4540259be7699", "amount": 10654.4}, {"t": 1797517856, "tx": "0xf48b27d4f7e4be8e535dbc823eb7b4674b61a24009b1f2f2842be068fdb5e57e", "wallet": "0x3a8aa345d5db7ec5138298c8c4f4540259be7699", "amount": 5444.82}, {"t": 1797517856, "tx": "0xe754dce6992f51489e1878ed2a385f65979fec6d3e3192a8cb35560129786009", "wallet": "0x3a8aa345d5db7ec5138298c8c4f4540259be7699", "amount": 1701.0}, {"t": 1797517857, "tx": "0x77e5c15dee7263f10a3302275c4f78dbb1588731bb50042d2742c35bb829c7c0", "wallet": "0x3a8aa345d5db7ec5138298c8c4f4540259be7699", "amount": 46777.5}, {"t": 1797517857, "tx": "0xe14ca65b1ab8c7f2c82ffc78d960c1146adc4234fabd7da180a71bb50636fe47", "wallet": "0x3a8aa345d5db7ec5138298c8c4f4540259be7699", "amount": 26365.5}, {"t": 1797517857, "tx": "0xf6bf8d2b77e4b7ac33334e55d71d3a65b421dfa4449d9c08ba6a0ae6c70e6358", "wallet": "0x3a8aa345d5db7ec5138298c8c4f4540259be7699", "amount": 1701.0}, {"t": 1797517899, "tx": "0xff1ee3256ae93fe37837a1a798072b5869b25fdfe9bdb430076ad5243628aa62", "wallet": "0x7cf93583951552553bc0d243a8582a3410ed2798", "amount": 8100.0}, {"t": 1797518042, "tx": "0x932df35a22f67d9ac835ac874d45cd29af4f248dce18ffc4fdc8e37116933e7d", "wallet": "0x1058f156b207cafe61d102e97bf6796931d301c1", "amount": 1073.54}, {"t": 1797518094, "tx": "0x70e0b89bbd9669cd2b3466402b0bcc163fe8b158064a5bda803ed8109b6600ca", "wallet": "0x3a8aa345d5db7ec5138298c8c4f4540259be7699", "amount": 1701.0}, {"t": 1797518096, "tx": "0x275f05edf3b665c74d0cf3318e0e4187d25b9450fdd21c6ca45190191de3e019", "wallet": "0x3a8aa345d5db7ec5138298c8c4f4540259be7699", "amount": 4252.5}, {"t": 1797518096, "tx": "0x6b3b98026e6df68c215a722454e787a7b8ec525255c5573d07068be582525ef0", "wallet": "0x3a8aa345d5db7ec5138298c8c4f4540259be7699", "amount": 2551.5}, {"t": 1797518102, "tx": "0x231b4b3800345fa623bdd3acbda1c16314925dce3e7cf1f67f5bd4c97b3e6357", "wallet": "0x3a8aa345d5db7ec5138298c8c4f4540259be7699", "amount": 18711.0}, {"t": 1797518105, "tx": "0x6ee3f892195ead68a790b85152aae7be1d195c9451834a55e34970a7f878e0c9", "wallet": "0x3a8aa345d5db7ec5138298c8c4f4540259be7699", "amount": 1701.0}], "loops": [], "status": "insufficient", "step": 1860, "series": [[1797368220, 78.991, 2472.35], [1797370080, 78.005, 187.04], [1797371940, 78.993, 5083.56], [1797373800, 78.0, 74.45], [1797377520, 79.0, 316.0], [1797379380, 78.584, 11.8], [1797381240, 78.323, 42.14], [1797383100, 78.795, 416.62], [1797384960, 79.0, 16.8], [1797386820, 78.0, 3.55], [1797388680, 78.013, 356.53], [1797390540, 77.629, 16144.84], [1797392400, 78.0, 15.0], [1797396120, 77.909, 73.93], [1797397980, 78.0, 5.0], [1797399840, 78.0, 741.0], [1797401700, 77.343, 5569.17], [1797405420, 77.267, 16.98], [1797407280, 78.0, 20.0], [1797409140, 76.813, 29398.93], [1797411000, 76.19, 920.66], [1797412860, 76.998, 1391.42], [1797414720, 76.019, 1450.23], [1797416580, 77.0, 1.0], [1797418440, 76.856, 106.8], [1797420300, 76.991, 227.24], [1797422160, 76.003, 191.98], [1797424020, 77.0, 55.0], [1797425880, 76.999, 2358.14], [1797427740, 77.657, 44738.69], [1797429600, 78.0, 40.55], [1797431460, 77.87, 12888.61], [1797433320, 77.0, 693.83], [1797435180, 77.001, 7097.03], [1797437040, 77.122, 27067.68], [1797438900, 78.0, 10.0], [1797440760, 77.0, 38.5], [1797442620, 77.0, 134.25], [1797444480, 77.0, 1.95], [1797446340, 78.0, 15567.97], [1797448200, 78.0, 115.38], [1797450060, 79.0, 1.0], [1797453780, 79.0, 1.0], [1797455640, 78.971, 135.36], [1797463080, 78.03, 82.76], [1797464940, 78.0, 3595.78], [1797466800, 79.0, 38.0], [1797468660, 79.0, 129.0], [1797470520, 78.25, 4.96], [1797472380, 78.678, 1385.49], [1797474240, 78.035, 255.77], [1797476100, 79.0, 19.54], [1797479820, 78.911, 1376.19], [1797481680, 79.0, 2.0], [1797483540, 78.992, 198.44], [1797485400, 78.334, 11.1], [1797487260, 78.957, 1149.65], [1797489120, 78.862, 170.49], [1797490980, 78.297, 21.7], [1797492840, 78.073, 90.38], [1797494700, 79.0, 1.0], [1797496560, 79.0, 207.95], [1797498420, 79.0, 3.9], [1797500280, 79.0, 10.0], [1797502140, 78.772, 17.13], [1797504000, 78.239, 22.37], [1797507720, 78.0, 195.0], [1797509580, 78.647, 232.64], [1797511440, 78.999, 44792.05], [1797513300, 79.108, 285.22], [1797515160, 79.99, 8079.58], [1797517020, 80.95, 203124.86], [1797518880, 82.875, 16084.15], [1797520740, 82.99, 191086.9], [1797522600, 82.0, 309.43], [1797524460, 83.037, 688.43], [1797526320, 83.605, 1589.34], [1797530040, 82.764, 138.23], [1797531900, 83.0, 1.0], [1797533760, 83.0, 49.51], [1797535620, 83.0, 50.0], [1797539340, 83.0, 4484.22], [1797541200, 82.334, 3.97], [1797543060, 83.0, 150.51], [1797544920, 83.0, 0.0], [1797546780, 82.0, 1.03], [1797548640, 83.0, 2410.0], [1797550500, 82.729, 12.9], [1797552360, 82.976, 873.47], [1797554220, 82.99, 1001.06], [1797556080, 83.0, 4690.5], [1797557940, 82.636, 26.6], [1797559800, 82.022, 243.42], [1797561660, 82.951, 261.82], [1797563520, 82.379, 10.07], [1797565380, 82.0, 843.58], [1797567240, 82.036, 26.77], [1797569100, 82.0, 102.3], [1797570960, 83.0, 168.0], [1797572820, 82.0, 168.56], [1797574680, 82.0, 661.54], [1797576540, 82.401, 42.51], [1797578400, 82.001, 1837.89], [1797580260, 82.477, 337.27], [1797582120, 81.451, 43523.54], [1797583980, 81.023, 43.63], [1797585840, 82.0, 15.0], [1797587700, 81.0, 14044.93], [1797589560, 81.0, 31.15], [1797591420, 81.333, 1.99], [1797593280, 82.0, 15.0], [1797595140, 81.0, 152.28], [1797597000, 81.5, 5.9], [1797598860, 82.0, 7.0], [1797600720, 81.999, 28362.1], [1797602580, 82.0, 6118.55], [1797604440, 82.009, 1159.64], [1797606300, 82.367, 5.56], [1797608160, 82.334, 4.82], [1797610020, 82.82, 24.89], [1797611880, 83.0, 14.94], [1797613740, 82.979, 2099.58], [1797615600, 83.0, 2696.19], [1797617460, 82.001, 7168.03], [1797621180, 82.0, 4.99], [1797623040, 82.0, 35068.94], [1797624900, 83.0, 100.0], [1797628620, 81.947, 257553.27], [1797630480, 82.021, 2499.44], [1797632340, 83.0, 2.0], [1797637920, 83.0, 15.0], [1797639780, 82.1, 40.99], [1797641640, 83.0, 1.0], [1797643500, 82.0, 46.08], [1797645360, 82.035, 381.29], [1797649080, 82.157, 140.37], [1797652800, 83.0, 600.0], [1797654660, 82.709, 157.85], [1797656520, 82.0, 9.11], [1797658380, 82.5, 2.15], [1797662100, 82.867, 144.02], [1797663960, 82.5, 8.39], [1797665820, 82.98, 364.72], [1797667680, 82.616, 22.61], [1797669540, 82.715, 31.96], [1797671400, 82.751, 3.98], [1797673260, 82.501, 1.98], [1797675120, 83.0, 5.0], [1797676980, 83.0, 5.0], [1797678840, 82.0, 820.0], [1797680700, 83.0, 10.0], [1797682560, 82.903, 10.28], [1797684420, 82.797, 4.9], [1797686280, 82.903, 999.44], [1797688140, 82.668, 2.98], [1797690000, 83.0, 24.0], [1797691860, 82.446, 11.1], [1797693720, 82.0, 97.31], [1797695580, 82.993, 3188.05], [1797697440, 83.0, 27.39], [1797699300, 82.034, 278.15], [1797701160, 82.33, 122.97], [1797703020, 81.922, 70780.06], [1797704880, 83.0, 5.0], [1797706740, 82.964, 3901.74], [1797708600, 83.0, 5.0], [1797714180, 82.922, 4.56], [1797721620, 83.0, 3516.29], [1797723480, 82.106, 83.66], [1797727200, 83.0, 468.58], [1797729060, 82.0, 4102.0], [1797730920, 83.0, 257.87], [1797732780, 82.078, 136.67], [1797736500, 82.455, 9.07], [1797738360, 82.0, 38.63], [1797742080, 82.901, 117.17], [1797743940, 83.599, 14226.45], [1797745800, 83.0, 173.75], [1797747660, 84.0, 5.0], [1797749520, 83.976, 7505.36], [1797751380, 84.555, 837.19], [1797753240, 84.0, 33.39], [1797755100, 84.028, 5.0], [1797758820, 84.728, 29.5], [1797760680, 84.385, 14.25], [1797762540, 84.997, 1800.0], [1797766260, 85.0, 4.25], [1797768120, 85.0, 900.0], [1797769980, 84.952, 47.25], [1797771840, 84.962, 155.0], [1797775560, 85.0, 30.0]], "last": 85.0, "window": 1800, "threshold": 1000, "coverage": "Data API v2 • 3 页 • 分页截断。新闻与帖子来自有限的公开索引，需人工检查市场、引用和时间。", "channels": [{"name": "Polymarket · 事件评论", "total": 3, "window": 0, "kept": 0, "truncated": 0, "screened": {"focused": 0, "near": 0, "broad": 0, "none": 0, "off_topic": 0, "missing_number": 0}, "required": 2, "dropped": 0, "examples": []}, {"name": "Google News", "total": 55, "window": 52, "kept": 6, "truncated": 0, "screened": {"focused": 6, "near": 0, "broad": 2, "none": 24, "off_topic": 20, "missing_number": 0}, "required": 2, "dropped": 46, "examples": [{"title": "点阵图暗示美联储明年或再加息两次，沃什怎么看？（附记者会实录） - 财联社", "reason": "只命中 美联储（1/2 个主题词）"}, {"title": "美债市场惊现巨额押注：10年期收益率1月跌破4%？_滚动新闻 - 证券之星", "reason": "只含泛词 1月"}, {"title": "美联储措辞转软 黄金长线买盘与投机盘分化 - 同花顺财经", "reason": "只命中 美联储（1/2 个主题词）"}]}, {"name": "Bing News", "total": 5, "window": 2, "kept": 2, "truncated": 0, "screened": {"focused": 2, "near": 0, "broad": 0, "none": 0, "off_topic": 0, "missing_number": 0}, "required": 2, "dropped": 0, "examples": []}, {"name": "Hacker News", "total": 0, "window": 0, "kept": 0, "truncated": 0, "screened": {"focused": 0, "near": 0, "broad": 0, "none": 0, "off_topic": 0, "missing_number": 0}, "required": 2, "dropped": 0, "examples": []}, {"name": "Reddit", "error": "HTTP Error 403: Blocked"}, {"name": "FinHOT · 中国证监会·证监会要闻", "total": 20, "window": 2, "kept": 0, "truncated": 0, "screened": {"focused": 0, "near": 0, "broad": 0, "none": 2, "off_topic": 0, "missing_number": 0}, "required": 2, "dropped": 2, "examples": [{"title": "中国证监会贯彻中央经济工作会议精神 召开专家企业家座谈会", "reason": "未命中主题词"}, {"title": "中国证监会严肃查处中昊芯英、天普股份及相关主体重大违法案件", "reason": "未命中主题词"}]}, {"name": "FinHOT · 国家统计局·数据发布", "total": 60, "window": 7, "kept": 0, "truncated": 0, "screened": {"focused": 0, "near": 0, "broad": 7, "none": 0, "off_topic": 0, "missing_number": 0}, "required": 2, "dropped": 7, "examples": [{"title": "11月份经济运行总体平稳 向新向优态势明显", "reason": "只含泛词 1月"}, {"title": "2026年11月份规模以上工业增加值增长4.6%", "reason": "只含泛词 1月"}, {"title": "2026年1—11月份全国固定资产投资基本情况", "reason": "只含泛词 1月"}]}, {"name": "FinHOT · 国家金融监督管理总局·监管动态", "total": 18, "window": 4, "kept": 0, "truncated": 0, "screened": {"focused": 0, "near": 0, "broad": 0, "none": 4, "off_topic": 0, "missing_number": 0}, "required": 2, "dropped": 4, "examples": [{"title": "金融监管总局党委书记、局长丁向群带队赴山东调研", "reason": "未命中主题词"}, {"title": "国家金融监督管理总局有关司局负责人就《银行保险机构金融消费投诉处理管理办法》答记者问", "reason": "未命中主题词"}, {"title": "国家金融监督管理总局修订发布《银行保险机构金融消费投诉处理管理办法》", "reason": "未命中主题词"}]}, {"name": "FinHOT · 第一财经·金融", "total": 20, "window": 4, "kept": 0, "truncated": 0, "screened": {"focused": 0, "near": 0, "broad": 0, "none": 4, "off_topic": 0, "missing_number": 0}, "required": 2, "dropped": 4, "examples": [{"title": "居民部门“多存少贷”持续缩表，稳楼市政策能否扭转预期", "reason": "未命中主题词"}, {"title": "今年退市股票数量31只超过去年，“面值退市”年末集中触发", "reason": "未命中主题词"}, {"title": "壹快评丨民航拟出充电宝乘机新规，如何兼顾安全与权益？", "reason": "未命中主题词"}]}, {"name": "FinHOT · 华尔街见闻·快讯", "total": 30, "window": 30, "kept": 0, "truncated": 0, "screened": {"focused": 0, "near": 0, "broad": 2, "none": 28, "off_topic": 0, "missing_number": 0}, "required": 2, "dropped": 30, "examples": [{"title": "牛津经济研究院最新报告表示，全球主要经济体的消费周期缺乏同步性，各自走出不同曲线。美国高低收入群体的薪资与支出增速差距正在收敛，正从“K型”转向“E型”，乃至显露“C型”苗头；欧元区受高储蓄率拖累仍停留在“U型”底部，英", "reason": "未命中主题词"}, {"title": "商务部：加快培育银发经济、体验消费、文旅康养等消费增长点", "reason": "未命中主题词"}, {"title": "北京人形中试验证平台实现“机器人造机器人”", "reason": "未命中主题词"}]}, {"name": "FinHOT · 中新网·财经", "total": 30, "window": 30, "kept": 0, "truncated": 0, "screened": {"focused": 0, "near": 0, "broad": 0, "none": 30, "off_topic": 0, "missing_number": 0}, "required": 2, "dropped": 30, "examples": [{"title": "全球首条搭载无FMM（ViP）技术第8.6代AMOLED生产线点亮", "reason": "未命中主题词"}, {"title": "从“工业牙齿”到“工业味精” 湖南“硬核之链”迈向价值链上游", "reason": "未命中主题词"}, {"title": "中国科学院院士叶志镇：长三角半导体集群呈“一超多强”格局", "reason": "未命中主题词"}]}, {"name": "FinHOT · CNBC·Finance", "total": 30, "window": 15, "kept": 2, "truncated": 0, "screened": {"focused": 2, "near": 0, "broad": 0, "none": 11, "off_topic": 2, "missing_number": 0}, "required": 2, "dropped": 13, "examples": [{"title": "U.S. soldier convicted of wire fraud in Polymarket bets case over Maduro raid", "reason": "未命中主题词"}, {"title": "Prediction market odds of Lutnick leaving Commerce fall after Senate hearing", "reason": "未命中主题词"}, {"title": "JPMorgan's bankers for the ultra rich are getting a small army of AI agents", "reason": "未命中主题词"}]}, {"name": "FinHOT · 雪球·今日话题", "error": "不支持含 DTD 的订阅"}, {"name": "FinHOT · 同花顺·快讯", "total": 30, "window": 30, "kept": 0, "truncated": 0, "screened": {"focused": 0, "near": 0, "broad": 4, "none": 24, "off_topic": 2, "missing_number": 0}, "required": 2, "dropped": 30, "examples": [{"title": "刚果（金）在建楼房坍塌事故已致至少28人死亡", "reason": "未命中主题词"}, {"title": "伊拉克附近海域一油轮遭不明物体撞击受损", "reason": "未命中主题词"}, {"title": "科德教育：已向中昊芯英发函要求履行1.3亿元回购义务", "reason": "只含泛词 1月"}]}, {"name": "Google News · 英文", "total": 58, "window": 55, "kept": 20, "truncated": 0, "screened": {"focused": 20, "near": 0, "broad": 4, "none": 14, "off_topic": 17, "missing_number": 0}, "required": 2, "dropped": 35, "examples": [{"title": "Federal Reserve raises rates again, with 2 more hikes expected in 2027 - ABC News - Breaking News, Latest News", "reason": "只命中 美联储（1/2 个主题词）"}, {"title": "An Updated Outlook for Interest Rates in 2026 and 2027 - Oklahoma Farm Report", "reason": "只命中 利率（1/2 个主题词）"}, {"title": "Mortgage Rates Forecast For 2027: Experts Predict Whether Interest Rates Will Drop - Forbes", "reason": "只命中 利率（1/2 个主题词）"}]}, {"name": "Bing News · 英文", "total": 9, "window": 1, "kept": 1, "truncated": 0, "screened": {"focused": 1, "near": 0, "broad": 0, "none": 0, "off_topic": 0, "missing_number": 0}, "required": 2, "dropped": 0, "examples": []}], "query": "美联储 1月 利率 决议", "collected": "2026-12-20T16:24:55.586429+00:00", "topic": {"input": "美联储 1月 利率 决议", "query": "january fed interest rate decision", "translation": [["1 月", "january"], ["美联储", "fed"], ["利率", "interest rate"], ["决议", "decision"]], "keywords": ["美联储", "利率", "决议", "1月"], "unmapped": [], "removed": {"closed": 0, "excluded": 0, "off_topic": 0, "no_market": 0}, "observed_events": 1, "candidates_total": 1, "note": "按词表把中文主题翻译为英文关键词后搜索公开活跃市场（标题、slug 与合约问题），再做字面筛选；主题里写明的数字（如 4000、2027）要求事件确实出现。不调用大模型，可能漏掉改写或无词表词；候选排名仅按词面命中权重与 24 小时成交额，不代表事件真实性、操纵风险或预测准确率。", "near_misses": [], "event_slug": "fed-decision-in-january-20260729233815502", "screening": "focused", "selected": {"slug": "will-the-fed-increase-interest-rates-by-25-bps-after-the-january-2027-meeting-20260729233815506", "question": "Will the Fed increase interest rates by 25 bps after the January 2027 meeting?", "outcomes": ["Yes", "No"], "price": 84.5, "change_pp": 2.0, "volume_24h": 141509.54, "url": "https://polymarket.com/event/fed-decision-in-january-20260729233815502/will-the-fed-increase-interest-rates-by-25-bps-after-the-january-2027-meeting-20260729233815506", "score": 15, "matched": ["美联储", "利率", "决议", "1月", "january", "fed"]}, "candidates": [{"event_slug": "fed-decision-in-january-20260729233815502", "title": "Fed Decision in January?", "screening": "focused", "selected": {"slug": "will-the-fed-increase-interest-rates-by-25-bps-after-the-january-2027-meeting-20260729233815506", "question": "Will the Fed increase interest rates by 25 bps after the January 2027 meeting?", "outcomes": ["Yes", "No"], "price": 84.5, "change_pp": 2.0, "volume_24h": 141509.54, "url": "https://polymarket.com/event/fed-decision-in-january-20260729233815502/will-the-fed-increase-interest-rates-by-25-bps-after-the-january-2027-meeting-20260729233815506", "score": 15, "matched": ["美联储", "利率", "决议", "1月", "january", "fed"]}}]}, "review_order": [17, 22, 30, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 18, 19, 20, 21, 23, 24, 25, 26, 27, 28, 29], "lineage": [], "dynamic": [], "independence": {"version": "independence-1", "document_counts": {"dependent": 0, "uncertain": 31, "eligible": 0, "unclassified": 0}, "groups": [], "counts": {"support": 0, "counter": 0, "context": 0, "conflict": 0}, "documents": [{"id": 0, "state": "uncertain", "reason": "未核实、疑似引用、上游缺失或时间顺序不明"}, {"id": 1, "state": "uncertain", "reason": "未核实、疑似引用、上游缺失或时间顺序不明"}, {"id": 2, "state": "uncertain", "reason": "未核实、疑似引用、上游缺失或时间顺序不明"}, {"id": 3, "state": "uncertain", "reason": "未核实、疑似引用、上游缺失或时间顺序不明"}, {"id": 4, "state": "uncertain", "reason": "未核实、疑似引用、上游缺失或时间顺序不明"}, {"id": 5, "state": "uncertain", "reason": "未核实、疑似引用、上游缺失或时间顺序不明"}, {"id": 6, "state": "uncertain", "reason": "未核实、疑似引用、上游缺失或时间顺序不明"}, {"id": 7, "state": "uncertain", "reason": "未核实、疑似引用、上游缺失或时间顺序不明"}, {"id": 8, "state": "uncertain", "reason": "未核实、疑似引用、上游缺失或时间顺序不明"}, {"id": 9, "state": "uncertain", "reason": "未核实、疑似引用、上游缺失或时间顺序不明"}, {"id": 10, "state": "uncertain", "reason": "未核实、疑似引用、上游缺失或时间顺序不明"}, {"id": 11, "state": "uncertain", "reason": "未核实、疑似引用、上游缺失或时间顺序不明"}, {"id": 12, "state": "uncertain", "reason": "未核实、疑似引用、上游缺失或时间顺序不明"}, {"id": 13, "state": "uncertain", "reason": "未核实、疑似引用、上游缺失或时间顺序不明"}, {"id": 14, "state": "uncertain", "reason": "未核实、疑似引用、上游缺失或时间顺序不明"}, {"id": 15, "state": "uncertain", "reason": "未核实、疑似引用、上游缺失或时间顺序不明"}, {"id": 16, "state": "uncertain", "reason": "未核实、疑似引用、上游缺失或时间顺序不明"}, {"id": 17, "state": "uncertain", "reason": "未核实、疑似引用、上游缺失或时间顺序不明"}, {"id": 18, "state": "uncertain", "reason": "未核实、疑似引用、上游缺失或时间顺序不明"}, {"id": 19, "state": "uncertain", "reason": "未核实、疑似引用、上游缺失或时间顺序不明"}, {"id": 20, "state": "uncertain", "reason": "未核实、疑似引用、上游缺失或时间顺序不明"}, {"id": 21, "state": "uncertain", "reason": "未核实、疑似引用、上游缺失或时间顺序不明"}, {"id": 22, "state": "uncertain", "reason": "未核实、疑似引用、上游缺失或时间顺序不明"}, {"id": 23, "state": "uncertain", "reason": "未核实、疑似引用、上游缺失或时间顺序不明"}, {"id": 24, "state": "uncertain", "reason": "未核实、疑似引用、上游缺失或时间顺序不明"}, {"id": 25, "state": "uncertain", "reason": "未核实、疑似引用、上游缺失或时间顺序不明"}, {"id": 26, "state": "uncertain", "reason": "未核实、疑似引用、上游缺失或时间顺序不明"}, {"id": 27, "state": "uncertain", "reason": "未核实、疑似引用、上游缺失或时间顺序不明"}, {"id": 28, "state": "uncertain", "reason": "未核实、疑似引用、上游缺失或时间顺序不明"}, {"id": 29, "state": "uncertain", "reason": "未核实、疑似引用、上游缺失或时间顺序不明"}, {"id": 30, "state": "uncertain", "reason": "未核实、疑似引用、上游缺失或时间顺序不明"}], "candidates": {"version": "independence-clusters-1", "threshold": 0.3, "method": "只用标题：归一化（去来源后缀/栏目前缀/来源名）、英文词去复数、汉字二元组、数字，Jaccard 相似度，平均连接层次聚类，阈值 0.30。", "counts": {"uncertain": 31, "comments": 0, "near": 0, "odds": 2, "wording": 5, "pooled": 24, "groups": 3, "grouped": 8, "singletons": 16, "with_primary": 0, "with_upstream": 0}, "groups": [{"rank": 1, "size": 3, "documents": [0, 7, 21], "sources": ["Crypto Briefing", "CryptoRank", "TAPinto"], "source_count": 3, "first": 0, "first_t": 1797297265, "last_t": 1797580800, "primary": [], "upstream": []}, {"rank": 2, "size": 3, "documents": [23, 24, 27], "sources": ["CNBC·Finance", "Crypto Briefing"], "source_count": 2, "first": 23, "first_t": 1797601342, "last_t": 1797623660, "primary": [], "upstream": []}, {"rank": 3, "size": 2, "documents": [29, 30], "sources": ["Bing News", "金十数据"], "source_count": 2, "first": 29, "first_t": 1797704465, "last_t": 1797711780, "primary": [], "upstream": []}], "singletons": [1, 2, 3, 6, 8, 10, 11, 12, 14, 15, 16, 18, 19, 20, 26, 28], "excluded": [{"id": 4, "kind": "wording", "reasons": ["出现赔率/概率词与百分数，需人工判断是市场报价还是机构预测概率"]}, {"id": 5, "kind": "wording", "reasons": ["出现赔率/概率词与百分数，需人工判断是市场报价还是机构预测概率"]}, {"id": 9, "kind": "wording", "reasons": ["出现赔率/概率词与百分数，需人工判断是市场报价还是机构预测概率"]}, {"id": 13, "kind": "wording", "reasons": ["出现赔率/概率词与百分数，需人工判断是市场报价还是机构预测概率"]}, {"id": 17, "kind": "odds", "reasons": ["已标疑似报价：预测市场/平台与百分数邻近", "提到预测市场或同类平台", "下注/押注措辞"]}, {"id": 22, "kind": "odds", "reasons": ["已标疑似报价：预测市场/平台与百分数邻近", "提到预测市场或同类平台"]}, {"id": 25, "kind": "wording", "reasons": ["出现赔率/概率词与百分数，需人工判断是市场报价还是机构预测概率"]}], "caveat": "自动候选同事件簇只是复核辅助：按标题字面相似度归并，不是相关性、立场或独立性判断，不计入上方人工口径。一个簇可能是同一报道的多次改写，核实后最多算 1 个来源组；不同簇也可能共享同一上游。仍须打开原文确认是否同一事件、同一期限、同一方向与立场。"}, "caveat": "仅统计案卷中人工核实、已标注立场且未见已知赔率依赖的原始来源组；未发现依赖不等于已证明独立。不同组也可能共享隐含来源。无证据不等于事件不真实；不计算概率。"}}], "online": null, "topics": []};
+    const topicHistory = Array.isArray(savedTopics) ? savedTopics : [];
+    const topicArchive = reports.map(x => x && x.topic).filter(Boolean);
+    const topicSeeded = topicHistory.length ? topicHistory : topicArchive;
+    const $ = (id) => document.getElementById(id),
+      put = (id, v) => ($(id).textContent = v);
+    const esc = (s) =>
+      String(s ?? "").replace(
+        /[&<>"']/g,
+        (x) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[x],
+      );
+    const n = (x) => Number(x).toLocaleString("en-US", { maximumFractionDigits: 2 });
+    const money = (x) => "$" + n(x),
+      short = (w) => (w?.startsWith("0x") ? w.slice(0, 8) + "…" + w.slice(-5) : w);
+    const time = (t) => new Date(t * 1000).toISOString().slice(5, 19).replace("T", " "),
+      hm = (t) => time(t).slice(6, 11);
+    const link = (u, s) =>
+      /^https?:\/\//i.test(u)
+        ? '<a target="_blank" rel="noopener noreferrer" href="' + esc(u) + '">' + esc(s) + " ↗</a>"
+        : esc(s);
+    const tag = (t, c = "") => '<span class="badge ' + c + '">' + esc(t) + "</span>";
+    const labels = { news: "新闻", post: "帖子", notice: "平台通知", primary: "原始材料" };
+    const relation = { support: "支持", counter: "反证", context: "背景", unknown: "未定" };
+    function badge(d) {
+      if (!d.reviewed && d.match === "near") return tag("近似命中", "plain");
+      return !d.reviewed
+        ? tag(d.candidate ? "疑似报价" : d.relay_hint ? "疑似转引" : "待核", "plain")
+        : d.direct
+          ? tag("直接引用", "warm")
+          : d.indirect
+            ? tag("间接引用", "purple")
+            : d.kind === "primary"
+              ? tag(relation[d.relation], "cool")
+              : tag(labels[d.kind]);
+    }
+    let r,
+      idx = 0,
+      selected = 0,
+      snap = null,
+      busy = false;
+    function topicSummary(t) {
+      if (!t) return "";
+      const map = (t.translation || []).map(x => esc(x[0]) + "→" + esc(x[1])).join("、") || "无（原词查询）";
+      const r = t.removed || {};
+      const total = t.candidates_total ?? (t.candidates || []).length;
+      const cands = (t.candidates || []).map((c, k) =>
+        `<button class="pick" data-topic="${k}">${esc(c.title || c.event_slug)}</button>`
+      ).join(" ") || "无候选";
+      return `<p><b>${esc(t.input)}</b> → 英文检索 <b>${esc(t.query)}</b></p>` +
+        `<p class="mini">词表映射：${map}${(t.unmapped || []).length ? " · 未映射：" + esc(t.unmapped.join("、")) : ""}</p>` +
+        `<p class="mini">活跃事件 ${n(t.observed_events || 0)} 个 · 字面筛选保留事件 ${n(total)} 个（展示前 ${n((t.candidates || []).length)} 个）· 排除：已关闭 ${n(r.closed || 0)}、赛事/短线类 ${n(r.excluded || 0)}、字面不符 ${n(r.off_topic || 0)}、无可比合约 ${n(r.no_market || 0)}</p>` +
+        ((t.near_misses || []).length
+          ? `<p class="mini">被字面筛选剔除的近似事件：${t.near_misses.map(m => esc(m.title || m.event_slug) + "（" + esc(m.reason) + "）").join("；")}</p>`
+          : "") +
+        `<div class="line">${cands}</div>` +
+        `<p class="mini">中文主题经由本地词表翻成英文检索词（不调用大模型）；多主题词至少命中两个、数字要出现在合约里；候选只按词面与成交额排序，仍需人工核对合约措辞、方向和时点。</p>`;
+    }
+    function topicLine(t) {
+      const map = (t.translation || []).map(x => esc(x[0]) + "→" + esc(x[1])).join("、") || "无（原词查询）";
+      const r = t.removed || {};
+      const total = t.candidates_total ?? (t.candidates || []).length;
+      return `<b>中文主题路径</b>　${esc(t.input || "")} → 英文检索 ${esc(t.query || "")}` +
+        (t.event_slug ? `　·　${esc(t.event_slug)}` : "") +
+        (t.screening ? `　·　字面筛选 ${esc(t.screening)}` : "") +
+        `<br><small>词表映射：${map}` +
+        ((t.unmapped || []).length ? " · 未映射：" + esc(t.unmapped.join("、")) : "") +
+        ` · 活跃事件 ${n(t.observed_events || 0)} 个 · 字面筛选保留事件 ${n(total)} 个 · 排除：已关闭 ${n(r.closed || 0)}、赛事/短线类 ${n(r.excluded || 0)}、字面不符 ${n(r.off_topic || 0)}、无可比合约 ${n(r.no_market || 0)}</small>` +
+        ((t.near_misses || []).length
+          ? `<br><small>被字面筛选剔除的近似事件：${t.near_misses.map(m => esc(m.title || m.event_slug) + "（" + esc(m.reason) + "）").join("；")}</small>`
+          : "");
+    }
+    function workbench() {
+      $("desk").hidden = !r.review_order;
+      if (!r.review_order) return;
+      const pending = r.review_order.map(i => r.documents[i]).filter(Boolean);
+      const fails = r.channels.filter(c => c.error).length;
+      put("loadState", r.channels.length ? `渠道 ${r.channels.length - fails}/${r.channels.length} 可解析 · ${fails} 失败，详见数据覆盖` : "存档材料 · 未联网检索");
+      put("nextStep", pending.length ? `${pending.length} 条待核，优先核对以下原文。自动摘录与相似标题不算独立证据；下方自动候选同事件簇只缩小复核范围，不计入。` :
+          r.documents.length ? "当前材料均已核对。检查下方引用关系，确认是否有其他解释。" : "没有可核材料。检查渠道状态或补充来源，不能据此认定没有外部消息。");
+      const sourceButton = d => `<button class="pick" data-id="${Number(d.id)}">${esc(d.source)} · ${esc(d.title)}</button>`;
+      $("priority").innerHTML = pending.slice(0, 3).map(d => `<div class="line">${sourceButton(d)}<small>${esc(d.review?.flags[0] || "确认相关性")}</small></div>`).join("");
+      const independent = r.independence;
+      const autoSection = (ind) => {
+        const auto = ind.candidates;
+        if (!auto) return '<p class="mini">旧报告没有自动候选同事件簇，请按当前规则重新计算案卷。</p>';
+        const ac = auto.counts, docs = r.documents;
+        const groupRows = (auto.groups || []).map(g => {
+          const first = docs[g.first];
+          const members = g.documents.map(i => sourceButton(docs[i])).join("");
+          const prim = (g.primary || []).length
+            ? `<small>可能一手/官方候选：${g.primary.map(p => sourceButton(docs[p.id]) + "（" + esc(p.why) + "）").join(" ")}</small>` : "";
+          const up = (g.upstream || []).length
+            ? `<small>组内标题提到：${g.upstream.map(u => esc(u.name) + " ×" + n(u.documents.length) + (u.in_group.length ? "（组内含同名来源 " + u.in_group.map(i => sourceButton(docs[i])).join(" ") + "）" : "")).join("；")}</small>` : "";
+          return `<div class="line"><b>候选簇 ${g.rank}</b> ${tag("待人工核实", "plain")} ${first ? sourceButton(first) : ""}<small>${n(g.size)} 条 · ${n(g.source_count)} 个来源标签 · ${time(g.first_t)} → ${time(g.last_t)} UTC</small>${prim}${up}<div class="cluster-docs">${members}</div></div>`;
+        }).join("");
+        const excludedBy = {comment: "事件评论/帖子", near: "近似命中", odds: "明确疑似报价/预测市场", wording: "疑似概率/赔率措辞"};
+        const exclRows = (auto.excluded || []).map(x => `<div class="line">${tag(excludedBy[x.kind] || x.kind, "plain")} ${sourceButton(docs[x.id])}<small>${esc((x.reasons || []).join("；"))}</small></div>`).join("");
+        return `<details open class="auto-candidates"><summary>自动候选同事件簇（待人工核实，不计入上方证据组）</summary>` +
+          `<p>待核 ${n(ac.uncertain)} 条先单列：事件评论/帖子 ${n(ac.comments)}、近似命中 ${n(ac.near)}、明确疑似报价或预测市场 ${n(ac.odds)}、疑似概率措辞 ${n(ac.wording)}；其余 ${n(ac.pooled)} 条按标题相似度归并出 <b>${n(ac.groups)}</b> 个候选同事件簇（覆盖 ${n(ac.grouped)} 条，其中 ${n(ac.with_primary)} 组含官方/一手候选、${n(ac.with_upstream)} 组内文提到其他媒体），另有 ${n(ac.singletons)} 条未成簇，需逐条查看。这不是独立证据数，也不代表立场。</p>` +
+          `<div class="auto-groups">${groupRows || "<p>没有成簇的候选材料。</p>"}</div>` +
+          (exclRows ? `<details><summary>查看被单列的报价 / 概率 / 近似 / 评论材料（${n(auto.excluded.length)} 条）</summary>${exclRows}</details>` : "") +
+          `<p class="mini">${esc(auto.method)}${esc(auto.caveat)}</p></details>`;
+      };
+      if (independent) {
+        const c = independent.counts, d = independent.document_counts;
+        const stance = {support: "支持", counter: "反证", context: "背景", conflict: "同组立场冲突"};
+        const state = {dependent: "已知依赖", uncertain: "待核", eligible: "候选原始证据", unclassified: "未归类"};
+        const groupRows = independent.groups.map(g => `<div class="line"><b>${esc(stance[g.stance])}</b> · 同源组 ${esc(g.origin)} ${g.documents.map(i => sourceButton(r.documents[i])).join("")}</div>`).join("");
+        const detailRows = independent.documents.map(x => `<div class="line">${tag(state[x.state])} ${sourceButton(r.documents[x.id])}<small>${esc(x.reason)}</small></div>`).join("");
+        $("independence").innerHTML = `<p>可计入的原始来源组：支持 ${n(c.support)} · 反证 ${n(c.counter)} · 背景 ${n(c.context)} · 立场冲突 ${n(c.conflict)}</p><p class="mini">材料：已知依赖 ${n(d.dependent)} · 待核 ${n(d.uncertain)} · 候选原始证据 ${n(d.eligible)} · 未归类 ${n(d.unclassified)}。${esc(independent.caveat)}</p>${groupRows || "<p>目前没有符合条件的原始来源组。</p>"}<details><summary>逐条查看排除和保留原因</summary>${detailRows}</details>${autoSection(independent)}`;
+      } else $("independence").textContent = "旧报告没有该分析，请重新计算案卷。";
+      const edges = r.lineage || [];
+      put("treeTitle", `信息族谱 · ${edges.length} 条有时间顺序的链接`);
+      $("branches").innerHTML = '<p>较早材料 → 后续引用。两端已核也不等于因果成立。标题相似不连线。</p>' + edges.map(e =>
+        `<div class="line">${sourceButton(r.documents[e.earlier])}<span>→</span>${sourceButton(r.documents[e.later])}${tag(e.both_reviewed ? "两端已核" : "待核", e.both_reviewed ? "" : "plain")}</div>`).join("");
+      const spikes = r.dynamic || [];
+      put("spikeTitle", `相对历史的量价异动 · ${spikes.length} 次`);
+      $("spikeRows").innerHTML = spikes.map(v => `<div class="line"><time>${time(v.t)} UTC</time> 变化 ${n(v.change)} 个百分点 · 买入额为历史中位数的 ${n(v.buy_ratio)} 倍 · 对照 ${n(v.history)} 桶</div>`).join("");
+    }
+    function render(i) {
+      idx = i;
+      r = reports[i];
+      $("snapSave").hidden = !r._snap;
+      selected = r.first.news ?? r.first.post ?? 0;
+      $("filter").value = "all";
+      $("tabs").innerHTML =
+        reports.length > 1
+          ? reports
+              .map(
+                (x, j) =>
+                  '<button data-case="' +
+                  j +
+                  '" class="' +
+                  (i === j ? "active" : "") +
+                  '">' +
+                  (x._snap
+                    ? "修订 / " + (j + 1)
+                    : x.synthetic
+                      ? "合成演示"
+                      : x.topic
+                        ? "中文搜索 · " + String(x.topic.input || "").slice(0, 14)
+                        : x.slug === "will-satoshi-move-any-bitcoin-in-2026" && j === 0
+                          ? "真实案例"
+                          : "调查 " + (j + 1)) +
+                  "</button>",
+              )
+              .join("")
+          : "";
+      const c = r.counts;
+      put(
+        "label",
+        (r.synthetic
+          ? "合成演示 · 虚构来源"
+          : "调查档案 · " + new Date(r.start * 1000).getUTCFullYear()) +
+          "　 /　" +
+          time(r.start).slice(0, 5) +
+          " — " +
+          time(r.end).slice(0, 5) +
+          " UTC",
+      );
+      put("title", r.title);
+      put("note", r.note || "逐条核对消息与可见成交，区分引用、独立材料与时间上的巧合。");
+      if (r.topic) {
+        $("topicPath").hidden = false;
+        $("topicPath").innerHTML = topicLine(r.topic);
+      } else if ($("topicPath")) $("topicPath").hidden = true;
+      put("headline", r.outcome + "　 /　末秒成交均价");
+      put("latest", n(r.last) + "¢");
+      put("lasttime", time(r.end) + " UTC");
+      const state = {
+        partial: [
+          "引用已核实",
+          "未观察到完整循环",
+          "本次材料里有引用市场报价的内容，仍缺少形成完整传播循环的证据。",
+        ],
+        insufficient: ["待补充", "材料不足", "尚无可核实的直接报价引用。搜索结果需核实后才能纳入。"],
+        trace: [
+          "循环线索",
+          "发现可复核的先后序列",
+          "已观察到报价、转引、成交变化与再次引用。时间关系不能证明因果。",
+        ],
+        mixed: [
+          "存在其他解释",
+          "循环线索伴随外部材料",
+          "同一时段可见外部材料或平台公告，价格变化可能有其他解释。",
+        ],
+      }[r.status];
+      $("state").innerHTML =
+        tag(state[0], r.loops.length ? "warm" : "") +
+        (r.synthetic ? " " + tag("合成数据", "purple") : "");
+      put("verdict", state[1]);
+      put(
+        "reason",
+        r.status === "partial" && !r.documents.some((d) => d.direct && d.quote != null)
+          ? "报价为回顾值，或缺少发稿时的可比报价。无法据此判定循环。"
+          : state[2],
+      );
+      $("metrics").innerHTML = [
+        [c.direct, "直接引用"],
+        [c.indirect, "间接引用"],
+        [c.support, "独立支持来源组"],
+        [c.counter, "独立反证来源组"],
+      ]
+        .map(([v, l]) => '<div class="stat"><b>' + n(v) + "</b><small>" + l + "</small></div>")
+        .join("");
+      put("counts", c.news + " 篇新闻　·　" + c.posts + " 条帖子　·　" + n(c.kept) + " 条目标成交" +
+        (c.near ? "　·　其中近似命中 " + n(c.near) + " 条" : ""));
+      put("plotnote", r.step / 60 + " 分钟分桶 · 无成交处断开 · 点击来源圆点查看买入变化");
+      const items = [
+        ["大额买入", r.large[0]],
+        ["首次帖子引用", r.documents[r.first.post]],
+        ["首次新闻引用", r.documents[r.first.news]],
+        ["首次间接引用", r.documents.find((d) => d.indirect)],
+        ["再报价线索", r.documents[r.loops[0]?.last]],
+      ];
+      $("track").innerHTML = items
+        .map(
+          ([label, d], j) =>
+            "<button " +
+            (!d ? "disabled" : j === 0 ? 'data-cash="0"' : 'data-id="' + Number(d.id) + '"') +
+            "><b><i>0" +
+            (j + 1) +
+            "</i>" +
+            label +
+            '</b><span class="mono">' +
+            (d ? time(d.t).slice(0, 11) : "未观察到") +
+            "</span></button>",
+        )
+        .join("");
+      $("tape").innerHTML = r.loops
+        .map(
+          (l) =>
+            '<div class="branch">时间顺序　' +
+            [l.first, l.relay, l.last]
+              .map(
+                (j) => '<button data-id="' + Number(j) + '">' + esc(r.documents[j].source) + "</button>",
+              )
+              .join(" → ") +
+            "　同期其他解释 " +
+            n(l.alternatives.length) +
+            " 条</div>",
+        )
+        .join("");
+      put("removed", "去掉市场报价和转引，还剩 " + n(c.support) + " 组已核实的独立支持材料。");
+      put(
+        "removedDetail",
+        "另有 " +
+          n(c.counter) +
+          " 组反证、" +
+          n(c.context) +
+          " 组背景材料。未找到支持不代表事件为假，转发同一材料也不会增加独立来源数。",
+      );
+      $("scope").innerHTML =
+        "<p>" +
+        esc(r.coverage) +
+        (r.query ? "　检索词 " + esc(r.query) + " · " + esc(r.collected) : "") +
+        "</p>" +
+        (r.topic
+          ? "<p>中文主题：" + esc(r.topic.input || "") + " → " +
+            ((r.topic.translation || []).map(x => esc(x[0]) + "→" + esc(x[1])).join("、") || "原词") +
+            " → 英文检索 " + esc(r.topic.query || "") +
+            ((r.topic.unmapped || []).length ? "（未映射：" + esc(r.topic.unmapped.join("、")) + "）" : "") +
+            ((r.topic.removed && typeof r.topic.removed === "object")
+              ? "　·　匹配活跃事件 " + n(r.topic.observed_events || 0) +
+                " 个，字面筛选保留事件 " + n(r.topic.candidates_total ?? (r.topic.candidates || []).length) +
+                " 个，排除：已关闭 " + n(r.topic.removed.closed || 0) +
+                "、赛事/短线类 " + n(r.topic.removed.excluded || 0) +
+                "、字面不符 " + n(r.topic.removed.off_topic || 0) +
+                "、无可比合约 " + n(r.topic.removed.no_market || 0)
+              : "") +
+            (r.topic.note ? "<br><small>" + esc(r.topic.note) + "</small>" : "") +
+            "</p>"
+          : "") +
+        (r.topic ? "<p>中文主题检索：先按本地词表把主题翻成英文关键词，查公开活跃事件，再做字面筛选。" +
+          "候选发现只帮助缩小范围，不代表事件真实性、操纵风险或预测准确率。</p>" : "") +
+        "<p>原始记录 " +
+        n(c.observed) +
+        "　·　其他方向或合约 " +
+        n(c.other || 0) +
+        "　·　重复 " +
+        n(c.duplicate || 0) +
+        "　·　重复来源 URL " +
+        n(c.repeated) +
+        "　·　候选报价 " +
+        n(c.candidates) +
+        "</p><p>合约 " +
+        esc(r.condition_id) +
+        (r.cutoff ? "　截断于 " + time(r.cutoff) : "") +
+        "</p>" +
+        r.channels
+          .map(
+            (x) =>
+              "<p>" +
+              esc(x.name) +
+              "　" +
+              (x.error
+                ? esc(x.error)
+                : "解析 " + n(x.total) + " 条，窗口命中 " + n(x.window ?? x.kept) + " 条" +
+                  (x.screened
+                    ? "；字面筛选保留 " + n(x.kept) +
+                      (x.screened.near ? "（其中近似命中 " + n(x.screened.near) + " 条）" : "") +
+                      "，暂不纳入 " + n(x.dropped || 0) +
+                      "（仅泛词 " + n(x.screened.broad || 0) + "，未命中 " + n(x.screened.none || 0) +
+                      (x.screened.missing_number ? "，未出现主题数字 " + n(x.screened.missing_number) : "") +
+                      (x.screened.off_topic ? "，只命中部分主题词 " + n(x.screened.off_topic) : "") +
+                      (x.required ? "；主题词至少命中 " + n(x.required) + " 个" : "") + "）"
+                    : "") +
+                  (x.truncated ? "，超限未收录 " + n(x.truncated) + " 条" : "")) +
+              ((x.examples || []).length
+                ? "<br><small>暂不纳入示例：" + x.examples.map(e => esc(e.title) + "（" + esc(e.reason) + "）").join("；") + "</small>"
+                : "") +
+              "</p>",
+          )
+          .join("");
+      workbench();
+      if (!r.documents.length) $("filter").value = "money";
+      list();
+      draw();
+    }
+    function list() {
+      const mode = $("filter").value;
+      if (mode === "money") {
+        $("records").innerHTML =
+          r.large
+            .map(
+              (v, j) =>
+                '<button class="entry" data-cash="' +
+                j +
+                '"><time>' +
+                hm(v.t) +
+                "<small>" +
+                time(v.t).slice(0, 5) +
+                "</small></time><div>" +
+                tag("买入") +
+                " " +
+                esc(short(v.wallet)) +
+                "<strong>" +
+                money(v.amount) +
+                "</strong></div>↗</button>",
+            )
+            .join("") || '<p class="empty">未观察到达到门槛的买入。</p>';
+        cash(0);
+        return;
+      }
+      const docs = r.documents.filter(
+        (d) =>
+          mode === "all" ||
+          (mode === "market" && d.roots.length) ||
+          (mode === "primary" && d.kind === "primary" && d.reviewed) ||
+          (mode === "unknown" && !d.reviewed) ||
+          (mode === "near" && d.match === "near"),
+      );
+      $("records").innerHTML =
+        docs
+          .map(
+            (d) =>
+              '<button class="entry" data-id="' +
+              Number(d.id) +
+              '"><time>' +
+              hm(d.t) +
+              "<small>" +
+              time(d.t).slice(0, 5) +
+              "</small></time><div>" +
+              badge(d) +
+              '<span class="mini">' +
+              esc(d.source) +
+              "</span><strong>" +
+              esc(d.title) +
+              "</strong></div><span>›</span></button>",
+          )
+          .join("") || '<p class="empty">当前筛选下没有记录。</p>';
+      if (!docs.length) {
+        selected = -1;
+        draw();
+        $("detail").innerHTML = "<p>请切换筛选条件查看其他材料。</p>";
+        return;
+      }
+      if (!docs.some((d) => d.id === selected)) selected = docs[0].id;
+      detail();
+    }
+    function cash(i) {
+      const v = r.large[i];
+      selected = -1;
+      document
+        .querySelectorAll("[data-cash]")
+        .forEach((b) => b.classList.toggle("active", +b.dataset.cash === i));
+      $("detail").innerHTML =
+        "<h2>按时间排列的大额买入</h2><p>单笔至少 " +
+        money(r.threshold) +
+        "，可见 " +
+        n(r.counts.large) +
+        " 笔，最多列出前 50 笔。</p>" +
+        (v
+          ? '<div class="metric"><b>' +
+            time(v.t) +
+            " UTC　" +
+            money(v.amount) +
+            "</b><p>" +
+            esc(v.wallet) +
+            "</p></div>" +
+            (/^0x[0-9a-f]{64}$/i.test(v.tx)
+              ? link("https://polygonscan.com/tx/" + v.tx, "核查交易哈希")
+              : esc(v.tx)) +
+            '<p class="sep">仅凭金额与时间无法认定该地址引发了价格变化。</p>'
+          : "");
+      draw();
+    }
+    function detail() {
+      const d = r.documents[selected];
+      if (!d) return;
+      document
+        .querySelectorAll("button[data-id]")
+        .forEach((b) => b.classList.toggle("active", +b.dataset.id === selected));
+      const max = Math.max(d.before.buy, d.after.buy, 1);
+      const bars = [d.before, d.after]
+        .map(
+          (x, i) =>
+            "<div><small>" +
+            (i ? "发布后" : "发布前") +
+            " 30 分钟</small><b>" +
+            (x.n ? money(x.buy) : "缺成交") +
+            '</b><div class="bar ' +
+            (i ? "after" : "") +
+            '"><i style="display:block;width:' +
+            (100 * x.buy) / max +
+            '%"></i></div><small>' +
+            n(x.buyers) +
+            " 个买方地址<br>均价 " +
+            (x.vwap == null ? "—" : n(x.vwap) + "¢") +
+            "</small></div>",
+        )
+        .join("");
+      const parent = d.parents
+        .map(
+          (j) =>
+            '<button class="related" data-id="' +
+            Number(j) +
+            '">↖ ' +
+            esc(r.documents[j].source) +
+            "　" +
+            esc(r.documents[j].title) +
+            "</button>",
+        )
+        .join("");
+      const children = r.documents
+        .filter((x) => x.parents.includes(selected))
+        .map(
+          (x) =>
+            '<button class="related" data-id="' +
+            Number(x.id) +
+            '">↘ ' +
+            esc(x.source) +
+            "　" +
+            esc(x.title) +
+            "</button>",
+        )
+        .join("");
+      const leaders = d.after.leaders
+        .map(
+          (w) =>
+            '<div class="wallet">' +
+            (/^0x[0-9a-f]{40}$/i.test(w.wallet)
+              ? link("https://polymarket.com/profile/" + w.wallet, short(w.wallet))
+              : esc(w.wallet)) +
+            "<b>" +
+            money(w.amount) +
+            "</b></div>",
+        )
+        .join("");
+      const large = d.large;
+      $("detail").innerHTML =
+        '<div class="row"><div>' +
+        badge(d) +
+        "　" +
+        esc(labels[d.kind]) +
+        '</div><small class="mono">' +
+        time(d.t).slice(0, d.minute ? 11 : 14) +
+        " UTC</small></div><h2>" +
+        esc(d.title) +
+        "</h2><p>" +
+        esc(d.text) +
+        '</p><div class="row info">' +
+        (r.synthetic ? esc(d.source) : link(d.url, d.source)) +
+        (d.quote != null ? tag("核对报价 " + n(d.quote) + "%") : "") +
+        "</div>" +
+        (online !== null && (!idx || r._snap || r.synthetic)
+          ? '<button id="review" class="mutebtn">核对这条来源 →</button>'
+          : "") +
+        (d.review ? `<div class="sep"><b>材料摘录</b><p>${esc(d.review.claim)}</p>
+          <small>${esc(d.review.flags.join(" · "))}</small>
+          ${d.review.ancestors.length ? `<p>可追溯上游 ${n(d.review.ancestors.length)} 条（含多层链接）</p>` : ""}</div>` : "") +
+        (d.checks
+          ? "<details><summary>逐项核对循环条件</summary>" +
+            Object.entries(d.checks)
+              .map(([k, v]) => '<div class="mini">' + (v ? "✓ " : "— ") + esc(k) + "</div>")
+              .join("") +
+            "</details>"
+          : "") +
+        (parent || children
+          ? '<div class="sep"><b>档案中的链接关系</b>' + parent + children + "</div>"
+          : "") +
+        (d.similar != null ? '<div class="mini">有相同标题，不能确认转载方向。</div>' : "") +
+        '<div class="metric"><div class="row"><b>' +
+        esc(r.outcome) +
+        " 买入额 · USDC</b>" +
+        (!d.bounded ? tag("窗口缺失或截断", "warm") : tag("两侧有记录")) +
+        '</div><div class="bars">' +
+        bars +
+        "</div><p>" +
+        (d.bounded
+          ? "买入额比值 " +
+            (d.ratio == null ? "—" : n(d.ratio) + "×") +
+            "　均价变化 " +
+            (d.delta > 0 ? "+" : "") +
+            n(d.delta) +
+            " 个百分点"
+          : "仅列出可见成交，不比较不完整的窗口。") +
+        "</p><small>后窗首次可见的买方 " +
+        n(d.after.fresh) +
+        " 个 · 时间重叠排除 " +
+        n(d.ties) +
+        " 条</small></div>" +
+        (large
+          ? "<p>前窗首笔大额买入　" +
+            hm(large.t) +
+            "　" +
+            money(large.amount) +
+            " " +
+            (/^0x[0-9a-f]{64}$/i.test(large.tx)
+              ? link("https://polygonscan.com/tx/" + large.tx, short(large.wallet))
+              : esc(large.wallet)) +
+            "</p>"
+          : "") +
+        (leaders ? '<div class="sep"><b>后窗买入额前五地址</b>' + leaders + "</div>" : "") +
+        (d.links.length
+          ? "<details><summary>查看所附链接（" +
+            n(d.links.length) +
+            "）</summary>" +
+            d.links.map((x) => "<p>" + link(x, x) + "</p>").join("") +
+            "</details>"
+          : "") +
+        (d.ambiguous_time ? "<p>未纳入 " + n(d.ambiguous_time) + " 条时间顺序不明的链接。</p>" : "");
+      draw();
+    }
+    function choose(i) {
+      $("filter").value = "all";
+      selected = i;
+      list();
+      const button = document.querySelector(".entry.active");
+      if (button)
+        $("records").scrollTop = button.offsetTop - $("records").firstElementChild.offsetTop - 26;
+      if (innerWidth < 891) $("detail").scrollIntoView({ block: "start", behavior: "smooth" });
+    }
+    function draw() {
+      if (!r) return;
+      const svg = $("plot"),
+        w = svg.clientWidth || 650,
+        h = svg.clientHeight || 210,
+        L = 36,
+        R = w - 15,
+        H = h - 62,
+        T = 28;
+      const start = r.start,
+        stop = r.end === start ? start + 1 : r.end,
+        points = r.series;
+      const max = Math.max(10, Math.ceil(Math.max(...points.map((p) => +p[1])) / 10) * 10),
+        size = Math.max(1, ...points.map((p) => +p[2]));
+      const X = (t) => L + ((R - L) * (Math.max(start, Math.min(stop, t)) - start)) / (stop - start),
+        Y = (p) => H - ((H - T) * p) / max;
+      svg.setAttribute("viewBox", "0 0 " + w + " " + h);
+      let s = "";
+      for (let i = 0; i <= 4; i++) {
+        const y = Y((max * i) / 4);
+        s +=
+          '<path d="M' +
+          L +
+          " " +
+          y +
+          "H" +
+          R +
+          '" stroke="#fff" opacity=".13" stroke-dasharray="3 4"/><text class="axis" x="0" y="' +
+          (y + 4) +
+          '">' +
+          n((max * i) / 4) +
+          "¢</text>";
+      }
+      const count = w < 480 ? 3 : 6;
+      for (let i = 0; i <= count; i++) {
+        let t = start + ((stop - start) * i) / count;
+        s +=
+          '<text class="axis" text-anchor="' +
+          (!i ? "start" : i === count ? "end" : "middle") +
+          '" x="' +
+          X(t) +
+          '" y="' +
+          (h - 4) +
+          '">' +
+          (stop - start > 86400 ? time(t).slice(0, 5) : hm(t)) +
+          "</text>";
+      }
+      if (selected >= 0 && r.documents[selected]) {
+        const t = r.documents[selected].t;
+        s +=
+          '<rect x="' +
+          X(t - 1800) +
+          '" y="19" height="' +
+          (H + 20) +
+          '" width="' +
+          (X(t + 1800) - X(t - 1800)) +
+          '" fill="#fcf8da" opacity=".08"/>';
+      }
+      let path = "";
+      points.forEach(([t, p, b], i) => {
+        const x = X(+t + r.step / 2),
+          y = Y(p);
+        path += (i && t - points[i - 1][0] <= r.step ? "L" : "M") + x + " " + y;
+        s +=
+          '<rect x="' +
+          x +
+          '" y="' +
+          (H + 38 - (b / size) * 32) +
+          '" width="' +
+          Math.max(0.9, Math.min(13, (((R - L) * r.step) / (stop - start)) * 0.7)) +
+          '" height="' +
+          (32 * b) / size +
+          '" fill="#50a799"/><circle cx="' +
+          x +
+          '" cy="' +
+          y +
+          '" r="1.1" fill="#c5f78c"/>';
+      });
+      s +=
+        '<path d="' +
+        path +
+        '" stroke="#c5f78c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>';
+      const used = [];
+      for (const d of r.documents
+        .filter((d) => d.t >= start && d.t <= stop)
+        .sort((a, b) => (b.id === selected) - (a.id === selected))) {
+        const x = X(d.t),
+          active = d.id === selected;
+        if (!active && used.some((a) => Math.abs(x - a) < 14)) continue;
+        used.push(x);
+        s +=
+          '<g tabindex="0" role="button" data-id="' +
+          Number(d.id) +
+          '" aria-label="' +
+          esc(d.title) +
+          '"><line x1="' +
+          x +
+          '" x2="' +
+          x +
+          '" y1="20" y2="' +
+          (H + 38) +
+          '" stroke="#ffbc8d" opacity="' +
+          (active ? 1 : 0.42) +
+          '" stroke-dasharray="3 4"/><circle cx="' +
+          x +
+          '" cy="13" r="' +
+          (active ? 8 : 5) +
+          '" fill="' +
+          (active ? "#ffab76" : "#083b3d") +
+          '" stroke="#ffab76" stroke-width="2"/><title>' +
+          esc(d.title) +
+          "</title></g>";
+      }
+      svg.innerHTML = s;
+      svg.onpointermove = (e) => {
+        const t =
+          start + ((e.clientX - svg.getBoundingClientRect().left - L) / (R - L)) * (stop - start);
+        let point = points.find((p) => +p[0] <= t && +p[0] + r.step > t);
+        const tip = $("tip");
+        tip.hidden = !point;
+        if (point) {
+          tip.style.left =
+            Math.min(w - 160, Math.max(4, e.clientX - svg.getBoundingClientRect().left)) + "px";
+          tip.style.top = "65px";
+          tip.textContent = hm(point[0]) + "　" + n(point[1]) + "¢　买入 " + money(point[2]);
+        }
+      };
+      svg.onpointerleave = () => ($("tip").hidden = true);
+    }
+    $("strip").onclick = () => {
+      $("filter").value = "primary";
+      list();
+      $("filter").scrollIntoView({ block: "center" });
+    };
+    document.addEventListener("click", (e) => {
+      if (e.target.id === "review") review();
+      const b = e.target.closest("[data-case],[data-id],[data-cash]");
+      if (!b) return;
+      if (b.dataset.case != null) render(+b.dataset.case);
+      if (b.dataset.id != null) choose(+b.dataset.id);
+      if (b.dataset.cash != null) {
+        $("filter").value = "money";
+        list();
+        cash(+b.dataset.cash);
+        if (innerWidth < 891) $("detail").scrollIntoView({ block: "start" });
+      }
+    });
+    $("plot").onkeydown = (e) => {
+      if (e.key === "Enter" && e.target.dataset.id != null) choose(+e.target.dataset.id);
+    };
+    $("filter").onchange = list;
+    window.addEventListener("resize", draw);
+    function download(data, name) {
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(
+        new Blob([JSON.stringify(data, null, 2)], { type: "application/json" }),
+      );
+      a.download = name;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 1500);
+    }
+    $("save").onclick = () => download(r, "echomarket-report.json");
+    $("import").onchange = async (e) => {
+      try {
+        const doc = JSON.parse(await e.target.files[0].text());
+        if (
+          doc.version !== "echo-1" ||
+          !doc.series?.length ||
+          !Array.isArray(doc.documents) ||
+          doc.documents.length > 500 ||
+          doc.series.length > 500
+        )
+          throw Error();
+        reports.push(doc);
+        render(reports.length - 1);
+      } catch {
+        render(0);
+        alert("请打开 EchoMarket 导出的报告 JSON。原始案卷需要通过本地工作台导入。");
+      }
+      e.target.value = "";
+    };
+    function review() {
+      const d = r.documents[selected];
+      $("reuse").click();
+      put("checkTitle", d.title);
+      $("classification").value = !d.reviewed
+        ? "unknown"
+        : d.direct
+          ? "direct"
+          : d.kind === "primary"
+            ? d.relation
+            : d.kind === "notice"
+              ? "notice"
+              : "reference";
+      $("classification").onchange();
+      $("percent").value = d.quote ?? "";
+      $("origin").value = d.origin;
+      $("when").value = new Date(d.t * 1000).toISOString().slice(0, 19);
+      $("precision").value = d.minute ? "minute" : "second";
+      $("refs").value = d.links.join("\n");
+      $("reviewer").showModal();
+    }
+    if (online) {
+      $("agenda").hidden = false;
+      function investigate(value, direction = "Yes") {
+        if (busy) return;
+        $("create").click();
+        $("slug").value = value;
+        $("outcome").value = direction;
+        if (value) $("submit").click();
+      }
+      $("quickGo").onclick = () => investigate($("linkInput").value.trim());
+      $("linkInput").onkeydown = e => {if (e.key === 'Enter') $("quickGo").click();};
+      let markets = [];
+      function picks() {
+        const rows = markets.filter(m => !$("focusNews").checked || m.news_focus).slice(0,5);
+        $("picks").replaceChildren();
+        for (const m of rows) {
+          const row = document.createElement("div"), button = document.createElement("button"), info = document.createElement("span");
+          row.className = "line"; button.className = "pick"; info.className = "mono";
+          button.textContent = m.question;
+          info.textContent = `${m.outcome} ${n(m.price)}¢ · ${m.change_pp > 0 ? "+" : ""}${n(m.change_pp)} pp`;
+          button.onclick = () => investigate(m.url, m.outcome);
+          row.append(button,info); $("picks").append(row);
+        }
+        if (!rows.length) put("picks", "此筛选下没有候选。");
+      }
+      $("focusNews").onchange = picks;
+      let topicCache = null;
+      function renderTopic(t) {
+        topicCache = t;
+        if (!t) { $("topicRes").innerHTML = ""; return; }
+        if (!online) return;
+        $("topicRes").innerHTML = topicSummary(t);
+        $("topicRes").querySelectorAll("button[data-topic]").forEach(b => {
+          b.onclick = () => topicInvestigate(t, +b.dataset.topic);
+        });
+      }
+      function rememberTopic(t) {
+        const at = topicHistory.findIndex(x => x.input === t.input);
+        if (at >= 0) topicHistory.splice(at, 1);
+        topicHistory.unshift(t);
+        if (topicHistory.length > 8) topicHistory.length = 8;
+      }
+      async function topicInvestigate(t, k) {
+        if (busy || !t || !t.candidates || !t.candidates[k]) return;
+        const c = t.candidates[k], o = c.selected, dir = (o.outcomes && o.outcomes[0]) || "Yes";
+        busy = true;
+        put("topicState", `正在读取 ${c.title} 的成交与公开检索…（${dir} ${n(o.price)}¢）`);
+        rememberTopic(t);
+        try {
+          const cutoff = $("until").value ? $("until").value + "Z" : null;
+          const res = await fetch("/api/echo", {method:"POST",headers:{"Content-Type":"application/json"},
+            body:JSON.stringify({mode:"topic", query:t.input, slug:o.slug, outcome:dir, cutoff})});
+          const y = await res.json();
+          if (!res.ok) throw Error(y.error || "读取失败");
+          if (y.choices) { put("topicState", "该事件含多个合约，请从候选下方选择具体合约。"); return; }
+          Object.defineProperty(y.result, "_snap", { value: y.snapshot });
+          reports.push(y.result);
+          render(reports.length - 1);
+          put("topicState", `已生成调查：${c.title} · ${dir}。检索到 ${n(y.result.counts.kept)} 条窗口内材料，其中待核 ${n(y.result.review_order.length)} 条；自动材料不算已核证据。`);
+        } catch (err) {
+          put("topicState", "主题调查失败 · " + err.message);
+        } finally { busy = false; }
+      }
+      $("topicGo").onclick = async () => {
+        const text = $("topicInput").value.trim();
+        if (!text) { put("topicState", "请先输入中文主题词，例如：英伟达 中国 芯片"); return; }
+        put("topicState", "正在把中文主题翻成英文检索词并查公开活跃市场…");
+        $("topicGo").disabled = true;
+        try {
+          const res = await fetch("/api/echo", {method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({mode:"topics", query:text})});
+          const y = await res.json(); if (!res.ok) throw Error(y.error);
+          const t = y.topics;
+          renderTopic(t);
+          put("topicState", t.candidates.length
+            ? `找到 ${t.candidates.length} 个候选事件（匹配活跃事件 ${t.observed_events} 个）。先看候选措辞与合约，再决定是否深入。`
+            : `没有可展示的候选（匹配活跃事件 ${t.observed_events} 个）。${t.unmapped.length ? "未映射词：" + t.unmapped.join("、") + "。" : ""}可换用词表内更具体的说法，或直接粘贴 Polymarket 链接。`);
+        } catch (err) { put("topicState", "主题检索失败 · " + err.message); }
+        finally { $("topicGo").disabled = false; }
+      };
+      $("topicInput").onkeydown = e => { if (e.key === "Enter") $("topicGo").click(); };
+      $("scan").onclick = async () => {
+        $("scan").disabled = true; $("watch").hidden = true; put("scanState", "正在读取公开市场…");
+        try {
+          const response = await fetch("/api/echo", {method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({mode:"scan"})});
+          const data = await response.json(); if (!response.ok) throw Error(data.error);
+          markets = data.markets;
+          put("scanState", `${data.collected.slice(0,16).replace("T"," ")} UTC · ${data.observed} 条活跃合约，${markets.length} 个可比较事件。按 24 小时涨跌幅绝对值列前五，不代表循环风险。点击调查。`);
+          $("watch").hidden = false; picks();
+        } catch (err) {put("scanState", "读取失败 · " + err.message);}
+        finally {$("scan").disabled = false;}
+      };
+    }
+    if (online !== null) {
+      $("back").hidden = $("create").hidden = false;
+      $("snapSave").onclick = () => download(r._snap, "echomarket-snapshot.json");
+      $("dismiss").onclick = () => $("reviewer").close();
+      $("classification").onchange = () => {
+        const k = $("classification").value;
+        $("qrow").hidden = k !== "direct";
+        $("orow").hidden = !["support", "counter", "context"].includes(k);
+      };
+      $("apply").onclick = () => {
+        const when = $("when").value,
+          k = $("classification").value;
+        if (!when) {
+          alert("请填写 UTC 时间");
+          return;
+        }
+        const ds = JSON.parse($("docs").value),
+          d = ds[selected];
+        d.ts = when + "Z";
+        d.precision = $("precision").value;
+        d.reviewed = k !== "unknown";
+        d.direct = k === "direct";
+        d.relation = "unknown";
+        d.origin = "";
+        d.quote = null;
+        if (k === "direct" && $("percent").value !== "") d.quote = Number($("percent").value);
+        d.links = $("refs")
+          .value.split(/\n/)
+          .map((x) => x.trim())
+          .filter(Boolean);
+        d.kind = ["news", "post"].includes(d.kind) ? d.kind : "news";
+        if (k === "notice") d.kind = "notice";
+        if (["support", "counter", "context"].includes(k)) {
+          d.kind = "primary";
+          d.relation = k;
+          d.origin = $("origin").value.trim();
+          if (!d.origin) {
+            alert("请填写原始证据组");
+            return;
+          }
+        }
+        if (k === "ignore") ds.splice(selected, 1);
+        $("docs").value = JSON.stringify(ds, null, 2);
+        $("reviewer").close();
+        $("dialog").showModal();
+        $("submit").click();
+      };
+      $("mode").options[3].disabled = !online;
+      $("search").hidden = !online;
+      put(
+        "access",
+        online
+          ? "公开检索仅向指定数据服务发送市场代码或检索词。"
+          : "离线模式。在线查询需在本机用 --allow-scan 启动。",
+      );
+      $("create").onclick = () => {
+        $("mode").value = online ? "live" : "satoshi";
+        $("auto").checked = true;
+        $("mode").onchange();
+        $("query").value = $("until").value = $("slug").value = "";
+        $("outcome").value = "Yes";
+        put("err", "");
+        $("dialog").showModal();
+      };
+      $("close").onclick = () => $("dialog").close();
+      $("mode").onchange = () => {
+        $("upload").hidden = $("mode").value !== "snapshot";
+        $("live").hidden = $("mode").value !== "live";
+        $("choices").replaceChildren();
+        $("docs").value = "";
+        $("snapshot").value = "";
+        snap = null;
+      };
+      $("snapshot").onchange = async (e) => {
+        try {
+          const f = e.target.files[0];
+          snap = JSON.parse(
+            f.name.endsWith(".gz")
+              ? await new Response(f.stream().pipeThrough(new DecompressionStream("gzip"))).text()
+              : await f.text(),
+          );
+          $("docs").value = JSON.stringify(snap.documents || [], null, 2);
+          put("err", "");
+        } catch {
+          snap = null;
+          put("err", "案卷读取失败");
+        }
+      };
+      $("sources").onchange = async (e) => {
+        try {
+          const a = JSON.parse($("docs").value || "[]");
+          for (const f of e.target.files) {
+            const obj = JSON.parse(await f.text());
+            a.push(...(obj.documents || (Array.isArray(obj) ? obj : [obj])));
+          }
+          $("docs").value = JSON.stringify(a, null, 2);
+          put("err", "");
+        } catch {
+          put("err", "请使用来源 JSON 或 JSON 数组");
+        }
+        e.target.value = "";
+      };
+      $("reuse").onclick = () => {
+        $("query").value = "";
+        $("until").value = r.cutoff ? new Date(r.cutoff * 1000).toISOString().slice(0, 19) : "";
+        if (r._snap) {
+          $("mode").value = "snapshot";
+          snap = r._snap;
+        } else if (r.synthetic) $("mode").value = "demo";
+        else if (r.slug === "will-satoshi-move-any-bitcoin-in-2026" && idx === 0)
+          $("mode").value = "satoshi";
+        else {
+          put("err", "当前报告未携带逐笔成交，请通过原始案卷载入。");
+          return;
+        }
+        $("upload").hidden = $("mode").value !== "snapshot";
+        $("live").hidden = true;
+        const keys = [
+          "title",
+          "url",
+          "text",
+          "reviewed",
+          "source",
+          "origin",
+          "kind",
+          "quote",
+          "links",
+          "relation",
+          "direct",
+        ];
+        $("docs").value = JSON.stringify(
+          r.documents.map((d) => ({
+            ...Object.fromEntries(keys.map((k) => [k, d[k]])),
+            direct: d.reviewed ? d.direct : undefined,
+            ts: new Date(d.t * 1000).toISOString(),
+            precision: d.minute ? "minute" : "second",
+          })),
+          null,
+          2,
+        );
+      };
+      $("submit").onclick = async () => {
+        if (busy) return;
+        busy = true;
+        $("submit").disabled = true;
+        put("err", "正在读取资料…");
+        try {
+          let x = {
+            mode: $("mode").value,
+            auto: $("auto").checked,
+            slug: $("slug").value.trim(),
+            outcome: $("outcome").value.trim(),
+            query: $("query").value.trim(),
+            cutoff: $("until").value ? $("until").value + "Z" : null,
+          };
+          if (x.mode === "snapshot") x.snapshot = snap;
+          if ($("docs").value.trim()) x.documents = JSON.parse($("docs").value);
+          const res = await fetch("/api/echo", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(x),
+          });
+          const y = await res.json();
+          if (!res.ok) throw Error(y.error);
+          $("choices").replaceChildren();
+          if (y.choices) {
+            put("err", "请选择具体合约和方向，不混合不同合约的成交。");
+            for (const option of y.choices) for (const direction of option.outcomes) {
+              const btn = document.createElement("button");
+              btn.textContent = `${option.title} · ${direction}`;
+              btn.onclick = () => {
+                $("slug").value = option.slug; $("outcome").value = direction;
+                $("choices").replaceChildren(); $("submit").click();
+              };
+              $("choices").append(btn);
+            }
+            return;
+          }
+          Object.defineProperty(y.result, "_snap", { value: y.snapshot });
+          reports.push(y.result);
+          render(reports.length - 1);
+          $("dialog").close();
+          put("err", "");
+        } catch (e) {
+          put("err", "无法完成调查 · " + e.message);
+        } finally {
+          busy = false;
+          $("submit").disabled = false;
+        }
+      };
+    }
+    if (online && topicSeeded.length && $("topicRes") && $("topicRes").innerHTML === "") {
+      const first = topicSeeded[0];
+      $("topicRes").innerHTML = topicSummary(
+        first.candidates ? first : Object.assign({}, first, { candidates: [], observed_events: 0, removed: {} })
+      );
+      $("topicRes").querySelectorAll("button[data-topic]").forEach(b => {
+        b.onclick = () => { $("topicInput").value = first.input; $("topicGo").click(); };
+      });
+    }
+    render(0);
+    // Saved reports always show their Chinese-topic path, even in offline archive pages.
+    if (r && r.topic && $("topicPath")) {
+      $("topicPath").hidden = false;
+      $("topicPath").innerHTML = topicLine(r.topic);
+    }
+  </script>
+</html>

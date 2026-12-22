@@ -1,0 +1,1312 @@
+{
+  "archived-satoshi": {
+    "snapshot_sha256": "9402ab885624475343dfb702c7f98d1b1516156eee9dde307cb75926a1ac2061",
+    "snapshot_collected": null,
+    "query": null,
+    "report_sha256": "72d2847ce91733a148cdf1f6759aeb12f7696d83e5573b3a6915ab2a25aa128f",
+    "status": "partial",
+    "counts": {
+      "observed": 30082,
+      "other": 12621,
+      "duplicate": 312,
+      "kept": 17149,
+      "posts": 3,
+      "news": 2,
+      "repeated": 0,
+      "direct": 3,
+      "indirect": 0,
+      "candidates": 0,
+      "large": 442,
+      "support": 0,
+      "counter": 1,
+      "context": 1
+    },
+    "independence": {
+      "version": "independence-1",
+      "document_counts": {
+        "dependent": 3,
+        "uncertain": 0,
+        "eligible": 2,
+        "unclassified": 4
+      },
+      "groups": [
+        {
+          "origin": "arkham-attribution",
+          "documents": [
+            2
+          ],
+          "stance": "counter",
+          "stances": [
+            "counter"
+          ]
+        },
+        {
+          "origin": "btc-978871",
+          "documents": [
+            0
+          ],
+          "stance": "context",
+          "stances": [
+            "context"
+          ]
+        }
+      ],
+      "counts": {
+        "support": 0,
+        "counter": 1,
+        "context": 1,
+        "conflict": 0
+      },
+      "documents": [
+        {
+          "id": 0,
+          "state": "eligible",
+          "reason": "已核实原始材料，未见已知赔率依赖；独立性仍需核查"
+        },
+        {
+          "id": 1,
+          "state": "dependent",
+          "reason": "已核实直接报价或链接指向已知依赖来源"
+        },
+        {
+          "id": 2,
+          "state": "eligible",
+          "reason": "已核实原始材料，未见已知赔率依赖；独立性仍需核查"
+        },
+        {
+          "id": 3,
+          "state": "unclassified",
+          "reason": "非已标注立场的原始证据，不能自动计入独立支持或反证"
+        },
+        {
+          "id": 4,
+          "state": "unclassified",
+          "reason": "非已标注立场的原始证据，不能自动计入独立支持或反证"
+        },
+        {
+          "id": 5,
+          "state": "unclassified",
+          "reason": "非已标注立场的原始证据，不能自动计入独立支持或反证"
+        },
+        {
+          "id": 6,
+          "state": "unclassified",
+          "reason": "非已标注立场的原始证据，不能自动计入独立支持或反证"
+        },
+        {
+          "id": 7,
+          "state": "dependent",
+          "reason": "已核实直接报价或链接指向已知依赖来源"
+        },
+        {
+          "id": 8,
+          "state": "dependent",
+          "reason": "已核实直接报价或链接指向已知依赖来源"
+        }
+      ],
+      "candidates": {
+        "version": "independence-clusters-1",
+        "threshold": 0.3,
+        "method": "只用标题：归一化（去来源后缀/栏目前缀/来源名）、英文词去复数、汉字二元组、数字，Jaccard 相似度，平均连接层次聚类，阈值 0.30。",
+        "counts": {
+          "uncertain": 0,
+          "comments": 0,
+          "near": 0,
+          "odds": 0,
+          "wording": 0,
+          "pooled": 0,
+          "groups": 0,
+          "grouped": 0,
+          "singletons": 0,
+          "with_primary": 0,
+          "with_upstream": 0
+        },
+        "groups": [],
+        "singletons": [],
+        "excluded": [],
+        "caveat": "自动候选同事件簇只是复核辅助：按标题字面相似度归并，不是相关性、立场或独立性判断，不计入上方人工口径。一个簇可能是同一报道的多次改写，核实后最多算 1 个来源组；不同簇也可能共享同一上游。仍须打开原文确认是否同一事件、同一期限、同一方向与立场。"
+      },
+      "caveat": "仅统计案卷中人工核实、已标注立场且未见已知赔率依赖的原始来源组；未发现依赖不等于已证明独立。不同组也可能共享隐含来源。无证据不等于事件不真实；不计算概率。"
+    },
+    "n_documents": 9,
+    "n_trades": null,
+    "collected": null,
+    "title": "这 50 BTC 是中本聪转出的吗？",
+    "condition_id": "0x3b0107a80edd066fe987784d7ab5963c177888433efbec10689951c17320606c",
+    "outcome": "Yes",
+    "review_status": {
+      "reviewed": 9,
+      "pending": 0,
+      "suspected_candidate": 0,
+      "relay_hint": 0,
+      "direct": 3,
+      "flagged": 3
+    },
+    "channel_errors": [],
+    "channels_kept": {},
+    "evidence_documents": [
+      {
+        "id": 0,
+        "kind": "primary",
+        "source": "Bitcoin · 978871",
+        "title": "一笔早期矿工奖励发生转移",
+        "state": "eligible",
+        "reason": "已核实原始材料，未见已知赔率依赖；独立性仍需核查",
+        "relation": "context",
+        "origin": "btc-978871",
+        "direct": false,
+        "parents": [],
+        "loops": null
+      },
+      {
+        "id": 1,
+        "kind": "post",
+        "source": "X · @Crypt0Bizzi",
+        "title": "交易者回顾 Yes 一度升至约 40%",
+        "state": "dependent",
+        "reason": "已核实直接报价或链接指向已知依赖来源",
+        "relation": "unknown",
+        "origin": "",
+        "direct": true,
+        "parents": [],
+        "loops": null
+      },
+      {
+        "id": 2,
+        "kind": "primary",
+        "source": "Arkham · X",
+        "title": "Arkham 认为转账更可能来自另一名早期矿工",
+        "state": "eligible",
+        "reason": "已核实原始材料，未见已知赔率依赖；独立性仍需核查",
+        "relation": "counter",
+        "origin": "arkham-attribution",
+        "direct": false,
+        "parents": [],
+        "loops": null
+      },
+      {
+        "id": 3,
+        "kind": "post",
+        "source": "X · @Vlad_Web3",
+        "title": "发帖者讨论标签删除与合约措辞",
+        "state": "unclassified",
+        "reason": "非已标注立场的原始证据，不能自动计入独立支持或反证",
+        "relation": "unknown",
+        "origin": "",
+        "direct": false,
+        "parents": [],
+        "loops": null
+      },
+      {
+        "id": 4,
+        "kind": "news",
+        "source": "The Block",
+        "title": "报道梳理一批早期比特币转账",
+        "state": "unclassified",
+        "reason": "非已标注立场的原始证据，不能自动计入独立支持或反证",
+        "relation": "unknown",
+        "origin": "",
+        "direct": false,
+        "parents": [],
+        "loops": null
+      },
+      {
+        "id": 5,
+        "kind": "notice",
+        "source": "Polymarket · RulesWatch",
+        "title": "平台预告可能澄清规则",
+        "state": "unclassified",
+        "reason": "非已标注立场的原始证据，不能自动计入独立支持或反证",
+        "relation": "unknown",
+        "origin": "",
+        "direct": false,
+        "parents": [],
+        "loops": null
+      },
+      {
+        "id": 6,
+        "kind": "notice",
+        "source": "Polymarket · RulesWatch",
+        "title": "平台澄清错误标签不满足结算条件",
+        "state": "unclassified",
+        "reason": "非已标注立场的原始证据，不能自动计入独立支持或反证",
+        "relation": "unknown",
+        "origin": "",
+        "direct": false,
+        "parents": [],
+        "loops": null
+      },
+      {
+        "id": 7,
+        "kind": "news",
+        "source": "Tape & Odds",
+        "title": "报道引用 5% 的报价，并链接原始转账",
+        "state": "dependent",
+        "reason": "已核实直接报价或链接指向已知依赖来源",
+        "relation": "unknown",
+        "origin": "",
+        "direct": true,
+        "parents": [
+          0
+        ],
+        "loops": null
+      },
+      {
+        "id": 8,
+        "kind": "post",
+        "source": "X · @zerohedge",
+        "title": "帖子回顾概率一度冲至 58%",
+        "state": "dependent",
+        "reason": "已核实直接报价或链接指向已知依赖来源",
+        "relation": "unknown",
+        "origin": "",
+        "direct": true,
+        "parents": [
+          2
+        ],
+        "loops": null
+      }
+    ],
+    "independent_groups": [
+      {
+        "origin": "arkham-attribution",
+        "documents": [
+          2
+        ],
+        "stance": "counter",
+        "stances": [
+          "counter"
+        ]
+      },
+      {
+        "origin": "btc-978871",
+        "documents": [
+          0
+        ],
+        "stance": "context",
+        "stances": [
+          "context"
+        ]
+      }
+    ],
+    "dynamic": [
+      {
+        "t": 1796487480,
+        "change": 4.59,
+        "threshold": 3.696,
+        "buy_ratio": 1.61,
+        "history": 48
+      },
+      {
+        "t": 1796489640,
+        "change": 5.137,
+        "threshold": 3.901,
+        "buy_ratio": 7.19,
+        "history": 48
+      },
+      {
+        "t": 1796496480,
+        "change": 6.254,
+        "threshold": 4.054,
+        "buy_ratio": 2.48,
+        "history": 48
+      },
+      {
+        "t": 1796516640,
+        "change": 5.521,
+        "threshold": 4.328,
+        "buy_ratio": 4.33,
+        "history": 48
+      }
+    ],
+    "loops": []
+  },
+  "live-satoshi": {
+    "snapshot_sha256": "8ddf0fe8d92199de834312cdb6d58eecee9d3910a7601f19225f9d9235e97ccd",
+    "snapshot_collected": "2026-12-20T10:43:50.154647+00:00",
+    "query": "Satoshi Bitcoin",
+    "report_sha256": "ab82b8eb6cc80dcae030cd8cd487f1be6400840fe2de1fe6eb26ecb2f871cd46",
+    "status": "insufficient",
+    "counts": {
+      "observed": 1000,
+      "other": 271,
+      "kept": 729,
+      "posts": 3,
+      "news": 2,
+      "repeated": 0,
+      "direct": 0,
+      "indirect": 0,
+      "candidates": 0,
+      "large": 0,
+      "support": 0,
+      "counter": 0,
+      "context": 0
+    },
+    "independence": {
+      "version": "independence-1",
+      "document_counts": {
+        "dependent": 0,
+        "uncertain": 5,
+        "eligible": 0,
+        "unclassified": 0
+      },
+      "groups": [],
+      "counts": {
+        "support": 0,
+        "counter": 0,
+        "context": 0,
+        "conflict": 0
+      },
+      "documents": [
+        {
+          "id": 0,
+          "state": "uncertain",
+          "reason": "未核实、疑似引用、上游缺失或时间顺序不明"
+        },
+        {
+          "id": 1,
+          "state": "uncertain",
+          "reason": "未核实、疑似引用、上游缺失或时间顺序不明"
+        },
+        {
+          "id": 2,
+          "state": "uncertain",
+          "reason": "未核实、疑似引用、上游缺失或时间顺序不明"
+        },
+        {
+          "id": 3,
+          "state": "uncertain",
+          "reason": "未核实、疑似引用、上游缺失或时间顺序不明"
+        },
+        {
+          "id": 4,
+          "state": "uncertain",
+          "reason": "未核实、疑似引用、上游缺失或时间顺序不明"
+        }
+      ],
+      "candidates": {
+        "version": "independence-clusters-1",
+        "threshold": 0.3,
+        "method": "只用标题：归一化（去来源后缀/栏目前缀/来源名）、英文词去复数、汉字二元组、数字，Jaccard 相似度，平均连接层次聚类，阈值 0.30。",
+        "counts": {
+          "uncertain": 5,
+          "comments": 3,
+          "near": 0,
+          "odds": 0,
+          "wording": 0,
+          "pooled": 2,
+          "groups": 0,
+          "grouped": 0,
+          "singletons": 2,
+          "with_primary": 0,
+          "with_upstream": 0
+        },
+        "groups": [],
+        "singletons": [
+          2,
+          4
+        ],
+        "excluded": [
+          {
+            "id": 0,
+            "kind": "comment",
+            "reasons": [
+              "事件评论或帖子，不参与自动归并"
+            ]
+          },
+          {
+            "id": 1,
+            "kind": "comment",
+            "reasons": [
+              "事件评论或帖子，不参与自动归并"
+            ]
+          },
+          {
+            "id": 3,
+            "kind": "comment",
+            "reasons": [
+              "事件评论或帖子，不参与自动归并"
+            ]
+          }
+        ],
+        "caveat": "自动候选同事件簇只是复核辅助：按标题字面相似度归并，不是相关性、立场或独立性判断，不计入上方人工口径。一个簇可能是同一报道的多次改写，核实后最多算 1 个来源组；不同簇也可能共享同一上游。仍须打开原文确认是否同一事件、同一期限、同一方向与立场。"
+      },
+      "caveat": "仅统计案卷中人工核实、已标注立场且未见已知赔率依赖的原始来源组；未发现依赖不等于已证明独立。不同组也可能共享隐含来源。无证据不等于事件不真实；不计算概率。"
+    },
+    "n_documents": 5,
+    "n_trades": 1000,
+    "collected": "2026-12-20T10:43:50.154647+00:00",
+    "title": "Will Satoshi move any Bitcoin in 2026?",
+    "condition_id": "0x3b0107a80edd066fe987784d7ab5963c177888433efbec10689951c17320606c",
+    "outcome": "Yes",
+    "review_status": {
+      "reviewed": 0,
+      "pending": 5,
+      "suspected_candidate": 0,
+      "relay_hint": 0,
+      "direct": 0,
+      "flagged": 3
+    },
+    "channel_errors": [
+      {
+        "name": "Reddit",
+        "error": "HTTP Error 403: Blocked"
+      },
+      {
+        "name": "FinHOT · 雪球·今日话题",
+        "error": "不支持含 DTD 的订阅"
+      }
+    ],
+    "channels_kept": {
+      "Polymarket · 事件评论": 3,
+      "Google News": 2
+    },
+    "documents_summary": [
+      {
+        "id": 0,
+        "source": "Polymarket · 事件评论 #3376124",
+        "title": "haha, then buy 1m shares",
+        "reviewed": false,
+        "flags": [
+          "事件级评论，先核对是否讨论本合约",
+          "引用原文未收录"
+        ],
+        "state": "uncertain"
+      },
+      {
+        "id": 1,
+        "source": "Polymarket · 事件评论 #3376413",
+        "title": "WEN? UMA!?",
+        "reviewed": false,
+        "flags": [
+          "事件级评论，先核对是否讨论本合约"
+        ],
+        "state": "uncertain"
+      },
+      {
+        "id": 2,
+        "source": "Bitcoin News",
+        "title": "Cobra Sparks Debate Over Fate of Satoshi's 1.1M Bitcoin - Bitcoin News",
+        "reviewed": false,
+        "flags": [],
+        "state": "uncertain"
+      },
+      {
+        "id": 3,
+        "source": "Polymarket · 事件评论 #3376982",
+        "title": "neva",
+        "reviewed": false,
+        "flags": [
+          "事件级评论，先核对是否讨论本合约"
+        ],
+        "state": "uncertain"
+      },
+      {
+        "id": 4,
+        "source": "Forbes Middle East",
+        "title": "How Top Tier Firms From Coinbase To BlackRock Are Racing To Save Crypto From An Existential Security Threat - Forbes Middle East",
+        "reviewed": false,
+        "flags": [],
+        "state": "uncertain"
+      }
+    ]
+  },
+  "live-lutnick": {
+    "snapshot_sha256": "0be5a43aeffde933f2b3c7528074c5293430d09e28578d56be8022b6808b8f78",
+    "snapshot_collected": "2026-12-20T10:48:03.643007+00:00",
+    "query": "Howard Lutnick out as Secretary",
+    "report_sha256": "f6ab05ee72990b9c0e26dea80eed8dd01c11d3b591c65486ee9a4f35a9ea156c",
+    "status": "insufficient",
+    "counts": {
+      "observed": 2542,
+      "other": 1164,
+      "kept": 1378,
+      "posts": 0,
+      "news": 80,
+      "repeated": 0,
+      "direct": 0,
+      "indirect": 0,
+      "candidates": 0,
+      "large": 0,
+      "support": 0,
+      "counter": 0,
+      "context": 0
+    },
+    "independence": {
+      "version": "independence-1",
+      "document_counts": {
+        "dependent": 0,
+        "uncertain": 80,
+        "eligible": 0,
+        "unclassified": 0
+      },
+      "groups": [],
+      "counts": {
+        "support": 0,
+        "counter": 0,
+        "context": 0,
+        "conflict": 0
+      },
+      "documents": [
+        {
+          "id": 0,
+          "state": "uncertain",
+          "reason": "未核实、疑似引用、上游缺失或时间顺序不明"
+        },
+        {
+          "id": 1,
+          "state": "uncertain",
+          "reason": "未核实、疑似引用、上游缺失或时间顺序不明"
+        },
+        {
+          "id": 2,
+          "state": "uncertain",
+          "reason": "未核实、疑似引用、上游缺失或时间顺序不明"
+        },
+        {
+          "id": 3,
+          "state": "uncertain",
+          "reason": "未核实、疑似引用、上游缺失或时间顺序不明"
+        },
+        {
+          "id": 4,
+          "state": "uncertain",
+          "reason": "未核实、疑似引用、上游缺失或时间顺序不明"
+        },
+        {
+          "id": 5,
+          "state": "uncertain",
+          "reason": "未核实、疑似引用、上游缺失或时间顺序不明"
+        },
+        {
+          "id": 6,
+          "state": "uncertain",
+          "reason": "未核实、疑似引用、上游缺失或时间顺序不明"
+        },
+        {
+          "id": 7,
+          "state": "uncertain",
+          "reason": "未核实、疑似引用、上游缺失或时间顺序不明"
+        },
+        {
+          "id": 8,
+          "state": "uncertain",
+          "reason": "未核实、疑似引用、上游缺失或时间顺序不明"
+        },
+        {
+          "id": 9,
+          "state": "uncertain",
+          "reason": "未核实、疑似引用、上游缺失或时间顺序不明"
+        },
+        {
+          "id": 10,
+          "state": "uncertain",
+          "reason": "未核实、疑似引用、上游缺失或时间顺序不明"
+        },
+        {
+          "id": 11,
+          "state": "uncertain",
+          "reason": "未核实、疑似引用、上游缺失或时间顺序不明"
+        },
+        {
+          "id": 12,
+          "state": "uncertain",
+          "reason": "未核实、疑似引用、上游缺失或时间顺序不明"
+        },
+        {
+          "id": 13,
+          "state": "uncertain",
+          "reason": "未核实、疑似引用、上游缺失或时间顺序不明"
+        },
+        {
+          "id": 14,
+          "state": "uncertain",
+          "reason": "未核实、疑似引用、上游缺失或时间顺序不明"
+        },
+        {
+          "id": 15,
+          "state": "uncertain",
+          "reason": "未核实、疑似引用、上游缺失或时间顺序不明"
+        },
+        {
+          "id": 16,
+          "state": "uncertain",
+          "reason": "未核实、疑似引用、上游缺失或时间顺序不明"
+        },
+        {
+          "id": 17,
+          "state": "uncertain",
+          "reason": "未核实、疑似引用、上游缺失或时间顺序不明"
+        },
+        {
+          "id": 18,
+          "state": "uncertain",
+          "reason": "未核实、疑似引用、上游缺失或时间顺序不明"
+        },
+        {
+          "id": 19,
+          "state": "uncertain",
+          "reason": "未核实、疑似引用、上游缺失或时间顺序不明"
+        },
+        {
+          "id": 20,
+          "state": "uncertain",
+          "reason": "未核实、疑似引用、上游缺失或时间顺序不明"
+        },
+        {
+          "id": 21,
+          "state": "uncertain",
+          "reason": "未核实、疑似引用、上游缺失或时间顺序不明"
+        },
+        {
+          "id": 22,
+          "state": "uncertain",
+          "reason": "未核实、疑似引用、上游缺失或时间顺序不明"
+        },
+        {
+          "id": 23,
+          "state": "uncertain",
+          "reason": "未核实、疑似引用、上游缺失或时间顺序不明"
+        },
+        {
+          "id": 24,
+          "state": "uncertain",
+          "reason": "未核实、疑似引用、上游缺失或时间顺序不明"
+        },
+        {
+          "id": 25,
+          "state": "uncertain",
+          "reason": "未核实、疑似引用、上游缺失或时间顺序不明"
+        },
+        {
+          "id": 26,
+          "state": "uncertain",
+          "reason": "未核实、疑似引用、上游缺失或时间顺序不明"
+        },
+        {
+          "id": 27,
+          "state": "uncertain",
+          "reason": "未核实、疑似引用、上游缺失或时间顺序不明"
+        },
+        {
+          "id": 28,
+          "state": "uncertain",
+          "reason": "未核实、疑似引用、上游缺失或时间顺序不明"
+        },
+        {
+          "id": 29,
+          "state": "uncertain",
+          "reason": "未核实、疑似引用、上游缺失或时间顺序不明"
+        },
+        {
+          "id": 30,
+          "state": "uncertain",
+          "reason": "未核实、疑似引用、上游缺失或时间顺序不明"
+        },
+        {
+          "id": 31,
+          "state": "uncertain",
+          "reason": "未核实、疑似引用、上游缺失或时间顺序不明"
+        },
+        {
+          "id": 32,
+          "state": "uncertain",
+          "reason": "未核实、疑似引用、上游缺失或时间顺序不明"
+        },
+        {
+          "id": 33,
+          "state": "uncertain",
+          "reason": "未核实、疑似引用、上游缺失或时间顺序不明"
+        },
+        {
+          "id": 34,
+          "state": "uncertain",
+          "reason": "未核实、疑似引用、上游缺失或时间顺序不明"
+        },
+        {
+          "id": 35,
+          "state": "uncertain",
+          "reason": "未核实、疑似引用、上游缺失或时间顺序不明"
+        },
+        {
+          "id": 36,
+          "state": "uncertain",
+          "reason": "未核实、疑似引用、上游缺失或时间顺序不明"
+        },
+        {
+          "id": 37,
+          "state": "uncertain",
+          "reason": "未核实、疑似引用、上游缺失或时间顺序不明"
+        },
+        {
+          "id": 38,
+          "state": "uncertain",
+          "reason": "未核实、疑似引用、上游缺失或时间顺序不明"
+        },
+        {
+          "id": 39,
+          "state": "uncertain",
+          "reason": "未核实、疑似引用、上游缺失或时间顺序不明"
+        },
+        {
+          "id": 40,
+          "state": "uncertain",
+          "reason": "未核实、疑似引用、上游缺失或时间顺序不明"
+        },
+        {
+          "id": 41,
+          "state": "uncertain",
+          "reason": "未核实、疑似引用、上游缺失或时间顺序不明"
+        },
+        {
+          "id": 42,
+          "state": "uncertain",
+          "reason": "未核实、疑似引用、上游缺失或时间顺序不明"
+        },
+        {
+          "id": 43,
+          "state": "uncertain",
+          "reason": "未核实、疑似引用、上游缺失或时间顺序不明"
+        },
+        {
+          "id": 44,
+          "state": "uncertain",
+          "reason": "未核实、疑似引用、上游缺失或时间顺序不明"
+        },
+        {
+          "id": 45,
+          "state": "uncertain",
+          "reason": "未核实、疑似引用、上游缺失或时间顺序不明"
+        },
+        {
+          "id": 46,
+          "state": "uncertain",
+          "reason": "未核实、疑似引用、上游缺失或时间顺序不明"
+        },
+        {
+          "id": 47,
+          "state": "uncertain",
+          "reason": "未核实、疑似引用、上游缺失或时间顺序不明"
+        },
+        {
+          "id": 48,
+          "state": "uncertain",
+          "reason": "未核实、疑似引用、上游缺失或时间顺序不明"
+        },
+        {
+          "id": 49,
+          "state": "uncertain",
+          "reason": "未核实、疑似引用、上游缺失或时间顺序不明"
+        },
+        {
+          "id": 50,
+          "state": "uncertain",
+          "reason": "未核实、疑似引用、上游缺失或时间顺序不明"
+        },
+        {
+          "id": 51,
+          "state": "uncertain",
+          "reason": "未核实、疑似引用、上游缺失或时间顺序不明"
+        },
+        {
+          "id": 52,
+          "state": "uncertain",
+          "reason": "未核实、疑似引用、上游缺失或时间顺序不明"
+        },
+        {
+          "id": 53,
+          "state": "uncertain",
+          "reason": "未核实、疑似引用、上游缺失或时间顺序不明"
+        },
+        {
+          "id": 54,
+          "state": "uncertain",
+          "reason": "未核实、疑似引用、上游缺失或时间顺序不明"
+        },
+        {
+          "id": 55,
+          "state": "uncertain",
+          "reason": "未核实、疑似引用、上游缺失或时间顺序不明"
+        },
+        {
+          "id": 56,
+          "state": "uncertain",
+          "reason": "未核实、疑似引用、上游缺失或时间顺序不明"
+        },
+        {
+          "id": 57,
+          "state": "uncertain",
+          "reason": "未核实、疑似引用、上游缺失或时间顺序不明"
+        },
+        {
+          "id": 58,
+          "state": "uncertain",
+          "reason": "未核实、疑似引用、上游缺失或时间顺序不明"
+        },
+        {
+          "id": 59,
+          "state": "uncertain",
+          "reason": "未核实、疑似引用、上游缺失或时间顺序不明"
+        },
+        {
+          "id": 60,
+          "state": "uncertain",
+          "reason": "未核实、疑似引用、上游缺失或时间顺序不明"
+        },
+        {
+          "id": 61,
+          "state": "uncertain",
+          "reason": "未核实、疑似引用、上游缺失或时间顺序不明"
+        },
+        {
+          "id": 62,
+          "state": "uncertain",
+          "reason": "未核实、疑似引用、上游缺失或时间顺序不明"
+        },
+        {
+          "id": 63,
+          "state": "uncertain",
+          "reason": "未核实、疑似引用、上游缺失或时间顺序不明"
+        },
+        {
+          "id": 64,
+          "state": "uncertain",
+          "reason": "未核实、疑似引用、上游缺失或时间顺序不明"
+        },
+        {
+          "id": 65,
+          "state": "uncertain",
+          "reason": "未核实、疑似引用、上游缺失或时间顺序不明"
+        },
+        {
+          "id": 66,
+          "state": "uncertain",
+          "reason": "未核实、疑似引用、上游缺失或时间顺序不明"
+        },
+        {
+          "id": 67,
+          "state": "uncertain",
+          "reason": "未核实、疑似引用、上游缺失或时间顺序不明"
+        },
+        {
+          "id": 68,
+          "state": "uncertain",
+          "reason": "未核实、疑似引用、上游缺失或时间顺序不明"
+        },
+        {
+          "id": 69,
+          "state": "uncertain",
+          "reason": "未核实、疑似引用、上游缺失或时间顺序不明"
+        },
+        {
+          "id": 70,
+          "state": "uncertain",
+          "reason": "未核实、疑似引用、上游缺失或时间顺序不明"
+        },
+        {
+          "id": 71,
+          "state": "uncertain",
+          "reason": "未核实、疑似引用、上游缺失或时间顺序不明"
+        },
+        {
+          "id": 72,
+          "state": "uncertain",
+          "reason": "未核实、疑似引用、上游缺失或时间顺序不明"
+        },
+        {
+          "id": 73,
+          "state": "uncertain",
+          "reason": "未核实、疑似引用、上游缺失或时间顺序不明"
+        },
+        {
+          "id": 74,
+          "state": "uncertain",
+          "reason": "未核实、疑似引用、上游缺失或时间顺序不明"
+        },
+        {
+          "id": 75,
+          "state": "uncertain",
+          "reason": "未核实、疑似引用、上游缺失或时间顺序不明"
+        },
+        {
+          "id": 76,
+          "state": "uncertain",
+          "reason": "未核实、疑似引用、上游缺失或时间顺序不明"
+        },
+        {
+          "id": 77,
+          "state": "uncertain",
+          "reason": "未核实、疑似引用、上游缺失或时间顺序不明"
+        },
+        {
+          "id": 78,
+          "state": "uncertain",
+          "reason": "未核实、疑似引用、上游缺失或时间顺序不明"
+        },
+        {
+          "id": 79,
+          "state": "uncertain",
+          "reason": "未核实、疑似引用、上游缺失或时间顺序不明"
+        }
+      ],
+      "candidates": {
+        "version": "independence-clusters-1",
+        "threshold": 0.3,
+        "method": "只用标题：归一化（去来源后缀/栏目前缀/来源名）、英文词去复数、汉字二元组、数字，Jaccard 相似度，平均连接层次聚类，阈值 0.30。",
+        "counts": {
+          "uncertain": 80,
+          "comments": 0,
+          "near": 0,
+          "odds": 3,
+          "wording": 0,
+          "pooled": 77,
+          "groups": 8,
+          "grouped": 38,
+          "singletons": 39,
+          "with_primary": 0,
+          "with_upstream": 0
+        },
+        "groups": [
+          {
+            "rank": 1,
+            "size": 15,
+            "documents": [
+              17,
+              18,
+              23,
+              24,
+              28,
+              29,
+              32,
+              33,
+              36,
+              41,
+              45,
+              46,
+              51,
+              60,
+              63
+            ],
+            "sources": [
+              "BBC",
+              "CBS News",
+              "CNN",
+              "Democracy Now!",
+              "Facebook",
+              "Le Monde.fr",
+              "NBC News",
+              "NPR",
+              "News4JAX",
+              "PBS",
+              "Reuters",
+              "South Carolina Public Radio",
+              "Tech Policy Press"
+            ],
+            "source_count": 13,
+            "first": 17,
+            "first_t": 1797469653,
+            "last_t": 1797552968,
+            "primary": [],
+            "upstream": []
+          },
+          {
+            "rank": 2,
+            "size": 8,
+            "documents": [
+              26,
+              31,
+              42,
+              47,
+              57,
+              59,
+              69,
+              77
+            ],
+            "sources": [
+              "ABC News - Breaking News, Latest News and Videos",
+              "Bing News",
+              "CNN",
+              "PBS",
+              "The Guardian",
+              "WSJ"
+            ],
+            "source_count": 6,
+            "first": 26,
+            "first_t": 1797503040,
+            "last_t": 1797710700,
+            "primary": [],
+            "upstream": []
+          },
+          {
+            "rank": 3,
+            "size": 5,
+            "documents": [
+              19,
+              21,
+              34,
+              35,
+              53
+            ],
+            "sources": [
+              "ABC11 News",
+              "Bing News",
+              "CNN",
+              "KTAR News 92.3 FM"
+            ],
+            "source_count": 4,
+            "first": 19,
+            "first_t": 1797482940,
+            "last_t": 1797541520,
+            "primary": [],
+            "upstream": []
+          },
+          {
+            "rank": 4,
+            "size": 2,
+            "documents": [
+              8,
+              20
+            ],
+            "sources": [
+              "C-SPAN",
+              "CNN"
+            ],
+            "source_count": 2,
+            "first": 8,
+            "first_t": 1797335425,
+            "last_t": 1797483600,
+            "primary": [],
+            "upstream": []
+          },
+          {
+            "rank": 5,
+            "size": 2,
+            "documents": [
+              13,
+              22
+            ],
+            "sources": [
+              "ABC News - Breaking News, Latest News and Videos",
+              "PBS"
+            ],
+            "source_count": 2,
+            "first": 13,
+            "first_t": 1797454091,
+            "last_t": 1797501455,
+            "primary": [],
+            "upstream": []
+          },
+          {
+            "rank": 6,
+            "size": 2,
+            "documents": [
+              25,
+              58
+            ],
+            "sources": [
+              "Gizmodo",
+              "The New York Times"
+            ],
+            "source_count": 2,
+            "first": 25,
+            "first_t": 1797501858,
+            "last_t": 1797544806,
+            "primary": [],
+            "upstream": []
+          },
+          {
+            "rank": 7,
+            "size": 2,
+            "documents": [
+              30,
+              56
+            ],
+            "sources": [
+              "Bing News",
+              "The Atlantic"
+            ],
+            "source_count": 2,
+            "first": 30,
+            "first_t": 1797515220,
+            "last_t": 1797544047,
+            "primary": [],
+            "upstream": []
+          },
+          {
+            "rank": 8,
+            "size": 2,
+            "documents": [
+              78,
+              79
+            ],
+            "sources": [
+              "Bing News",
+              "Rolling Stone"
+            ],
+            "source_count": 2,
+            "first": 78,
+            "first_t": 1797715891,
+            "last_t": 1797744101,
+            "primary": [],
+            "upstream": []
+          }
+        ],
+        "singletons": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          9,
+          10,
+          11,
+          12,
+          14,
+          15,
+          16,
+          27,
+          37,
+          38,
+          39,
+          40,
+          43,
+          44,
+          48,
+          49,
+          50,
+          54,
+          55,
+          61,
+          62,
+          64,
+          65,
+          66,
+          67,
+          68,
+          70,
+          71,
+          73,
+          74,
+          75,
+          76
+        ],
+        "excluded": [
+          {
+            "id": 0,
+            "kind": "odds",
+            "reasons": [
+              "提到预测市场或同类平台"
+            ]
+          },
+          {
+            "id": 52,
+            "kind": "odds",
+            "reasons": [
+              "提到预测市场或同类平台"
+            ]
+          },
+          {
+            "id": 72,
+            "kind": "odds",
+            "reasons": [
+              "提到预测市场或同类平台"
+            ]
+          }
+        ],
+        "caveat": "自动候选同事件簇只是复核辅助：按标题字面相似度归并，不是相关性、立场或独立性判断，不计入上方人工口径。一个簇可能是同一报道的多次改写，核实后最多算 1 个来源组；不同簇也可能共享同一上游。仍须打开原文确认是否同一事件、同一期限、同一方向与立场。"
+      },
+      "caveat": "仅统计案卷中人工核实、已标注立场且未见已知赔率依赖的原始来源组；未发现依赖不等于已证明独立。不同组也可能共享隐含来源。无证据不等于事件不真实；不计算概率。"
+    },
+    "n_documents": 80,
+    "n_trades": 2542,
+    "collected": "2026-12-20T10:48:03.643007+00:00",
+    "title": "Howard Lutnick out as Secretary of Commerce by February 28, 2027?",
+    "condition_id": "0xd4b06e590723006a284a70b27a5625f781b3f68d56c98fbd23e75998590efa31",
+    "outcome": "Yes",
+    "review_status": {
+      "reviewed": 0,
+      "pending": 80,
+      "suspected_candidate": 0,
+      "relay_hint": 0,
+      "direct": 0,
+      "flagged": 8
+    },
+    "channel_errors": [
+      {
+        "name": "Reddit",
+        "error": "HTTP Error 403: Blocked"
+      },
+      {
+        "name": "FinHOT · 雪球·今日话题",
+        "error": "不支持含 DTD 的订阅"
+      }
+    ],
+    "channels_kept": {
+      "Google News": 60,
+      "Bing News": 11,
+      "FinHOT · CNBC·Finance": 9
+    },
+    "highlights": [
+      {
+        "id": 0,
+        "source": "CNBC·Finance",
+        "title": "Prediction markets whiff on Time ‘Person of the Year’ after Dario Amodei revealed as winner",
+        "url": "https://www.cnbc.com/2026/12/10/time-person-year-dario-amodei-prediction-markets.html",
+        "reviewed": false,
+        "candidate": false,
+        "flags": [
+          "核查是否指向同一预测市场"
+        ],
+        "claim": "Anthropic CEO Dario Amodei had just a 1% chance of receiving the honor. New York City Mayor Zohran Mamdani had more than 90% odds.",
+        "quotes": [],
+        "percent_in_body": [
+          1.0,
+          90.0
+        ],
+        "state": "uncertain"
+      },
+      {
+        "id": 52,
+        "source": "Federal News Network",
+        "title": "Will Howard Lutnick Resign? Latest on Kalshi - Federal News Network",
+        "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxPRzMyendWTzloRXdvemliV0lXQUo1WXVfYnEtbXdXU1FWd1RoQmt2a2tYdjlKbEx5d0dqNTVMekVsMFNLc2ZDX2o0QjFQblFSLUhBUkx6bjgtQmRhbUVQQjduWDQ3NWJFSF8wVHlHd29WSmNZR2tpRjRSM3NCeEw3dVItN0FHMDRkQ0w2eVpzQmFRZk9XYTA4TnhSVjM5LUdZSjBBbw?oc=5",
+        "reviewed": false,
+        "candidate": false,
+        "flags": [
+          "涉及其他平台，先核对合约，不自动归入 Polymarket"
+        ],
+        "claim": "Will Howard Lutnick Resign?",
+        "quotes": [],
+        "percent_in_body": [],
+        "state": "uncertain"
+      },
+      {
+        "id": 72,
+        "source": "CNBC·Finance",
+        "title": "Prediction market odds of Lutnick leaving Commerce fall after Senate hearing",
+        "url": "https://www.cnbc.com/2026/12/18/howard-lutnick-kalshi-odds-senate-hearing.html",
+        "reviewed": false,
+        "candidate": false,
+        "flags": [
+          "涉及其他平台，先核对合约，不自动归入 Polymarket"
+        ],
+        "claim": "Lawmakers questioned Commerce Secretary Howard Lutnick over U.S. chip export controls. President Donald Trump said Lutnick defended himself well.",
+        "quotes": [],
+        "percent_in_body": [],
+        "state": "uncertain"
+      }
+    ]
+  },
+  "generated_utc": "2026-12-21",
+  "note": "实测聚焦于已存在的三组真实材料；只有归档中本聪案卷含人工核实和立场标注。实时调查未做人工落标，独立证据为零是流程的结果，不能解释为事件没有证据。",
+  "rules_after_retest": "English prediction market(s) added to candidate hint; quotes still require human review; Kalshi and no-percent headline remain uncertain leads.",
+  "recalculation": {
+    "status": "reported snapshots re-analyzed after adding the automatic candidate layer (odds stripping + title-similarity clusters); snapshots and manual verdicts unchanged",
+    "separate_manual_review_performed_for_live_snapshots": false,
+    "archived_report_byte_identical": false,
+    "candidate_layer_added": true,
+    "note": "reports/echomarket/report.json now includes independence.candidates; all other fields of the three reports are unchanged from the frozen versions"
+  }
+}

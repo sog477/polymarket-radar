@@ -54,6 +54,27 @@ def market_confirmation(market: MarketSnapshot | None) -> MarketConfirmation:
             notes=["没有行情数据，关注度仅由信息面构成"],
         )
 
+    # 先判断有没有“实质确认”分量：直接的价格/成交/板块字段，或非零龙虎榜机构净买。
+    # 未涨停（limit_up=False）和上榜单但机构净买≈0 只是 0 值观察，单独存在时不能
+    # 生成 0 分的行情确认（否则会把关注度拖低并抬高覆盖率）。
+    substantive = any(
+        v is not None
+        for v in (
+            market.turnover_percentile,
+            market.volume_ratio,
+            market.pct_chg,
+            market.sector_up_ratio,
+        )
+    ) or (market.lhb_institution_net_ratio is not None and abs(market.lhb_institution_net_ratio) > 0.001)
+    substantive = substantive or market.limit_up is True
+    if not substantive:
+        return MarketConfirmation(
+            score=None,
+            components={},
+            coverage=0.0,
+            notes=["缺少可用于行情确认的价格/成交字段，关注度未计入行情确认"],
+        )
+
     limit_score = None
     if market.limit_up is not None:
         if market.limit_up:
@@ -159,7 +180,11 @@ def compute_attention(
     score, coverage = weighted_available_mean([(subscores[k], weights[k]) for k in weights])
 
     if market.score is None:
-        notes.append("未接行情：关注度只反映资讯覆盖，不代表市场真实热度")
+        snapshot = markets[0] if markets else None
+        if snapshot is not None and snapshot.has_market_data:
+            notes.append("缺少价格/成交确认：关注度只反映资讯覆盖，不代表市场真实热度")
+        else:
+            notes.append("未接行情：关注度只反映资讯覆盖，不代表市场真实热度")
     if hot_rank is None:
         notes.append("未进入人气榜或缺少热榜数据")
     if coverage < 0.7:

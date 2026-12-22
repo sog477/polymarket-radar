@@ -229,6 +229,8 @@ def _event_data(bundle: EventBundle) -> dict[str, Any]:
             market_summary.append(f"大单净流入 {m.institution_net_ratio * 100:+.1f}%")
         if m.lhb_institution_net_ratio:
             market_summary.append(f"龙虎榜机构净买 {m.lhb_institution_net_ratio * 100:+.1f}%")
+        if m.margin_change_5d is not None:
+            market_summary.append(f"融资余额5日 {m.margin_change_5d * 100:+.1f}%")
 
     return {
         "event": event_dict,

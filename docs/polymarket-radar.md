@@ -44,7 +44,7 @@ python -m polymarket_radar export --out-dir reports/polymarket-radar --db data/r
 
 工作台上的操作：
 
-- `/`（仪表盘）：统计、告警列表（可按类型 / 最低分筛选）、案卷卡片、扫描记录表；带 `--allow-scan` 启动时页面上有"触发一次扫描（实时网络）"按钮。
+- `/`（仪表盘）：统计、告警列表（可按类型 / 最低分筛选）、案卷卡片、扫描记录表；带 `--allow-scan` 启动时统计块正下方有「扫描与自动监控」卡片——左栏 `触发一次扫描（实时网络）`（扫一轮就停），右栏 `开始自动监控` / `停止自动监控`（在服务后台线程里每隔 N 秒自动反复扫描，新告警自动生成案卷，不用命令行）。
 - `/alerts?kind=disputed_whale&min_score=80`：仅告警列表。
 - `/case/nvidia`、`/case/uma`：完整取证报告（12 个章节，含内联 SVG 价格图与时间线）。
 - `/case/uma.json`、`/case/uma.md`、`/case/uma.txt`：同一报告的机器可读 / Markdown / 纯文本版本。
@@ -106,7 +106,7 @@ cli.py（9 个子命令）   server.py（本地 HTTP 工作台）
 | `render.py` | 报告的中文纯文本 / Markdown 渲染；UI 复用的标签与格式化 |
 | `store.py` | SQLite 持久化（线程安全，单连接 + `RLock`） |
 | `webui.py` | 服务端 HTML 页面（仪表盘、告警、案卷 12 章、SVG 图） |
-| `server.py` | `ThreadingHTTPServer` 工作台、只读路由、`POST /api/scan`、端口检测 |
+| `server.py` | `ThreadingHTTPServer` 工作台、只读路由、`POST /api/scan`、`ScanRunner` / `MonitorRunner`（`GET`/`POST /api/monitor` 启停自动监控）、端口检测 |
 | `cli.py` | 9 个子命令与参数校验 |
 
 ---
@@ -362,7 +362,7 @@ cli.py（9 个子命令）   server.py（本地 HTTP 工作台）
 | `export [--out-dir DIR] [--db DB]` | 把两份报告各写 `.md/.txt/.json` 六个文件（默认 `reports/polymarket-radar/`），可同时写库。 |
 | `disputed [--run-once] [--json] [--db DB] [规则参数]` | 扫描开放中的 UMA 争议市场找 `disputed_whale`。不带 `--run-once` 时按 `--interval` 持续轮询。 |
 | `monitor [--kinds disputed,accumulation] [--once] [--interval N] [--db DB] [--json] [--quiet] [规则参数]` | 统一监控循环，两类检测器写 SQLite。 |
-| `serve [--host 127.0.0.1] [--port 8765] [--db DB] [--refresh-cases] [--live-refresh] [--allow-scan] [--quiet]` | 启动本地取证工作台。库里没有报告时自动生成两份离线案卷；`--refresh-cases` 重新生成；配 `--live-refresh` 先实时抓快照；`--allow-scan` 才启用 `POST /api/scan`。 |
+| `serve [--host 127.0.0.1] [--port 8765] [--db DB] [--refresh-cases] [--live-refresh] [--allow-scan] [--quiet]` | 启动本地取证工作台（`/` Radar 与 `/echo` EchoMarket 两个页面）。库里没有报告时自动生成两份离线案卷；`--refresh-cases` 重新生成；配 `--live-refresh` 先实时抓快照；`--allow-scan` 才启用 `POST /api/scan`、`POST /api/monitor`（网页上启动/停止后台自动监控）、`POST /api/investigate` 与 EchoMarket 的在线调查 / AI 判读。 |
 
 规则参数（`disputed` / `monitor` 通用）：
 
@@ -394,18 +394,26 @@ cli.py（9 个子命令）   server.py（本地 HTTP 工作台）
 
 | 路由 | 返回 |
 |---|---|
-| `GET /`、`/index.html`、`/alerts` | 仪表盘 HTML（`?kind=`、`?min_score=` 筛选）。统计卡片、告警表、案卷卡片、扫描记录表；`--allow-scan` 时有"触发一次扫描（实时网络）"按钮（原生 JS `fetch` POST）。 |
-| `GET /case/<id>` | 案卷 HTML，12 章：市场、告警、钱包画像、资金路径、盈亏、订单流与流动性吸收、价格与事件时点（内联 SVG 折线图 + 事件标记）、事件时差、时间线（可按类型筛选）、正反证据、原文主张复核、数据缺口与来源。 |
+| `GET /`、`/index.html`、`/alerts` | 工作台仪表盘 HTML（`?kind=`、`?min_score=` 筛选）。两个功能入口卡（① Radar `/`、② EchoMarket `/echo`）、4 个统计卡片（第 4 块「监控进程」按 `/api/monitor` 同源状态渲染 `监控进程运行中` / `监控进程未运行`）、「扫描与自动监控」卡片（仅 `--allow-scan`；两栏：① 单次扫描 `触发一次扫描（实时网络）`，② 自动监控 `监控类型` / `间隔（秒）` / `开始自动监控` / `停止自动监控`，与单次扫描共用页数等参数）、钱包取证表单（仅 `--allow-scan`）、案卷卡片、钱包关联与资金来源块、告警表（可按类型/最低分筛选）、扫描记录表。`--allow-scan` 时原生 JS：单次扫描提交后每 2.5 秒轮询 `/api/scans`，完成后自动刷新；自动监控每 3 秒轮询 `/api/monitor` 更新状态行、心跳（`最近心跳 … · 轮次 … · 间隔 … 秒 · 类型 …`）与统计块，轮次增加且用户没有正在输入表单时自动刷新页面。 |
+| `GET /echo` | EchoMarket 页面（`echo.dashboard(allow_scan)`，内联 `board.html` 的样式与 JS；只读启动时显示只读提示条）。含 9 个页签：真实案例、合成演示、7 个中文搜索快照；`--allow-scan` 时显示在线调查区（链接调查、中文主题搜索、发现 24h 异动）与 AI 判读按钮。详见 `docs/echomarket.md`。 |
+| `GET /case/<id>` | 案卷 HTML，12 章：市场、告警、钱包画像、资金路径、盈亏、订单流与流动性吸收、价格与事件时点（内联 SVG 折线图 + 事件标记）、事件时差、时间线（可按类型筛选）、正反证据、原文主张复核、数据缺口与来源；顶部有「导出：JSON · Markdown · 纯文本 · ← 返回总览」。 |
 | `GET /case/<id>.json` / `.md` / `.txt` | 同一报告的 JSON / Markdown / 纯文本。`<id>` 须匹配 `^[a-z0-9][a-z0-9_-]{0,48}$`。 |
-| `GET /api/health` | 服务状态、告警数、按类型计数、报告列表、最近扫描、监控心跳、`scan_api_enabled`、`scan_running`。 |
+| `GET /api/health` | 服务状态、告警数、按类型计数、报告列表、最近扫描、监控心跳、`scan_api_enabled`、`scan_running`、`monitor_running`、`monitor_in_process`、`monitor_api_enabled`。 |
 | `GET /api/alerts` | `?kind=accumulation\|disputed_whale&min_score=&case_id=&limit=100&offset=0`；返回 `count`（本页）、`total`（只按 kind 过滤的总数）、`filters`、`alerts`（含 `_case_id`）。未知 `kind` 被忽略（视为不过滤）。 |
-| `GET /api/scans` | `?limit=20`：扫描记录、`scan_running`、`scan_error`、`monitor` 心跳。 |
+| `GET /api/scans` | `?limit=20`：扫描记录、`scan_running`、`scan_error`、`last_request`（最近一次请求的 `kinds` 与选项）、`monitor` 心跳、`monitor_running`（本服务自动监控线程运行中，或数据库心跳指向另一个仍存活进程）。 |
 | `GET /api/reports`、`GET /api/cases/<id>` | 报告元数据列表 / 单份完整报告 JSON（404 时给出 `available` 列表）。 |
+| `GET /api/links` | `investigate.correlate(reports)`：跨案卷钱包的共同资金来源、时间窗内同向买入等关联（`wallets`、`common_sources`、`pairs`、`no_observed_transfers`、`caveat`）。 |
 | `GET /api/summary` | `store.summary()`。 |
+| `GET /api/monitor` | 只读，始终 200：`monitor_running`、`in_process`（本服务工作台线程在跑）、`foreign`（数据库 `monitor` 心跳的 `pid` 是另一个仍存活的进程，如命令行 `monitor`）、`active`（`in_process \|\| foreign`）、`stopping`、`scan_running`、`error`、`last_request`、`default_interval: 120`、`interval_range: [1, 86400]`、`scan_ranges`（与 `/api/scan` 同口径的选项范围）、`monitor`（`monitor` 元数据心跳：`running/pid/ticks/interval/kinds/last_tick_at/started_at/stopped_at/error/…`）。`/api/health` 同时给出 `monitor_running`、`monitor_in_process`、`monitor_api_enabled`。 |
 | `GET /favicon.ico` | 204。 |
-| `POST /api/scan` | 仅 `--allow-scan` 时可用：请求体 `{}`（默认两类）或 `{"kinds": ["accumulation"]}`。202 启动后台线程跑一次 `run_scan_once`；已有扫描在跑回 409；未启用回 403 `scan_disabled`（并给提示）；非法 JSON / `kinds` 不是列表 / 未知类型回 400；请求体超过 4096 字节回 413 并关闭连接。**先读完请求体再回复**，避免 Windows 上未读字节导致 TCP RST（`WinError 10053`）。扫描只发公开 GET，不下单。 |
+| `POST /api/scan` | 仅 `--allow-scan` 时可用：请求体 `{}`（默认两类）或 `{"kinds": ["accumulation"]}`，可选 `pages`(1–50)、`max_candidates`(1–100)、`max_markets`(1–50)、`history_pages`(1–100)、`condition`、`auto_report`(true/false)。202 返回 `started/kinds/auto_report/options/running/note` 并启动后台线程跑一次 `run_scan_once`（`auto_report` 为真时对新告警自动生成 `/case/wallet-…` 案卷）；已有扫描或取证在跑回 409（`started:false`）；未启用回 403 `scan_disabled`（并给提示）；非法 JSON / `kinds` 不是列表 / 未知类型 / 选项越界回 400；请求体超过 4096 字节回 413 并关闭连接。**先读完请求体再回复**，避免 Windows 上未读字节导致 TCP RST（`WinError 10053`）。扫描只发公开 GET，不下单。 |
+| `POST /api/monitor` | 仅 `--allow-scan` 时可用（只读启动回 403 `{"started": false, "error": "monitor_disabled", "hint": "服务以只读模式启动；加 --allow-scan 才会启用 POST /api/monitor"}`）。请求体 `{"action": "start"\|"stop"\|"status", …}`，缺 `action` 视为 `start`；非 JSON / 非对象回 400 `invalid_json`，未知 `action` 回 400。`status` → 200 `{"ok": true, …_monitor_status()}`。`stop` → 200 `{"stopped": bool, "running", "stopping", "monitor", "note"}`（`stopped:false` 表示当前本来就没在本进程运行；`stopping:true` 表示正在等当前这一轮结束）。`start`：`kinds` 可选（默认两类），`interval` 1–86400 秒（缺省 120），其余扫描参数同 `/api/scan`（`pages`、`max_candidates`、`max_markets`、`history_pages`、`condition`、`auto_report`，非法回 400）；成功 202 `{"started": true, "kinds", "interval", "auto_report", "options", "running", "note"}` 并启动后台线程反复跑 `monitor.watch_loop(..., stop_event=…, pass_lock=scanner.report_lock)`，每轮写 `monitor` 心跳（`ticks` 递增），`auto_report` 为真时新告警自动生成 `/case/wallet-…` 案卷；冲突回 409 `{"started": false, "error": <reason>, "hint", "monitor_running"}`，`reason` 为 `running`（已在本进程运行）/ `scan_running`（一次性扫描在跑）/ `busy`（取证正在占用数据源）/ `foreign`（同一数据库已有另一个存活的监控进程）。自动监控运行期间 `POST /api/scan` 回 409 `monitor_running`；每轮扫描占用数据源时 `/api/investigate` 回 409。只发公开 GET，不下单。 |
+| `POST /api/investigate` | 仅 `--allow-scan` 时可用：`{"wallet": "0x…", "condition"?: "0x… 或 slug", "alert_id"?: "…", "pages"?: 1–50, "chain"?: false}`（`no_chain: true` 等价 `chain: false`）。后台同步调用 `investigate.investigate` 并写入 SQLite，200 返回 `{"case_id"}`；未启用回 403 `{"error": "取证未开启"}`；已有扫描/取证任务回 409；非 JSON 回 415；`wallet` 缺失或非法、`alert_id` 不存在、`pages` 越界回 400；数据源错误回 502。与 `/api/scan` 共用同一把 `report_lock`。 |
+| `POST /api/echo` | EchoMarket 调查接口（同源校验：`Origin` 存在时必须等于 `http://<Host>`，否则 403；非 `application/json` 回 415；请求体上限 16 MiB）。请求体 `{"mode": "live"\|"satoshi"\|"demo"\|"snapshot"\|"scan"\|"topics"\|"topic"\|"ai", …}`，交给 `echo.request(body, allow_scan)`：只读模式下联网模式与 `ai` 回 403（`联网查询需要使用 --allow-scan` / `AI 判读需要使用 --allow-scan`）；数据源错误回 502；字段错误回 400 `数据格式有误 …`；成功 200 返回与命令行 `echo --json` 相同的报告/候选/判读结构。 |
 | 其它 `POST` | 非 `/api/*` 回 405 HTML；未知 `/api/*` 回 404 JSON；其它 GET 回 404（API 走 JSON，页面走 HTML 提示页）。 |
 | `HEAD` | 与 GET 相同路径与响应头，无正文。 |
+
+`GET /api/monitor` 与 `POST /api/monitor {"action":"stop"}` 在只读启动（无 `--allow-scan`）时：GET 仍 200 返回状态（`monitor_api_enabled: false`、`in_process: false`），POST 回 403 `monitor_disabled`。`--allow-scan` 启动时，网页上的「自动监控」状态行与「监控进程」统计块每 3 秒调用一次 `GET /api/monitor`；`in_process` 为真时启用 `停止自动监控` 按钮。判断 `foreign` 用 `_pid_alive(pid)`（Windows 走 `OpenProcess`/`GetExitCodeProcess`，其它系统 `os.kill(pid, 0)`），所以命令行 `monitor` 异常退出留下的过期心跳（`running: true` 但进程已不在）不会挡住网页启动自动监控。
 
 **端口处理（Windows 专属坑）**：标准库 `HTTPServer.allow_reuse_address=True`；在 Windows 上这会让**第二个进程绑定一个已被监听的端口**并"成功"，然后由操作系统随意把连接分给任一 socket（实测曾出现本机另一个程序抢答 `/api/health`）。因此 `RadarHTTPServer` 在 Windows 上关闭 `allow_reuse_address`；`serve()` 启动前先用 `_port_in_use` 探测，被占用则 `pick_port` 自动向后找空闲端口并打印"端口 8765 已被其他程序占用，自动改用 8767。"，最终打印实际 URL。若显式指定端口且确实无法监听，打印中文错误并返回 1。
 
@@ -475,23 +483,30 @@ data/cases/uma/      (同上) + relay.json tron.json votes.json
 
 ---
 
-## 17. 测试（131 个，全部离线、确定性、不触网）
+## 17. 测试（385 个，全部离线、确定性、不触网）
 
 ```bash
-python -m unittest discover -s tests            # 131 个，约 6 秒，OK
-python -m unittest tests.test_radar_workbench -v   # 工作台/监控/存储/服务 56 个
-python -m unittest tests.test_radar_forensics -v   # 链上/资金/检测/分析/画像/盈亏/UMA/报告 34 个
-python -m unittest tests.test_polymarket_radar -v  # 旧版检测器/客户端/CLI 15 个
+python -X utf8 tools/verify_release.py              # 全量（含研究/回测/FinHot/NR27），约 25 秒，末尾 OK
+python -X utf8 -m unittest discover -s tests        # 同一批 385 个 unittest
+python -X utf8 -m unittest tests.test_radar_workbench -v  # 工作台/监控/存储/服务 73 个
+python -X utf8 -m unittest tests.test_radar_forensics -v  # 链上/资金/检测/分析/画像/盈亏/UMA/报告 34 个
+python -X utf8 -m unittest tests.test_polymarket_radar -v # 旧版检测器/客户端/CLI 15 个
 ```
 
 | 测试模块 | 数量 | 覆盖 |
 |---|---|---|
 | `test_polymarket_radar.py` | 15 | 检测器 8（NVIDIA 真实快照命中 4 个主哈希、单笔大额可告警、小额/高价不告警、滚动窗口与 outcome 不混、不完整历史不宣称新钱包、候选筛查不用最终门槛、可选集中度硬门槛、重复成交不双计）、客户端 2（`taker_only=false` 与 `start=1`、游标分页与页数上限）、CLI 5（候选补拉、只返回目标市场、`nvidia --offline`、`watch` 去重、快照真实性） |
 | `test_radar_forensics.py` | 34 | 链上助手 5（代理类型/signer、标签、Transfer 解码、Tron/Relay 归一化）、资金路径 4（Mint 回执单/拆分存款、存款匹配优先级、UMA 的 Tron→Relay→Polygon 路径、NVIDIA 无 Tron）、争议检测器 6（UMA 快照恰好命中 3 笔、语境分、未知历史上限、价格带与集中度门槛、卖单忽略且 anchor 不计分、候选筛查）、分析 6、画像/盈亏 6、UMA 3、案例报告 4（两份报告复现全部关键数字、双向且带免责） |
-| `test_radar_workbench.py` | 56 | 客户端翻页 9、存储 5（upsert 去重与 case 来源保留、报告/元数据/摘要、扫描生命周期、陈旧扫描回收、多线程安全）、监控 13（两类扫描落库、去重、集中度门槛、失败只记录不抛出、候选补拉、历史页数上限 `history_pages`、单市场失败容错、不完整市场 caveat、心跳与只通知新告警、未知类型拒绝、失败继续、案卷落库、Ctrl+C 收尾）、渲染 3、WebUI 5（转义与 `safe_url`、评分/色调、SVG 合法、案卷 12 章、仪表盘空/满库与转义）、服务器 6（页面与安全头、案卷 html/json/md/txt、API 载荷与筛选语义、端口助手与同端口二次绑定失败、HEAD 无正文、只读模式 POST 403）、扫描端点 2（校验/冲突/完成、后台异常上报）、CLI 案卷 10、CLI 离线回放 3 |
-| `test_core.py`（FinHot 本体） | 26 | 关注度、态度、聚类、文本/信源、LLM 客户端、流水线与报告、启发式分析 |
+| `test_radar_workbench.py` | 73 | 客户端翻页 9、存储 5（upsert 去重与 case 来源保留、报告/元数据/摘要、扫描生命周期、陈旧扫描回收、多线程安全）、监控 14（两类扫描落库、去重、集中度门槛、失败只记录不抛出、候选补拉、历史页数上限 `history_pages`、单市场失败容错、不完整市场 caveat、心跳与只通知新告警、未知类型拒绝、失败继续、案卷落库、Ctrl+C 收尾、`stop_event` 停止与每轮 `pass_lock` 互斥）、渲染 3、WebUI 9（转义与 `safe_url`、评分/色调、SVG 合法、案卷 12 章、仪表盘空/满库与转义、两功能入口卡与 `/echo` 链接、手动取证表单、钱包关联块、扫描下拉/扫描表的扫描类型中文标签 `争议市场重注` / `低赔率累积`、「扫描与自动监控」卡片位置在案卷/告警/取证表单之前与自动监控控件、运行/停止状态渲染）、服务器 7（页面与安全头、案卷 html/json/md/txt、API 载荷与筛选语义、端口助手与同端口二次绑定失败、HEAD 无正文、只读模式 POST 403（含 `/api/monitor` `monitor_disabled`）、`GET /api/monitor` 只读与 CLI 心跳 `foreign` 判定）、扫描端点与选项校验（`/api/scan` 校验/冲突/完成、`/api/investigate` 钱包校验/409 互斥/链上开关/落库打开 `/case/wallet-…`）、自动监控端点与运行器 6（`POST /api/monitor` 校验/心跳/409 `running`/停止/重启、与一次性扫描 `scan_running` / 取证 `busy` / 外部监控进程 `foreign` 的冲突、监控每轮扫描时 `/api/investigate` 409 而轮间放行、一次性扫描进行中渲染禁用开始按钮、`MonitorRunner` 异常上报与 `stop_background` 收尾、`_pid_alive` 与 `clean_monitor_options` 校验）、`/echo` 页面与 `/api/echo`（只读提示、`/api/links`）、CLI 案卷 10、CLI 离线回放 3 |
+| `test_echo.py` | 29 | EchoMarket 溯源引擎（不触网）：成交/报价窗口、新闻/帖子/通知去重与时间线、直接与间接引用、循环线索判定、快照/案卷导入导出、合成演示样例、CLI `echo` 输出 |
+| `test_echo_ai.py` | 31 | 可选 dfmodel 预读层（`urlopen` 全部打桩、不触网）：`_kind` 规则、`origin_named` 与别名归一、`evidence_verified` 逐字比对、响应解析与 400/404/422 回退、重试与脱敏、缓存键失效、`apply_verdicts` 不覆盖人工标注、`ai:` 标注 caveat 追加、`--ai-limit/--ai-workers/--ai-no-cache/--ai-include-local` |
+| `test_echo_finhot.py` | 32 | EchoMarket 发现与分流：FinHOT 9 个订阅源解析（无时区/仅日期、DTD 拒绝、截断与错误分开记）、中英检索词与 `query_match` 分级（核心/近似/暂不纳入）、24h 异动候选与过滤、事件评论、字面筛选与近似命中 |
+| `test_echo_independence.py` | 17 | 独立证据清单（可审计的清单，不是概率）：直接/间接引用计数、来源组与立场冲突、依赖/待核/可计入/未归类、自动候选同事件簇不计入、`removed` 文案、人工核实后才进入计数 |
+| `test_scorecard.py` | 12 | 课程统计验收指标（离线回归）：留出样本计数、命中率与 Wilson 区间、净收益分布、金额 vs 异常分排序 AUC 差值及配对区间、原创性/有用/可商品化口径 |
+| `test_depth.py`、`test_edge_panel.py`、`test_radar_study.py`、`test_research.py`、`test_validation.py` | 28 / 21 / 21 / 20 / 10 | 盘口深度模拟、互斥结果组合（NR27 等）、信号校准研究、研究流水线、验证脚本 |
+| `test_core.py`（FinHot 本体） | 42 | 关注度、态度、聚类、文本/信源、LLM 客户端、流水线与报告、启发式分析；AkShare 适配器录制样本 16（新闻联播 `date/title/content` 列与 8 位日期 3；龙虎榜未上榜不写 0、上榜去重、接口失败不写默认值 2；融资余额 5 日变化与交易所路由、历史不足/接口失败容错、代码规范化与交易所路由、只取到融资余额时不生成行情确认、报告融资余额摘要 5；千股千评排名不写入人气榜 1；涨停池命中/未中与情绪烈度 1；日线+资金流在未涨停时仍计入 1；`has_market_data` 与行情确认不被 0 值观察虚增 3。全部标准库 fake akshare） |
 
-服务端测试用 `port=0` 取临时端口、`FakeClient` 注入、`client_factory` 假的扫描器；不会真的访问 Polymarket。
+服务端测试用 `port=0` 取临时端口、`FakeClient` 注入、`client_factory` 假的扫描器；不会真的访问 Polymarket。`verify_release.py` 另跑 `test_nr.py` 6 个（NR27 实验）。逐步演示见 [给老师演示的网页教程](demo-walkthrough.md)。
 
 ---
 
@@ -529,7 +544,7 @@ python -m unittest tests.test_polymarket_radar -v  # 旧版检测器/客户端/C
 
 **工作台**
 
-- 无鉴权、默认仅绑定 `127.0.0.1`；不要把 `--host 0.0.0.0` 暴露到不可信网络。`POST /api/scan` 默认关闭，只有 `--allow-scan` 才启用；即使启用也只跑一轮只读扫描，同一时刻只允许一个。
+- 无鉴权、默认仅绑定 `127.0.0.1`；不要把 `--host 0.0.0.0` 暴露到不可信网络。`POST /api/scan`、`POST /api/monitor`、`POST /api/investigate` 与 EchoMarket 的在线调查 / AI 判读默认关闭，只有 `--allow-scan` 才启用；单次扫描/取证只跑一轮只读任务，自动监控在**本服务进程内**的后台线程按间隔反复扫描（不是系统服务/守护进程：关掉本服务即停，页面上的 `停止自动监控` 也会停）；同一时刻只允许一个扫描/取证任务，同一数据库只允许一个监控（本服务的自动监控或命令行 `monitor` 二选一，另一个会被 409 拒绝）。只读启动时 `/echo` 仍可浏览 9 个内置页签与导入导出 JSON，但不能在线调查或 AI 判读。
 - 默认端口 8765 在本机已被其它程序占用，`serve` 会自动换端口（见第 14 节），请以终端打印的 URL 为准。
 - 工作台不自动对外发送消息；`monitor`/`watch` 只在终端打印/记库，接 Telegram、企业微信等通知渠道留给使用者（`watch_loop(notify=...)` 已预留回调）。
 - UI 为服务端渲染 + 极少原生 JS，无前端构建、无外部资源；图表为内联 SVG，不做交互缩放。

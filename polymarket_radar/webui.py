@@ -9,11 +9,12 @@ so the pages work offline against archived snapshots.
 from __future__ import annotations
 
 import html
+import json
 import math
 import re
 from typing import Any
 
-from . import render
+from . import investigate, render
 from .render import (
     KIND_LABELS,
     claim_label,
@@ -26,6 +27,11 @@ from .render import (
 )
 
 CASE_ID_RE = re.compile(r"^[a-z0-9][a-z0-9_-]{0,48}$")
+
+# Scan kinds (``disputed`` / ``accumulation``) differ from alert kinds
+# (``disputed_whale`` / ``accumulation``); the dropdown and scan table are the
+# only places the raw scan kind is shown, so map it to readable labels there.
+SCAN_KIND_LABELS = {"disputed": "争议市场重注", "accumulation": "低赔率累积"}
 
 CSS = """
 :root{
@@ -176,6 +182,34 @@ ul.clean li{margin:3px 0}
 .st-unverified{color:#8a5704} .st-outdated{color:#68707a} .st-new{color:var(--blue)} .st-info{color:var(--muted)}
 .banner-row{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 0}
 .filters .count{font-size:12px;color:var(--muted);margin-left:auto}
+.tools-grid{display:flex;gap:10px 12px;align-items:flex-end;flex-wrap:wrap;margin:0 0 8px}
+.tools-grid .field{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--muted)}
+.tools-grid .field input,.tools-grid .field select{font:inherit;font-size:13px;padding:5px 8px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);min-width:210px}
+.tools-grid .field.xsmall input{min-width:0;width:96px}
+.tools-grid .field.check{flex-direction:row;align-items:center;gap:6px;padding-bottom:6px;color:#3c424b;font-size:12.5px}
+.tools-grid .field.check input{min-width:0;width:auto}
+.tools-grid .field.action{flex-direction:row;align-items:center;gap:8px}
+.status-line{font-size:12.5px;color:var(--muted);margin:0 0 12px;min-height:1.2em}
+.status-line.ok{color:var(--green)}
+.status-line.bad{color:var(--red)}
+.status-line.run{color:#8a5704}
+.entry-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 18px}
+@media(max-width:980px){.entry-grid{grid-template-columns:1fr}}
+.entry-card{display:flex;flex-direction:column;gap:4px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 16px;color:inherit}
+.entry-card:hover{border-color:#c9bfa9;text-decoration:none}
+.entry-card strong{font-size:14px;color:var(--navy)}
+.entry-card span{font-size:12.5px;color:var(--muted)}
+.links-block{margin-top:16px;padding-top:14px;border-top:1px dashed var(--line)}
+.links-block h3{margin:0 0 8px;font-size:14px}
+.console-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:1100px){.console-grid{grid-template-columns:1fr}}
+.panel-box{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:#fbfaf6;min-width:0}
+.panel-box h3{margin:0 0 8px;font-size:14px;letter-spacing:.01em}
+.panel-box .tools-grid .field input,.panel-box .tools-grid .field select{min-width:0;width:100%}
+.panel-box .tools-grid .field{flex:1 1 128px}
+.panel-box .tools-grid .field.xsmall{flex:1 1 84px}
+.panel-box .tools-grid .field.xsmall input{width:100%}
+.panel-box .tools-grid .field.check,.panel-box .tools-grid .field.action{flex:0 1 auto}
 """
 
 JS = """
@@ -192,53 +226,279 @@ JS = """
       });
     });
   });
+  function say(id, text, tone) {
+    var el = document.getElementById(id);
+    if (!el) return;
+    el.textContent = text;
+    el.className = 'status-line' + (tone ? ' ' + tone : '');
+  }
   async function investigate(button, body) {
     var label = button.textContent;
     button.disabled = true;
     button.textContent = '正在读取公开数据…';
+    say('investigate-status', '正在后台取证：读取成交历史、市场元数据、价格/订单簿与链上资金路径，通常需要几十秒到两分钟…', 'run');
     try {
       var response = await fetch('/api/investigate', {
         method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(body)
       });
       var data = await response.json();
-      if (!response.ok) throw new Error(data.error);
+      if (!response.ok) throw new Error(data.error || ('HTTP ' + response.status));
+      say('investigate-status', '取证完成，正在打开案卷 /case/' + data.case_id + ' …', 'ok');
       window.location.assign('/case/' + encodeURIComponent(data.case_id));
     } catch (err) {
       button.disabled = false;
       button.textContent = label;
-      window.alert(err.message);
+      var box = document.getElementById('investigate-status');
+      if (box) say('investigate-status', '取证未完成：' + err.message, 'bad');
+      else window.alert(err.message);
     }
   }
   var form = document.getElementById('investigate-form');
   if (form) form.addEventListener('submit', function(e) {
     e.preventDefault();
-    investigate(form.querySelector('button'), {
-      wallet:form.elements.wallet.value.trim(), condition:form.elements.condition.value.trim()
-    });
+    var body = {
+      wallet: form.elements.wallet.value.trim(), condition: form.elements.condition.value.trim()
+    };
+    var chain = form.elements.chain;
+    body.chain = !(chain && chain.checked);
+    var pages = form.elements.pages;
+    if (pages && pages.value.trim() !== '') body.pages = pages.value.trim();
+    investigate(form.querySelector('button[type="submit"]'), body);
   });
   document.querySelectorAll('[data-investigate]').forEach(function(button) {
     button.addEventListener('click',function(){ investigate(button,{alert_id:button.dataset.investigate}); });
   });
+  var kindNames = __SCAN_KIND_LABELS__;
   var scanBtn = document.getElementById('scan-btn');
+  var scanBusy = !!(scanBtn && scanBtn.getAttribute('data-scan-running') === '1');
+  var manualScanActive = scanBusy;
   if (scanBtn) {
-    scanBtn.addEventListener('click', function(){
-      var kindSel = document.getElementById('scan-kind');
-      var body = kindSel && kindSel.value ? {kinds:[kindSel.value]} : {};
-      scanBtn.disabled = true; scanBtn.textContent = '扫描中…';
-      fetch('/api/scan', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(body)})
-        .then(function(r){ return r.json().then(function(d){ return {ok:r.ok, d:d}; }); })
+    if (scanBusy) {
+      // Page was rendered while a scan is already running in the background.
+      var watchStart = Date.now();
+      var watch = setInterval(function(){
+        fetch('/api/scans').then(function(r){ return r.json(); }).then(function(d){
+          if (!d.scan_running || Date.now() - watchStart > 600000) {
+            clearInterval(watch); window.location.reload();
+          }
+        }).catch(function(){});
+      }, 2500);
+    } else {
+      scanBtn.addEventListener('click', function(){
+        var kindSel = document.getElementById('scan-kind');
+        var body = kindSel && kindSel.value ? {kinds:[kindSel.value]} : {};
+        ['pages', 'max_candidates', 'max_markets', 'history_pages'].forEach(function(name){
+          var input = document.getElementById('scan-' + name.replace('_', '-'));
+          if (input && input.value.trim() !== '') body[name] = Number(input.value.trim());
+        });
+        var auto = document.getElementById('scan-auto');
+        if (auto) body.auto_report = auto.checked;
+        manualScanActive = true;
+        scanBtn.disabled = true; scanBtn.textContent = '扫描中…';
+        say('scan-state', '已提交扫描请求，正在等待后台线程启动…', '');
+        fetch('/api/scan', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(body)})
+          .then(function(r){ return r.json().then(function(d){ return {ok:r.ok, d:d}; }); })
+          .then(function(res){
+            if (!res.d.started) {
+              manualScanActive = false;
+              if (res.d.error === 'scan_disabled') {
+                scanBtn.textContent = '只读模式未启用扫描';
+                say('scan-state', res.d.hint || '只读模式未启用扫描', 'bad');
+              } else if (res.d.error === 'monitor_running') {
+                scanBtn.disabled = false; scanBtn.textContent = '触发一次扫描（实时网络）';
+                say('scan-state', res.d.note || '自动监控正在运行，请先停止它。', 'bad');
+              } else if (res.d.error) {
+                scanBtn.disabled = false; scanBtn.textContent = '触发一次扫描（实时网络）';
+                say('scan-state', '扫描请求被拒绝：' + res.d.error, 'bad');
+              } else {
+                scanBtn.disabled = false; scanBtn.textContent = '触发一次扫描（实时网络）';
+                say('scan-state', res.d.note || '已有扫描在运行', 'bad');
+              }
+              return;
+            }
+            var started = Date.now();
+            say('scan-state', '扫描进行中：' + (res.d.kinds || []).map(function(k){ return kindNames[k] || k; }).join(' + ') +
+              '（后台线程读取公开接口，完成后本页自动刷新）…', 'run');
+            var timer = setInterval(function(){
+              fetch('/api/scans').then(function(r){ return r.json(); }).then(function(d){
+                if (d.scan_running) {
+                  var latest = (d.scans || [])[0];
+                  if (latest && latest.summary) say('scan-state', '扫描进行中：' + latest.summary, 'run');
+                  if (Date.now() - started > 600000) {
+                    clearInterval(timer);
+                    manualScanActive = false;
+                    scanBtn.disabled = false; scanBtn.textContent = '刷新查看结果';
+                    say('scan-state', '扫描超过 10 分钟仍未结束（可能在补拉钱包历史），可稍后刷新本页查看结果。', 'bad');
+                  }
+                  return;
+                }
+                clearInterval(timer);
+                manualScanActive = false;
+                if (d.scan_error) {
+                  scanBtn.disabled = false; scanBtn.textContent = '重新触发一次扫描';
+                  say('scan-state', '扫描线程报错：' + d.scan_error + '（已完成的扫描行仍在下方）', 'bad');
+                  return;
+                }
+                say('scan-state', '扫描完成，正在刷新页面展示最新告警与案卷…', 'ok');
+                window.location.reload();
+              }).catch(function(){});
+            }, 2500);
+          })
+          .catch(function(){
+            manualScanActive = false;
+            scanBtn.disabled = false; scanBtn.textContent = '触发一次扫描（实时网络）';
+            say('scan-state', '提交扫描请求失败：请确认本地服务仍在运行。', 'bad');
+          });
+      });
+    }
+  }
+
+  function fmtHeartbeat(m) {
+    if (!m || typeof m !== 'object') return '最近心跳 — · 轮次 0 · 间隔 — 秒 · 类型 —';
+    var kinds = (m.kinds || []).map(function(k){ return kindNames[k] || k; }).join(', ') || '—';
+    return '最近心跳 ' + (m.last_tick_at || '—') + ' · 轮次 ' + (m.ticks || 0) + ' · 间隔 ' + (m.interval || '—') +
+      ' 秒 · 类型 ' + kinds;
+  }
+  var monitorStart = document.getElementById('monitor-start-btn');
+  var monitorStop = document.getElementById('monitor-stop-btn');
+  function setMonitorUI(d) {
+    var running = !!(d && (d.in_process || d.foreign));
+    var stopping = !!(d && d.stopping);
+    if (monitorStart) {
+      monitorStart.disabled = running || stopping || !!(d && d.scan_running);
+      monitorStart.textContent = running ? (stopping ? '正在停止…' : '自动监控运行中') : '开始自动监控';
+    }
+    if (monitorStop) monitorStop.disabled = !(d && d.in_process) || stopping;
+    var m = (d && d.monitor) || {};
+    document.querySelectorAll('[data-monitor-heartbeat]').forEach(function(el){ el.textContent = fmtHeartbeat(m); });
+    var chipEl = document.getElementById('monitor-tile-chip');
+    if (chipEl) {
+      chipEl.textContent = running ? '监控进程运行中' : '监控进程未运行';
+      chipEl.className = 'chip ' + (running ? 'green' : 'neutral');
+    }
+    var subEl = document.getElementById('monitor-tile-sub');
+    if (subEl) {
+      subEl.textContent = running ? ('自动监控 · 已扫 ' + (m.ticks || 0) + ' 轮') : 'SQLite WAL · 去重主键 alert_id';
+    }
+    if (scanBtn && !manualScanActive) {
+      if (running) {
+        scanBtn.disabled = true;
+        scanBtn.textContent = '自动监控运行中（先停止）';
+      } else if (!scanBusy) {
+        scanBtn.disabled = false;
+        scanBtn.textContent = '触发一次扫描（实时网络）';
+      }
+    }
+  }
+  function formDirty() {
+    var active = document.activeElement;
+    if (active && /^(INPUT|TEXTAREA|SELECT)$/.test(active.tagName)) return true;
+    var fields = document.querySelectorAll('#investigate-form input, #scan-console input');
+    for (var i = 0; i < fields.length; i++) {
+      var f = fields[i];
+      if (f.type === 'checkbox' || f.type === 'radio') continue;
+      if (f.value && String(f.value).trim() !== '') return true;
+    }
+    return false;
+  }
+  if (monitorStart) {
+    var lastTicks = null;
+    var monitorReloading = false;
+    var pollMonitor = function() {
+      fetch('/api/monitor').then(function(r){ return r.json(); }).then(function(d){
+        setMonitorUI(d);
+        if (monitorReloading || !monitorStart) return;
+        var m = d.monitor || {};
+        var ticks = Number(m.ticks || 0);
+        if (lastTicks === null || ticks < lastTicks) {
+          lastTicks = ticks;
+        } else if (ticks > lastTicks) {
+          lastTicks = ticks;
+          if (d.in_process && d.active) {
+            if (!formDirty()) {
+              monitorReloading = true;
+              say('monitor-state', '自动监控完成了新一轮（累计 ' + ticks + ' 轮），正在刷新页面展示最新告警与案卷…', 'ok');
+              setTimeout(function(){ window.location.reload(); }, 800);
+            } else {
+              say('monitor-state', '自动监控完成了新一轮（累计 ' + ticks + ' 轮）；你正在填写表单，刷新本页可看到最新告警与案卷。', 'ok');
+            }
+          }
+        }
+        if (d.stopping) {
+          say('monitor-state', '正在停止自动监控（等当前这一轮结束）…', 'run');
+        } else if (d.in_process) {
+          say('monitor-state', '自动监控运行中：每 ' + (m.interval || '—') + ' 秒一轮，已完成 ' + (m.ticks || 0) +
+            ' 轮。离开本页不影响，点“停止自动监控”才停。', 'ok');
+        } else if (d.foreign) {
+          say('monitor-state', '检测到命令行 monitor 正在运行（PID ' + (m.pid || '—') + '）；请到启动它的终端按 Ctrl+C 停止。', 'run');
+        } else if (d.error) {
+          say('monitor-state', '上次自动监控异常退出：' + d.error, 'bad');
+        } else {
+          say('monitor-state', '自动监控未运行。点“开始自动监控”后，本服务每 N 秒自动扫一轮，直到点“停止自动监控”或关闭服务。', '');
+        }
+      }).catch(function(){});
+    };
+    pollMonitor();
+    setInterval(pollMonitor, 3000);
+    if (monitorStart) monitorStart.addEventListener('click', function(){
+      var kindSel = document.getElementById('monitor-kind');
+      var body = {action: 'start'};
+      if (kindSel && kindSel.value) body.kinds = [kindSel.value];
+      var interval = document.getElementById('monitor-interval');
+      if (interval && interval.value.trim() !== '') body.interval = Number(interval.value.trim());
+      ['pages', 'max_candidates', 'max_markets', 'history_pages'].forEach(function(name){
+        var input = document.getElementById('scan-' + name.replace('_', '-'));
+        if (input && input.value.trim() !== '') body[name] = Number(input.value.trim());
+      });
+      var auto = document.getElementById('scan-auto');
+      if (auto) body.auto_report = auto.checked;
+      monitorStart.disabled = true;
+      say('monitor-state', '正在启动自动监控…', '');
+      fetch('/api/monitor', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(body)})
+        .then(function(r){ return r.json().then(function(d){ return {ok:r.ok, status:r.status, d:d}; }); })
         .then(function(res){
-          if (!res.d.started) { scanBtn.textContent = '已有扫描在运行'; return; }
-          var started = Date.now();
+          if (!res.d.started) {
+            say('monitor-state', '启动失败：' + (res.d.hint || res.d.error || ('HTTP ' + res.status)), 'bad');
+            monitorStart.disabled = false;
+            monitorStart.textContent = '开始自动监控';
+            return;
+          }
+          lastTicks = 0;
+          say('monitor-state', res.d.note || '自动监控已启动。', 'ok');
+          pollMonitor();
+        })
+        .catch(function(){
+          monitorStart.disabled = false;
+          monitorStart.textContent = '开始自动监控';
+          say('monitor-state', '提交失败：请确认本地服务仍在运行。', 'bad');
+        });
+    });
+    if (monitorStop) monitorStop.addEventListener('click', function(){
+      monitorStop.disabled = true;
+      say('monitor-state', '正在请求停止自动监控（若正在跑一轮，会等这一轮结束后退出）…', 'run');
+      fetch('/api/monitor', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({action:'stop'})})
+        .then(function(r){ return r.json(); })
+        .then(function(d){
+          say('monitor-state', d.note || '已请求停止。', d.running ? 'run' : 'ok');
+          var waitStart = Date.now();
           var timer = setInterval(function(){
-            fetch('/api/scans').then(function(r){ return r.json(); }).then(function(d){
-              if (!d.scan_running || Date.now() - started > 180000) {
-                clearInterval(timer); window.location.reload();
+            fetch('/api/monitor').then(function(r){ return r.json(); }).then(function(s){
+              setMonitorUI(s);
+              if (!s.in_process) {
+                clearInterval(timer);
+                monitorReloading = true;
+                say('monitor-state', s.error ? ('自动监控已停止，但有错误：' + s.error) : '自动监控已停止。', s.error ? 'bad' : 'ok');
+                setTimeout(function(){ window.location.reload(); }, 700);
+              } else if (Date.now() - waitStart > 600000) {
+                clearInterval(timer);
+                say('monitor-state', '等待停止超过 10 分钟，可能仍在处理一轮；可稍后刷新本页。', 'bad');
+              } else {
+                say('monitor-state', '正在停止自动监控（等当前这一轮结束）…', 'run');
               }
             }).catch(function(){});
-          }, 2500);
+          }, 1500);
         })
-        .catch(function(){ scanBtn.disabled = false; scanBtn.textContent = '触发扫描'; });
+        .catch(function(){ say('monitor-state', '停止请求失败：请确认本地服务仍在运行。', 'bad'); });
     });
   }
 })();
@@ -310,6 +570,7 @@ def shell(title: str, body: str, *, active: str = "dashboard", right_meta: str =
         ("dashboard", "/", "总览"),
         ("cases", "/#cases", "案卷"),
         ("alerts", "/alerts", "告警"),
+        ("echo", "/echo", "EchoMarket"),
         ("scans", "/#scans", "扫描记录"),
         ("api", "/api/health", "JSON API"),
     ]
@@ -326,7 +587,7 @@ def shell(title: str, body: str, *, active: str = "dashboard", right_meta: str =
         f"<nav>{links}</nav><div class=\"meta\">{right_meta}</div></header>"
         f'<main class="wrap">{body}</main>'
         f'<div class="foot">本地只读工作台 · 公开数据上的规则异常与时间相关性，不构成内幕交易认定或投资建议</div>'
-        f"<script>{JS}</script></body></html>"
+        f"<script>{JS.replace('__SCAN_KIND_LABELS__', json.dumps(SCAN_KIND_LABELS, ensure_ascii=False))}</script></body></html>"
     )
 
 
@@ -367,6 +628,15 @@ def hero_block(report: dict[str, Any]) -> str:
     article_url = meta.get("article_url")
     article_link = link(article_url, "原文博客 ↗") if article_url else ""
     market_link = link(f"https://polymarket.com/market/{market.get('slug')}", "Polymarket 市场页 ↗") if market.get("slug") else ""
+    case_code = str(report.get("case_id") or "")
+    exports = ""
+    if CASE_ID_RE.match(case_code):
+        exports = (
+            f'<span class="small">导出：<a href="/case/{esc(case_code)}.json">JSON</a> · '
+            f'<a href="/case/{esc(case_code)}.md">Markdown</a> · '
+            f'<a href="/case/{esc(case_code)}.txt">纯文本</a> · '
+            '<a href="/">← 返回总览</a></span>'
+        )
     score_html = score_badge(alert.get("score") if alert else None, label="规则评分")
     hero = (
         '<section class="hero"><div style="flex:1;min-width:320px">'
@@ -374,6 +644,7 @@ def hero_block(report: dict[str, Any]) -> str:
         f'<div class="sub">案例 <code>{esc(report.get("case_id"))}</code> · 生成于 {esc(report.get("generated_at"))}'
         f' · {article_link} {market_link}</div>'
         f'<div class="chips">{"".join(chips)}</div></div>{score_html}</section>'
+        + (f'<div style="margin:-4px 0 12px">{exports}</div>' if exports else "")
     )
     return hero
 
@@ -1117,6 +1388,64 @@ def _case_card(meta: dict[str, Any], report: dict[str, Any] | None) -> str:
     )
 
 
+def _links_block(store: Any, reports_meta: list[dict[str, Any]],
+                 reports: dict[str, dict[str, Any] | None]) -> str:
+    """Readable view of ``investigate.correlate`` (same numbers as ``GET /api/links``)."""
+    if len(reports_meta) < 2:
+        return ""
+    ordered = [reports[m["case_id"]] for m in reports_meta if reports.get(m["case_id"])]
+    try:
+        links = investigate.correlate(ordered)
+    except (KeyError, TypeError, ValueError, AttributeError) as exc:  # noqa: BLE001
+        return (f'<div class="links-block"><h3>钱包关联与资金来源</h3>'
+                f'<div class="small muted">暂无法计算关联：{esc(exc)}</div></div>')
+    wallets = int(links.get("wallets") or 0)
+    sources = links.get("common_sources") or []
+    pairs = links.get("pairs") or []
+    no_transfers = links.get("no_observed_transfers") or []
+    parts = [f'<div class="links-block"><h3>钱包关联与资金来源</h3>',
+             f'<div class="small muted" style="margin-bottom:8px">比较 {len(ordered)} 份案卷中的 {wallets} 个钱包：'
+             f'共同资金来源 {len(sources)} 组 · 关联对 {len(pairs)} 对 · 未观察到链上转账 {len(no_transfers)} 个钱包。'
+             f'明细 JSON 见 <a href="/api/links">/api/links</a>。</div>']
+    if no_transfers:
+        shown = ", ".join(f'<code>{esc(short_hash(w, 10, 6))}</code>' for w in sorted(no_transfers)[:12])
+        more = f" 等 {len(no_transfers)} 个" if len(no_transfers) > 12 else ""
+        parts.append(f'<div class="small" style="margin-bottom:6px">未观察到链上转账（不表示没有入金）：{shown}{more}</div>')
+    if sources:
+        rows = []
+        for group in sources:
+            transfers = group.get("transfers") or []
+            members = "、".join(f'<code>{esc(short_hash(w, 10, 6))}</code>' for w in group.get("members") or [])
+            rows.append([
+                esc(group.get("chain") or "—"),
+                f'<code>{esc(group.get("source") or "—")}</code>',
+                f"{len(group.get('members') or [])} 个钱包：{members}",
+                f"{len(transfers)} 笔",
+            ])
+        parts.append(_table([("链", False), ("共同来源", False), ("涉及钱包", False), ("转账笔数", True)], rows))
+    if pairs:
+        rows = []
+        for pair in pairs:
+            wallets_text = " ↔ ".join(f'<code>{esc(short_hash(w, 10, 6))}</code>' for w in pair.get("wallets") or [])
+            kinds = []
+            for item in pair.get("evidence") or []:
+                if item.get("type") == "shared_source":
+                    kinds.append(f"共同来源（{item.get('chain')}）")
+                elif item.get("type") == "same_side":
+                    kinds.append(f"同向买入相隔 {item.get('seconds')} 秒")
+                else:
+                    kinds.append(str(item.get("type") or ""))
+            rows.append([wallets_text, "；".join(kinds)])
+        parts.append(_table([("钱包对", False), ("关联证据", False)], rows))
+    if not sources and not pairs:
+        parts.append('<div class="empty small">当前案卷之间没有观察到共同资金来源或时间窗内的同向买入。'
+                     '“没有观察到的关联”不等于“没有关联”：只覆盖已采集的资金路径及报告窗口。</div>')
+    if links.get("caveat"):
+        parts.append(f'<div class="small muted" style="margin-top:8px">{esc(links.get("caveat"))}</div>')
+    parts.append("</div>")
+    return "".join(parts)
+
+
 def dashboard_page(
     store: Any,
     *,
@@ -1124,6 +1453,8 @@ def dashboard_page(
     min_score: int | None = None,
     scan_running: bool = False,
     can_scan: bool = False,
+    monitor_live: bool | None = None,
+    monitor_in_process: bool = False,
 ) -> str:
     reports_meta = store.list_reports()
     reports = {m["case_id"]: store.get_report(m["case_id"]) for m in reports_meta}
@@ -1180,7 +1511,10 @@ def dashboard_page(
         [("类型", False), ("评分", True), ("信号时间", False), ("钱包", False), ("市场", False),
          ("USDC", True), ("VWAP", True), ("集中度", True), ("链接", False)],
         alert_rows,
-    ) if alert_rows else '<div class="empty">还没有告警。运行 <code>python -m polymarket_radar watch</code> 或点击右上“触发扫描”开始监控。</div>'
+    ) if alert_rows else (
+        '<div class="empty">还没有告警。在页面上方「扫描与自动监控」区点“触发一次扫描”或“开始自动监控”'
+        '（需以 <code>serve --allow-scan</code> 启动服务）。</div>'
+    )
 
     scans = store.latest_scans(14)
     scan_rows = []
@@ -1189,7 +1523,7 @@ def dashboard_page(
         dur = f"{max(0, int(finished) - int(s['started_at']))} s" if finished else "—"
         scan_rows.append([
             f'<span class="mono">{s["scan_id"]}</span>',
-            chip(KIND_LABELS.get(s.get("kind"), s.get("kind")), kind_tone(s.get("kind"))),
+            chip(SCAN_KIND_LABELS.get(s.get("kind"), KIND_LABELS.get(s.get("kind"), s.get("kind"))), kind_tone(s.get("kind"))),
             f'<span class="status-dot {esc(s.get("status"))}"></span>{esc(s.get("status"))}',
             f'<span class="mono small">{esc(fmt_utc(s.get("started_at")))}</span>',
             f"{esc(dur)}", f"{esc(s.get('markets_scanned'))}", f"{esc(s.get('candidates'))}",
@@ -1203,29 +1537,96 @@ def dashboard_page(
     ) if scan_rows else '<div class="empty">还没有扫描记录。</div>'
 
     monitor = store.get_meta("monitor", {}) or {}
-    monitor_chip = chip("监控进程运行中", "green") if monitor.get("running") else chip("监控进程未运行", "neutral")
-    monitor_line = (
-        f'<span class="small muted">最近心跳 {esc(monitor.get("last_tick_at") or "—")} · 轮次 {esc(monitor.get("ticks", 0))} · '
-        f'间隔 {esc(monitor.get("interval") or "—")} 秒 · 类型 {esc(", ".join(monitor.get("kinds") or []) or "—")}</span>'
+    if monitor_live is None:
+        monitor_live = bool(monitor.get("running"))
+    monitor_kinds = ", ".join(SCAN_KIND_LABELS.get(str(k), str(k)) for k in (monitor.get("kinds") or [])) or "—"
+    monitor_line_text = (
+        f'最近心跳 {monitor.get("last_tick_at") or "—"} · 轮次 {monitor.get("ticks") or 0} · '
+        f'间隔 {monitor.get("interval") or "—"} 秒 · 类型 {monitor_kinds}'
+    )
+    monitor_line = f'<span class="small muted" data-monitor-heartbeat>{esc(monitor_line_text)}</span>'
+    monitor_chip = (
+        f'<span id="monitor-tile-chip" class="chip {"green" if monitor_live else "neutral"}">'
+        f'{"监控进程运行中" if monitor_live else "监控进程未运行"}</span>'
+    )
+    monitor_tile_sub = (
+        f"自动监控 · 已扫 {esc(str(monitor.get('ticks') or 0))} 轮" if monitor_live
+        else "SQLite WAL · 去重主键 alert_id"
     )
     scan_controls = ""
+    monitor_controls = ""
+    console = ""
     if can_scan:
         kind_options = "".join(
-            f'<option value="{esc(k)}">{esc(KIND_LABELS.get(k, k))}</option>' for k in ("disputed", "accumulation")
+            f'<option value="{esc(k)}">{esc(SCAN_KIND_LABELS[k])}</option>' for k in ("disputed", "accumulation")
         ) + '<option value="">两类都扫</option>'
+        monitor_kind_options = '<option value="">两类都扫</option>' + "".join(
+            f'<option value="{esc(k)}">{esc(SCAN_KIND_LABELS[k])}</option>' for k in ("disputed", "accumulation")
+        )
         scan_status = chip("扫描进行中…", "amber") if scan_running else chip("空闲", "neutral")
         scan_controls = (
-            '<div class="toolbar">'
-            f'<select id="scan-kind" aria-label="扫描类型">{kind_options}</select>'
-            f'<button id="scan-btn" class="btn primary" {"disabled" if scan_running else ""}>'
-            f'{"扫描中…" if scan_running else "触发一次扫描（实时网络）"}</button>{scan_status}'
-            '<span class="small muted">扫描为只读公开接口调用：Gamma 争议市场 → 条件成交流水 → 补拉候选钱包全历史 → 写入 SQLite</span></div>'
+            '<div class="tools-grid">'
+            f'<label class="field">扫描类型<select id="scan-kind" aria-label="扫描类型">{kind_options}</select></label>'
+            '<label class="field xsmall">每请求页数<input id="scan-pages" type="number" min="1" max="50" step="1" placeholder="2"></label>'
+            '<label class="field xsmall">最多候选钱包<input id="scan-max-candidates" type="number" min="1" max="100" step="1" placeholder="10"></label>'
+            '<label class="field xsmall">最多争议市场<input id="scan-max-markets" type="number" min="1" max="50" step="1" placeholder="8"></label>'
+            '<label class="field xsmall">钱包历史页数<input id="scan-history-pages" type="number" min="1" max="100" step="1" placeholder="12"></label>'
+            '<label class="field check"><input id="scan-auto" type="checkbox" checked> 新告警自动生成案卷</label>'
+            '<div class="field action">'
+            f'<button id="scan-btn" class="btn primary" data-scan-running="{"1" if scan_running else "0"}" '
+            f'{"disabled" if scan_running else ""}>'
+            f'{"扫描中…" if scan_running else "触发一次扫描（实时网络）"}</button>{scan_status}</div>'
+            '</div>'
+            '<p id="scan-state" class="status-line" role="status">'
+            + ('后台扫描正在运行，本页每 2.5 秒查询一次，完成后自动刷新。' if scan_running else '')
+            + '</p>'
+            '<div class="small muted">扫描为只读公开接口调用：Gamma 争议市场 → 条件成交流水 → 补拉候选钱包全历史 → 写入 SQLite；'
+            '勾选“新告警自动生成案卷”时，对每条新增告警再读取市场元数据、价格、订单簿与链上资金路径，生成 <code>/case/wallet-…</code> 案卷。'
+            '留空参数即用默认值（页数 2 / 候选 10 / 市场 8 / 历史 12 页）；真实网络一轮通常几十秒到数分钟。</div>'
+        )
+        monitor_start_label = "自动监控运行中" if monitor_live else "开始自动监控"
+        monitor_start_disabled = "disabled" if (monitor_live or scan_running) else ""
+        monitor_stop_disabled = "" if monitor_in_process else "disabled"
+        monitor_status_text = (
+            f"自动监控已在后台运行（每 {esc(str(monitor.get('interval') or '—'))} 秒一轮，已完成 "
+            f"{esc(str(monitor.get('ticks') or 0))} 轮）。"
+            if monitor_live else
+            "自动监控未运行：点“开始自动监控”后，本服务会在后台线程按间隔反复执行扫描，直到点“停止自动监控”或关闭本服务。"
+        )
+        monitor_controls = (
+            '<div class="tools-grid">'
+            f'<label class="field">监控类型<select id="monitor-kind" aria-label="自动监控类型">{monitor_kind_options}</select></label>'
+            '<label class="field xsmall">间隔（秒）<input id="monitor-interval" type="number" min="1" max="86400" step="1" placeholder="120"></label>'
+            '<div class="field action">'
+            f'<button id="monitor-start-btn" class="btn primary" {monitor_start_disabled}>{monitor_start_label}</button>'
+            f'<button id="monitor-stop-btn" class="btn" {monitor_stop_disabled}>停止自动监控</button>'
+            '</div></div>'
+            f'<p id="monitor-state" class="status-line" role="status">{monitor_status_text}</p>'
+            f'<div class="small muted" data-monitor-heartbeat>{esc(monitor_line_text)}</div>'
+            '<div class="small muted" style="margin-top:6px">自动监控与左侧单次扫描共用“扫描类型 / 页数 / 候选 / 市场 / 历史页数 / 新告警自动生成案卷”参数，'
+            '间隔留空默认 120 秒（1–86400）。它和命令行 <code>python -m polymarket_radar monitor</code> 是同一个循环：同一数据库同一时间只允许一个监控在跑；'
+            '离开或刷新本页不影响它运行。</div>'
+        )
+        console = (
+            '<section class="card" id="scan-console"><div class="card-head"><h2>扫描与自动监控</h2>'
+            '<span class="hint">手动扫一轮，或开启后台自动监控（每隔 N 秒自动反复扫描，不用命令行）</span></div>'
+            '<div class="console-grid">'
+            f'<div class="panel-box"><h3>① 单次扫描（扫一轮就停）</h3>{scan_controls}</div>'
+            f'<div class="panel-box"><h3>② 自动监控（定时反复扫描）</h3>{monitor_controls}</div>'
+            '</div></section>'
         )
     tools = (
-        '<form id="investigate-form" class="toolbar">'
-        '<label>钱包 <input required name="wallet" placeholder="0x…" pattern="0x[a-fA-F0-9]{40}"></label>'
-        '<label>市场 <input name="condition" placeholder="ID 或 slug，默认最近成交"></label>'
-        '<button class="btn primary" type="submit">生成取证报告</button></form>'
+        '<form id="investigate-form" class="tools-grid">'
+        '<label class="field">钱包地址（0x 开头的 40 位十六进制）'
+        '<input required name="wallet" placeholder="0x…" pattern="0x[a-fA-F0-9]{40}" autocomplete="off" spellcheck="false"></label>'
+        '<label class="field">市场（condition ID 或市场 slug，留空 = 最近成交的市场）'
+        '<input name="condition" placeholder="0x… 或 will-…，可留空"></label>'
+        '<label class="field xsmall">历史页数<input name="pages" type="number" min="1" max="50" step="1" placeholder="12"></label>'
+        '<label class="field check"><input name="chain" type="checkbox"> 跳过链上资金路径（更快）</label>'
+        '<div class="field action"><button class="btn primary" type="submit">生成取证报告</button></div>'
+        '</form><p id="investigate-status" class="status-line" role="status"></p>'
+        '<div class="small muted" style="margin:-2px 0 14px">取证会读取钱包成交历史、市场流水、历史价格、订单簿、活动、持仓、余额与 Polygon 链上资金路径，写入 SQLite 并跳转到案卷页。'
+        '每次只跑一个取证任务；耗时通常几十秒到两分钟。</div>'
     ) if can_scan else ""
     last_ok = store.last_ok_scan()
     kinds_summary = " · ".join(
@@ -1240,30 +1641,43 @@ def dashboard_page(
         f'<div class="s">{esc(kinds_summary)}</div></div>'
         f'<div class="tile"><div class="k">最近成功扫描</div><div class="v small">{last_ok_text}</div>'
         f'<div class="s">{last_ok_summary}</div></div>'
-        f'<div class="tile"><div class="k">监控进程</div><div class="v small">{monitor_chip}</div><div class="s">SQLite WAL · 去重主键 alert_id</div></div>'
+        f'<div class="tile"><div class="k">监控进程</div><div class="v small">{monitor_chip}</div>'
+        f'<div class="s" id="monitor-tile-sub">{esc(monitor_tile_sub)}</div></div>'
+        '</div>'
+    )
+    entries = (
+        '<div class="entry-grid">'
+        '<a class="entry-card" href="/"><strong>① Polymarket Radar · 钱包异常发现 + 取证</strong>'
+        '<span>扫描争议市场与低赔率累积 → 告警 → 自动/手动生成案卷：钱包画像、资金来源、盘口与成交、时间线、正反证据。</span></a>'
+        '<a class="entry-card" href="/echo"><strong>② EchoMarket · 消息溯源 + 独立证据</strong>'
+        '<span>粘贴 Polymarket 链接调查“谁先报价、谁在转引”，中文主题找相关市场，24h 异动，剥离报价后的独立证据清单与 AI 判读。</span></a>'
         '</div>'
     )
     body = (
         '<div class="banner"><strong>这是什么：</strong>把“发现异常钱包 → 画像是谁 → 钱从哪来 → 盘口与成交怎么配合 → 公开事件何时发生 → 正反两种读法”'
         '做成一条可重复运行的流水线。争议检测按成交当时可见的市场状态计分。只读公开数据，不下单。</div>'
-        + stats_tiles + tools
+        + entries + stats_tiles + console + tools
         + '<section class="card" id="cases"><div class="card-head"><h2>取证案卷</h2>'
           '<span class="hint"><a href="/api/links">查看钱包关联与资金来源 JSON</a></span></div>'
-        + f'<div class="case-grid">{cards}</div></section>'
+        + f'<div class="case-grid">{cards}</div>'
+        + _links_block(store, reports_meta, reports)
+        + '</section>'
         + '<section class="card" id="alerts"><div class="card-head"><h2>告警</h2>'
           '<span class="hint">来自 SQLite alerts 表：案卷注入 + 实时扫描新增，按信号时间倒序</span></div>'
         + filter_form + alerts_table + '</section>'
-        + '<section class="card" id="scans"><div class="card-head"><h2>扫描记录与监控</h2>'
+        + '<section class="card" id="scans"><div class="card-head"><h2>扫描记录</h2>'
           f'<span class="hint">{monitor_line}</span></div>'
-        + scan_controls + scans_table + '</section>'
+        + scans_table + '</section>'
     )
     return shell("总览", body, active="alerts" if kind or min_score else "dashboard",
                  right_meta=f"alerts {total_alerts} · cases {len(reports_meta)}")
 
 
 def alerts_page(store: Any, *, kind: str | None = None, min_score: int | None = None,
-                scan_running: bool = False, can_scan: bool = False) -> str:
-    return dashboard_page(store, kind=kind, min_score=min_score, scan_running=scan_running, can_scan=can_scan)
+                scan_running: bool = False, can_scan: bool = False,
+                monitor_live: bool | None = None, monitor_in_process: bool = False) -> str:
+    return dashboard_page(store, kind=kind, min_score=min_score, scan_running=scan_running, can_scan=can_scan,
+                          monitor_live=monitor_live, monitor_in_process=monitor_in_process)
 
 
 def message_page(title: str, message: str, *, hint: str = "") -> str:

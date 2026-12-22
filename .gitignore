@@ -50,3 +50,6 @@ research/
 /build/
 .DS_Store
 Thumbs.db
+
+# Local EchoMarket uploads and generated reports
+/reports/echo/
